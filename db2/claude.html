@@ -739,7 +739,7 @@ window.PAGE = {
         {"n": 2},
         {"n": 3},
         {"n": 4, "src": "claude4.mp4", "mb": 42.8, "dur": 1818.27, "poster": "poster-claude.jpg", "file": "claude4.mp4"},
-        {"n": 5, "src": "claude5.mp4", "mb": 35.3, "dur": 1600.83, "poster": "poster-claude5.jpg", "file": "claude5.mp4"}
+        {"n": 5, "src": "claude5.mp4", "mb": 35.3, "dur": 1600.83, "poster": "poster-claude5.jpg", "file": "claude5.mp4", "durText": "26:41"}
     ]
 };
 </script>
@@ -915,7 +915,7 @@ window.PAGE = {
         var time = el('span', 'time');
         var timeNow = el('b', '', '0:00');
         time.appendChild(timeNow);
-        time.appendChild(document.createTextNode(' / ' + clock(chapter.dur)));
+        time.appendChild(document.createTextNode(' / ' + (chapter.durText || clock(chapter.dur))));
 
         var spacer = el('span', 'spacer');
 

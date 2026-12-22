@@ -915,7 +915,7 @@ window.PAGE = {
         var time = el('span', 'time');
         var timeNow = el('b', '', '0:00');
         time.appendChild(timeNow);
-        time.appendChild(document.createTextNode(' / ' + clock(chapter.dur)));
+        time.appendChild(document.createTextNode(' / ' + (chapter.durText || clock(chapter.dur))));
 
         var spacer = el('span', 'spacer');
 

@@ -286,10 +286,7 @@ body {
 }
 
 .direct {
-    margin: 14px 24px 0;
-    padding: 12px 14px;
-    border: 1px solid var(--hair);
-    border-radius: 12px;
+    margin: 16px 24px 0;
 }
 
 .direct-label {
@@ -592,29 +589,18 @@ window.PAGE = {
         progress.appendChild(pct);
 
         var hint = el('p', 'hint', 'الأسهم يمين وشمال بتحرّك الفيديو 10 ثواني، وحرف F بيفتح الشاشة الكاملة.');
-        var hint2 = el('p', 'hint', 'الشاشة الكاملة والتحميل بيشتغلوا من هنا مباشرة، لأن الصفحة دي مفتوحة لوحدها مش جوه إطار.');
 
         var direct = el('div', 'direct');
-        direct.appendChild(el('p', 'direct-label', 'الفيديو المباشر — شاشة كاملة وتحميل'));
         var dl = document.createElement('a');
         dl.className = 'dl';
         dl.href = chapter.src;
         dl.setAttribute('download', '');
         dl.textContent = 'حمّل الفيديو (' + sizeMb + ' ميجا)';
         direct.appendChild(dl);
-        var openLink = document.createElement('a');
-        openLink.href = chapter.src;
-        openLink.target = '_blank';
-        openLink.rel = 'noopener';
-        openLink.textContent = 'افتح الفيديو في تاب لوحده';
-        direct.appendChild(openLink);
-        var urlLine = el('p', 'url', chapter.src);
-        direct.appendChild(urlLine);
 
         panelEl.appendChild(player);
         panelEl.appendChild(progress);
         panelEl.appendChild(hint);
-        panelEl.appendChild(hint2);
         panelEl.appendChild(direct);
 
         var playing = false;

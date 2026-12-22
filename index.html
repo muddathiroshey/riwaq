@@ -895,24 +895,83 @@ body.body-home {
 }
 
 .dl-item .top {
-    display: flex;
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    grid-template-areas:
+        "thumb meta"
+        "thumb acts";
     align-items: center;
-    gap: 10px;
-    padding: 10px 12px;
+    gap: 6px 12px;
+    padding: 12px;
 }
 
-.dl-item img {
+.dl-item img.thumb {
+    grid-area: thumb;
     width: 92px;
     height: 52px;
     border-radius: 8px;
     object-fit: cover;
     background: #000;
-    flex: none;
 }
 
 .dl-item .meta {
-    flex: 1;
+    grid-area: meta;
     min-width: 0;
+}
+
+.dl-item .acts {
+    grid-area: acts;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.dl-item .meta .sz {
+    display: block;
+    font-size: 13px;
+    color: var(--ink-2);
+}
+
+.dl-item .dlmenu {
+    position: relative;
+    display: none;
+    margin: 0 12px 12px;
+    padding: 6px;
+    border: 1px solid var(--hair);
+    border-radius: 12px;
+    background: var(--card);
+}
+
+.dl-item .dlmenu.open {
+    display: block;
+}
+
+.dl-item .dlmenu button,
+.dl-item .dlmenu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.dl-item .dlmenu button:hover,
+.dl-item .dlmenu a:hover {
+    background: #f7f1e8;
+}
+
+.dl-item .dlmenu button.danger {
+    color: #a3341c;
 }
 
 .dl-item .meta b {
@@ -1009,6 +1068,6 @@ body.body-home {
     </main>
     <p class="foot">آخر تحديث 22/12/2026 · <a href="downloads.html">المحتوى الذي تم تنزيله</a></p>
 </div>
-<script src="offline.js?v=a34b27dc"></script>
+<script src="offline.js?v=92d01da6"></script>
 </body>
 </html>

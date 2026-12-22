@@ -473,25 +473,72 @@
                     img.src = resolveUrl(item.poster, item.href || '/');
                     img.alt = '';
                     img.loading = 'lazy';
+                    img.className = 'thumb';
                     top.appendChild(img);
                 }
                 var meta = el('div', 'meta');
-                var b = el('b', null, item.title || item.chapter || 'فيديو');
-                var i = el('i', null, api.fmtSize(item.size));
+                var b = el('b', null, item.chapter || item.title || 'فيديو');
+                var sub = el('i', null, item.page || '');
+                var sizeLine = el('span', 'sz');
+                var nums = el('span', 'nums', api.fmtSize(item.size));
+                sizeLine.appendChild(nums);
                 meta.appendChild(b);
-                meta.appendChild(i);
+                if (item.page) meta.appendChild(sub);
+                meta.appendChild(sizeLine);
                 top.appendChild(meta);
+
+                var acts = el('div', 'acts');
 
                 var play = el('button', 'play');
                 play.type = 'button';
                 play.textContent = 'تشغيل';
-                top.appendChild(play);
+                acts.appendChild(play);
 
                 var menu = el('button', 'toolbtn menu dark');
                 menu.type = 'button';
                 menu.setAttribute('aria-label', 'خيارات');
                 menu.appendChild(svgIcon('dots', 18));
-                top.appendChild(menu);
+                acts.appendChild(menu);
+                top.appendChild(acts);
+
+                var pop = el('div', 'dlmenu');
+                card.appendChild(pop);
+
+                menu.addEventListener('click', function (ev) {
+                    ev.stopPropagation();
+                    var open = pop.classList.contains('open');
+                    document.querySelectorAll('.dlmenu.open').forEach(function (m) {
+                        m.classList.remove('open');
+                        m.innerHTML = '';
+                    });
+                    if (open) return;
+                    pop.innerHTML = '';
+                    var del = el('button', 'danger');
+                    del.type = 'button';
+                    del.appendChild(svgIcon('trash', 18));
+                    del.appendChild(document.createTextNode('حذف'));
+                    del.addEventListener('click', function () {
+                        pop.classList.remove('open');
+                        pop.innerHTML = '';
+                        confirmDialog(
+                            'تحذف الفيديو المحفوظ؟',
+                            (item.title || item.chapter || 'الفيديو') + ' هيتشال من الجهاز. مش هيشتغل من غير إنترنت لحد ما تنزله تاني.',
+                            'حذف'
+                        ).then(function (yes) {
+                            if (!yes) return;
+                            api.remove(item.url).then(render);
+                        });
+                    });
+                    pop.appendChild(del);
+                    if (item.href) {
+                        var link = el('a');
+                        link.href = item.href;
+                        link.appendChild(svgIcon('list', 18));
+                        link.appendChild(document.createTextNode('افتح الفصل'));
+                        pop.appendChild(link);
+                    }
+                    pop.classList.add('open');
+                });
 
                 var stage = el('div', 'dl-stage');
                 card.appendChild(top);
@@ -520,18 +567,15 @@
                     player.play().catch(function () {});
                 });
 
-                menu.addEventListener('click', function () {
-                    confirmDialog(
-                        'تحذف الفيديو المحفوظ؟',
-                        (item.title || item.chapter || 'الفيديو') + ' هيتشال من الجهاز. مش هيشتغل من غير إنترنت لحد ما تنزله تاني.',
-                        'حذف'
-                    ).then(function (yes) {
-                        if (!yes) return;
-                        api.remove(item.url).then(render);
-                    });
-                });
             });
         }
+
+        document.addEventListener('click', function () {
+            document.querySelectorAll('.dlmenu.open').forEach(function (m) {
+                m.classList.remove('open');
+                m.innerHTML = '';
+            });
+        });
 
         api.onChange(render);
         render();

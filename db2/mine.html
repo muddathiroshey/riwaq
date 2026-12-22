@@ -1028,7 +1028,10 @@ window.PAGE = {
             }, IDLE_MS);
         }
 
+        var revealedAt = 0;
+
         function showControls() {
+            if (controls.classList.contains('idle')) revealedAt = Date.now();
             controls.classList.remove('idle');
             scheduleHide();
         }
@@ -1092,6 +1095,7 @@ window.PAGE = {
                 showControls();
                 return;
             }
+            if (Date.now() - revealedAt < 500) return;
             togglePlay();
         });
         toggle.addEventListener('click', togglePlay);

@@ -226,6 +226,15 @@
         return svg;
     }
 
+    function resolveUrl(u, base) {
+        if (!u) return '';
+        try {
+            return new URL(u, new URL(base || '/', location.origin)).href;
+        } catch (e) {
+            return u;
+        }
+    }
+
     function el(tag, cls, text) {
         var node = document.createElement(tag);
         if (cls) node.className = cls;
@@ -461,7 +470,7 @@
                 var top = el('div', 'top');
                 if (item.poster) {
                     var img = document.createElement('img');
-                    img.src = new URL(item.poster, item.href || '/').pathname;
+                    img.src = resolveUrl(item.poster, item.href || '/');
                     img.alt = '';
                     img.loading = 'lazy';
                     top.appendChild(img);
@@ -501,7 +510,7 @@
                     player.playsInline = true;
                     player.setAttribute('playsinline', '');
                     player.preload = 'metadata';
-                    player.poster = item.poster ? new URL(item.poster, item.href || '/').pathname : '';
+                    player.poster = item.poster ? resolveUrl(item.poster, item.href || '/') : '';
                     player.src = item.url;
                     stage.appendChild(player);
                     stage.classList.add('open');

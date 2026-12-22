@@ -51,8 +51,9 @@ function rangeResponse(blob, rangeHeader) {
         });
     }
     var match = /bytes=(\d*)-(\d*)/.exec(rangeHeader);
-    var start = match && match[1] ? parseInt(match[1], 10) : 0;
-    var end = match && match[2] ? parseInt(match[2], 10) : size - 1;
+    var suffix = !!(match && !match[1] && match[2]);
+    var start = match && match[1] ? parseInt(match[1], 10) : (suffix ? Math.max(0, size - parseInt(match[2], 10)) : 0);
+    var end = match && match[2] && !suffix ? parseInt(match[2], 10) : size - 1;
     if (!match || isNaN(start) || start >= size) {
         return new Response(null, {
             status: 416,

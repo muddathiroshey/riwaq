@@ -718,6 +718,264 @@ body.body-home {
     outline-color: var(--player-ink);
 }
 
+/* Offline saving */
+
+.stagetools {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+    display: flex;
+    gap: 6px;
+    transition: opacity 0.18s ease;
+}
+
+.stagetools.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.toolbtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid rgba(246, 242, 235, 0.28);
+    border-radius: 50%;
+    background: rgba(16, 15, 14, 0.55);
+    color: var(--player-ink);
+    font: inherit;
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.toolbtn:hover {
+    background: rgba(16, 15, 14, 0.78);
+}
+
+.toolbtn:disabled {
+    cursor: default;
+}
+
+.toolbtn .pct {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    direction: ltr;
+}
+
+.toolbtn.saved {
+    color: #9be0b4;
+    border-color: rgba(155, 224, 180, 0.45);
+}
+
+.toolbtn.downloading {
+    background: rgba(154, 63, 38, 0.92);
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+.stagemenu {
+    position: absolute;
+    top: 56px;
+    right: 10px;
+    z-index: 4;
+    display: none;
+    min-width: 210px;
+    padding: 6px;
+    border: 1px solid var(--hair);
+    border-radius: 14px;
+    background: var(--card);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.stagemenu.open {
+    display: block;
+}
+
+.stagemenu button,
+.stagemenu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.stagemenu button:hover,
+.stagemenu a:hover {
+    background: #f7f1e8;
+}
+
+.stagemenu .danger {
+    color: #a3271a;
+}
+
+.dialog-back {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(16, 15, 14, 0.55);
+}
+
+.dialog {
+    width: 100%;
+    max-width: 350px;
+    padding: 22px;
+    border-radius: 18px;
+    background: var(--card);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.dialog h2 {
+    margin: 0 0 8px;
+    font-size: 19px;
+}
+
+.dialog p {
+    margin: 0 0 20px;
+    color: var(--ink-2);
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.dialog .row {
+    display: flex;
+    gap: 10px;
+}
+
+.dialog button {
+    flex: 1;
+    min-height: 44px;
+    border-radius: 999px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.dialog .cancel {
+    border: 1px solid var(--hair-strong);
+    background: transparent;
+    color: var(--ink);
+}
+
+.dialog .confirm {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+}
+
+/* downloaded content page */
+
+.dl-list {
+    display: grid;
+    gap: 12px;
+    padding: 8px 22px 0;
+}
+
+.dl-item {
+    border: 1px solid var(--hair);
+    border-radius: 14px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.dl-item .top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+}
+
+.dl-item img {
+    width: 92px;
+    height: 52px;
+    border-radius: 8px;
+    object-fit: cover;
+    background: #000;
+    flex: none;
+}
+
+.dl-item .meta {
+    flex: 1;
+    min-width: 0;
+}
+
+.dl-item .meta b {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.dl-item .meta i {
+    font-style: normal;
+    font-size: 13px;
+    color: var(--ink-2);
+}
+
+.dl-item .play {
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid var(--hair-strong);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+    flex: none;
+}
+
+.dl-item .play:hover {
+    border-color: var(--ink);
+    background: #fbf7f0;
+}
+
+.dl-item .toolbtn.menu.dark {
+    width: 34px;
+    height: 34px;
+    border-color: var(--hair-strong);
+    background: transparent;
+    color: var(--ink);
+    flex: none;
+}
+
+.dl-stage {
+    display: none;
+    padding: 0 12px 12px;
+}
+
+.dl-stage.open {
+    display: block;
+}
+
+.dl-stage video {
+    display: block;
+    width: 100%;
+    border-radius: 10px;
+    background: #000;
+}
+
+.dl-empty {
+    margin: 18px 22px 0;
+    color: var(--ink-2);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
 /* Home page wordmark face: Aref Ruqaa (SIL OFL 1.1), Ruq'ah style, self-hosted */
 
 @font-face {
@@ -749,8 +1007,8 @@ body.body-home {
             </a>
         </div>
     </main>
-    <p class="foot">آخر تحديث 22/12/2026</p>
+    <p class="foot">آخر تحديث 22/12/2026 · <a href="downloads.html">المحتوى الذي تم تنزيله</a></p>
 </div>
-
+<script src="offline.js"></script>
 </body>
 </html>

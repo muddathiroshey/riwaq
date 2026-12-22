@@ -149,21 +149,6 @@ h1 {
     color: #fff;
 }
 
-.tab.ready::after {
-    content: "";
-    position: absolute;
-    top: 6px;
-    inset-inline-end: 7px;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--accent);
-}
-
-.tab[aria-selected="true"].ready::after {
-    background: #fff;
-}
-
 @media (max-width: 359px) {
     .tabs {
         gap: 4px;
@@ -240,18 +225,38 @@ h1 {
 }
 
 .controls {
-    background: var(--player);
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 2;
+    padding: 34px 12px 10px;
     color: var(--player-ink);
-    padding: 14px 14px 14px;
     direction: ltr;
-    border-top: 1px solid rgba(246, 242, 235, 0.08);
+    background: linear-gradient(to top, rgba(10, 9, 8, 0.74), rgba(10, 9, 8, 0.4) 62%, rgba(10, 9, 8, 0));
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+    opacity: 1;
+    transition: opacity 0.24s ease;
+}
+
+.controls.idle {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.seekrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 6px;
 }
 
 .seek {
     display: block;
-    width: 100%;
+    flex: 1;
+    min-width: 0;
     height: 18px;
-    margin: 0 0 10px;
+    margin: 0;
     accent-color: var(--player-ink);
     cursor: pointer;
 }
@@ -264,7 +269,7 @@ h1 {
 .buttons {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
 }
 
 .cbtn {
@@ -272,9 +277,9 @@ h1 {
     align-items: center;
     justify-content: center;
     gap: 3px;
-    min-width: 40px;
-    height: 40px;
-    padding: 0 7px;
+    min-width: 38px;
+    height: 38px;
+    padding: 0 6px;
     border: 0;
     border-radius: 9px;
     background: transparent;
@@ -311,12 +316,13 @@ h1 {
 }
 
 .time {
-    margin-inline-start: 6px;
-    font-size: 12px;
+    margin: 0;
+    font-size: 11.5px;
     color: var(--player-dim);
     direction: ltr;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+    flex: none;
 }
 
 .time b {
@@ -328,34 +334,30 @@ h1 {
     flex: 1;
 }
 
-/* Speed */
-
-.speedrow {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 10px;
-}
+/* Speed, inline in the control row */
 
 .speedlabel {
+    display: none;
     font-size: 11.5px;
     color: var(--player-dim);
     direction: rtl;
+    white-space: nowrap;
 }
 
 .speedbox {
     display: inline-flex;
     align-items: center;
-    gap: 1px;
+    gap: 0;
     padding: 2px;
-    border: 1px solid rgba(246, 242, 235, 0.18);
+    border: 1px solid rgba(246, 242, 235, 0.22);
     border-radius: 999px;
+    flex: none;
 }
 
 .speedbox .cbtn {
-    min-width: 34px;
+    min-width: 28px;
     height: 30px;
-    padding: 0 3px;
+    padding: 0 2px;
     border-radius: 999px;
 }
 
@@ -366,14 +368,53 @@ h1 {
 }
 
 .speedval {
-    min-width: 46px;
-    padding: 0 2px;
+    min-width: 42px;
+    padding: 0 1px;
     text-align: center;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     color: var(--player-ink);
     white-space: nowrap;
+}
+
+@media (min-width: 460px) {
+    .speedlabel {
+        display: inline;
+    }
+}
+
+@media (max-width: 359px) {
+    .controls {
+        padding: 26px 10px 8px;
+    }
+
+    .buttons {
+        gap: 4px;
+    }
+
+    .cbtn {
+        min-width: 32px;
+        height: 36px;
+        padding: 0 4px;
+    }
+
+    .stepnum {
+        display: none;
+    }
+
+    .speedbox .cbtn {
+        min-width: 26px;
+    }
+
+    .speedval {
+        min-width: 36px;
+        font-size: 11.5px;
+    }
+
+    .time {
+        font-size: 11px;
+    }
 }
 
 /* Download */
@@ -444,16 +485,55 @@ h1 {
     font-size: 23px;
 }
 
-/* Home shell: no card, subjects sit on the page itself */
+/* Home shell: white band at the top, subjects on the page itself */
 
-.home {
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 30px 0 44px;
+body.body-home {
+    padding: 0 0 34px;
 }
 
-.home .head {
-    padding: 0 22px;
+.home {
+    padding: 0 0 10px;
+}
+
+.band {
+    background: var(--card);
+    border-bottom: 1px solid var(--hair);
+    padding: 30px 0 24px;
+}
+
+.band-inner,
+.subjects,
+.home .foot {
+    max-width: 780px;
+    margin-inline: auto;
+    padding-inline: 22px;
+}
+
+.subjects {
+    padding-top: 24px;
+}
+
+.subjects .section-label {
+    margin: 0 0 10px;
+    padding: 0;
+}
+
+.subjects .grid {
+    padding: 0;
+}
+
+.home .foot {
+    max-width: 780px;
+    margin-inline: auto;
+}
+
+.band .sub {
+    margin-bottom: 12px;
+}
+
+.band .lede {
+    margin-bottom: 0;
+    font-size: 14.5px;
 }
 
 .riwaq {
@@ -625,7 +705,7 @@ h1 {
 
 </style>
 </head>
-<body>
+<body class="">
 <div class="wrap">
     <header class="head">
         <a class="crumb" href="index.html">→ كل الشروح</a>
@@ -831,7 +911,6 @@ window.PAGE = {
         full.setAttribute('aria-label', 'شاشة كاملة');
         full.appendChild(icon('expand'));
 
-        var speedRow = el('div', 'speedrow');
         var speedLabel = el('span', 'speedlabel', 'السرعة');
         var speedBox = el('div', 'speedbox');
         var slower = el('button', 'cbtn sbtn');
@@ -850,18 +929,20 @@ window.PAGE = {
         speedBox.appendChild(slower);
         speedBox.appendChild(speedVal);
         speedBox.appendChild(faster);
-        speedRow.appendChild(speedLabel);
-        speedRow.appendChild(speedBox);
 
         row.appendChild(toggle);
         row.appendChild(back);
         row.appendChild(forward);
-        row.appendChild(time);
         row.appendChild(spacer);
+        row.appendChild(speedLabel);
+        row.appendChild(speedBox);
         row.appendChild(full);
-        controls.appendChild(seek);
+
+        var seekRow = el('div', 'seekrow');
+        seekRow.appendChild(seek);
+        seekRow.appendChild(time);
+        controls.appendChild(seekRow);
         controls.appendChild(row);
-        controls.appendChild(speedRow);
 
         player.appendChild(stage);
         player.appendChild(controls);
@@ -918,6 +999,30 @@ window.PAGE = {
             return clampSpeed(SPEED_MIN + steps * SPEED_UI_STEP);
         }
 
+        var idleTimer = null;
+        var IDLE_MS = 2400;
+
+        function hideNow() {
+            controls.classList.add('idle');
+        }
+
+        function scheduleHide() {
+            clearTimeout(idleTimer);
+            if (video.paused) return;
+            idleTimer = setTimeout(function () {
+                if (!video.paused) hideNow();
+            }, IDLE_MS);
+        }
+
+        function showControls() {
+            controls.classList.remove('idle');
+            scheduleHide();
+        }
+
+        function isIdle() {
+            return controls.classList.contains('idle');
+        }
+
         function togglePlay() {
             if (video.paused) {
                 attachSource();
@@ -961,8 +1066,20 @@ window.PAGE = {
             full.appendChild(icon(isFull() ? 'shrink' : 'expand'));
         });
 
+        player.addEventListener('pointermove', showControls);
+        player.addEventListener('pointerdown', showControls);
+        player.addEventListener('pointerleave', function () {
+            if (!video.paused) hideNow();
+        });
+
         bigPlay.addEventListener('click', togglePlay);
-        video.addEventListener('click', togglePlay);
+        video.addEventListener('click', function () {
+            if (isIdle()) {
+                showControls();
+                return;
+            }
+            togglePlay();
+        });
         toggle.addEventListener('click', togglePlay);
         back.addEventListener('click', function () {
             jump(-STEP);
@@ -989,12 +1106,17 @@ window.PAGE = {
 
         video.addEventListener('play', function () {
             setPlaying(true);
+            scheduleHide();
         });
         video.addEventListener('pause', function () {
             setPlaying(false);
+            clearTimeout(idleTimer);
+            controls.classList.remove('idle');
         });
         video.addEventListener('ended', function () {
             setPlaying(false);
+            clearTimeout(idleTimer);
+            controls.classList.remove('idle');
         });
         video.addEventListener('timeupdate', function () {
             timeNow.textContent = clock(video.currentTime);
@@ -1011,6 +1133,7 @@ window.PAGE = {
         document.onkeydown = function (event) {
             var target = event.target;
             if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return;
+            showControls();
             if (event.key === 'ArrowLeft') {
                 event.preventDefault();
                 jump(-STEP);

@@ -7,7 +7,7 @@ var MEDIA = 'riwaq-media-v1';
 var SHELL = 'riwaq-shell-v1';
 var FALLBACK = 'downloads.html';
 
-var PRECACHE = ['./downloads.html', './fonts/aref-ruqaa-400.woff2'];
+var PRECACHE = ['./downloads.html', './offline.js', './fonts/aref-ruqaa-400.woff2'];
 
 self.addEventListener('install', function (event) {
     event.waitUntil(
@@ -87,30 +87,20 @@ function mediaResponse(request) {
 }
 
 function pageResponse(request) {
-    return fetch(request).then(function (response) {
-        if (response && response.ok && response.type === 'basic') {
-            var copy = response.clone();
-            caches.open(SHELL).then(function (cache) {
-                cache.put(request, copy).catch(function () {});
-            });
-        }
-        return response;
-    }).catch(function () {
+    /* network first; with no connection, land on the list of saved videos */
+    return fetch(request).catch(function () {
         return caches.open(SHELL).then(function (cache) {
-            return cache.match(request, { ignoreSearch: true }).then(function (hit) {
-                if (hit) return hit;
-                return cache.match(new URL(FALLBACK, self.registration.scope).href).then(function (page) {
-                    if (page) return page;
-                    return new Response(
-                        '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">' +
-                        '<title>مفيش اتصال</title>' +
-                        '<body style="font-family:Tahoma,Arial,sans-serif;padding:40px;text-align:center">' +
-                        '<h1>مفيش اتصال بالإنترنت</h1>' +
-                        '<p>افتح الصفحة تاني لما النت يرجع.</p></body></html>',
-                        { headers: { 'Content-Type': 'text/html; charset=utf-8' } }
-                    );
-                });
-            });
+            return cache.match(new URL(FALLBACK, self.registration.scope).href, { ignoreSearch: true });
+        }).then(function (page) {
+            if (page) return page;
+            return new Response(
+                '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">' +
+                '<title>مفيش اتصال</title>' +
+                '<body style="font-family:Tahoma,Arial,sans-serif;padding:40px;text-align:center">' +
+                '<h1>مفيش اتصال بالإنترنت</h1>' +
+                '<p>افتح الصفحة تاني لما النت يرجع.</p></body></html>',
+                { headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+            );
         });
     });
 }

@@ -432,37 +432,146 @@ h1 {
     }
 }
 
-/* Download */
+/* Saving: two separate options under the player */
 
-.dlrow {
+.saverow {
+    display: grid;
+    gap: 12px;
     padding: 16px 22px 0;
 }
 
-.dlbtn {
-    display: inline-flex;
+@media (min-width: 640px) {
+    .saverow {
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+}
+
+.savecard {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    padding: 15px 15px 13px;
+    border: 1px solid var(--hair);
+    border-radius: 14px;
+    background: #fbf7f0;
+}
+
+.savecard.saved {
+    border-color: #c3d2b2;
+    background: #f3f7ee;
+}
+
+.sc-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+}
+
+.sc-ico {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex: none;
+    border-radius: 50%;
+    background: #efe7da;
+    color: var(--ink);
+}
+
+.savecard.saved .sc-ico {
+    background: #dbe8cc;
+    color: #3f6b2f;
+}
+
+.sc-txt h3 {
+    margin: 0 0 3px;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+.sc-desc {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--ink-2);
+}
+
+.sc-foot {
+    display: flex;
     align-items: center;
     gap: 9px;
-    min-height: 44px;
-    padding: 0 18px;
+    flex-wrap: wrap;
+    margin-top: auto;
+}
+
+.sc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 0 15px;
     border: 1px solid var(--hair-strong);
     border-radius: 999px;
-    background: transparent;
+    background: #fff;
     color: var(--ink);
     font: inherit;
-    font-size: 14px;
-    text-decoration: none;
+    font-size: 13.5px;
     cursor: pointer;
     transition: border-color 0.15s ease, background 0.15s ease;
 }
 
-.dlbtn:hover {
+.sc-btn:hover:not(:disabled) {
     border-color: var(--ink);
-    background: #fbf7f0;
 }
 
-.dlbtn .size {
+.sc-btn:disabled {
+    cursor: default;
     color: var(--ink-2);
-    font-size: 13px;
+}
+
+.sc-btn.danger {
+    color: #9a3f26;
+    border-color: #dcc0b5;
+    background: transparent;
+}
+
+.sc-btn.danger:hover {
+    border-color: #9a3f26;
+    background: #fdf4f0;
+}
+
+.sc-note {
+    font-size: 12.5px;
+    color: var(--ink-2);
+}
+
+.sc-note.done {
+    color: #3f6b2f;
+    font-weight: 600;
+}
+
+.sc-bar {
+    display: none;
+    height: 4px;
+    border-radius: 999px;
+    background: #e7dfd0;
+    overflow: hidden;
+}
+
+.sc-bar.on {
+    display: block;
+}
+
+.sc-bar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background: var(--ink);
+    transition: width 0.2s ease;
 }
 
 /* Wordmark and page logo */
@@ -1041,6 +1150,21 @@ body.body-home {
     background: #000;
 }
 
+.dl-offline {
+    margin: 14px 22px 0;
+    padding: 9px 14px;
+    border: 1px solid #e6d3c9;
+    border-radius: 10px;
+    background: #fdf4f0;
+    color: #9a3f26;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.dl-offline[hidden] {
+    display: none;
+}
+
 .dl-empty {
     margin: 18px 22px 0;
     color: var(--ink-2);
@@ -1070,16 +1194,16 @@ body.body-home {
 <body class="">
 <div class="wrap">
     <header class="head">
-        <a class="crumb" href="index.html">→ رواق</a>
+        <a class="crumb" href="/riwaq/">→ رواق</a>
         <h1>المحتوى الذي تم تنزيله</h1>
         <p class="sub" data-summary></p>
-        <p class="lede">الفيديوهات اللي حفظتها على الجهاز ده، وبتشتغل من غير إنترنت.</p>
+        <p class="lede">الفيديوهات المحفوظة جوه المتصفح، وبتشتغل من غير إنترنت.</p>
     </header>
     <main class="dl-list" data-list></main>
-    <p class="dl-empty" data-empty hidden>مفيش حاجة محفوظة على الجهاز ده لحد دلوقتي. افتح أي فصل واضغط أيقونة التنزيل عشان تحفظه وتشغله من غير إنترنت.</p>
-    <p class="foot">آخر تحديث 22/12/2026 · <a href="index.html">رواق</a></p>
+    <p class="dl-empty" data-empty hidden>مفيش حاجة محفوظة في المتصفح لحد دلوقتي. افتح أي محاضرة واضغط «حفظ للمشاهدة بدون إنترنت» عشان تشغلها من غير نت.</p>
+    <p class="foot">آخر تحديث 22/12/2026 · <a href="/riwaq/">رواق</a></p>
 </div>
-<script src="offline.js?v=b9599d1c"></script>
+<script src="/riwaq/offline.js?v=211083f8"></script>
 <script>RiwaqDownloads(document);</script>
 </body>
 </html>

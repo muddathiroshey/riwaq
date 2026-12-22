@@ -6,6 +6,7 @@
     'use strict';
 
     var MEDIA = 'riwaq-media-v1';
+    var SHELL = 'riwaq-shell-v1';
     var META_KEY = 'riwaqSaved';
     var MB = 1000 * 1000;
     var listeners = [];
@@ -64,6 +65,19 @@
             return !!hit;
         }).catch(function () {
             return false;
+        });
+    }
+
+    function cachePoster(poster, base) {
+        if (!poster) return Promise.resolve();
+        var url = resolveUrl(poster, base || location.href);
+        return window.caches.open(SHELL).then(function (cache) {
+            return fetch(url).then(function (res) {
+                if (res && res.ok) return cache.put(url, res.clone());
+                return null;
+            });
+        }).catch(function () {
+            return null;
         });
     }
 
@@ -143,7 +157,9 @@
                     };
                     setMeta(key, record);
                     notify();
-                    return record;
+                    return cachePoster(record.poster, record.href).then(function () {
+                        return record;
+                    });
                 });
             });
         });
@@ -209,6 +225,7 @@
     function svgIcon(name, size) {
         var paths = {
             download: 'M12 3v10l4-4 1.4 1.4L12 16 6.6 10.4 8 9l4 4V3zM5 18h14v2H5z',
+            cloud: 'M7 19a4.6 4.6 0 0 1-.7-9.1 6.3 6.3 0 0 1 12-1 4.55 4.55 0 0 1-.6 10.1H7z',
             check: 'M9.6 16.6 4.8 11.8l1.4-1.4 3.4 3.4 7.6-7.6L18.6 7.6z',
             dots: 'M12 5.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zm0 5.6a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zm0 5.6a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8z',
             trash: 'M9 3h6l1 2h4v2H4V5h4l1-2zM6 8h12l-1 12a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1L6 8zm3 3v7h2v-7H9zm4 0v7h2v-7h-2z',
@@ -220,9 +237,12 @@
         svg.setAttribute('height', size || 20);
         svg.setAttribute('fill', 'currentColor');
         svg.setAttribute('aria-hidden', 'true');
-        var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        path.setAttribute('d', paths[name] || '');
-        svg.appendChild(path);
+        var d = paths[name] || '';
+        (Array.isArray(d) ? d : [d]).forEach(function (shape) {
+            var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('d', shape);
+            svg.appendChild(path);
+        });
         return svg;
     }
 
@@ -285,164 +305,256 @@
         });
     }
 
+    function buildCard(kind, iconName, title, desc) {
+        var card = el('section', 'savecard');
+        card.setAttribute('data-kind', kind);
+        var top = el('div', 'sc-top');
+        var ico = el('span', 'sc-ico');
+        ico.appendChild(svgIcon(iconName, 18));
+        var txt = el('div', 'sc-txt');
+        txt.appendChild(el('h3', null, title));
+        txt.appendChild(el('p', 'sc-desc', desc));
+        top.appendChild(ico);
+        top.appendChild(txt);
+
+        var foot = el('div', 'sc-foot');
+        var btn = el('button', 'sc-btn');
+        btn.type = 'button';
+        var note = el('span', 'sc-note');
+        foot.appendChild(btn);
+        foot.appendChild(note);
+
+        var bar = el('div', 'sc-bar');
+        var fill = el('i');
+        bar.appendChild(fill);
+
+        card.appendChild(top);
+        card.appendChild(foot);
+        card.appendChild(bar);
+        return { root: card, btn: btn, note: note, bar: bar, fill: fill };
+    }
+
+    var FILES_KEY = 'riwaqFiles';
+
+    function readFiles() {
+        try {
+            return JSON.parse(localStorage.getItem(FILES_KEY) || '{}') || {};
+        } catch (err) {
+            return {};
+        }
+    }
+
+    function markFile(key, info) {
+        var all = readFiles();
+        all[key] = info;
+        try {
+            localStorage.setItem(FILES_KEY, JSON.stringify(all));
+        } catch (err) {}
+    }
+
     function wirePlayer(detail) {
         var chapter = detail.chapter;
-        var stage = detail.stage;
-        var controls = detail.controls;
-        if (!stage || !chapter || !chapter.src) return;
+        var row = detail.saveRow;
+        if (!row || !chapter || !chapter.src) return;
+
         var key = absUrl(chapter.src);
+        var word = (window.PAGE && window.PAGE.tabWord) || 'الفصل';
+        var name = word + ' ' + chapter.n;
+        var bytes = chapter.bytes || Math.round((chapter.mb || 0) * MB);
+        var sizeText = bytes ? api.fmtSize(bytes) : '';
+        var fileName = chapter.file || (chapter.src.split('/').pop() || ('video-' + chapter.n + '.mp4'));
 
-        var tools = el('div', 'stagetools');
-        var saveBtn = el('button', 'toolbtn save');
-        saveBtn.type = 'button';
-        var menuBtn = el('button', 'toolbtn menu');
-        menuBtn.type = 'button';
-        menuBtn.setAttribute('aria-label', 'خيارات الفيديو');
-        menuBtn.appendChild(svgIcon('dots', 20));
-        tools.appendChild(saveBtn);
-        tools.appendChild(menuBtn);
-        stage.appendChild(tools);
+        var fileCard = buildCard(
+            'file',
+            'download',
+            'تحميل الملف على الجهاز',
+            'ينزل الفيديو كملف في الموبايل، تفتحه في أي وقت من تطبيق الملفات أو مشغل الفيديو.'
+        );
+        var offCard = buildCard(
+            'offline',
+            'cloud',
+            'حفظ للمشاهدة بدون إنترنت',
+            'يفضل جوه المتصفح، وبيتشغل من الصفحة نفسها لما يكون مفيش نت.'
+        );
+        row.appendChild(fileCard.root);
+        row.appendChild(offCard.root);
 
-        var menu = el('div', 'stagemenu');
-        stage.appendChild(menu);
-        var state = { saved: false, busy: false };
+        var fileState = { mode: 'idle', pct: 0 };
+        var offState = { mode: 'idle', pct: 0, size: 0 };
 
-        function closeMenu() {
-            menu.classList.remove('open');
-            menu.innerHTML = '';
-        }
-
-        function openMenu() {
-            menu.innerHTML = '';
-            if (state.saved) {
-                var del = el('button', 'danger');
-                del.type = 'button';
-                del.appendChild(svgIcon('trash', 18));
-                del.appendChild(document.createTextNode('حذف'));
-                del.addEventListener('click', function () {
-                    closeMenu();
-                    askDelete(key, chapter);
-                });
-                menu.appendChild(del);
+        function paintFile() {
+            fileCard.btn.disabled = fileState.mode === 'busy';
+            fileCard.root.classList.toggle('saved', fileState.mode === 'done');
+            fileCard.note.className = 'sc-note';
+            if (fileState.mode === 'busy') {
+                fileCard.btn.textContent = 'جاري التحميل ' + fileState.pct + '%';
+                fileCard.bar.classList.add('on');
+                fileCard.fill.style.width = fileState.pct + '%';
+                fileCard.note.textContent = '';
+            } else if (fileState.mode === 'done') {
+                fileCard.btn.textContent = 'تحميل تاني';
+                fileCard.bar.classList.add('on');
+                fileCard.fill.style.width = '100%';
+                fileCard.note.className = 'sc-note done';
+                fileCard.note.textContent = 'تم التحميل ✓';
             } else {
-                var saveItem = el('button');
-                saveItem.type = 'button';
-                saveItem.appendChild(svgIcon('download', 18));
-                saveItem.appendChild(document.createTextNode('حفظ بدون إنترنت'));
-                saveItem.addEventListener('click', function () {
-                    closeMenu();
-                    startSave();
-                });
-                menu.appendChild(saveItem);
+                fileCard.btn.textContent = sizeText ? 'تحميل · ' + sizeText : 'تحميل';
+                fileCard.bar.classList.remove('on');
+                fileCard.fill.style.width = '0';
+                fileCard.note.textContent = fileState.error || '';
             }
-            var link = el('a');
-            link.href = new URL('downloads.html', scriptEl ? scriptEl.src : location.href).pathname;
-            link.appendChild(svgIcon('list', 18));
-            link.appendChild(document.createTextNode('المحتوى الذي تم تنزيله'));
-            menu.appendChild(link);
-            menu.classList.add('open');
         }
 
-        menuBtn.addEventListener('click', function (ev) {
-            ev.stopPropagation();
-            if (menu.classList.contains('open')) closeMenu();
-            else openMenu();
-        });
-
-        document.addEventListener('click', function (ev) {
-            if (menu.classList.contains('open') && !menu.contains(ev.target)) closeMenu();
-        });
-
-        function paint() {
-            saveBtn.innerHTML = '';
-            saveBtn.classList.remove('saved', 'downloading');
-            saveBtn.disabled = state.busy;
-            if (state.busy) {
-                saveBtn.classList.add('downloading');
-                saveBtn.appendChild(el('span', 'pct', state.pct || '0%'));
-                saveBtn.setAttribute('aria-label', 'جاري الحفظ ' + (state.pct || ''));
-            } else if (state.saved) {
-                saveBtn.classList.add('saved');
-                saveBtn.appendChild(svgIcon('check', 22));
-                saveBtn.setAttribute('aria-label', 'محفوظ على الجهاز');
+        function paintOff() {
+            offCard.btn.disabled = offState.mode === 'busy';
+            offCard.btn.classList.toggle('danger', offState.mode === 'saved');
+            offCard.root.classList.toggle('saved', offState.mode === 'saved');
+            offCard.note.className = 'sc-note';
+            if (offState.mode === 'busy') {
+                offCard.btn.textContent = 'جاري الحفظ ' + offState.pct + '%';
+                offCard.bar.classList.add('on');
+                offCard.fill.style.width = offState.pct + '%';
+                offCard.note.textContent = '';
+            } else if (offState.mode === 'saved') {
+                offCard.btn.textContent = 'حذف';
+                offCard.bar.classList.add('on');
+                offCard.fill.style.width = '100%';
+                offCard.note.className = 'sc-note done';
+                offCard.note.textContent = 'محفوظ في المتصفح · ' + api.fmtSize(offState.size || bytes);
             } else {
-                saveBtn.appendChild(svgIcon('download', 20));
-                saveBtn.setAttribute('aria-label', 'حفظ للاستخدام بدون إنترنت');
+                offCard.btn.textContent = sizeText ? 'حفظ · ' + sizeText : 'حفظ';
+                offCard.bar.classList.remove('on');
+                offCard.fill.style.width = '0';
+                offCard.note.textContent = offState.error || '';
             }
         }
 
         function refresh() {
             return api.isSaved(key).then(function (there) {
-                state.saved = there;
-                paint();
+                var found = null;
+                api.list().forEach(function (item) {
+                    if (item.url === key) found = item;
+                });
+                offState.mode = there ? 'saved' : 'idle';
+                offState.size = found ? found.size : 0;
+                paintOff();
             });
         }
 
+        /* 1. the file itself, downloaded onto the device */
+        function startDownload() {
+            if (fileState.mode === 'busy') return;
+            fileState.mode = 'busy';
+            fileState.pct = 0;
+            fileState.error = '';
+            paintFile();
+            fetch(key, { cache: 'no-store' }).then(function (res) {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                var length = Number(res.headers.get('content-length')) || bytes || 0;
+                if (!res.body || !res.body.getReader) {
+                    return res.blob();
+                }
+                var reader = res.body.getReader();
+                var chunks = [];
+                var got = 0;
+                function pump() {
+                    return reader.read().then(function (step) {
+                        if (step.done) return new Blob(chunks, { type: 'video/mp4' });
+                        chunks.push(step.value);
+                        got += step.value.length;
+                        if (length) {
+                            fileState.pct = Math.min(99, Math.round((got / length) * 100));
+                            paintFile();
+                        }
+                        return pump();
+                    });
+                }
+                return pump();
+            }).then(function (blob) {
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.href = url;
+                a.download = fileName;
+                a.rel = 'noopener';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(function () {
+                    URL.revokeObjectURL(url);
+                }, 60000);
+                markFile(key, { size: blob.size, at: Date.now() });
+                fileState.mode = 'done';
+                fileState.pct = 100;
+                paintFile();
+            }).catch(function () {
+                fileState.mode = 'idle';
+                fileState.error = 'التحميل ما كمّلش. جرّب تاني.';
+                paintFile();
+            });
+        }
+
+        /* 2. a copy inside this browser, played by the service worker with no network */
         function startSave() {
-            if (state.busy || state.saved) return;
-            state.busy = true;
-            state.pct = '0%';
-            paint();
-            var word = (window.PAGE && window.PAGE.tabWord) || 'الفصل';
-            var name = word + ' ' + chapter.n;
+            if (offState.mode === 'busy') return;
+            offState.mode = 'busy';
+            offState.pct = 0;
+            offState.error = '';
+            paintOff();
             var meta = {
                 title: (window.PAGE && window.PAGE.source ? window.PAGE.source + ' · ' : '') + name,
                 page: window.PAGE && window.PAGE.source ? window.PAGE.source : '',
                 chapter: name,
                 poster: chapter.poster || '',
                 href: location.pathname,
-                size: chapter.bytes || Math.round((chapter.mb || 0) * MB)
+                size: bytes
             };
             api.save(key, meta, function (got, length) {
-                var pct = length ? Math.round((got / length) * 100) : 0;
-                state.pct = pct + '%';
-                paint();
-            }).then(function () {
-                state.busy = false;
-                state.saved = true;
-                paint();
+                var pct = length ? Math.min(99, Math.round((got / length) * 100)) : 0;
+                offState.pct = pct;
+                paintOff();
+            }).then(function (record) {
+                offState.mode = 'saved';
+                offState.size = record.size;
+                paintOff();
             }).catch(function (err) {
-                state.busy = false;
-                paint();
-                var msg = String(err && err.name === 'QuotaExceededError' ? 'المساحة على الجهاز مش كافية.' : 'مش قادر أحفظ الفيديو دلوقتي.');
-                confirmDialog('الحفظ ما كمّلش', msg + ' جرّب تاني، ولو المشكلة فضلت امسح فيديو محفوظ من المحتوى الذي تم تنزيله.', 'تمام');
+                offState.mode = 'idle';
+                offState.error = String(err && err.name === 'QuotaExceededError')
+                    ? 'مساحة المتصفح مش كافية.'
+                    : 'الحفظ ما كمّلش. جرّب تاني.';
+                paintOff();
+                confirmDialog(
+                    'الحفظ ما كمّلش',
+                    'مساحة المتصفح على الجهاز مش كافية للفيديو ده. امسح فيديو محفوظ من المحتوى الذي تم تنزيله وجرّب تاني.',
+                    'تمام'
+                );
             });
         }
 
         function askDelete(url, chap) {
             confirmDialog(
-                'تحذف الفيديو المحفوظ؟',
-                'الفصل ' + chap.n + ' هيتشال من الجهاز. مش هيشتغل من غير إنترنت لحد ما تنزله تاني.',
+                'تحذف النسخة المحفوظة؟',
+                'الفيديو هيتشال من المتصفح، ومش هيشتغل من غير إنترنت لحد ما تحفظه تاني. الملف اللي حمّلته على جهازك مش هيتأثر.',
                 'حذف'
             ).then(function (yes) {
                 if (!yes) return;
                 api.remove(url).then(function () {
-                    state.saved = false;
-                    paint();
+                    offState.mode = 'idle';
+                    offState.size = 0;
+                    paintOff();
                 });
             });
         }
 
-        saveBtn.addEventListener('click', function () {
-            if (state.saved) {
-                openMenu();
-            } else {
-                startSave();
-            }
+        fileCard.btn.addEventListener('click', startDownload);
+        offCard.btn.addEventListener('click', function () {
+            if (offState.mode === 'saved') askDelete(key, chapter);
+            else if (offState.mode === 'idle') startSave();
         });
 
+        if (readFiles()[key]) fileState.mode = 'done';
+        paintFile();
         api.onChange(refresh);
         refresh();
-
-        /* Fade the corner tools together with the control bar. */
-        if (controls) {
-            var sync = function () {
-                tools.classList.toggle('hidden', controls.classList.contains('idle'));
-                if (controls.classList.contains('idle')) closeMenu();
-            };
-            new MutationObserver(sync).observe(controls, { attributes: true, attributeFilter: ['class'] });
-            sync();
-        }
     }
 
     document.addEventListener('riwaq:chapter', function (ev) {
@@ -455,6 +567,13 @@
         var summary = root.querySelector('[data-summary]');
         var listEl = root.querySelector('[data-list]');
         var emptyEl = root.querySelector('[data-empty]');
+
+        var offlineNote = el('p', 'dl-offline', 'مفيش اتصال بالإنترنت · دي الفيديوهات المحفوظة في المتصفح، وبتشتغل من هنا.');
+        offlineNote.hidden = navigator.onLine !== false;
+        var anchor = root.querySelector('.lede') || root.querySelector('[data-summary]');
+        if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(offlineNote, anchor.nextSibling);
+        window.addEventListener('online', function () { offlineNote.hidden = true; });
+        window.addEventListener('offline', function () { offlineNote.hidden = false; });
 
         function render() {
             var items = api.list();
@@ -523,8 +642,8 @@
                         pop.classList.remove('open');
                         pop.innerHTML = '';
                         confirmDialog(
-                            'تحذف الفيديو المحفوظ؟',
-                            (item.title || item.chapter || 'الفيديو') + ' هيتشال من الجهاز. مش هيشتغل من غير إنترنت لحد ما تنزله تاني.',
+                            'تحذف النسخة المحفوظة؟',
+                            (item.title || item.chapter || 'الفيديو') + ' هيتشال من المتصفح، ومش هيشتغل من غير إنترنت لحد ما تحفظه تاني. الملف اللي حمّلته على جهازك مش هيتأثر.',
                             'حذف'
                         ).then(function (yes) {
                             if (!yes) return;

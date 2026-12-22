@@ -351,6 +351,41 @@ h1 {
     font-size: 13px;
 }
 
+/* Wordmark and page logo */
+
+.wordmark {
+    display: inline-block;
+    font-family: inherit;
+    font-size: 25px;
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    color: var(--ink);
+}
+
+@media (min-width: 640px) {
+    .art .wordmark {
+        font-size: 29px;
+    }
+}
+
+.pagelogo {
+    display: flex;
+    align-items: center;
+    height: 30px;
+    margin-bottom: 16px;
+}
+
+.pagelogo img {
+    display: block;
+    height: 30px;
+    width: auto;
+}
+
+.pagelogo .wordmark {
+    font-size: 23px;
+}
+
 /* Grid of square cards */
 
 .grid {

@@ -444,6 +444,42 @@ h1 {
     font-size: 23px;
 }
 
+/* Home shell: no card, subjects sit on the page itself */
+
+.home {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 30px 0 44px;
+}
+
+.home .head {
+    padding: 0 22px;
+}
+
+.riwaq {
+    font-family: "Aref Ruqaa", "SF Arabic", "Noto Sans Arabic", serif;
+    font-size: 46px;
+    font-weight: 400;
+    line-height: 1.45;
+    letter-spacing: 0;
+    margin: 0 0 4px;
+}
+
+@media (max-width: 359px) {
+    .riwaq {
+        font-size: 40px;
+    }
+}
+
+/* Database card art */
+
+.art svg.dbart {
+    display: block;
+    width: 62%;
+    max-width: 62%;
+    height: auto;
+}
+
 /* Grid of square cards */
 
 .grid {
@@ -586,18 +622,29 @@ h1 {
     outline-color: var(--player-ink);
 }
 
+/* Home page wordmark face: Aref Ruqaa (SIL OFL 1.1), Ruq'ah style, self-hosted */
+
+@font-face {
+    font-family: "Aref Ruqaa";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/aref-ruqaa-400.woff2") format("woff2");
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC;
+}
+
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="home">
     <header class="head">
-        <h1>رواق</h1>
+        <h1 class="riwaq">رواق</h1>
         <p class="sub">شرح المواد</p>
         <p class="lede">كل مادة في صفحة، وكل شرح في تاب لوحده، والشاشة الكاملة والتحميل شغالين من الصفحة نفسها.</p>
     </header>
     <div class="grid">
         <a class="tile" href="db2/index.html">
-            <span class="art"><svg viewBox="0 0 64 64" fill="none" stroke="#1c1917" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 53V31a21 21 0 0 1 42 0v22"/><path d="M4 53h56"/><path d="M25 53V35a7 7 0 0 1 14 0v18"/></svg></span>
+            <span class="art"><svg class="dbart" viewBox="0 0 64 64" fill="none" stroke="#1c1917" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="32" cy="15" rx="19" ry="6.5"/><path d="M13 15v34c0 3.6 8.5 6.5 19 6.5s19-2.9 19-6.5V15"/><path d="M13 26.5c0 3.6 8.5 6.5 19 6.5s19-2.9 19-6.5"/><path d="M13 38c0 3.6 8.5 6.5 19 6.5s19-2.9 19-6.5"/></svg></span>
             <span class="cap"><b>شرح Database 2</b><i>3 شروح · 5 فصول</i></span>
         </a>
     </div>

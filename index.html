@@ -196,7 +196,7 @@ h1 {
 .bigplay {
     position: absolute;
     inset-inline-start: 50%;
-    top: 50%;
+    top: 38%;
     transform: translate(-50%, -50%);
     width: 68px;
     height: 68px;
@@ -229,12 +229,12 @@ h1 {
     inset-inline: 0;
     bottom: 0;
     z-index: 2;
-    padding: 34px 12px 10px;
+    padding: 26px 12px 8px;
     color: var(--player-ink);
     direction: ltr;
-    background: linear-gradient(to top, rgba(10, 9, 8, 0.74), rgba(10, 9, 8, 0.4) 62%, rgba(10, 9, 8, 0));
-    -webkit-backdrop-filter: blur(7px);
-    backdrop-filter: blur(7px);
+    background: linear-gradient(to top, rgba(10, 9, 8, 0.78), rgba(10, 9, 8, 0.34) 68%, rgba(10, 9, 8, 0));
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
     opacity: 1;
     transition: opacity 0.24s ease;
 }
@@ -386,7 +386,15 @@ h1 {
 
 @media (max-width: 359px) {
     .controls {
-        padding: 26px 10px 8px;
+        padding: 20px 10px 6px;
+    }
+
+    .seekrow {
+        margin-bottom: 2px;
+    }
+
+    .seek {
+        height: 16px;
     }
 
     .buttons {
@@ -395,8 +403,14 @@ h1 {
 
     .cbtn {
         min-width: 32px;
-        height: 36px;
+        height: 34px;
         padding: 0 4px;
+    }
+
+    .bigplay {
+        width: 56px;
+        height: 56px;
+        top: 37%;
     }
 
     .stepnum {

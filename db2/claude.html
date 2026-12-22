@@ -719,7 +719,9 @@ window.PAGE = {
         dlLink.setAttribute('download', chapter.file || 'video.mp4');
         dlLink.appendChild(icon('download', 18));
         dlLink.appendChild(document.createTextNode('حمّل الفيديو'));
-        dlLink.appendChild(el('span', 'size', '· ' + chapter.mb + ' ميجا'));
+        var sizeTag = el('span', 'size');
+        sizeTag.innerHTML = '· <span class="nums">' + chapter.mb + '</span> ميجا';
+        dlLink.appendChild(sizeTag);
         dlRow.appendChild(dlLink);
 
         panelEl.appendChild(player);

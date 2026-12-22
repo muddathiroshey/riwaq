@@ -328,6 +328,54 @@ h1 {
     flex: 1;
 }
 
+/* Speed */
+
+.speedrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.speedlabel {
+    font-size: 11.5px;
+    color: var(--player-dim);
+    direction: rtl;
+}
+
+.speedbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    padding: 2px;
+    border: 1px solid rgba(246, 242, 235, 0.18);
+    border-radius: 999px;
+}
+
+.speedbox .cbtn {
+    min-width: 34px;
+    height: 30px;
+    padding: 0 3px;
+    border-radius: 999px;
+}
+
+.speedbox .cbtn:disabled {
+    opacity: 0.3;
+    cursor: default;
+    background: transparent;
+}
+
+.speedval {
+    min-width: 46px;
+    padding: 0 2px;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--player-ink);
+    white-space: nowrap;
+}
+
 /* Download */
 
 .dlrow {
@@ -568,6 +616,36 @@ window.PAGE = {
 (function () {
     var STEP = 10;
     var MB = 1000 * 1000;
+    var SPEED_MIN = 1;
+    var SPEED_MAX = 3;
+    var SPEED_KEY_STEP = 0.1;
+    var SPEED_UI_STEP = 0.25;
+
+    function clampSpeed(value) {
+        var v = Math.round(Number(value) * 100) / 100;
+        if (!isFinite(v)) v = SPEED_MIN;
+        return Math.min(SPEED_MAX, Math.max(SPEED_MIN, v));
+    }
+
+    function speedText(value) {
+        return String(Math.round(value * 100) / 100) + '\u00d7';
+    }
+
+    function readSpeed() {
+        try {
+            var raw = window.sessionStorage.getItem('riwaqSpeed');
+            if (raw !== null) return clampSpeed(parseFloat(raw));
+        } catch (err) {}
+        return SPEED_MIN;
+    }
+
+    function saveSpeed(value) {
+        try {
+            window.sessionStorage.setItem('riwaqSpeed', String(value));
+        } catch (err) {}
+    }
+
+    var speed = readSpeed();
     var page = window.PAGE;
     var tabsEl = document.getElementById('tabs');
     var panelEl = document.getElementById('panel');
@@ -598,6 +676,9 @@ window.PAGE = {
             expand: 'M4 9V4h5v2H6v3H4zm11-5h5v5h-2V6h-3V4zM4 15h2v3h3v2H4v-5zm14 0h2v5h-5v-2h3v-3z',
             shrink: 'M9 4v5H4V7h3V4h2zm6 0h2v3h3v2h-5V4zM4 15h5v5H7v-3H4v-2zm11 0h5v2h-3v3h-2v-5z',
             download: 'M12 3v10l4-4 1.4 1.4L12 16 6.6 10.4 8 9l4 4V3zM5 18h14v2H5z'
+,
+            minus: 'M5 11h14v2H5z',
+            plus: 'M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z'
         };
         var s = size || 22;
         var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -657,6 +738,8 @@ window.PAGE = {
         var video = document.createElement('video');
         video.poster = chapter.poster || '';
         video.preload = 'none';
+        video.defaultPlaybackRate = speed;
+        video.playbackRate = speed;
         video.playsInline = true;
         video.setAttribute('playsinline', '');
         stage.appendChild(video);
@@ -711,6 +794,28 @@ window.PAGE = {
         full.setAttribute('aria-label', 'شاشة كاملة');
         full.appendChild(icon('expand'));
 
+        var speedRow = el('div', 'speedrow');
+        var speedLabel = el('span', 'speedlabel', 'السرعة');
+        var speedBox = el('div', 'speedbox');
+        var slower = el('button', 'cbtn sbtn');
+        slower.type = 'button';
+        slower.title = 'أبطأ (S)';
+        slower.setAttribute('aria-label', 'أبطأ');
+        slower.appendChild(icon('minus', 18));
+        var speedVal = el('span', 'speedval');
+        speedVal.setAttribute('aria-live', 'polite');
+        speedVal.setAttribute('dir', 'ltr');
+        var faster = el('button', 'cbtn sbtn');
+        faster.type = 'button';
+        faster.title = 'أسرع (D)';
+        faster.setAttribute('aria-label', 'أسرع');
+        faster.appendChild(icon('plus', 18));
+        speedBox.appendChild(slower);
+        speedBox.appendChild(speedVal);
+        speedBox.appendChild(faster);
+        speedRow.appendChild(speedLabel);
+        speedRow.appendChild(speedBox);
+
         row.appendChild(toggle);
         row.appendChild(back);
         row.appendChild(forward);
@@ -719,6 +824,7 @@ window.PAGE = {
         row.appendChild(full);
         controls.appendChild(seek);
         controls.appendChild(row);
+        controls.appendChild(speedRow);
 
         player.appendChild(stage);
         player.appendChild(controls);
@@ -751,6 +857,28 @@ window.PAGE = {
             toggle.appendChild(icon(playing ? 'pause' : 'play'));
             toggle.setAttribute('aria-label', playing ? 'إيقاف مؤقت' : 'تشغيل');
             bigPlay.style.display = playing ? 'none' : 'flex';
+        }
+
+        function setSpeed(next) {
+            speed = clampSpeed(next);
+            try {
+                video.defaultPlaybackRate = speed;
+                video.playbackRate = speed;
+            } catch (err) {}
+            speedVal.textContent = speedText(speed);
+            slower.disabled = speed <= SPEED_MIN + 0.001;
+            faster.disabled = speed >= SPEED_MAX - 0.001;
+            saveSpeed(speed);
+        }
+
+        function quarterUp(value) {
+            var steps = Math.floor((value - SPEED_MIN) / SPEED_UI_STEP + 0.0001) + 1;
+            return clampSpeed(SPEED_MIN + steps * SPEED_UI_STEP);
+        }
+
+        function quarterDown(value) {
+            var steps = Math.ceil((value - SPEED_MIN) / SPEED_UI_STEP - 0.0001) - 1;
+            return clampSpeed(SPEED_MIN + steps * SPEED_UI_STEP);
         }
 
         function togglePlay() {
@@ -807,6 +935,13 @@ window.PAGE = {
         });
         full.addEventListener('click', toggleFull);
 
+        slower.addEventListener('click', function () {
+            setSpeed(quarterDown(speed));
+        });
+        faster.addEventListener('click', function () {
+            setSpeed(quarterUp(speed));
+        });
+
         seek.addEventListener('input', function () {
             attachSource();
             try {
@@ -831,6 +966,9 @@ window.PAGE = {
         video.addEventListener('loadedmetadata', function () {
             seek.max = String(Math.max(video.duration || chapter.dur, 0.1));
             seek.disabled = false;
+            try {
+                video.playbackRate = speed;
+            } catch (err) {}
         });
 
         document.onkeydown = function (event) {
@@ -848,10 +986,17 @@ window.PAGE = {
             } else if (event.key === 'f' || event.key === 'F') {
                 event.preventDefault();
                 toggleFull();
+            } else if (event.key === 'd' || event.key === 'D') {
+                event.preventDefault();
+                setSpeed(speed + SPEED_KEY_STEP);
+            } else if (event.key === 's' || event.key === 'S') {
+                event.preventDefault();
+                setSpeed(speed - SPEED_KEY_STEP);
             }
         };
 
         setPlaying(false);
+        setSpeed(speed);
     }
 
     current = page.defaultChapter;

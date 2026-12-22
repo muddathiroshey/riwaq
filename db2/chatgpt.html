@@ -615,6 +615,7 @@ window.PAGE = {
 
     function renderTabs() {
         tabsEl.innerHTML = '';
+        var selected = null;
         page.chapters.forEach(function (chapter) {
             var button = el('button', 'tab' + (chapter.src ? ' ready' : ''), 'الفصل ' + chapter.n);
             button.type = 'button';
@@ -626,7 +627,11 @@ window.PAGE = {
                 renderPanel();
             });
             tabsEl.appendChild(button);
+            if (chapter.n === current) selected = button;
         });
+        if (selected && selected.scrollIntoView) {
+            selected.scrollIntoView({ inline: 'center', block: 'nearest' });
+        }
     }
 
     function renderPanel() {

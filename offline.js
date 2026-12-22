@@ -383,13 +383,15 @@
             state.busy = true;
             state.pct = '0%';
             paint();
+            var word = (window.PAGE && window.PAGE.tabWord) || 'الفصل';
+            var name = word + ' ' + chapter.n;
             var meta = {
-                title: (window.PAGE && window.PAGE.source ? window.PAGE.source + ' · ' : '') + 'الفصل ' + chapter.n,
+                title: (window.PAGE && window.PAGE.source ? window.PAGE.source + ' · ' : '') + name,
                 page: window.PAGE && window.PAGE.source ? window.PAGE.source : '',
-                chapter: 'الفصل ' + chapter.n,
+                chapter: name,
                 poster: chapter.poster || '',
                 href: location.pathname,
-                size: Math.round((chapter.mb || 0) * MB)
+                size: chapter.bytes || Math.round((chapter.mb || 0) * MB)
             };
             api.save(key, meta, function (got, length) {
                 var pct = length ? Math.round((got / length) * 100) : 0;

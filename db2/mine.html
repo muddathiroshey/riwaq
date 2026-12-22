@@ -490,7 +490,8 @@ h1 {
     margin-bottom: 16px;
 }
 
-.pagelogo img {
+.pagelogo img,
+.pagelogo svg {
     display: block;
     height: 30px;
     width: auto;
@@ -656,6 +657,18 @@ body.body-home {
 }
 
 /* Empty chapter */
+
+.chtitle {
+    margin: 14px 0 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink-2);
+}
+
+.chtitle .cap-sep {
+    margin: 0 6px;
+    opacity: 0.6;
+}
 
 .empty {
     margin: 0;
@@ -1042,8 +1055,8 @@ body.body-home {
 <meta property="og:title" content="شرح Instinct · Database 2">
 <meta property="og:description" content="5 فصول جاهزة · Database 2">
 <meta property="og:url" content="https://muddathiroshey.github.io/riwaq/db2/mine.html">
-<meta property="og:image" content="https://muddathiroshey.github.io/riwaq/og/instinct.png?v=de731552">
-<meta property="og:image:secure_url" content="https://muddathiroshey.github.io/riwaq/og/instinct.png?v=de731552">
+<meta property="og:image" content="https://muddathiroshey.github.io/riwaq/og/instinct.png?v=89a67d78">
+<meta property="og:image:secure_url" content="https://muddathiroshey.github.io/riwaq/og/instinct.png?v=89a67d78">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -1051,8 +1064,8 @@ body.body-home {
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="شرح Instinct · Database 2">
 <meta name="twitter:description" content="5 فصول جاهزة · Database 2">
-<meta name="twitter:image" content="https://muddathiroshey.github.io/riwaq/og/instinct.png?v=de731552">
-<link rel="image_src" href="https://muddathiroshey.github.io/riwaq/og/instinct.png?v=de731552">
+<meta name="twitter:image" content="https://muddathiroshey.github.io/riwaq/og/instinct.png?v=89a67d78">
+<link rel="image_src" href="https://muddathiroshey.github.io/riwaq/og/instinct.png?v=89a67d78">
 </head>
 <body class="">
 <div class="wrap">
@@ -1066,7 +1079,7 @@ body.body-home {
     <main class="panel" id="panel"></main>
     <p class="foot">آخر تحديث 22/12/2026 · <a href="index.html">كل الشروح</a></p>
 </div>
-<script src="../offline.js?v=92d01da6"></script>
+<script src="../offline.js?v=b9599d1c"></script>
 <script>
 window.PAGE = {
     source: "شرح Instinct",
@@ -1118,6 +1131,14 @@ window.PAGE = {
     var tabsEl = document.getElementById('tabs');
     var panelEl = document.getElementById('panel');
     var current = page.defaultChapter;
+    var tabWord = page.tabWord || 'الفصل';
+    function tabName(n) {
+        return tabWord + ' ' + n;
+    }
+    function soonText(n) {
+        var t = page.soonText || 'الفصل ' + n + ' لسه مش جاهز.';
+        return t.replace('{n}', n);
+    }
 
     function clock(seconds) {
         if (!isFinite(seconds) || seconds < 0) seconds = 0;
@@ -1172,7 +1193,7 @@ window.PAGE = {
         tabsEl.innerHTML = '';
         var selected = null;
         page.chapters.forEach(function (chapter) {
-            var button = el('button', 'tab' + (chapter.src ? ' ready' : ''), 'الفصل ' + chapter.n);
+            var button = el('button', 'tab' + (chapter.src ? ' ready' : ''), tabName(chapter.n));
             button.type = 'button';
             button.setAttribute('role', 'tab');
             button.setAttribute('aria-selected', String(chapter.n === current));
@@ -1197,7 +1218,7 @@ window.PAGE = {
         document.onkeydown = null;
 
         if (!chapter || !chapter.src) {
-            panelEl.appendChild(el('p', 'empty', 'الفصل ' + (chapter ? chapter.n : '') + ' لسه مش جاهز.'));
+            panelEl.appendChild(el('p', 'empty', soonText(chapter ? chapter.n : '')));
             return;
         }
 
@@ -1311,6 +1332,21 @@ window.PAGE = {
         dlRow.appendChild(dlLink);
 
         panelEl.appendChild(player);
+        if (chapter.title) {
+            var cap = el('p', 'chtitle');
+            var capAr = el('span', 'cap-ar', chapter.title);
+            capAr.setAttribute('dir', 'rtl');
+            cap.appendChild(capAr);
+            if (chapter.titleEn) {
+                var capSep = el('span', 'cap-sep', '·');
+                capSep.setAttribute('dir', 'ltr');
+                var capEn = el('span', 'cap-en', chapter.titleEn);
+                capEn.setAttribute('dir', 'ltr');
+                cap.appendChild(capSep);
+                cap.appendChild(capEn);
+            }
+            panelEl.appendChild(cap);
+        }
         panelEl.appendChild(dlRow);
 
         var playing = false;

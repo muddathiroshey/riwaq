@@ -1,0 +1,387 @@
+/* Interactive DB2 lecture player: slide + masked plate + one reveal per segment.
+   No build step, works from file://. */
+(function () {
+  var M = window.CH1_MANIFEST;
+  if (!M) { document.body.innerHTML = '<p class="soon">manifest.js لم يتم تحميله</p>'; return; }
+  var W = M.slideW, H = M.slideH;
+  document.documentElement.style.setProperty('--slide-ar', String(W / H));
+  (function () { var s = document.getElementById('stage');
+    if (s) { s.style.width = W + 'px'; s.style.height = H + 'px'; } })();
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $('stage'), wrap = $('stagewrap'), plate = $('plate'), elems = $('elems');
+  var hl = $('hl'), hlBox = hl.firstChild, dbg = $('dbg'), aud = $('aud');
+  var btnPlay = $('play'), btnPrev = $('prev'), btnNext = $('next');
+  var btnSlower = $('slower'), btnFaster = $('faster'), speedVal = $('speedVal');
+  var capMeta = $('capMeta'), countEl = $('count'), barFill = $('barFill');
+  var TOTAL = 0, BEFORE = [];
+  function recount() {
+    TOTAL = 0; BEFORE = [];
+    M.slides.forEach(function (s) { BEFORE.push(TOTAL); TOTAL += s.segments.length; });
+  }
+  recount();
+
+  var si = 0, gi = 0, playing = false, crops = {}, debug = false;
+  var SPEED_MIN = 0.75, SPEED_MAX = 3, KEY_STEP = 0.1, UI_STEP = 0.25;
+
+  function slide() { return M.slides[si]; }
+  function seg() { return slide().segments[gi]; }
+
+  function clampSpeed(v) {
+    v = Math.round(Number(v) * 100) / 100;
+    if (!isFinite(v)) v = 1;
+    return Math.min(SPEED_MAX, Math.max(SPEED_MIN, v));
+  }
+  var speed = clampSpeed(readSpeed());
+  function readSpeed() {
+    try { var r = sessionStorage.getItem('ch1Speed'); if (r !== null) return parseFloat(r); } catch (e) {}
+    return 1;
+  }
+  function saveSpeed(v) { try { sessionStorage.setItem('ch1Speed', String(v)); } catch (e) {} }
+  function setSpeed(v) {
+    speed = clampSpeed(v);
+    aud.playbackRate = speed;
+    aud.defaultPlaybackRate = speed;
+    speedVal.textContent = (Math.round(speed * 100) / 100) + '×';
+    btnSlower.disabled = speed <= SPEED_MIN + 0.001;
+    btnFaster.disabled = speed >= SPEED_MAX - 0.001;
+    saveSpeed(speed);
+  }
+
+  function px(r) {
+    var x = Math.round(r[0] / 100 * W), y = Math.round(r[1] / 100 * H);
+    return { x: x, y: y, w: Math.round((r[0] + r[2]) / 100 * W) - x, h: Math.round((r[1] + r[3]) / 100 * H) - y };
+  }
+  function place(el, r) {
+    var p = px(r);
+    el.style.left = p.x + 'px'; el.style.top = p.y + 'px';
+    el.style.width = p.w + 'px'; el.style.height = p.h + 'px';
+    return p;
+  }
+  function fit() {
+    var bw = wrap.clientWidth, bh = wrap.clientHeight;
+    var s = Math.min(bw / W, bh / H);
+    stage.style.transform = 'translate(' + Math.round((bw - W * s) / 2) + 'px,' +
+      Math.round((bh - H * s) / 2) + 'px) scale(' + s + ')';
+  }
+
+  function makeCrop(g) {
+    var d = document.createElement('div');
+    d.className = 'crop';
+    var p = px(g.rects ? g.rects[0] : g.rect);
+    var x = Math.max(0, p.x - 1), y = Math.max(0, p.y - 1);
+    var w = Math.min(W - x, p.w + (p.x - x) + 1), h = Math.min(H - y, p.h + (p.y - y) + 1);
+    d.style.left = x + 'px'; d.style.top = y + 'px';
+    d.style.width = w + 'px'; d.style.height = h + 'px';
+    d.style.backgroundImage = 'url("' + slide().image + '")';
+    d.style.backgroundSize = W + 'px ' + H + 'px';
+    d.style.backgroundPosition = (-x) + 'px ' + (-y) + 'px';
+    return d;
+  }
+
+  function buildDebug() {
+    dbg.innerHTML = '';
+    slide().segments.forEach(function (g, i) {
+      if (!g.rect) return;
+      var d = document.createElement('div');
+      d.className = 'rect';
+      d.dataset.i = i;
+      place(d, g.rect);
+      var s = document.createElement('span');
+      s.textContent = i + ' · ' + g.id + (g.label ? ' · ' + g.label : '');
+      d.appendChild(s);
+      dbg.appendChild(d);
+    });
+  }
+
+  function applyState() {
+    var segs = slide().segments;
+    var i0 = (segs[0] && segs[0].kind === 'title') ? 1 : 0;
+    for (var i = i0; i < segs.length; i++) {
+      var g = segs[i];
+      var rr = g.rects || (g.rect ? [g.rect] : []);
+      if (!rr.length) continue;
+      if (i <= gi) {
+        if (!crops[i]) {
+          crops[i] = rr.map(function (r) {
+            var el = makeCrop({ rect: r });
+            elems.appendChild(el);
+            requestAnimationFrame(function () { el.classList.add('in'); });
+            return el;
+          });
+        }
+      } else if (crops[i]) {
+        crops[i].forEach(function (n) { n.remove(); });
+        delete crops[i];
+      }
+    }
+    var cur = seg();
+    if (cur.rect) { place(hlBox, cur.rect); hl.classList.add('on'); } else { hl.classList.remove('on'); }
+    if (debug) {
+      Array.prototype.forEach.call(dbg.children, function (c) {
+        c.classList.toggle('cur', Number(c.dataset.i) === gi);
+      });
+    }
+    countEl.textContent = (gi + 1) + ' / ' + segs.length;
+    var done = (BEFORE[si] || 0) + gi + 1;
+    barFill.style.width = (TOTAL ? (done / TOTAL * 100) : 0) + '%';
+    capMeta.textContent = 'شريحة ' + slide().page + ' · ' + cur.id;
+    btnPrev.disabled = (gi === 0 && si === 0);
+    btnNext.disabled = (gi === segs.length - 1 && si === M.slides.length - 1);
+  }
+
+  function stopAudio() {
+    aud.pause();
+    try { aud.currentTime = 0; } catch (e) {}
+    aud.removeAttribute('src');
+    aud.load();
+  }
+  function setPlaying(v) {
+    playing = v;
+    if (!v && playerEl) playerEl.classList.remove('idle');
+    btnPlay.textContent = v ? '❚❚' : '▶';
+    btnPlay.classList.toggle('on', v);
+  }
+  function playSeg() {
+    var g = seg();
+    aud.pause();
+    aud.src = g.audio;
+    aud.playbackRate = speed;
+    aud.defaultPlaybackRate = speed;
+    var p = aud.play();
+    if (p && p.catch) {
+      p.catch(function (err) {
+        if (err && err.name === 'NotAllowedError') { setPlaying(false); return; }
+        setPlaying(false);
+        capMeta.textContent = 'الصوت لسه مش موجود · ' + g.id;
+      });
+    }
+  }
+  aud.addEventListener('ended', function () {
+    if (!playing) return;
+    if (gi < slide().segments.length - 1) { go(gi + 1); playSeg(); }
+    else if (si < M.slides.length - 1) { loadSlide(si + 1, 0, true); }
+    else { setPlaying(false); }
+  });
+  aud.addEventListener('error', function () {
+    if (!aud.getAttribute('src')) return;
+    setPlaying(false);
+    capMeta.textContent = 'الصوت لسه مش موجود · ' + seg().id;
+  });
+
+  function go(i) {
+    gi = Math.max(0, Math.min(slide().segments.length - 1, i));
+    applyState();
+  }
+  function loadSlide(index, segIndex, keepPlaying) {
+    si = Math.max(0, Math.min(M.slides.length - 1, index));
+    gi = segIndex || 0;
+    stopAudio();
+    if (!keepPlaying) setPlaying(false);
+    crops = {};
+    elems.innerHTML = '';
+    plate.src = slide().plate;
+    buildDebug();
+    applyState();
+    if (keepPlaying) playSeg();
+  }
+  function nextSeg() {
+    if (gi < slide().segments.length - 1) { go(gi + 1); if (playing) playSeg(); else stopAudio(); }
+    else if (si < M.slides.length - 1) loadSlide(si + 1, 0, playing);
+  }
+  function prevSeg() {
+    if (gi > 0) { go(gi - 1); if (playing) playSeg(); else stopAudio(); }
+    else if (si > 0) loadSlide(si - 1, M.slides[si - 1].segments.length - 1, playing);
+  }
+  function togglePlay() {
+    if (playing) { setPlaying(false); aud.pause(); return; }
+    setPlaying(true);
+    playSeg();
+  }
+  function setDebug(v) {
+    debug = v;
+    document.body.classList.toggle('debug', v);
+    applyState();
+  }
+
+  /* sidebar: jump straight to any slide */
+  var side = $('side'), sideList = $('sidelist'), items = {};
+  function secFor(page) {
+    var best = null;
+    (M.sections || []).forEach(function (sec) { if (sec.page <= page) best = sec.title; });
+    return best;
+  }
+  (function buildSide() {
+    M.slides.forEach(function (s, i) {
+      var b = document.createElement('button');
+      b.className = 'sideitem';
+      b.type = 'button';
+      var img = document.createElement('img');
+      img.loading = 'lazy';
+      img.src = s.image;
+      img.alt = '';
+      var num = document.createElement('span');
+      num.className = 'num';
+      num.textContent = String(s.page);
+      b.appendChild(img); b.appendChild(num);
+      b.addEventListener('click', function () { loadSlide(i, 0); closeSide(); });
+      items[s.page] = b;
+      sideList.appendChild(b);
+    });
+  })();
+  function syncSide() {
+    Object.keys(items).forEach(function (p) { items[p].classList.toggle('cur', Number(p) === slide().page); });
+    var cur = items[slide().page];
+    if (cur && side.classList.contains('open')) {
+      try { cur.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+    }
+  }
+  /* custom scrollbar: the native one is hidden, this one is drawn and dragged */
+  var sbar = $('sbar'), sthumb = $('sthumb'), barDrag = null;
+  function syncBar() {
+    var vis = sideList.clientHeight, tot = sideList.scrollHeight, trackH = sbar.clientHeight;
+    if (tot <= vis + 2 || trackH < 20) { sthumb.style.height = '0px'; return; }
+    var h = Math.max(26, Math.round(trackH * vis / tot));
+    sthumb.style.height = h + 'px';
+    sthumb.style.top = Math.round((sideList.scrollTop / (tot - vis)) * (trackH - h)) + 'px';
+  }
+  sideList.addEventListener('scroll', syncBar);
+  sthumb.addEventListener('pointerdown', function (e) {
+    e.preventDefault();
+    try { sthumb.setPointerCapture(e.pointerId); } catch (err) {}
+    barDrag = { y: e.clientY, top: sideList.scrollTop };
+    sbar.classList.add('drag');
+  });
+  sthumb.addEventListener('pointermove', function (e) {
+    if (!barDrag) return;
+    var vis = sideList.clientHeight, tot = sideList.scrollHeight;
+    var trackH = sbar.clientHeight, h = Math.max(26, Math.round(trackH * vis / tot));
+    var span = tot - vis, room = trackH - h;
+    if (room <= 0) return;
+    sideList.scrollTop = barDrag.top + (e.clientY - barDrag.y) * (span / room);
+  });
+  sthumb.addEventListener('pointerup', function (e) {
+    barDrag = null;
+    sbar.classList.remove('drag');
+    try { sthumb.releasePointerCapture(e.pointerId); } catch (err) {}
+  });
+  sbar.addEventListener('pointerdown', function (e) {
+    if (e.target === sthumb) return;
+    var r = sbar.getBoundingClientRect();
+    sideList.scrollTop += (e.clientY < r.top + sthumb.offsetTop ? -1 : 1) * sideList.clientHeight * 0.85;
+  });
+  window.addEventListener('resize', syncBar);
+
+  function openSide() { side.classList.add('open'); side.setAttribute('aria-hidden', 'false');
+    document.querySelector('.player').classList.add('sideopen'); syncSide(); syncBar(); }
+  function closeSide() { side.classList.remove('open'); side.setAttribute('aria-hidden', 'true');
+    document.querySelector('.player').classList.remove('sideopen'); }
+  $('slides').addEventListener('click', function () {
+    if (side.classList.contains('open')) closeSide(); else openSide();
+  });
+  $('sideClose').addEventListener('click', closeSide);
+
+  /* dock auto-hide: it sits over the slide, so it gets out of the way while playing */
+  var playerEl = document.querySelector('.player'), idleTimer = null;
+  function wake() {
+    playerEl.classList.remove('idle');
+    if (idleTimer) clearTimeout(idleTimer);
+    idleTimer = setTimeout(function () {
+      var dockEl = document.querySelector('.dock');
+      var overlays = dockEl && getComputedStyle(dockEl).position === 'absolute';
+      if (playing && overlays && !side.classList.contains('open')) playerEl.classList.add('idle');
+    }, 2600);
+  }
+  ['mousemove', 'mousedown', 'touchstart', 'keydown'].forEach(function (ev) {
+    document.addEventListener(ev, wake, { passive: true });
+  });
+  wake();
+
+  btnPlay.addEventListener('click', togglePlay);
+  btnPrev.addEventListener('click', prevSeg);
+  btnNext.addEventListener('click', nextSeg);
+  btnSlower.addEventListener('click', function () { setSpeed(speed - UI_STEP); });
+  btnFaster.addEventListener('click', function () { setSpeed(speed + UI_STEP); });
+  $('full').addEventListener('click', toggleFull);
+  wrap.addEventListener('click', function (e) {
+    if (e.target !== wrap && e.target !== stage && e.target !== plate) return;
+    if (playerEl.classList.contains('idle')) { wake(); return; }
+    togglePlay();
+  });
+
+  function toggleFull() {
+    var el = $('panel');
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (el.requestFullscreen) el.requestFullscreen();
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) return;
+    if (e.key === 'Escape' && side.classList.contains('open')) { closeSide(); return; }
+    if (e.code === 'KeyM' || e.key === 'm' || e.key === 'M') { e.preventDefault(); openSide(); return; }
+    if (e.key === ' ' || e.key === 'Spacebar' || e.code === 'Space') { e.preventDefault(); togglePlay(); return; }
+    if (e.key === 'ArrowRight') { e.preventDefault(); nextSeg(); return; }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prevSeg(); return; }
+    if (e.code === 'KeyD' || e.key === 'd' || e.key === 'D') { e.preventDefault(); setSpeed(speed + KEY_STEP); return; }
+    if (e.code === 'KeyS' || e.key === 's' || e.key === 'S') { e.preventDefault(); setSpeed(speed - KEY_STEP); return; }
+    if (e.code === 'KeyF' || e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFull(); return; }
+    if (e.code === 'KeyG' || e.key === 'g' || e.key === 'G') { e.preventDefault(); setDebug(!debug); return; }
+  });
+
+  function fromHash() {
+    var m = /^#p(\d+)(?:\/(\d+))?(\/debug)?$/.exec(location.hash || '');
+    if (!m) return false;
+    var idx = M.slides.findIndex(function (s) { return s.page === Number(m[1]); });
+    if (idx < 0) return false;
+    loadSlide(idx, m[2] ? Number(m[2]) : 0);
+    setDebug(!!m[3]);
+    return true;
+  }
+  window.addEventListener('hashchange', function () { stopAudio(); fromHash(); });
+  window.__ch1 = {
+    go: function (page, i) {
+      var idx = M.slides.findIndex(function (s) { return s.page === Number(page); });
+      if (idx >= 0) loadSlide(idx, i || 0);
+    },
+    debug: setDebug,
+    speed: setSpeed
+  };
+
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+  setSpeed(speed);
+  if (!fromHash()) loadSlide(0, 0);
+  syncSide();
+})();
+
+/* ---- phone: double-tap the right half of the slide to step forward, left half to step back ---- */
+(function phoneDoubleTapStep() {
+  var sw = document.querySelector('.stagewrap');
+  if (!sw) return;
+  var NOSTEP = '.dock, .side, .topbtn, .cbtn, .speed, button, a, input, .sbar';
+  function isPhone() { return window.matchMedia('(max-width: 760px)').matches; }
+  var down = null, last = null;
+  function blocked(e) { return e.target.closest && e.target.closest(NOSTEP); }
+  sw.addEventListener('pointerdown', function (e) {
+    if (!isPhone() || blocked(e)) { down = null; return; }
+    down = { x: e.clientX, y: e.clientY, t: Date.now(), id: e.pointerId };
+  }, true);
+  sw.addEventListener('pointercancel', function () { down = null; }, true);
+  sw.addEventListener('pointerup', function (e) {
+    var d = down; down = null;
+    if (!isPhone() || !d || e.pointerId !== d.id || blocked(e)) return;
+    if (Math.abs(e.clientX - d.x) > 12 || Math.abs(e.clientY - d.y) > 12) { last = null; return; }
+    if (Date.now() - d.t > 600) { last = null; return; }
+    var r = sw.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right) return;
+    var now = Date.now();
+    if (last && now - last.t <= 350 && Math.abs(e.clientX - last.x) <= 40 && Math.abs(e.clientY - last.y) <= 40) {
+      last = null;
+      var btn = document.getElementById(e.clientX > r.left + r.width / 2 ? 'next' : 'prev');
+      if (btn && !btn.disabled) btn.click();
+    } else {
+      last = { t: now, x: e.clientX, y: e.clientY };
+    }
+  }, true);
+})();

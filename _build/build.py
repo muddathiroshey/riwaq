@@ -314,7 +314,7 @@ dm_body = """    <header class="head">
     </header>
     <nav class="tabs" id="tabs" role="tablist" aria-label="المحاضرات"></nav>
     <main class="panel" id="panel"></main>
-    <p class="foot">آخر تحديث 22/12/2026 · <a href="../downloads.html">المحتوى الذي تم تنزيله</a></p>""" % DMLOGO
+    <p class="foot">آخر تحديث 22/12/2026 · <a href="lectures/">المحاضرة السابعة · شرح تفاعلي</a> · <a href="../downloads.html">المحتوى الذي تم تنزيله</a></p>""" % DMLOGO
 
 dm_config = """<script src="../offline.js?v={ver}"></script>
 <script>

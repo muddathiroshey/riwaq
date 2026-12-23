@@ -125,6 +125,49 @@ h1 {
     grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
 }
 
+/* Resume / retry bar under the player */
+
+.resume {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 10px 0 0;
+    padding: 9px 12px;
+    border: 1px solid var(--hair);
+    border-radius: 12px;
+    background: var(--card);
+    font-size: 12.5px;
+    color: var(--ink-2);
+}
+
+.resume[hidden] {
+    display: none;
+}
+
+.resume-t {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.resume-b {
+    flex: none;
+    padding: 6px 12px;
+    border: 1px solid var(--hair-strong);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.resume-b:hover {
+    background: var(--paper);
+}
+
 /* A tab that holds more than one video: one under the other */
 
 .videostack {
@@ -1334,6 +1377,22 @@ window.PAGE = {
         return node;
     }
 
+    var watchdogs = [];
+    var activeSavers = [];
+
+    function saveAll() {
+        activeSavers.forEach(function (fn) {
+            try {
+                fn();
+            } catch (err) {}
+        });
+    }
+
+    window.addEventListener('pagehide', saveAll);
+    document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden') saveAll();
+    });
+
     function renderTabs() {
         tabsEl.innerHTML = '';
         var selected = null;
@@ -1361,6 +1420,11 @@ window.PAGE = {
         })[0];
         panelEl.innerHTML = '';
         document.onkeydown = null;
+        watchdogs.forEach(function (id) {
+            clearInterval(id);
+        });
+        watchdogs = [];
+        activeSavers = [];
 
         if (!chapter) {
             panelEl.appendChild(el('p', 'empty', soonText('')));
@@ -1509,9 +1573,188 @@ window.PAGE = {
 
         var playing = false;
         var started = false;
+        var wantPlay = false;
+        var resumeDone = false;
 
-        function attachSource() {
-            if (!video.src) video.src = chapter.src;
+        /* ---- where he stopped: kept on this device, per video, across deploys ---- */
+        var posKey = 'riwaqPos:' + absSrc(chapter.src);
+        var savedAt = readPos(posKey);
+        var lastTime = savedAt;
+        var saveTick = 0;
+        var noticeEl = null;
+        var recoveries = 0;
+        var recoverTimer = null;
+        var progressAt = Date.now();
+
+        function absSrc(src) {
+            try {
+                return new URL(src, location.href).href;
+            } catch (err) {
+                return src;
+            }
+        }
+
+        function readPos(key) {
+            try {
+                var raw = window.localStorage.getItem(key);
+                var value = raw === null ? 0 : parseFloat(raw);
+                return isFinite(value) && value > 3 ? value : 0;
+            } catch (err) {
+                return 0;
+            }
+        }
+
+        function writePos(value) {
+            try {
+                if (value > 3) window.localStorage.setItem(posKey, String(Math.floor(value)));
+            } catch (err) {}
+        }
+
+        function clearPos() {
+            try {
+                window.localStorage.removeItem(posKey);
+            } catch (err) {}
+            savedAt = 0;
+            lastTime = 0;
+        }
+
+        function showNotice(text, actionLabel, action) {
+            if (!noticeEl) {
+                noticeEl = el('div', 'resume');
+                var span = el('span', 'resume-t');
+                var btn = el('button', 'resume-b');
+                btn.type = 'button';
+                noticeEl.appendChild(span);
+                noticeEl.appendChild(btn);
+                noticeEl._text = span;
+                noticeEl._btn = btn;
+                player.parentNode.insertBefore(noticeEl, player.nextSibling);
+            }
+            noticeEl._text.textContent = text;
+            noticeEl._btn.textContent = actionLabel;
+            noticeEl._btn.onclick = action;
+            noticeEl.hidden = false;
+        }
+
+        function hideNotice() {
+            if (noticeEl) noticeEl.hidden = true;
+        }
+
+        function startOver() {
+            try {
+                video.currentTime = 0;
+            } catch (err) {}
+            timeNow.textContent = '0:00';
+            seek.value = '0';
+            lastTime = 0;
+            clearPos();
+            hideNotice();
+        }
+
+        function offerResume() {
+            if (!savedAt) return;
+            showNotice('هتكمل من ' + clock(savedAt), 'ابدأ من الأول', startOver);
+        }
+
+        function applyResume() {
+            if (!savedAt) return;
+            var dur = video.duration || chapter.dur || 0;
+            if (dur && savedAt > dur - 10) {
+                clearPos();
+                return;
+            }
+            try {
+                video.currentTime = savedAt;
+            } catch (err) {}
+            timeNow.textContent = clock(savedAt);
+        }
+
+        function noteTime() {
+            var t = video.currentTime || 0;
+            if (!t) return;
+            lastTime = t;
+            progressAt = Date.now();
+            var now = Date.now();
+            if (now - saveTick > 2000) {
+                saveTick = now;
+                writePos(t);
+            }
+        }
+
+        /* a deploy, a dropped connection or a dead request must never freeze the player.
+           the retries are spaced out so they outlast a deploy window instead of
+           burning themselves out inside it. */
+        var RETRY_DELAYS = [1000, 2500, 5000, 10000, 20000];
+        var retryPending = false;
+
+        function recover() {
+            if (recoveries >= RETRY_DELAYS.length) {
+                showNotice('الفيديو وقف. جرّب تشغيله تاني.', 'جرّب تاني', function () {
+                    recoveries = 0;
+                    hideNotice();
+                    recover();
+                });
+                return;
+            }
+            var delay = RETRY_DELAYS[recoveries];
+            recoveries += 1;
+            var at = lastTime || savedAt || 0;
+            var shouldPlay = wantPlay;
+            retryPending = true;
+            clearTimeout(recoverTimer);
+            recoverTimer = setTimeout(function () {
+                var onReady = function () {
+                    video.removeEventListener('loadedmetadata', onReady);
+                    retryPending = false;
+                    try {
+                        if (at > 0) video.currentTime = at;
+                    } catch (err) {}
+                    timeNow.textContent = clock(at);
+                    lastTime = at;
+                };
+                video.addEventListener('loadedmetadata', onReady);
+                attachSource(true);
+                /* preload is none, so the file is only fetched once something asks
+                   for it: play() here, then the position is restored on metadata */
+                try {
+                    video.load();
+                } catch (err) {}
+                if (shouldPlay) {
+                    var pr = video.play();
+                    if (pr && pr.catch) pr.catch(function () {});
+                } else {
+                    retryPending = false;
+                }
+            }, delay);
+        }
+
+        video.addEventListener('error', function () {
+            if (!video.error) return;
+            retryPending = false;
+            /* any media error is worth another try: a deploy, a dropped connection
+               and a dead request all look the same from here */
+            recover();
+        });
+
+        watchdogs.push(setInterval(function () {
+            if (video.paused) {
+                progressAt = Date.now();
+                return;
+            }
+            if (!retryPending && video.readyState < 3 && Date.now() - progressAt > 15000) {
+                progressAt = Date.now();
+                recover();
+            }
+        }, 5000));
+
+        activeSavers.push(function () {
+            if (video.currentTime) writePos(video.currentTime);
+        });
+
+        if (savedAt) offerResume();
+
+        function attachSource(force) {
+            if (force || !video.src) video.src = chapter.src;
         }
 
         function setPlaying(next) {
@@ -1573,11 +1816,15 @@ window.PAGE = {
 
         function togglePlay() {
             if (video.paused) {
+                wantPlay = true;
                 attachSource();
                 started = true;
                 var started_ = video.play();
-                if (started_ && started_.catch) started_.catch(function () {});
+                if (started_ && started_.catch) started_.catch(function () {
+                    if (video.error) recover();
+                });
             } else {
+                wantPlay = false;
                 video.pause();
             }
         }
@@ -1585,6 +1832,7 @@ window.PAGE = {
         function jump(seconds) {
             attachSource();
             var target = Math.min(Math.max(0, (video.currentTime || 0) + seconds), video.duration || Infinity);
+            lastTime = target;
             try {
                 video.currentTime = target;
             } catch (err) {}
@@ -1647,12 +1895,18 @@ window.PAGE = {
 
         seek.addEventListener('input', function () {
             attachSource();
+            lastTime = Number(seek.value);
             try {
                 video.currentTime = Number(seek.value);
             } catch (err) {}
             timeNow.textContent = clock(Number(seek.value));
         });
 
+        video.addEventListener('playing', function () {
+            recoveries = 0;
+            retryPending = false;
+            progressAt = Date.now();
+        });
         video.addEventListener('play', function () {
             setPlaying(true);
             scheduleHide();
@@ -1661,15 +1915,20 @@ window.PAGE = {
             setPlaying(false);
             clearTimeout(idleTimer);
             controls.classList.remove('idle');
+            if (video.currentTime) writePos(video.currentTime);
         });
         video.addEventListener('ended', function () {
             setPlaying(false);
             clearTimeout(idleTimer);
             controls.classList.remove('idle');
+            clearPos();
+            hideNotice();
+            wantPlay = false;
         });
         video.addEventListener('timeupdate', function () {
             timeNow.textContent = clock(video.currentTime);
             seek.value = String(video.currentTime);
+            noteTime();
         });
         video.addEventListener('loadedmetadata', function () {
             seek.max = String(Math.max(video.duration || chapter.dur, 0.1));
@@ -1677,6 +1936,10 @@ window.PAGE = {
             try {
                 video.playbackRate = speed;
             } catch (err) {}
+            if (!resumeDone) {
+                resumeDone = true;
+                applyResume();
+            }
         });
 
         function keyHandler(event) {

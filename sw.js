@@ -86,39 +86,61 @@ function mediaResponse(request) {
     });
 }
 
-function pageResponse(request) {
-    /* network first; with no connection, land on the list of saved videos */
-    return fetch(request).catch(function () {
-        return caches.open(SHELL).then(function (cache) {
-            return cache.match(new URL(FALLBACK, self.registration.scope).href, { ignoreSearch: true });
-        }).then(function (page) {
-            if (page) return page;
-            return new Response(
-                '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">' +
-                '<title>مفيش اتصال</title>' +
-                '<body style="font-family:Tahoma,Arial,sans-serif;padding:40px;text-align:center">' +
-                '<h1>مفيش اتصال بالإنترنت</h1>' +
-                '<p>افتح الصفحة تاني لما النت يرجع.</p></body></html>',
-                { headers: { 'Content-Type': 'text/html; charset=utf-8' } }
-            );
-        });
+function offlinePage() {
+    return caches.open(SHELL).then(function (cache) {
+        return cache.match(new URL(FALLBACK, self.registration.scope).href, { ignoreSearch: true });
+    }).then(function (page) {
+        if (page) return page;
+        return new Response(
+            '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">' +
+            '<title>مفيش اتصال</title>' +
+            '<body style="font-family:Tahoma,Arial,sans-serif;padding:40px;text-align:center">' +
+            '<h1>مفيش اتصال بالإنترنت</h1>' +
+            '<p>افتح الصفحة تاني لما النت يرجع.</p></body></html>',
+            { headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+        );
     });
+}
+
+function pageResponse(request) {
+    /* network first; a failed or half-finished deploy falls back to the copy we
+       already have, and with no connection we land on the list of saved videos */
+    function fallback() {
+        return caches.open(SHELL).then(function (cache) {
+            return cache.match(request, { ignoreSearch: true });
+        }).then(function (hit) {
+            return hit || offlinePage();
+        });
+    }
+    return fetch(request).then(function (response) {
+        if (response && response.ok && response.type === 'basic') {
+            var copy = response.clone();
+            caches.open(SHELL).then(function (cache) {
+                cache.put(request, copy).catch(function () {});
+            });
+            return response;
+        }
+        return fallback();
+    }).catch(fallback);
 }
 
 function assetResponse(request) {
     return caches.open(SHELL).then(function (cache) {
-        return fetch(request).then(function (response) {
-            if (response && response.ok && response.type === 'basic') {
-                var copy = response.clone();
-                cache.put(request, copy).catch(function () {});
-            }
-            return response;
-        }).catch(function () {
+        function cached() {
             return cache.match(request, { ignoreSearch: true }).then(function (hit) {
                 if (hit) return hit;
                 return new Response('', { status: 504, statusText: 'offline' });
             });
-        });
+        }
+        return fetch(request).then(function (response) {
+            if (response && response.ok && response.type === 'basic') {
+                var copy = response.clone();
+                cache.put(request, copy).catch(function () {});
+                return response;
+            }
+            /* a deploy in flight answers 404/503 for a moment: serve what we have */
+            return cached();
+        }).catch(cached);
     });
 }
 

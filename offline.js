@@ -359,7 +359,7 @@
 
         var key = absUrl(chapter.src);
         var word = (window.PAGE && window.PAGE.tabWord) || 'الفصل';
-        var name = word + ' ' + chapter.n;
+        var name = chapter.label || (word + ' ' + chapter.n);
         var bytes = chapter.bytes || Math.round((chapter.mb || 0) * MB);
         var sizeText = bytes ? api.fmtSize(bytes) : '';
         var fileName = chapter.file || (chapter.src.split('/').pop() || ('video-' + chapter.n + '.mp4'));

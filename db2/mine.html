@@ -120,8 +120,20 @@ h1 {
     padding: 0 18px 6px;
 }
 
-.body-dc .tabs {
+.body-dc .tabs,
+.body-dm .tabs {
     grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+}
+
+/* A tab that holds more than one video: one under the other */
+
+.videostack {
+    display: grid;
+    gap: 26px;
+}
+
+.vslot {
+    min-width: 0;
 }
 
 .tab {
@@ -1207,7 +1219,7 @@ body.body-home {
     <main class="panel" id="panel"></main>
     <p class="foot">آخر تحديث 22/12/2026 · <a href="index.html">كل الشروح</a> · <a href="../downloads.html">المحتوى الذي تم تنزيله</a></p>
 </div>
-<script src="../offline.js?v=211083f8"></script>
+<script src="../offline.js?v=9103c080"></script>
 <script>
 window.PAGE = {
     source: "شرح Instinct",
@@ -1345,11 +1357,34 @@ window.PAGE = {
         panelEl.innerHTML = '';
         document.onkeydown = null;
 
-        if (!chapter || !chapter.src) {
-            panelEl.appendChild(el('p', 'empty', soonText(chapter ? chapter.n : '')));
+        if (!chapter) {
+            panelEl.appendChild(el('p', 'empty', soonText('')));
             return;
         }
 
+        var blocks = (chapter.slots && chapter.slots.length) ? chapter.slots : [chapter];
+        var host = panelEl;
+        var built = 0;
+        if (blocks.length > 1) {
+            host = el('div', 'videostack');
+            panelEl.appendChild(host);
+        }
+        blocks.forEach(function (block) {
+            if (!block || !block.src) return;
+            var target = host;
+            if (host !== panelEl) {
+                target = el('div', 'vslot');
+                host.appendChild(target);
+            }
+            buildBlock(block, target);
+            built += 1;
+        });
+        if (!built) {
+            panelEl.appendChild(el('p', 'empty', soonText(chapter.n)));
+        }
+    }
+
+    function buildBlock(chapter, panelEl) {
         var player = el('div', 'player');
         var stage = el('div', 'stage');
         var video = document.createElement('video');
@@ -1639,7 +1674,7 @@ window.PAGE = {
             } catch (err) {}
         });
 
-        document.onkeydown = function (event) {
+        function keyHandler(event) {
             var target = event.target;
             if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return;
             showControls();
@@ -1662,7 +1697,17 @@ window.PAGE = {
                 event.preventDefault();
                 setSpeed(speed - SPEED_KEY_STEP);
             }
-        };
+        }
+
+        document.onkeydown = keyHandler;
+
+        function claimKeys() {
+            document.onkeydown = keyHandler;
+        }
+
+        player.addEventListener('pointerdown', claimKeys);
+        video.addEventListener('play', claimKeys);
+        bigPlay.addEventListener('click', claimKeys);
 
         setPlaying(false);
         setSpeed(speed);

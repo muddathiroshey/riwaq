@@ -120,8 +120,20 @@ h1 {
     padding: 0 18px 6px;
 }
 
-.body-dc .tabs {
+.body-dc .tabs,
+.body-dm .tabs {
     grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+}
+
+/* A tab that holds more than one video: one under the other */
+
+.videostack {
+    display: grid;
+    gap: 26px;
+}
+
+.vslot {
+    min-width: 0;
 }
 
 .tab {
@@ -1207,7 +1219,7 @@ body.body-home {
     <p class="dl-empty" data-empty hidden>مفيش حاجة محفوظة في المتصفح لحد دلوقتي. افتح أي محاضرة واضغط «حفظ للمشاهدة بدون إنترنت» عشان تشغلها من غير نت.</p>
     <p class="foot">آخر تحديث 22/12/2026 · <a href="/riwaq/">رواق</a></p>
 </div>
-<script src="/riwaq/offline.js?v=211083f8"></script>
+<script src="/riwaq/offline.js?v=9103c080"></script>
 <script>RiwaqDownloads(document);</script>
 </body>
 </html>

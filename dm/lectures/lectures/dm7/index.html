@@ -42,6 +42,7 @@ body { min-height: 100vh; padding: 12px 0 32px; }
 #stage { position: absolute; top: 0; left: 0; width: 1920px; height: 1484px; transform-origin: top left; background: #fff; }
 #plate { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; }
 #elems, #hl, #dbg { position: absolute; inset: 0; }
+#elems { pointer-events: none; }
 .crop { position: absolute; background-repeat: no-repeat; opacity: 0; transition: opacity .18s linear; pointer-events: none; }
 .crop.in { opacity: 1; }
 #hl { pointer-events: none; display: none; }
@@ -49,6 +50,15 @@ body { min-height: 100vh; padding: 12px 0 32px; }
 #hl .box { position: absolute; outline: 3px solid var(--accent); outline-offset: 0;
     box-shadow: 0 0 0 4000px rgba(250, 252, 255, .28); transition: left .16s ease, top .16s ease, width .16s ease, height .16s ease; }
 #dbg { display: none; pointer-events: none; }
+.bigplay { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    z-index: 5; width: 62px; height: 62px; border-radius: 50%; border: 0;
+    background: rgba(10, 9, 8, .62); color: #fff; font-size: 24px; line-height: 1;
+    display: flex; align-items: center; justify-content: center; padding: 0 0 0 4px;
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    box-shadow: 0 6px 22px rgba(0, 0, 0, .28); cursor: pointer; }
+.bigplay:hover { background: rgba(10, 9, 8, .78); }
+.player.playing .bigplay { display: none; }
+.bigplay[hidden] { display: none; }
 body.debug #dbg { display: block; }
 body.debug .crop { outline: 1px dashed rgba(0, 150, 255, .7); }
 #dbg .rect { position: absolute; border: 2px solid rgba(220, 30, 120, .55); background: rgba(220, 30, 120, .06); }
@@ -209,6 +219,21 @@ html.embedded .caption { flex: 0 0 auto; }
     html.embedded .stagewrap { height: calc((100vw - 24px) / var(--slide-ar, 1.2938)); }
     html.embedded .caption { display: block; }
 }
+@media (max-width: 760px) {
+    .player, html.embedded .player { display: flex; flex-direction: column; }
+    .stagewrap, html.embedded .stagewrap { flex: 0 0 auto; min-height: 0;
+        height: calc((100vw - 24px) / var(--slide-ar, 1.2938)); }
+    .dock { position: static; inset: auto; padding: 7px 8px 6px; border-radius: 0 0 12px 12px;
+        background: rgba(10, 9, 8, .94); transition: none; }
+    .player.idle .dock { opacity: 1; pointer-events: auto; }
+    .dock .row { gap: 7px; }
+    .cbtn { width: 44px; height: 44px; border-radius: 12px; }
+    #play { width: 52px; height: 44px; }
+    .sbtn { width: 34px; height: 38px; }
+    .seekrow { margin: 5px 2px 0; }
+    .bigplay { width: 58px; height: 58px; font-size: 22px; }
+    html.embedded .dock, .dock { position: static; }
+}
 </style>
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
@@ -223,6 +248,7 @@ html.embedded .caption { flex: 0 0 auto; }
         <div class="player">
                     <button class="cbtn topbtn" id="slides" title="كل الشرائح (M)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M9 4.5v15"/><path d="M12.5 9h5M12.5 12.5h5M12.5 16h3"/></svg></button>
             <div class="stagewrap" id="stagewrap">
+                <button class="bigplay" id="bigplay" type="button" aria-label="تشغيل">▶</button>
                 <div id="stage">
                     <img id="plate" alt="">
                     <div id="elems"></div>

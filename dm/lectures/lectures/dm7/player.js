@@ -13,6 +13,7 @@
   var btnPlay = $('play'), btnPrev = $('prev'), btnNext = $('next');
   var btnSlower = $('slower'), btnFaster = $('faster'), speedVal = $('speedVal');
   var capMeta = $('capMeta'), countEl = $('count'), barFill = $('barFill');
+  var bigPlay = $('bigplay');
   var TOTAL = 0, BEFORE = [];
   function recount() {
     TOTAL = 0; BEFORE = [];
@@ -140,9 +141,40 @@
     if (!v && playerEl) playerEl.classList.remove('idle');
     btnPlay.textContent = v ? '❚❚' : '▶';
     btnPlay.classList.toggle('on', v);
+    if (playerEl) playerEl.classList.toggle('playing', v);
+    wake();
   }
+  function capIdle() {
+    if (!slide() || !seg()) return;
+    capMeta.textContent = 'شريحة ' + slide().page + ' · ' + seg().id;
+  }
+  function capLoad() {
+    if (!slide() || !seg()) return;
+    capMeta.textContent = 'شريحة ' + slide().page + ' · ' + seg().id + ' · بنحمّل الصوت…';
+  }
+  /* warm the next clip while this one plays */
+  var preloadEl = null;
+  function preloadNext() {
+    var nx = null;
+    if (gi < slide().segments.length - 1) nx = M.slides[si].segments[gi + 1];
+    else if (si < M.slides.length - 1) nx = M.slides[si + 1].segments[0];
+    if (!nx || !nx.audio) return;
+    if (!preloadEl) {
+      preloadEl = document.createElement('audio');
+      preloadEl.preload = 'auto';
+      preloadEl.setAttribute('aria-hidden', 'true');
+      preloadEl.style.display = 'none';
+      document.body.appendChild(preloadEl);
+    }
+    if (preloadEl.getAttribute('src') === nx.audio) return;
+    preloadEl.src = nx.audio;
+    try { preloadEl.load(); } catch (e) {}
+  }
+
   function playSeg() {
     var g = seg();
+    capLoad();
+    preloadNext();
     aud.pause();
     aud.src = g.audio;
     aud.playbackRate = speed;
@@ -156,6 +188,10 @@
       });
     }
   }
+  aud.addEventListener('playing', function () { capIdle(); wake(); });
+  aud.addEventListener('canplay', capIdle);
+  aud.addEventListener('waiting', capLoad);
+  aud.addEventListener('stalled', capLoad);
   aud.addEventListener('ended', function () {
     if (!playing) return;
     if (gi < slide().segments.length - 1) { go(gi + 1); playSeg(); }
@@ -282,13 +318,18 @@
 
   /* dock auto-hide: it sits over the slide, so it gets out of the way while playing */
   var playerEl = document.querySelector('.player'), idleTimer = null;
+  function isReallyPlaying() {
+    return !!aud && !aud.paused && aud.readyState >= 3 && aud.currentTime > 0;
+  }
   function wake() {
     playerEl.classList.remove('idle');
     if (idleTimer) clearTimeout(idleTimer);
     idleTimer = setTimeout(function () {
       var dockEl = document.querySelector('.dock');
       var overlays = dockEl && getComputedStyle(dockEl).position === 'absolute';
-      if (playing && overlays && !side.classList.contains('open')) playerEl.classList.add('idle');
+      if (playing && overlays && !side.classList.contains('open') && isReallyPlaying()) {
+        playerEl.classList.add('idle');
+      }
     }, 2600);
   }
   ['mousemove', 'mousedown', 'touchstart', 'keydown'].forEach(function (ev) {
@@ -303,10 +344,12 @@
   btnFaster.addEventListener('click', function () { setSpeed(speed + UI_STEP); });
   $('full').addEventListener('click', toggleFull);
   wrap.addEventListener('click', function (e) {
-    if (e.target !== wrap && e.target !== stage && e.target !== plate) return;
+    var t = e.target;
+    if (t && t.closest && (t.closest('button') || t.closest('.side') || t.closest('.dock'))) return;
     if (playerEl.classList.contains('idle')) { wake(); return; }
     togglePlay();
   });
+  if (bigPlay) bigPlay.addEventListener('click', function (e) { e.stopPropagation(); togglePlay(); });
 
   function toggleFull() {
     var el = $('panel');

@@ -164,7 +164,8 @@ function sizeFrame(f) {
     var lec = LECTURES.filter(function (l) { return l.id === f.dataset.id; })[0] || {};
     if (window.innerWidth > 760) { f.style.height = ''; return; }
     var w = f.getBoundingClientRect().width || panel.clientWidth || 340;
-    f.style.height = Math.round((w - 12) / (lec.ar || 1.2938) + 12 + 44) + 'px';
+    /* slide + its own padding + the dock that sits under it on a phone */
+    f.style.height = Math.round((w - 12) / (lec.ar || 1.2938) + 12 + 92 + 26) + 'px';
 }
 window.addEventListener('resize', function () {
     var f = frames[current]; if (f) sizeFrame(f);

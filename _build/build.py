@@ -1,4 +1,9 @@
 import os, shutil
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+# footer date: the day the site was last published, in the owner's timezone
+DATE = datetime.now(ZoneInfo('Africa/Cairo')).strftime('%d/%m/%Y')
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.environ.get('RIWAQ_SITE', '/downloads/site2')
@@ -119,6 +124,7 @@ def page_logo(source):
 
 
 def write(path, text):
+    text = text.replace('22/12/2026', DATE)
     with open(path, 'w') as handle:
         handle.write(text)
     print('wrote', path, len(text))
@@ -286,7 +292,10 @@ dm_chapters = """[
          "file": "Data Mining - Lecture 2.mp4",
          "poster": "poster-lecture2.jpg", "durText": "39:20",
          "title": "المحاضرة 2", "titleEn": "Getting to Know Your Data"},
-        {"n": 3},
+        {"n": 3, "src": "lecture3.mp4", "mb": 28.5, "bytes": 28518150, "dur": 1230.764388,
+         "file": "Data Mining - Lecture 3.mp4",
+         "poster": "poster-lecture3.jpg", "durText": "20:31",
+         "title": "المحاضرة 3", "titleEn": "Data Preprocessing I"},
         {"n": 4},
         {"n": 5},
         {"n": 6, "slots": [{}, {}]},

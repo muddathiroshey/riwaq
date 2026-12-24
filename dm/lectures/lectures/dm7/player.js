@@ -83,10 +83,6 @@
     return { page: 'b.' + id, label: 'مثال إضافي', rail: 'مثال', image: b.image,
              plate: b.plate || b.image, segments: b.segments, branch: true, bid: id };
   }
-  function seenKey(id) { return 'dm7b.' + (M.version || 'v') + '.' + id; }
-  function seenBranch(id) { try { return !!localStorage.getItem(seenKey(id)); } catch (e) { return false; } }
-  function markSeen(id) { try { localStorage.setItem(seenKey(id), '1'); } catch (e) {} }
-
   var offerEl = null, offerCur = null, extraBtn = null, backBtn = null;
   function offerOpen() { return !!(offerEl && offerEl.style.display !== 'none'); }
   function hideOffer() { if (offerEl) offerEl.style.display = 'none'; offerCur = null; }
@@ -404,7 +400,8 @@
       if (!rr.length) continue;
       if (i <= gi) {
         if (!crops[i]) {
-          crops[i] = rr.map(function (r) {
+          var areas = rr.concat(g.reveal || []);
+          crops[i] = areas.map(function (r) {
             var el = makeCrop({ rect: r });
             elems.appendChild(el);
             requestAnimationFrame(function () { el.classList.add('in'); });
@@ -427,6 +424,10 @@
     if (cur.overlay) showOverlay(cur.overlay);
     else clearOverlay();
     var hr = cur.noHL ? [] : (cur.rects || (cur.rect ? [cur.rect] : []));
+    /* a setup beat that puts several areas on the page at once is not a spotlight:
+       keep the veil, drop the outlines, or the whole page reads as outlined */
+    var veilOnly = (slide() && slide().branch && hr.length > 1);
+    if (veilOnly) hr = [];
     while (hl.children.length < Math.max(1, hr.length)) {
       var bx = document.createElement('div');
       /* a worked example keeps the whole page readable: no veil on a branch */
@@ -434,10 +435,15 @@
       hl.appendChild(bx);
     }
     for (var k = 0; k < hl.children.length; k++) {
-      if (k < hr.length) { place(hl.children[k], hr[k]); hl.children[k].style.display = 'block'; }
+      if (k < hr.length) { place(hl.children[k], hr[k]); hl.children[k].style.outline = ''; hl.children[k].style.display = 'block'; }
       else { hl.children[k].style.display = 'none'; }
     }
-    if (hr.length) { hl.classList.add('on'); } else { hl.classList.remove('on'); }
+    if (veilOnly) {
+      var bz = hl.children[0];
+      bz.className = 'box'; bz.style.outline = 'none';
+      bz.style.left = '0px'; bz.style.top = '0px'; bz.style.width = '0px'; bz.style.height = '0px';
+      bz.style.display = 'block'; hl.classList.add('on');
+    } else if (hr.length) { hl.classList.add('on'); } else { hl.classList.remove('on'); }
     if (debug) {
       Array.prototype.forEach.call(dbg.children, function (c) {
         c.classList.toggle('cur', Number(c.dataset.i) === gi);
@@ -534,7 +540,7 @@
       return;
     }
     var off = branchFor(seg().id);
-    if (off && !seenBranch(off.id)) { markSeen(off.id); openOffer(off, gi); return; }
+    if (off) { openOffer(off, gi); return; }
     if (gi < slide().segments.length - 1) { go(gi + 1); playSeg(); }
     else if (si < M.slides.length - 1) { loadSlide(si + 1, 0, true); }
     else { setPlaying(false); }

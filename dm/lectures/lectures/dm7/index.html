@@ -151,7 +151,8 @@ body.debug .crop { outline: 1px dashed rgba(0, 150, 255, .7); }
 .seekrow { display: flex; align-items: center; gap: 10px; margin: 10px 2px 0; }
 .bar { flex: 1 1 auto; height: 4px; border-radius: 2px; background: rgba(246, 242, 235, .22); overflow: hidden; }
 .bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s linear; }
-.count { color: var(--player-dim); font-size: 12px; direction: ltr; font-variant-numeric: tabular-nums; }
+.count { color: var(--player-dim); font-size: 12px; direction: ltr; font-variant-numeric: tabular-nums;
+    min-width: 84px; text-align: right; white-space: nowrap; letter-spacing: .01em; }
 .row { display: flex; align-items: center; gap: 6px; }
 .cbtn { border: 0; background: rgba(246, 242, 235, .08); color: var(--player-ink); border-radius: 10px;
     width: 38px; height: 34px; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
@@ -187,7 +188,7 @@ body.debug .crop { outline: 1px dashed rgba(0, 150, 255, .7); }
     .sbtn { width: 28px; height: 30px; }
     .speedval { min-width: 28px; font-size: 12px; }
     .seekrow { margin: 4px 2px 0; gap: 8px; }
-    .count { font-size: 10.5px; }
+    .count { font-size: 11.5px; min-width: 74px; }
     .caption { padding: 9px 4px 0; }
     .caption .cap { font-size: 14px; line-height: 1.7; }
     .side { width: 122px; }
@@ -304,7 +305,7 @@ html.fs .player .topbtn { top: 14px; right: 14px; }
                 </div>
                 <div class="seekrow">
                     <div class="bar"><i id="barFill"></i></div>
-                    <span class="count" id="count">0 / 0</span>
+                    <span class="count" id="count">0:00 / 0:00</span>
                 </div>
             </div>
             <aside class="side" id="side" aria-hidden="true">

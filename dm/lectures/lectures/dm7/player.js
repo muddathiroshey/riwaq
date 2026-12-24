@@ -26,6 +26,32 @@
   function slide() { return M.slides[si]; }
   function seg() { return slide().segments[gi]; }
 
+  /* clock: time passed on this page over the page's full time */
+  function fmtClock(t) {
+    t = Math.max(0, Math.floor(t + 0.001));
+    var m = Math.floor(t / 60), s = t % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function segDur(i) {
+    var g = slide().segments[i];
+    if (!g) return 0;
+    if (g.dur) return g.dur;
+    if (i === gi && aud && aud.getAttribute('src') === g.audio && isFinite(aud.duration)) return aud.duration;
+    return 0;
+  }
+  function pageTotal() {
+    var segs = slide().segments, t = 0;
+    for (var i = 0; i < segs.length; i++) t += segDur(i);
+    return t;
+  }
+  function updateClock() {
+    if (!slide() || !seg()) return;
+    var t = 0, i;
+    for (i = 0; i < gi; i++) t += segDur(i);
+    if (aud && aud.getAttribute('src') === seg().audio && isFinite(aud.currentTime)) t += aud.currentTime;
+    countEl.textContent = fmtClock(t) + ' / ' + fmtClock(pageTotal());
+  }
+
   function clampSpeed(v) {
     v = Math.round(Number(v) * 100) / 100;
     if (!isFinite(v)) v = 1;
@@ -220,7 +246,7 @@
         c.classList.toggle('cur', Number(c.dataset.i) === gi);
       });
     }
-    countEl.textContent = (gi + 1) + ' / ' + segs.length;
+    updateClock();
     var done = (BEFORE[si] || 0) + gi + 1;
     barFill.style.width = (TOTAL ? (done / TOTAL * 100) : 0) + '%';
     renderCells();
@@ -291,7 +317,10 @@
   }
   aud.addEventListener('playing', function () { capIdle(); wake(); });
   aud.addEventListener('canplay', capIdle);
-  aud.addEventListener('timeupdate', function () { if (cellLayer) renderCells(); });
+  aud.addEventListener('timeupdate', function () { if (cellLayer) renderCells(); updateClock(); });
+  ['seeking', 'seeked', 'loadedmetadata', 'durationchange', 'emptied'].forEach(function (ev) {
+    aud.addEventListener(ev, function () { updateClock(); });
+  });
   aud.addEventListener('waiting', capLoad);
   aud.addEventListener('stalled', capLoad);
   aud.addEventListener('ended', function () {

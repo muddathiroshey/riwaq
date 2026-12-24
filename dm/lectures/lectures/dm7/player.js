@@ -322,6 +322,7 @@
     plate.src = slide().plate;
     buildDebug();
     applyState();
+    if (side) syncSide();
     if (keepPlaying) playSeg();
   }
   function nextSeg() {
@@ -369,36 +370,27 @@
       sideList.appendChild(b);
     });
   })();
-  /* the list is padded by half of what is left of the viewport once a row is accounted for,
-     so the first and the last slide can sit in the middle like any other */
-  function padList() {
-    var first = sideList.querySelector('.sideitem');
-    var rowH = first ? first.offsetHeight : 0;
-    var p = Math.max(0, Math.round((sideList.clientHeight - rowH) / 2));
-    if (sideList.__pad === p) return;
-    sideList.__pad = p;
-    sideList.style.paddingTop = p + 'px';
-    sideList.style.paddingBottom = p + 'px';
-  }
-  function syncSide() {
-    Object.keys(items).forEach(function (p) { items[p].classList.toggle('cur', Number(p) === slide().page); });
-    if (side.classList.contains('open') || side.classList.contains('preopen')) centreCurrent();
-  }
-  /* put the current slide in the middle of the list: as much room above it as below.
-     The position is set instantly (scroll-behavior auto, no animation) so it can be done
-     while the panel is still hidden and the first frame it paints is already correct. */
-  function centreCurrent() {
+  /* the list starts at the top edge of the drawer and flows down. It only moves when the
+     current slide is outside the view, and then just far enough to bring it back in - no
+     padding above or below, nothing centred. */
+  function revealCurrent() {
     var cur = items[slide().page];
     if (!cur) return;
     var lr = sideList.getBoundingClientRect(), cr = cur.getBoundingClientRect();
     if (!lr.height || !cr.height) return;
+    var off = sideList.scrollTop + (cr.top - lr.top), target = null;
+    if (cr.top < lr.top) target = off;
+    else if (cr.bottom > lr.bottom) target = off + cr.height - lr.height;
+    if (target === null) return;
     var prev = sideList.style.scrollBehavior;
     sideList.style.scrollBehavior = 'auto';
-    var delta = (cr.top - lr.top) - (lr.height - cr.height) / 2;
-    var max = Math.max(0, sideList.scrollHeight - sideList.clientHeight);
-    sideList.scrollTop = Math.max(0, Math.min(max, sideList.scrollTop + delta));
+    sideList.scrollTop = Math.max(0, target);
     sideList.style.scrollBehavior = prev;
     syncBar();
+  }
+  function syncSide() {
+    Object.keys(items).forEach(function (p) { items[p].classList.toggle('cur', Number(p) === slide().page); });
+    if (side.classList.contains('open') && !side.classList.contains('preopen')) revealCurrent();
   }
   /* custom scrollbar: the native one is hidden, this one is drawn and dragged */
   var sbar = $('sbar'), sthumb = $('sthumb'), barDrag = null;
@@ -435,16 +427,17 @@
     sideList.scrollTop += (e.clientY < r.top + sthumb.offsetTop ? -1 : 1) * sideList.clientHeight * 0.85;
   });
   window.addEventListener('resize', syncBar);
-  window.addEventListener('resize', function () { padList(); if (side.classList.contains('open')) centreCurrent(); });
+  window.addEventListener('resize', function () { if (side.classList.contains('open')) revealCurrent(); });
 
-  /* open: lay the panel out hidden, set the scroll position, then reveal it on the next frame,
-     so the first frame he sees already has the current slide in the middle - nothing scrolls */
+  /* open: lay the panel out hidden, put the current slide in view - flush to the top or the
+     bottom edge, whichever it is past, and not at all if it is already in view - then reveal
+     it on the next frame, so nothing moves after he sees it */
   function openSide() {
     side.classList.add('preopen');
     side.setAttribute('aria-hidden', 'false');
     document.querySelector('.player').classList.add('sideopen');
-    padList();
     syncSide();
+    revealCurrent();
     requestAnimationFrame(function () {
       side.classList.remove('preopen');
       side.classList.add('open');

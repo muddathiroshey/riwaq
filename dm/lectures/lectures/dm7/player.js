@@ -78,6 +78,45 @@
     return d;
   }
 
+
+  /* A row's working cell changes in place while its clip plays: substitution, then the
+     squares, then the deck's own line. Rows already passed keep their last step. */
+  var cellLayer = null, cellKey = '';
+  function cellStepIndex(c) {
+    var at = c.at || [0, 0.36, 0.68];
+    if (!playing || !aud.duration) return c.steps.length - 1;
+    var f = aud.currentTime / aud.duration, k = 0;
+    for (var i = 0; i < at.length && i < c.steps.length; i++) if (f >= at[i]) k = i;
+    return k;
+  }
+  function renderCells() {
+    var segs = slide().segments;
+    if (!cellLayer) { cellLayer = document.createElement('div'); cellLayer.className = 'celllayer'; elems.appendChild(cellLayer); }
+    var state = {}, order = [];
+    for (var i = 0; i <= gi && i < segs.length; i++) {
+      var g = segs[i];
+      if (!g.cells) continue;
+      for (var j = 0; j < g.cells.length; j++) {
+        var c = g.cells[j];
+        var k = (i === gi) ? cellStepIndex(c) : c.steps.length - 1;
+        if (!state[c.row]) order.push(c.row);
+        state[c.row] = { rect: c.rect, text: c.steps[k], last: k === c.steps.length - 1 };
+      }
+    }
+    var key = order.map(function (r) { return r + state[r].text; }).join('|') + '#' + gi;
+    if (key === cellKey) return;
+    cellKey = key;
+    cellLayer.innerHTML = '';
+    order.forEach(function (r) {
+      var st = state[r];
+      var d = document.createElement('div');
+      d.className = 'celltext' + (st.last ? ' last' : '');
+      place(d, st.rect);
+      d.textContent = st.text;
+      cellLayer.appendChild(d);
+    });
+  }
+
   var ovlEl = null, ovlPanel = null, lastOvl = null;
   function fillOverlay(el, o) {
     el.innerHTML = '';
@@ -136,7 +175,7 @@
 
   function applyState() {
     var segs = slide().segments;
-    var i0 = (segs[0] && segs[0].kind === 'title') ? 1 : 0;
+    var i0 = 0;
     for (var i = i0; i < segs.length; i++) {
       var g = segs[i];
       var rr = g.rects || (g.rect ? [g.rect] : []);
@@ -164,7 +203,7 @@
     }
     var cur = seg();
     if (cur.overlay) showOverlay(cur.overlay);
-    else if (lastOvl) showOverlay(lastOvl);
+    else clearOverlay();
     var hr = cur.rects || (cur.rect ? [cur.rect] : []);
     while (hl.children.length < Math.max(1, hr.length)) {
       var bx = document.createElement('div');
@@ -184,6 +223,7 @@
     countEl.textContent = (gi + 1) + ' / ' + segs.length;
     var done = (BEFORE[si] || 0) + gi + 1;
     barFill.style.width = (TOTAL ? (done / TOTAL * 100) : 0) + '%';
+    renderCells();
     capMeta.textContent = capName() + ' · ' + cur.id;
     btnPrev.disabled = (gi === 0 && si === 0);
     btnNext.disabled = (gi === segs.length - 1 && si === M.slides.length - 1);
@@ -251,6 +291,7 @@
   }
   aud.addEventListener('playing', function () { capIdle(); wake(); });
   aud.addEventListener('canplay', capIdle);
+  aud.addEventListener('timeupdate', function () { if (cellLayer) renderCells(); });
   aud.addEventListener('waiting', capLoad);
   aud.addEventListener('stalled', capLoad);
   aud.addEventListener('ended', function () {
@@ -275,6 +316,7 @@
     stopAudio();
     if (!keepPlaying) setPlaying(false);
     crops = {};
+    cellLayer = null; cellKey = '';
     clearOverlay();
     elems.innerHTML = '';
     plate.src = slide().plate;

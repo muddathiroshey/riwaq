@@ -13,6 +13,8 @@
   var btnPlay = $('play'), btnPrev = $('prev'), btnNext = $('next');
   var btnSlower = $('slower'), btnFaster = $('faster'), speedVal = $('speedVal');
   var capMeta = $('capMeta'), countEl = $('count'), barFill = $('barFill');
+  /* one switch: true - the clock counts only the path being walked; false - the fixed total */
+  var PATH_CLOCK = true;
   var TOTAL = 0, BEFORE = [];
   function recount() {
     TOTAL = 0; BEFORE = [];
@@ -34,11 +36,73 @@
     if (h > 0) return h + ':' + (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
     return m + ':' + (s < 10 ? '0' : '') + s;
   }
+  function slideDur(s) { var d = 0; s.segments.forEach(function (g) { d += g.dur || 0; }); return d; }
+  function choiceKey(s) { return 'dm7c.' + (M.version || 'v') + '.' + s.page; }
+  function answered(s) { try { return localStorage.getItem(choiceKey(s)); } catch (e) { return null; } }
+  function remember(s, v) { try { localStorage.setItem(choiceKey(s), v); } catch (e) {} }
+  function blockSlides(s) {
+    var out = [], on = false;
+    for (var i = 0; i < M.slides.length; i++) {
+      if (M.slides[i] === s) { on = true; continue; }
+      if (on) { if (M.slides[i].page === s.choice.next) break; out.push(M.slides[i]); }
+    }
+    return out;
+  }
+  function skippedBefore(index) {
+    if (!PATH_CLOCK) return 0;
+    var d = 0;
+    for (var i = 0; i < index; i++) {
+      var s = M.slides[i];
+      if (!s.choice || answered(s) !== 'skip') continue;
+      blockSlides(s).forEach(function (b) { d += slideDur(b); });
+    }
+    return d;
+  }
   function updateClock() {
     if (!slide() || !seg()) return;
-    var g = seg(), t = g.off || 0;
+    var g = seg(), t = (g.off || 0) - skippedBefore(si);
     if (aud && aud.getAttribute('src') === g.audio && isFinite(aud.currentTime)) t += aud.currentTime;
-    countEl.textContent = fmtClock(t) + ' / ' + fmtClock(M.totalDur || 0);
+    var total = (M.totalDur || 0) - skippedBefore(M.slides.length);
+    countEl.textContent = fmtClock(Math.max(0, t)) + ' / ' + fmtClock(Math.max(0, total));
+  }
+  /* the choice point: asked once at the end of a slide that an example follows */
+  var choiceEl = null;
+  function hideChoice() { if (choiceEl) { choiceEl.style.display = 'none'; } }
+  function showChoice() {
+    var s = slide();
+    if (!choiceEl) { choiceEl = document.createElement('div'); choiceEl.className = 'choice'; wrap.appendChild(choiceEl); }
+    choiceEl.innerHTML = '';
+    var q = document.createElement('div'); q.className = 'q';
+    q.textContent = 'قبل ما نكمل: تحب تشوف مثال محلول؟';
+    choiceEl.appendChild(q);
+    [['example', s.choice.label + ' (' + s.choice.mins + ')'], ['skip', 'Continue with the slides']].forEach(function (pair) {
+      var b = document.createElement('button');
+      b.textContent = pair[1];
+      b.addEventListener('click', function () {
+        remember(s, pair[0] === 'skip' ? 'skip' : 'take');
+        hideChoice();
+        if (pair[0] === 'skip') {
+          var idx = 0;
+          for (var i = 0; i < M.slides.length; i++) if (M.slides[i].page === s.choice.next) { idx = i; break; }
+          loadSlide(idx, 0, true);
+        } else {
+          loadSlide(si + 1, 0, true);
+        }
+      });
+      choiceEl.appendChild(b);
+    });
+    choiceEl.style.display = 'flex';
+  }
+  function afterSlide() {
+    var s = slide();
+    if (s.choice) {
+      var a = answered(s);
+      if (!a) { showChoice(); return true; }
+      if (a === 'skip') {
+        for (var i = 0; i < M.slides.length; i++) if (M.slides[i].page === s.choice.next) { loadSlide(i, 0, true); return true; }
+      }
+    }
+    return false;
   }
 
   function clampSpeed(v) {
@@ -366,6 +430,7 @@
   aud.addEventListener('ended', function () {
     if (!playing) return;
     if (gi < slide().segments.length - 1) { go(gi + 1); playSeg(); }
+    else if (afterSlide()) { setPlaying(false); }
     else if (si < M.slides.length - 1) { loadSlide(si + 1, 0, true); }
     else { setPlaying(false); }
   });
@@ -383,6 +448,7 @@
     si = Math.max(0, Math.min(M.slides.length - 1, index));
     gi = segIndex || 0;
     stopAudio();
+    hideChoice();
     if (!keepPlaying) setPlaying(false);
     crops = {};
     cellLayer = null; cellKey = '';
@@ -396,6 +462,7 @@
   }
   function nextSeg() {
     if (gi < slide().segments.length - 1) { go(gi + 1); if (playing) playSeg(); else stopAudio(); }
+    else if (afterSlide()) { if (playing) setPlaying(false); }
     else if (si < M.slides.length - 1) loadSlide(si + 1, 0, playing);
   }
   function prevSeg() {

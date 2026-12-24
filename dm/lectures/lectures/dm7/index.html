@@ -277,6 +277,13 @@ html.fs .stagewrap { flex: 1 1 0 !important; height: auto !important; min-height
     display: flex; align-items: center; justify-content: center; }
 html.fs .dock { position: absolute !important; inset-inline: 0; bottom: 0; border-radius: 0; }
 html.fs .player .topbtn { top: 14px; right: 14px; }
+  .choice { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: none; z-index: 8;
+    flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    background: rgba(255,255,255,.95); font-family: 'Carlito', 'Calibri', sans-serif; }
+  .choice .q { font-size: 24px; color: #444; }
+  .choice button { font: inherit; font-size: 27px; color: #2f2a6b; background: none; border: none;
+    border-bottom: 2px solid #cfcfcf; padding: 8px 14px; cursor: pointer; }
+  .choice button:hover { border-bottom-color: #2f2a6b; }
 </style>
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
@@ -330,7 +337,7 @@ html.fs .player .topbtn { top: 14px; right: 14px; }
     <p class="foot" id="foot">شرح Instinct · آخر تحديث ٢٤/١٢/٢٠٢٦</p>
 </div>
 <audio id="aud" preload="auto"></audio>
-<script src="manifest.js?v=ea225a84"></script>
-<script src="player.js?v=b0d08831"></script>
+<script src="manifest.js?v=f3d721b1"></script>
+<script src="player.js?v=33bd74ae"></script>
 </body>
 </html>

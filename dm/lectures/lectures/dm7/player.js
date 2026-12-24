@@ -264,19 +264,35 @@
       sideList.appendChild(b);
     });
   })();
+  /* the list is padded by half of what is left of the viewport once a row is accounted for,
+     so the first and the last slide can sit in the middle like any other */
+  function padList() {
+    var first = sideList.querySelector('.sideitem');
+    var rowH = first ? first.offsetHeight : 0;
+    var p = Math.max(0, Math.round((sideList.clientHeight - rowH) / 2));
+    if (sideList.__pad === p) return;
+    sideList.__pad = p;
+    sideList.style.paddingTop = p + 'px';
+    sideList.style.paddingBottom = p + 'px';
+  }
   function syncSide() {
     Object.keys(items).forEach(function (p) { items[p].classList.toggle('cur', Number(p) === slide().page); });
-    if (side.classList.contains('open')) centreCurrent();
+    if (side.classList.contains('open') || side.classList.contains('preopen')) centreCurrent();
   }
-  /* put the current slide in the middle of the list: as much room above it as below */
+  /* put the current slide in the middle of the list: as much room above it as below.
+     The position is set instantly (scroll-behavior auto, no animation) so it can be done
+     while the panel is still hidden and the first frame it paints is already correct. */
   function centreCurrent() {
     var cur = items[slide().page];
     if (!cur) return;
     var lr = sideList.getBoundingClientRect(), cr = cur.getBoundingClientRect();
     if (!lr.height || !cr.height) return;
+    var prev = sideList.style.scrollBehavior;
+    sideList.style.scrollBehavior = 'auto';
     var delta = (cr.top - lr.top) - (lr.height - cr.height) / 2;
     var max = Math.max(0, sideList.scrollHeight - sideList.clientHeight);
     sideList.scrollTop = Math.max(0, Math.min(max, sideList.scrollTop + delta));
+    sideList.style.scrollBehavior = prev;
     syncBar();
   }
   /* custom scrollbar: the native one is hidden, this one is drawn and dragged */
@@ -314,16 +330,23 @@
     sideList.scrollTop += (e.clientY < r.top + sthumb.offsetTop ? -1 : 1) * sideList.clientHeight * 0.85;
   });
   window.addEventListener('resize', syncBar);
+  window.addEventListener('resize', function () { padList(); if (side.classList.contains('open')) centreCurrent(); });
 
-  function openSide() { side.classList.add('open'); side.setAttribute('aria-hidden', 'false');
+  /* open: lay the panel out hidden, set the scroll position, then reveal it on the next frame,
+     so the first frame he sees already has the current slide in the middle - nothing scrolls */
+  function openSide() {
+    side.classList.add('preopen');
+    side.setAttribute('aria-hidden', 'false');
     document.querySelector('.player').classList.add('sideopen');
+    padList();
     syncSide();
-    /* the panel is only translated, so its layout is ready now; centre again once the
-       open transition has finished in case a thumbnail image changed a row's height */
-    centreCurrent();
-    setTimeout(centreCurrent, 300);
-    syncBar(); }
-  function closeSide() { side.classList.remove('open'); side.setAttribute('aria-hidden', 'true');
+    requestAnimationFrame(function () {
+      side.classList.remove('preopen');
+      side.classList.add('open');
+      syncBar();
+    });
+  }
+  function closeSide() { side.classList.remove('open', 'preopen'); side.setAttribute('aria-hidden', 'true');
     document.querySelector('.player').classList.remove('sideopen'); }
   $('slides').addEventListener('click', function () {
     if (side.classList.contains('open')) closeSide(); else openSide();

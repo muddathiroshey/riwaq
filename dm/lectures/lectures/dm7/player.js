@@ -163,7 +163,7 @@
   }
   /* on a phone the table is a thumbnail: the same beat is drawn as a readable panel */
   function drawCellPanel() {
-    var small = stageScale() < 0.34, c = currentCell();
+    var small = wrap.clientWidth <= 640, c = currentCell();
     if (!small || !c) { if (cellPanel) cellPanel.style.display = 'none'; return; }
     if (!cellPanel) { cellPanel = document.createElement('div'); cellPanel.className = 'cellpanel'; wrap.appendChild(cellPanel); }
     var k = cellStepIndex(c), m = c.marks ? c.marks[k] : null;
@@ -270,7 +270,7 @@
     var cur = seg();
     if (cur.overlay) showOverlay(cur.overlay);
     else clearOverlay();
-    var hr = cur.rects || (cur.rect ? [cur.rect] : []);
+    var hr = cur.noHL ? [] : (cur.rects || (cur.rect ? [cur.rect] : []));
     while (hl.children.length < Math.max(1, hr.length)) {
       var bx = document.createElement('div');
       bx.className = 'box' + (hl.children.length ? ' noveil' : '');

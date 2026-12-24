@@ -87,7 +87,7 @@
   function seenBranch(id) { try { return !!localStorage.getItem(seenKey(id)); } catch (e) { return false; } }
   function markSeen(id) { try { localStorage.setItem(seenKey(id), '1'); } catch (e) {} }
 
-  var offerEl = null, offerAud = null, offerCur = null, extraBtn = null, backBtn = null;
+  var offerEl = null, offerCur = null, extraBtn = null, backBtn = null;
   function offerOpen() { return !!(offerEl && offerEl.style.display !== 'none'); }
   function hideOffer() { if (offerEl) offerEl.style.display = 'none'; offerCur = null; }
   function fmtLen(sec) {
@@ -95,28 +95,6 @@
     var m = Math.floor(sec / 60), t = sec % 60;
     return m + ':' + (t < 10 ? '0' : '') + t;
   }
-  function playAsk(b) {
-    if (!b || !b.ask) return;
-    if (!offerAud) {
-      offerAud = document.createElement('audio');
-      offerAud.preload = 'auto';
-      offerAud.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(offerAud);
-    }
-    offerAud.pause();
-    offerAud.src = b.ask;
-    try { offerAud.load(); } catch (e) {}
-    var p = offerAud.play();
-    if (p && p.catch) p.catch(function () {
-      /* a phone wants the tap first: the first touch anywhere gives the card its voice */
-      var once = function () {
-        document.removeEventListener('pointerdown', once, true);
-        try { var q = offerAud.play(); if (q && q.catch) q.catch(function () {}); } catch (e) {}
-      };
-      document.addEventListener('pointerdown', once, true);
-    });
-  }
-  function stopAsk() { if (offerAud) { try { offerAud.pause(); } catch (e) {} } }
   function showOffer(id, b) {
     if (!offerEl) { offerEl = document.createElement('div'); offerEl.className = 'offer'; wrap.appendChild(offerEl); }
     offerEl.innerHTML = '';
@@ -140,18 +118,16 @@
     offerCur = { id: off.id, b: off.b, segIdx: segIdx, si: si,
                  ret: { si: si, gi: segIdx + 1 }, clock: at + (s.segments[segIdx].dur || 0) };
     setPlaying(false);
-    stopAudio();
     showOffer(off.id, off.b);
-    playAsk(off.b);
   }
   function takeOffer() {
     if (!offerCur) return;
-    var o = offerCur; hideOffer(); stopAsk();
+    var o = offerCur; hideOffer();
     enterBranch(o.id, o.b, 0, true, o.ret, o.clock);
   }
   function skipOffer() {
     if (!offerCur) { hideOffer(); return; }
-    var o = offerCur; hideOffer(); stopAsk();
+    var o = offerCur; hideOffer();
     continueMain(true);
   }
   function continueMain(play) {
@@ -575,7 +551,7 @@
   }
   function loadSlide(index, segIndex, keepPlaying) {
     if (BR) { BR = null; document.body.classList.remove('inbranch'); }
-    hideOffer(); stopAsk();
+    hideOffer();
     si = Math.max(0, Math.min(M.slides.length - 1, index));
     gi = segIndex || 0;
     stopAudio();

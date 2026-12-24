@@ -71,6 +71,9 @@ body { min-height: 100vh; padding: 12px 0 32px; }
   box-shadow: 0 4px 16px rgba(0,0,0,.18); pointer-events: none; }
 .ovlpanel .ln { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ovlpanel .note { direction: rtl; text-align: right; white-space: normal; margin-top: 4px; font-size: 10px; line-height: 1.35; color: #8a6a3f; }
+#mk { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+#mk i { position: absolute; display: none; width: 0; height: 0; border-left: 9px solid transparent;
+    border-right: 9px solid transparent; border-top: 12px solid #cf3a2c; }
 #hl { pointer-events: none; display: none; }
 #hl.on { display: block; }
 #hl .box { position: absolute; outline: 3px solid var(--accent); outline-offset: -3px;
@@ -318,6 +321,7 @@ html.fs .player .topbtn { top: 14px; right: 14px; }
                     <img id="plate" alt="">
                     <div id="elems"></div>
                     <div id="hl"><div class="box"></div></div>
+                    <div id="mk"></div>
                     <div id="dbg"></div>
                 </div>
             </div>
@@ -353,7 +357,7 @@ html.fs .player .topbtn { top: 14px; right: 14px; }
     <p class="foot" id="foot">شرح Instinct · آخر تحديث ٢٤/١٢/٢٠٢٦</p>
 </div>
 <audio id="aud" preload="auto"></audio>
-<script src="manifest.js?v=085873f7"></script>
-<script src="player.js?v=73a8e749"></script>
+<script src="manifest.js?v=c4fd9c1a"></script>
+<script src="player.js?v=60fa77dd"></script>
 </body>
 </html>

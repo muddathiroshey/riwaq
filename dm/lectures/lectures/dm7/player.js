@@ -438,6 +438,19 @@
       if (k < hr.length) { place(hl.children[k], hr[k]); hl.children[k].style.outline = ''; hl.children[k].style.display = 'block'; }
       else { hl.children[k].style.display = 'none'; }
     }
+    /* one small arrow over the value in use, one over the slot it lands in;
+       rebuilt every beat, so the previous pair clears on its own */
+    var mk = $('mk'), marks = cur.marks || [];
+    while (mk.children.length < marks.length) { mk.appendChild(document.createElement('i')); }
+    for (var m = 0; m < mk.children.length; m++) {
+      var ti = mk.children[m];
+      if (m < marks.length) {
+        var mr = px(marks[m]);
+        ti.style.left = Math.round(mr.x + mr.w / 2 - 9) + 'px';
+        ti.style.top = Math.round(mr.y - 17) + 'px';
+        ti.style.display = 'block';
+      } else { ti.style.display = 'none'; }
+    }
     if (veilOnly) {
       var bz = hl.children[0];
       bz.className = 'box'; bz.style.outline = 'none';

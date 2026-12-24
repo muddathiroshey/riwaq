@@ -125,7 +125,7 @@
     countEl.textContent = (gi + 1) + ' / ' + segs.length;
     var done = (BEFORE[si] || 0) + gi + 1;
     barFill.style.width = (TOTAL ? (done / TOTAL * 100) : 0) + '%';
-    capMeta.textContent = 'شريحة ' + slide().page + ' · ' + cur.id;
+    capMeta.textContent = capName() + ' · ' + cur.id;
     btnPrev.disabled = (gi === 0 && si === 0);
     btnNext.disabled = (gi === segs.length - 1 && si === M.slides.length - 1);
   }
@@ -144,13 +144,15 @@
     if (playerEl) playerEl.classList.toggle('playing', v);
     wake();
   }
+  /* an authored slide carries no deck number: it shows its own label instead */
+  function capName() { var s = slide(); return s && s.label ? s.label : 'شريحة ' + (s ? s.page : ''); }
   function capIdle() {
     if (!slide() || !seg()) return;
-    capMeta.textContent = 'شريحة ' + slide().page + ' · ' + seg().id;
+    capMeta.textContent = capName() + ' · ' + seg().id;
   }
   function capLoad() {
     if (!slide() || !seg()) return;
-    capMeta.textContent = 'شريحة ' + slide().page + ' · ' + seg().id + ' · بنحمّل الصوت…';
+    capMeta.textContent = capName() + ' · ' + seg().id + ' · بنحمّل الصوت…';
   }
   /* warm the next clip while this one plays */
   var preloadEl = null;
@@ -257,7 +259,8 @@
       img.alt = '';
       var num = document.createElement('span');
       num.className = 'num';
-      num.textContent = String(s.page);
+      num.textContent = s.rail || String(s.page);
+      if (s.rail) num.classList.add('tag');
       b.appendChild(img); b.appendChild(num);
       b.addEventListener('click', function () { loadSlide(i, 0); closeSide(); });
       items[s.page] = b;
@@ -380,9 +383,13 @@
   btnSlower.addEventListener('click', function () { setSpeed(speed - UI_STEP); });
   btnFaster.addEventListener('click', function () { setSpeed(speed + UI_STEP); });
   $('full').addEventListener('click', toggleFull);
+  var phoneViewport = function () { return window.matchMedia('(max-width: 760px)').matches; };
   wrap.addEventListener('click', function (e) {
     var t = e.target;
     if (t && t.closest && (t.closest('button') || t.closest('.side') || t.closest('.dock'))) return;
+    /* phone: a tap only brings the dock up - it never stops or pauses the audio.
+       stopping is the dock's stop control; stepping is a double tap. */
+    if (phoneViewport()) { wake(); return; }
     if (playerEl.classList.contains('idle')) { wake(); return; }
     togglePlay();
   });

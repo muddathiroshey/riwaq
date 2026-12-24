@@ -145,13 +145,17 @@ home_body = """    <header class="band">
                 <span class="art">%s</span>
                 <span class="cap"><b>شرح Database 2</b><i>3 شروح · 5 فصول</i></span>
             </a>
+            <a class="tile" href="dc/index.html">
+                <span class="art">%s</span>
+                <span class="cap"><b>شرح Data Communication</b><i>7 محاضرات</i></span>
+            </a>
             <a class="tile" href="dm/index.html">
                 <span class="art">%s</span>
                 <span class="cap"><b>شرح Data Mining</b><i>8 محاضرات</i></span>
             </a>
         </div>
     </main>
-    <p class="foot">آخر تحديث 22/12/2026 · <a href="downloads.html">المحتوى الذي تم تنزيله</a></p>""" % (DBART, DMLOGO)
+    <p class="foot">آخر تحديث 22/12/2026 · <a href="downloads.html">المحتوى الذي تم تنزيله</a></p>""" % (DBART, DCLOGO, DMLOGO)
 
 write(os.path.join(OUT, 'index.html'),
       PAGE.format(title='رواق', desc='شرح المواد', styles=styles + font_face, body=home_body,
@@ -214,6 +218,30 @@ window.PAGE = {
 
     write(os.path.join(DB2, source['file']),
           PAGE.format(title=source['title'], desc='قاعدة البيانات 2 · 5 فصول', styles=styles, body=body, script=config, shell='wrap', bodyclass=''))
+
+# data communication page: kept, with nothing published in it yet
+DC = os.path.join(OUT, 'dc')
+os.makedirs(DC, exist_ok=True)
+
+dc_body = """    <header class="head">
+        <a class="crumb" href="../index.html">→ رواق</a>
+        <div class="pagelogo">%s</div>
+        <h1>شرح Data Communication</h1>
+        <p class="sub">مفيش محاضرات منشورة لسه</p>
+    </header>
+    <main class="panel" id="panel">
+        <p class="empty">المحاضرات هتنزل هنا أول ما تبقى جاهزة.</p>
+    </main>
+    <p class="foot">آخر تحديث 22/12/2026 · <a href="../downloads.html">المحتوى الذي تم تنزيله</a></p>""" % DCLOGO
+
+dc_config = """<script src="../offline.js?v={ver}"></script>"""
+
+write(os.path.join(DC, 'index.html'),
+      PAGE.format(title='شرح Data Communication', desc='Data Communication', styles=styles,
+                  body=dc_body, script=dc_config, shell='wrap', bodyclass='body-dc'))
+
+shutil.copyfile(os.path.join(SITE, 'dc', 'logo-dc.svg'), os.path.join(DC, 'logo-dc.svg'))
+print('copied', os.path.join(DC, 'logo-dc.svg'))
 
 # data mining page (one explainer per lecture, lectures 6 and 7 also get a problems video)
 DM = os.path.join(OUT, 'dm')
@@ -300,6 +328,7 @@ OG = {
     'db2/chatgpt.html': ('og/chatgpt.png', BASE + 'db2/chatgpt.html'),
     'db2/mine.html': ('og/instinct.png', BASE + 'db2/mine.html'),
     'db2/questions.html': ('og/db2.png', BASE + 'db2/questions.html'),
+    'dc/index.html': ('og/dc.png', BASE + 'dc/'),
     'dm/index.html': ('og/dm.png', BASE + 'dm/'),
 }
 OG_TITLE = {
@@ -320,6 +349,7 @@ OG_ALT = {
     'og/claude.png': 'شرح Claude · Database 2',
     'og/chatgpt.png': 'شرح ChatGPT · Database 2',
     'og/instinct.png': 'شرح Instinct · Database 2',
+    'og/dc.png': 'Data Communication',
     'og/dm.png': 'Data Mining',
 }
 import re as _re

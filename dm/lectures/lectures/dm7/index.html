@@ -48,6 +48,15 @@ body { min-height: 100vh; padding: 12px 0 32px; }
   direction: ltr; unicode-bidi: isolate; text-align: left; justify-content: flex-start;
   font-family: 'Carlito', 'Calibri', sans-serif; font-size: 34px; color: #444; }
 .celltext.last { color: #111; font-weight: 700; }
+.marklayer { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
+.tri { position: absolute; width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent;
+  border-bottom: 10px solid #d42a1e; transform: translate(-50%, 0); }
+.cellpanel { position: absolute; left: 8px; right: 8px; top: 6px; z-index: 5; display: none;
+  background: rgba(255,255,255,.97); border: 1px solid #d9d9d9; border-radius: 10px; padding: 7px 10px 8px; }
+.cellpanel .src { direction: rtl; text-align: right; font-size: 11.5px; line-height: 1.5; color: #8a6a3f; }
+.cellpanel .src b { color: #d42a1e; font-size: 10px; }
+.cellpanel .ex { direction: ltr; text-align: left; font-family: 'Carlito', 'Calibri', sans-serif;
+  font-size: 17px; line-height: 1.35; color: #111; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
 .crop { position: absolute; background-repeat: no-repeat; opacity: 0; transition: opacity .18s linear; pointer-events: none; }
 .crop.in { opacity: 1; }
 .ovl { position: absolute; z-index: 3; background: rgba(255,255,255,.95); border: 1px solid #d9d9d9;
@@ -321,7 +330,7 @@ html.fs .player .topbtn { top: 14px; right: 14px; }
     <p class="foot" id="foot">شرح Instinct · آخر تحديث ٢٤/١٢/٢٠٢٦</p>
 </div>
 <audio id="aud" preload="auto"></audio>
-<script src="manifest.js"></script>
+<script src="manifest.js?v=3436afde"></script>
 <script src="player.js"></script>
 </body>
 </html>

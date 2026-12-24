@@ -99,8 +99,11 @@
   var cellLayer = null, cellKey = '';
   function cellStepIndex(c) {
     var at = c.at || [0, 0.36, 0.68];
-    if (!playing || !aud.duration) return c.steps.length - 1;
-    var f = aud.currentTime / aud.duration, k = 0;
+    var f = 0;
+    if (aud && aud.getAttribute('src') === seg().audio && isFinite(aud.duration) && aud.duration > 0) {
+      f = aud.currentTime / aud.duration;
+    }
+    var k = 0;
     for (var i = 0; i < at.length && i < c.steps.length; i++) if (f >= at[i]) k = i;
     return k;
   }
@@ -115,21 +118,69 @@
         var c = g.cells[j];
         var k = (i === gi) ? cellStepIndex(c) : c.steps.length - 1;
         if (!state[c.row]) order.push(c.row);
-        state[c.row] = { rect: c.rect, text: c.steps[k], last: k === c.steps.length - 1 };
+        state[c.row] = { rect: c.rect, text: c.steps[k], last: k === c.steps.length - 1, align: c.align };
       }
     }
     var key = order.map(function (r) { return r + state[r].text; }).join('|') + '#' + gi;
     if (key === cellKey) return;
     cellKey = key;
     cellLayer.innerHTML = '';
+    markLayer = null;
     order.forEach(function (r) {
       var st = state[r];
       var d = document.createElement('div');
       d.className = 'celltext' + (st.last ? ' last' : '');
       place(d, st.rect);
+      if (st.align === 'center') d.style.justifyContent = 'center';
       d.textContent = st.text;
       cellLayer.appendChild(d);
     });
+    drawMark();
+    drawCellPanel();
+  }
+  /* a small red pointer on the value a substitution comes from, so the link is visible
+     without covering the number itself */
+  var markLayer = null, cellPanel = null;
+  function currentCell() {
+    var g = seg();
+    return (g && g.cells && g.cells[0]) ? g.cells[0] : null;
+  }
+  function drawMark() {
+    if (!markLayer) {
+      markLayer = document.createElement('div');
+      markLayer.className = 'marklayer';
+      cellLayer.appendChild(markLayer);
+    }
+    var c = currentCell();
+    if (!c || !c.marks || stageScale() < 0.34) return;
+    var m = c.marks[cellStepIndex(c)];
+    if (!m) return;
+    var t = document.createElement('div');
+    t.className = 'tri';
+    t.style.left = m.x + '%';
+    t.style.top = (m.y + 0.18) + '%';
+    markLayer.appendChild(t);
+  }
+  /* on a phone the table is a thumbnail: the same beat is drawn as a readable panel */
+  function drawCellPanel() {
+    var small = stageScale() < 0.34, c = currentCell();
+    if (!small || !c) { if (cellPanel) cellPanel.style.display = 'none'; return; }
+    if (!cellPanel) { cellPanel = document.createElement('div'); cellPanel.className = 'cellpanel'; wrap.appendChild(cellPanel); }
+    var k = cellStepIndex(c), m = c.marks ? c.marks[k] : null;
+    cellPanel.innerHTML = '';
+    if (m) {
+      var src = document.createElement('div');
+      src.className = 'src';
+      var tri = document.createElement('b'); tri.textContent = '▲';
+      src.appendChild(tri);
+      src.appendChild(document.createTextNode(' ' + m.v + ' ← ' + m.src));
+      cellPanel.appendChild(src);
+    }
+    var ex = document.createElement('div');
+    ex.className = 'ex';
+    ex.textContent = c.steps[k];
+    cellPanel.appendChild(ex);
+    cellPanel.style.display = 'block';
   }
 
   var ovlEl = null, ovlPanel = null, lastOvl = null;
@@ -588,7 +639,7 @@
   };
 
   fit();
-  window.addEventListener('resize', fit);
+  window.addEventListener('resize', function () { fit(); drawMark(); drawCellPanel(); });
   window.addEventListener('load', fit);
   setSpeed(speed);
   if (!fromHash()) loadSlide(0, 0);

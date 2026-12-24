@@ -145,17 +145,13 @@ home_body = """    <header class="band">
                 <span class="art">%s</span>
                 <span class="cap"><b>شرح Database 2</b><i>3 شروح · 5 فصول</i></span>
             </a>
-            <a class="tile" href="dc/index.html">
-                <span class="art">%s</span>
-                <span class="cap"><b>شرح Data Communication</b><i>7 محاضرات</i></span>
-            </a>
             <a class="tile" href="dm/index.html">
                 <span class="art">%s</span>
                 <span class="cap"><b>شرح Data Mining</b><i>8 محاضرات</i></span>
             </a>
         </div>
     </main>
-    <p class="foot">آخر تحديث 22/12/2026 · <a href="downloads.html">المحتوى الذي تم تنزيله</a></p>""" % (DBART, DCLOGO, DMLOGO)
+    <p class="foot">آخر تحديث 22/12/2026 · <a href="downloads.html">المحتوى الذي تم تنزيله</a></p>""" % (DBART, DMLOGO)
 
 write(os.path.join(OUT, 'index.html'),
       PAGE.format(title='رواق', desc='شرح المواد', styles=styles + font_face, body=home_body,
@@ -218,66 +214,6 @@ window.PAGE = {
 
     write(os.path.join(DB2, source['file']),
           PAGE.format(title=source['title'], desc='قاعدة البيانات 2 · 5 فصول', styles=styles, body=body, script=config, shell='wrap', bodyclass=''))
-
-# data communication page (one explainer per lecture, no versions)
-DC = os.path.join(OUT, 'dc')
-os.makedirs(DC, exist_ok=True)
-
-dc_chapters = """[
-        {"n": 1, "src": "lecture1.mp4", "mb": 27.6, "bytes": 27556961, "dur": 1161.799675,
-         "file": "Data Communication - Lecture 1.mp4",
-         "poster": "poster-lecture1.jpg", "durText": "19:22",
-         "title": "المحاضرة 1", "titleEn": "Fundamentals of Data Communications"},
-        {"n": 2, "src": "lecture2.mp4", "mb": 28.9, "bytes": 28902487, "dur": 1259.396667,
-         "file": "Data Communication - Lecture 2.mp4",
-         "poster": "poster-lecture2.jpg", "durText": "20:59",
-         "title": "المحاضرة 2", "titleEn": "Protocol Architectures & Internet Applications"},
-        {"n": 3, "src": "lecture3.mp4", "mb": 71.0, "bytes": 71043683, "dur": 3103.61,
-         "file": "Data Communication - Lecture 3.mp4",
-         "poster": "poster-lecture3.jpg", "durText": "51:43",
-         "title": "المحاضرة 3", "titleEn": "Data Transmission & Media"},
-        {"n": 4, "src": "lecture4.mp4", "mb": 36.0, "bytes": 35963170, "dur": 1584.587696,
-         "file": "Data Communication - Lecture 4.mp4",
-         "poster": "poster-lecture4.jpg", "durText": "26:25",
-         "title": "المحاضرة 4", "titleEn": "Encoding, Modulation & Signal"},
-        {"n": 5},
-        {"n": 6},
-        {"n": 7}
-    ]"""
-
-dc_body = """    <header class="head">
-        <a class="crumb" href="../index.html">→ رواق</a>
-        <div class="pagelogo">%s</div>
-        <h1>شرح Data Communication</h1>
-        <p class="sub">7 محاضرات · 4 جاهزين</p>
-    </header>
-    <nav class="tabs" id="tabs" role="tablist" aria-label="المحاضرات"></nav>
-    <main class="panel" id="panel"></main>
-    <p class="foot">آخر تحديث 22/12/2026 · <a href="../downloads.html">المحتوى الذي تم تنزيله</a></p>""" % DCLOGO
-
-dc_config = """<script src="../offline.js?v={ver}"></script>
-<script>
-window.PAGE = {
-    source: "Data Communication",
-    tabWord: "المحاضرة",
-    soonText: "المحاضرة {n} · قريبًا",
-    defaultChapter: 1,
-    chapters: %s
-};
-</script>
-<script>
-%s
-</script>""" % (dc_chapters, player)
-
-write(os.path.join(DC, 'index.html'),
-      PAGE.format(title='شرح Data Communication', desc='7 محاضرات · 4 جاهزين', styles=styles,
-                  body=dc_body, script=dc_config, shell='wrap', bodyclass='body-dc'))
-
-shutil.copyfile(os.path.join(SITE, 'db2questions.html'), os.path.join(DB2, 'questions.html'))
-print('copied', os.path.join(DB2, 'questions.html'), os.path.getsize(os.path.join(DB2, 'questions.html')))
-
-shutil.copyfile(os.path.join(SITE, 'dc', 'logo-dc.svg'), os.path.join(DC, 'logo-dc.svg'))
-print('copied', os.path.join(DC, 'logo-dc.svg'))
 
 # data mining page (one explainer per lecture, lectures 6 and 7 also get a problems video)
 DM = os.path.join(OUT, 'dm')
@@ -364,7 +300,6 @@ OG = {
     'db2/chatgpt.html': ('og/chatgpt.png', BASE + 'db2/chatgpt.html'),
     'db2/mine.html': ('og/instinct.png', BASE + 'db2/mine.html'),
     'db2/questions.html': ('og/db2.png', BASE + 'db2/questions.html'),
-    'dc/index.html': ('og/dc.png', BASE + 'dc/'),
     'dm/index.html': ('og/dm.png', BASE + 'dm/'),
 }
 OG_TITLE = {
@@ -385,7 +320,6 @@ OG_ALT = {
     'og/claude.png': 'شرح Claude · Database 2',
     'og/chatgpt.png': 'شرح ChatGPT · Database 2',
     'og/instinct.png': 'شرح Instinct · Database 2',
-    'og/dc.png': 'Data Communication',
     'og/dm.png': 'Data Mining',
 }
 import re as _re

@@ -13,7 +13,6 @@ Edit the generator here and rebuild.
 - `/db2/` Database 2 hub: three video explainers (Claude, ChatGPT, Instinct) plus a fourth,
   non-video entry `questions.html` (essay questions, a standalone page copied verbatim from
   `db2/questions.html`).
-- `/dc/` Data Communication: one explainer per lecture, seven tabs.
 - `/dm/` Data Mining: eight lecture tabs; tabs 6 and 7 each hold two videos, one under the other.
 
 Every subject page is the same player: `window.PAGE.chapters` holds one object per tab.

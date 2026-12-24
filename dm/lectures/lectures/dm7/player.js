@@ -26,30 +26,19 @@
   function slide() { return M.slides[si]; }
   function seg() { return slide().segments[gi]; }
 
-  /* clock: time passed on this page over the page's full time */
+  /* clock: time passed in the whole lecture over the lecture's full time.
+     each clip carries its start offset, so the reading is exact before any audio loads */
   function fmtClock(t) {
     t = Math.max(0, Math.floor(t + 0.001));
-    var m = Math.floor(t / 60), s = t % 60;
+    var h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
+    if (h > 0) return h + ':' + (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
     return m + ':' + (s < 10 ? '0' : '') + s;
-  }
-  function segDur(i) {
-    var g = slide().segments[i];
-    if (!g) return 0;
-    if (g.dur) return g.dur;
-    if (i === gi && aud && aud.getAttribute('src') === g.audio && isFinite(aud.duration)) return aud.duration;
-    return 0;
-  }
-  function pageTotal() {
-    var segs = slide().segments, t = 0;
-    for (var i = 0; i < segs.length; i++) t += segDur(i);
-    return t;
   }
   function updateClock() {
     if (!slide() || !seg()) return;
-    var t = 0, i;
-    for (i = 0; i < gi; i++) t += segDur(i);
-    if (aud && aud.getAttribute('src') === seg().audio && isFinite(aud.currentTime)) t += aud.currentTime;
-    countEl.textContent = fmtClock(t) + ' / ' + fmtClock(pageTotal());
+    var g = seg(), t = g.off || 0;
+    if (aud && aud.getAttribute('src') === g.audio && isFinite(aud.currentTime)) t += aud.currentTime;
+    countEl.textContent = fmtClock(t) + ' / ' + fmtClock(M.totalDur || 0);
   }
 
   function clampSpeed(v) {

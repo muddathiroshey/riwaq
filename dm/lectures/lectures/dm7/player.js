@@ -13,7 +13,6 @@
   var btnPlay = $('play'), btnPrev = $('prev'), btnNext = $('next');
   var btnSlower = $('slower'), btnFaster = $('faster'), speedVal = $('speedVal');
   var capMeta = $('capMeta'), countEl = $('count'), barFill = $('barFill');
-  var bigPlay = $('bigplay');
   var TOTAL = 0, BEFORE = [];
   function recount() {
     TOTAL = 0; BEFORE = [];
@@ -79,6 +78,47 @@
     return d;
   }
 
+  var ovlEl = null, ovlPanel = null, lastOvl = null;
+  function fillOverlay(el, o) {
+    el.innerHTML = '';
+    (o.lines || []).forEach(function (t) {
+      var d = document.createElement('div'); d.className = 'ln'; d.textContent = t; el.appendChild(d);
+    });
+    if (o.note) {
+      var n = document.createElement('div'); n.className = 'note'; n.textContent = o.note; el.appendChild(n);
+    }
+  }
+  /* On a phone the slide is scaled so far down that text drawn inside it would be a few
+     pixels high, so below this scale the same card is drawn as a readable panel over the
+     bottom of the stage instead of inside the empty strip of the slide. */
+  function stageScale() {
+    var r = stage.getBoundingClientRect();
+    return r.width ? r.width / W : 1;
+  }
+  function showOverlay(o) {
+    if (!o) return;
+    var small = stageScale() < 0.34;
+    if (small) {
+      if (!ovlPanel) { ovlPanel = document.createElement('div'); ovlPanel.className = 'ovlpanel'; wrap.appendChild(ovlPanel); }
+      fillOverlay(ovlPanel, o);
+      ovlPanel.style.display = 'block';
+      if (ovlEl) ovlEl.style.display = 'none';
+    } else {
+      if (!ovlEl) { ovlEl = document.createElement('div'); ovlEl.className = 'ovl'; elems.appendChild(ovlEl); }
+      fillOverlay(ovlEl, o);
+      var p = px(o.rect);
+      ovlEl.style.left = p.x + 'px'; ovlEl.style.top = p.y + 'px'; ovlEl.style.width = p.w + 'px';
+      ovlEl.style.display = 'block';
+      if (ovlPanel) ovlPanel.style.display = 'none';
+    }
+    lastOvl = o;
+  }
+  function clearOverlay() {
+    if (ovlEl) { ovlEl.remove(); ovlEl = null; }
+    if (ovlPanel) { ovlPanel.remove(); ovlPanel = null; }
+    lastOvl = null;
+  }
+
   function buildDebug() {
     dbg.innerHTML = '';
     slide().segments.forEach(function (g, i) {
@@ -115,8 +155,27 @@
         delete crops[i];
       }
     }
+    var tr = slide().titleRect;
+    if (tr && !crops.title) {
+      var te = makeCrop({ rect: tr });
+      elems.appendChild(te);
+      requestAnimationFrame(function () { te.classList.add('in'); });
+      crops.title = [te];
+    }
     var cur = seg();
-    if (cur.rect) { place(hlBox, cur.rect); hl.classList.add('on'); } else { hl.classList.remove('on'); }
+    if (cur.overlay) showOverlay(cur.overlay);
+    else if (lastOvl) showOverlay(lastOvl);
+    var hr = cur.rects || (cur.rect ? [cur.rect] : []);
+    while (hl.children.length < Math.max(1, hr.length)) {
+      var bx = document.createElement('div');
+      bx.className = 'box' + (hl.children.length ? ' noveil' : '');
+      hl.appendChild(bx);
+    }
+    for (var k = 0; k < hl.children.length; k++) {
+      if (k < hr.length) { place(hl.children[k], hr[k]); hl.children[k].style.display = 'block'; }
+      else { hl.children[k].style.display = 'none'; }
+    }
+    if (hr.length) { hl.classList.add('on'); } else { hl.classList.remove('on'); }
     if (debug) {
       Array.prototype.forEach.call(dbg.children, function (c) {
         c.classList.toggle('cur', Number(c.dataset.i) === gi);
@@ -216,6 +275,7 @@
     stopAudio();
     if (!keepPlaying) setPlaying(false);
     crops = {};
+    clearOverlay();
     elems.innerHTML = '';
     plate.src = slide().plate;
     buildDebug();
@@ -393,7 +453,6 @@
     if (playerEl.classList.contains('idle')) { wake(); return; }
     togglePlay();
   });
-  if (bigPlay) bigPlay.addEventListener('click', function (e) { e.stopPropagation(); togglePlay(); });
 
   /* ---- fullscreen ----------------------------------------------------------
      Opened on its own the page goes fullscreen itself. Inside the hub this page lives

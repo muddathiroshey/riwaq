@@ -72,170 +72,170 @@ window.CH1_MANIFEST = {
      "id": "S02.00",
      "kind": "title",
      "label": "title",
+     "text": "الشريحة دي اسمها K-Nearest Neighbour Classifier. وقبل ما ندخل في الـ KNN، خلينا نفتكر الإطار اللي كل حاجة مبنية عليه: في الـ supervised learning عندنا بيانات متسمّية، كل صف إجابته معروفة، وبنستخدمها عشان نتعلّم قاعدة تربط الـ features بالـ class. والـ KNN واحد من أبسط القواعد دي.",
+     "audio": "audio/S02.00.mp3",
      "rect": [
       15.12,
       7.22,
       69.03,
       6.33
-     ],
-     "text": "الشريحة دي اسمها K-Nearest Neighbour Classifier. وقبل ما ندخل في الـ KNN، خلينا نفتكر الإطار اللي كل حاجة مبنية عليه: في الـ supervised learning عندنا بيانات متسمّية، كل صف إجابته معروفة، وبنستخدمها عشان نتعلّم قاعدة تربط الـ features بالـ class. والـ KNN واحد من أبسط القواعد دي.",
-     "audio": "audio/S02.00.mp3"
+     ]
     },
     {
      "id": "S02.01",
      "kind": "reveal",
      "label": "KNN is a supervised learning algorithm...",
+     "text": "أول جملة على الشريحة هي التعريف نفسه: الـ KNN خوارزمية supervised learning، يعني بتتعلّم من بيانات ليها إجابة معروفة، واللي بتعمله إنها تصنّف instance جديد ما شافتهوش قبل كده.",
+     "audio": "audio/S02.01.mp3",
      "rect": [
       4.08,
       21.04,
       85.8,
       11.95
-     ],
-     "text": "أول جملة على الشريحة هي التعريف نفسه: الـ KNN خوارزمية supervised learning، يعني بتتعلّم من بيانات ليها إجابة معروفة، واللي بتعمله إنها تصنّف instance جديد ما شافتهوش قبل كده.",
-     "audio": "audio/S02.01.mp3"
+     ]
     },
     {
      "id": "S02.02",
      "kind": "reveal",
      "label": "KNN is a supervised learning algorithm...",
+     "text": "وبتصنّفه على أساس إيه؟ على أساس الـ classes بتاعة أقرب الـ instances ليه في الـ training dataset. يعني مفيش معادلة، فيه جيران، والجيران هما اللي بيقولوا الإجابة.",
+     "audio": "audio/S02.02.mp3",
      "rect": [
       4.08,
       21.04,
       85.8,
       11.95
-     ],
-     "text": "وبتصنّفه على أساس إيه؟ على أساس الـ classes بتاعة أقرب الـ instances ليه في الـ training dataset. يعني مفيش معادلة، فيه جيران، والجيران هما اللي بيقولوا الإجابة.",
-     "audio": "audio/S02.02.mp3"
+     ]
     },
     {
      "id": "S02.03",
      "kind": "reveal",
      "label": "It is one of the most intuitive, non-parametric, and instanc",
+     "text": "والسطر اللي بعده بيدّي تلات أوصاف للخوارزمية في جملة واحدة: intuitive، و non-parametric، و instance-based اللي هو lazy learner. التلاتة دول لازم يطلعوا مع بعض في أي تعريف.",
+     "audio": "audio/S02.03.mp3",
      "rect": [
       4.08,
       36.39,
       83.67,
       7.92
-     ],
-     "text": "والسطر اللي بعده بيدّي تلات أوصاف للخوارزمية في جملة واحدة: intuitive، و non-parametric، و instance-based اللي هو lazy learner. التلاتة دول لازم يطلعوا مع بعض في أي تعريف.",
-     "audio": "audio/S02.03.mp3"
+     ]
     },
     {
      "id": "S02.04",
      "kind": "reveal",
      "label": "Non Parametric - Unlike parametric models...",
+     "text": "أول وصف بالتفصيل: non-parametric. الموديلات الـ parametric زي الـ logistic regression بتضغط بيانات التدريب كلها في مجموعة أوزان ثابتة، أو coefficients، وخلاص.",
+     "audio": "audio/S02.04.mp3",
      "rect": [
       9.08,
       47.71,
       81.53,
       7.02
-     ],
-     "text": "أول وصف بالتفصيل: non-parametric. الموديلات الـ parametric زي الـ logistic regression بتضغط بيانات التدريب كلها في مجموعة أوزان ثابتة، أو coefficients، وخلاص.",
-     "audio": "audio/S02.04.mp3"
+     ]
     },
     {
      "id": "S02.05",
      "kind": "reveal",
      "label": "Non Parametric - Unlike parametric models...",
+     "text": "الـ KNN مش بيعمل كده: مفيش عنده coefficients ثابتة بتتعلّم من التدريب. هو بيحتفظ بالبيانات نفسها، وده اللي بيخليه non-parametric.",
+     "audio": "audio/S02.05.mp3",
      "rect": [
       9.08,
       47.71,
       81.53,
       7.02
-     ],
-     "text": "الـ KNN مش بيعمل كده: مفيش عنده coefficients ثابتة بتتعلّم من التدريب. هو بيحتفظ بالبيانات نفسها، وده اللي بيخليه non-parametric.",
-     "audio": "audio/S02.05.mp3"
+     ]
     },
     {
      "id": "S02.06",
      "kind": "reveal",
      "label": "Lazy learner (or case-based learner)...",
+     "text": "تاني وصف: lazy learner، أو case-based learner. في التدريب هو بس بيخزّن البيانات، مفيش أي حساب بيحصل.",
+     "audio": "audio/S02.06.mp3",
      "rect": [
       9.08,
       58.12,
       85.18,
       10.07
-     ],
-     "text": "تاني وصف: lazy learner، أو case-based learner. في التدريب هو بس بيخزّن البيانات، مفيش أي حساب بيحصل.",
-     "audio": "audio/S02.06.mp3"
+     ]
     },
     {
      "id": "S02.07",
      "kind": "reveal",
      "label": "Lazy learner (or case-based learner)...",
+     "text": "الشغل كله في وقت التنبؤ: لما تيجي نقطة جديدة، بيبص على أقرب k نقطة تدريب ليها، وياخد تصويت الأغلبية على الـ labels بتاعتهم.",
+     "audio": "audio/S02.07.mp3",
      "rect": [
       9.08,
       58.12,
       85.18,
       10.07
-     ],
-     "text": "الشغل كله في وقت التنبؤ: لما تيجي نقطة جديدة، بيبص على أقرب k نقطة تدريب ليها، وياخد تصويت الأغلبية على الـ labels بتاعتهم.",
-     "audio": "audio/S02.07.mp3"
+     ]
     },
     {
      "id": "S02.08",
      "kind": "reveal",
      "label": "The fundamental assumption is:",
+     "text": "والافتراض الأساسي اللي الخوارزمية كلها مبنية عليه جاي في السطر ده لوحده:",
+     "audio": "audio/S02.08.mp3",
      "rect": [
       4.08,
       71.87,
       39.5,
       3.96
-     ],
-     "text": "والافتراض الأساسي اللي الخوارزمية كلها مبنية عليه جاي في السطر ده لوحده:",
-     "audio": "audio/S02.08.mp3"
+     ]
     },
     {
      "id": "S02.09",
      "kind": "reveal",
      "label": "Data instances that are close to each other...",
+     "text": "الافتراض هو: النقط اللي قريبة من بعض في الـ feature space غالباً بتنتمي لنفس الـ class. لو الافتراض ده مش صحيح، الـ KNN كله يقع.",
+     "audio": "audio/S02.09.mp3",
      "rect": [
       9.08,
       76.53,
       85.18,
       6.53
-     ],
-     "text": "الافتراض هو: النقط اللي قريبة من بعض في الـ feature space غالباً بتنتمي لنفس الـ class. لو الافتراض ده مش صحيح، الـ KNN كله يقع.",
-     "audio": "audio/S02.09.mp3"
+     ]
     },
     {
      "id": "S02.10",
      "kind": "reveal",
      "label": "Data instances that are close to each other...",
+     "text": "والـ feature space هنا يعني المساحة اللي كل محور فيها feature. عندنا بعد كده مثال بمحورين: ساعات الدراسة وساعات اللعب، وكل طالب نقطة في المستوى ده.",
+     "audio": "audio/S02.10.mp3",
      "rect": [
       9.08,
       76.53,
       85.18,
       6.53
-     ],
-     "text": "والـ feature space هنا يعني المساحة اللي كل محور فيها feature. عندنا بعد كده مثال بمحورين: ساعات الدراسة وساعات اللعب، وكل طالب نقطة في المستوى ده.",
-     "audio": "audio/S02.10.mp3"
+     ]
     },
     {
      "id": "S02.11",
      "kind": "reveal",
      "label": "Tell me who your neighbours are...",
+     "text": "والمثل اللي في الصندوق بيلخّص الافتراض كله: قول لي جيرانك مين، وأنا أقول لك انت مين.",
+     "audio": "audio/S02.11.mp3",
      "rect": [
       14.13,
       86.59,
       71.69,
       5.91
-     ],
-     "text": "والمثل اللي في الصندوق بيلخّص الافتراض كله: قول لي جيرانك مين، وأنا أقول لك انت مين.",
-     "audio": "audio/S02.11.mp3"
+     ]
     },
     {
      "id": "S02.12",
      "kind": "reveal",
      "label": "It is one of the most intuitive, non-parametric, and instanc",
+     "text": "وفي الامتحان: التعريف لازم يطلع بالكلمات دي — supervised، و non-parametric، و instance-based أو lazy — ومعاهم افتراض إن الجيران القريبين من نفس الـ class.",
+     "audio": "audio/S02.12.mp3",
      "rect": [
       4.08,
       36.39,
       83.67,
       7.92
-     ],
-     "text": "وفي الامتحان: التعريف لازم يطلع بالكلمات دي — supervised، و non-parametric، و instance-based أو lazy — ومعاهم افتراض إن الجيران القريبين من نفس الـ class.",
-     "audio": "audio/S02.12.mp3"
+     ]
     }
    ]
   },
@@ -250,170 +250,170 @@ window.CH1_MANIFEST = {
      "id": "S03.00",
      "kind": "title",
      "label": "title",
+     "text": "الشريحة دي فيها الخوارزمية كلها في ست خطوات. لو حفظتها بالترتيب، أي سؤال في الـ KNN هتعرف تبدأ منه.",
+     "audio": "audio/S03.00.mp3",
      "rect": [
       15.12,
       7.22,
       69.03,
       6.33
-     ],
-     "text": "الشريحة دي فيها الخوارزمية كلها في ست خطوات. لو حفظتها بالترتيب، أي سؤال في الـ KNN هتعرف تبدأ منه.",
-     "audio": "audio/S03.00.mp3"
+     ]
     },
     {
      "id": "S03.01",
      "kind": "reveal",
      "label": "The algorithm follows a simple principle:",
+     "text": "الجملة اللي فوق بتقول إن الخوارزمية ماشية على مبدأ بسيط، وبعدها ست خطوات مرقّمة بالترتيب.",
+     "audio": "audio/S03.01.mp3",
      "rect": [
       4.91,
       21.11,
       53.67,
       4.31
-     ],
-     "text": "الجملة اللي فوق بتقول إن الخوارزمية ماشية على مبدأ بسيط، وبعدها ست خطوات مرقّمة بالترتيب.",
-     "audio": "audio/S03.01.mp3"
+     ]
     },
     {
      "id": "S03.02",
      "kind": "reveal",
      "label": "Store the labelled training instances (xi, yi)",
+     "text": "الخطوة الأولى: خزّن الـ labelled training instances، يعني الأزواج x_i و y_i، النقطة وتصنيفها. والتخزين ده هو كل اللي بيحصل في التدريب.",
+     "audio": "audio/S03.02.mp3",
      "rect": [
       8.97,
       26.46,
       52.68,
       4.31
-     ],
-     "text": "الخطوة الأولى: خزّن الـ labelled training instances، يعني الأزواج x_i و y_i، النقطة وتصنيفها. والتخزين ده هو كل اللي بيحصل في التدريب.",
-     "audio": "audio/S03.02.mp3"
+     ]
     },
     {
      "id": "S03.03",
      "kind": "reveal",
      "label": "Receive a new, unlabelled instance xq",
+     "text": "التانية: استقبل instance جديد مش متسمّى، بنسميه x_q، والـ q من query.",
+     "audio": "audio/S03.03.mp3",
      "rect": [
       8.87,
       32.08,
       46.43,
       2.78
-     ],
-     "text": "التانية: استقبل instance جديد مش متسمّى، بنسميه x_q، والـ q من query.",
-     "audio": "audio/S03.03.mp3"
+     ]
     },
     {
      "id": "S03.04",
      "kind": "reveal",
      "label": "Calculate its distance from every training instance",
+     "text": "التالتة: احسب المسافة بين النقطة الجديدة وكل نقطة تدريب، d(x_q, x_i).",
+     "audio": "audio/S03.04.mp3",
      "rect": [
       8.87,
       34.58,
       81.74,
       8.27
-     ],
-     "text": "التالتة: احسب المسافة بين النقطة الجديدة وكل نقطة تدريب، d(x_q, x_i).",
-     "audio": "audio/S03.04.mp3"
+     ]
     },
     {
      "id": "S03.05",
      "kind": "reveal",
      "label": "Calculate its distance from every training instance",
+     "text": "ودي الجزئية اللي الشريحة حاطّة عليها دايرة حمرا، لأن اختيار دالة المسافة قرار حاسم. ولاحظ إننا بنحسب لكل نقطة تدريب، مش لبعضها.",
+     "audio": "audio/S03.05.mp3",
      "rect": [
       8.87,
       34.58,
       81.74,
       8.27
-     ],
-     "text": "ودي الجزئية اللي الشريحة حاطّة عليها دايرة حمرا، لأن اختيار دالة المسافة قرار حاسم. ولاحظ إننا بنحسب لكل نقطة تدريب، مش لبعضها.",
-     "audio": "audio/S03.05.mp3"
+     ]
     },
     {
      "id": "S03.06",
      "kind": "reveal",
      "label": "Sort by distance; pick the k nearest",
+     "text": "الرابعة: رتّب النقط بالمسافة، واختار أقرب k نقطة.",
+     "audio": "audio/S03.06.mp3",
      "rect": [
       8.82,
       42.29,
       72.47,
       6.39
-     ],
-     "text": "الرابعة: رتّب النقط بالمسافة، واختار أقرب k نقطة.",
-     "audio": "audio/S03.06.mp3"
+     ]
     },
     {
      "id": "S03.07",
      "kind": "reveal",
      "label": "Two Critical Choices (annotation)",
+     "text": "والسهم اللي على اليمين بيسمّي القرارين الحاسمين في الخوارزمية: الـ k، والمسافة. أي غلط في واحد منهم بيغيّر التصنيف كله.",
+     "audio": "audio/S03.07.mp3",
      "rect": [
       81.0,
       42.29,
       13.99,
       9.59
-     ],
-     "text": "والسهم اللي على اليمين بيسمّي القرارين الحاسمين في الخوارزمية: الـ k، والمسافة. أي غلط في واحد منهم بيغيّر التصنيف كله.",
-     "audio": "audio/S03.07.mp3"
+     ]
     },
     {
      "id": "S03.08",
      "kind": "reveal",
      "label": "Examine their class labels",
+     "text": "الخامسة: بص على الـ class labels بتاعة الجيران اللي اخترتهم.",
+     "audio": "audio/S03.08.mp3",
      "rect": [
       8.87,
       48.82,
       32.31,
       3.34
-     ],
-     "text": "الخامسة: بص على الـ class labels بتاعة الجيران اللي اخترتهم.",
-     "audio": "audio/S03.08.mp3"
+     ]
     },
     {
      "id": "S03.09",
      "kind": "reveal",
      "label": "Assign the new instance to the majority class",
+     "text": "السادسة والأخيرة: اعطي النقطة الجديدة الـ majority class بين أقرب k جار.",
+     "audio": "audio/S03.09.mp3",
      "rect": [
       8.82,
       53.89,
       76.43,
       8.96
-     ],
-     "text": "السادسة والأخيرة: اعطي النقطة الجديدة الـ majority class بين أقرب k جار.",
-     "audio": "audio/S03.09.mp3"
+     ]
     },
     {
      "id": "S03.10",
      "kind": "reveal",
      "label": "figure: plot + Category 1/2 counts + red conclusion",
+     "text": "والرسم تحت بيوضح الخطوات دي على حالة: النقطة الرمادية هي الـ new data point، والأخضر Category 2 والأحمر Category 1.",
+     "audio": "audio/S03.10.mp3",
      "rect": [
       30.22,
       62.22,
       63.15,
       33.89
-     ],
-     "text": "والرسم تحت بيوضح الخطوات دي على حالة: النقطة الرمادية هي الـ new data point، والأخضر Category 2 والأحمر Category 1.",
-     "audio": "audio/S03.10.mp3"
+     ]
     },
     {
      "id": "S03.11",
      "kind": "reveal",
      "label": "figure: plot + Category 1/2 counts + red conclusion",
+     "text": "والعدّ اللي في الصندوق: Category 1 فيه 3 neighbors، و Category 2 فيه 2 neighbors. الأغلبية حمرا، فالتصنيف Category 1.",
+     "audio": "audio/S03.11.mp3",
      "rect": [
       30.22,
       62.22,
       63.15,
       33.89
-     ],
-     "text": "والعدّ اللي في الصندوق: Category 1 فيه 3 neighbors، و Category 2 فيه 2 neighbors. الأغلبية حمرا، فالتصنيف Category 1.",
-     "audio": "audio/S03.11.mp3"
+     ]
     },
     {
      "id": "S03.12",
      "kind": "reveal",
      "label": "The algorithm follows a simple principle:",
+     "text": "وفي الامتحان: اكتب الست خطوات بالترتيب ده، ونصّ صريح على إن قرارين بس هما الحاسمين — الـ k، والمسافة.",
+     "audio": "audio/S03.12.mp3",
      "rect": [
       4.91,
       21.11,
       53.67,
       4.31
-     ],
-     "text": "وفي الامتحان: اكتب الست خطوات بالترتيب ده، ونصّ صريح على إن قرارين بس هما الحاسمين — الـ k، والمسافة.",
-     "audio": "audio/S03.12.mp3"
+     ]
     }
    ]
   },
@@ -428,183 +428,183 @@ window.CH1_MANIFEST = {
      "id": "S04.00",
      "kind": "title",
      "label": "title",
+     "text": "دلوقتي مثال كامل. الشريحة دي بتحط الحالة، والشريحة اللي بعدها بتحلّها بالأرقام.",
+     "audio": "audio/S04.00.mp3",
      "rect": [
       6.89,
       7.64,
       85.49,
       6.05
-     ],
-     "text": "دلوقتي مثال كامل. الشريحة دي بتحط الحالة، والشريحة اللي بعدها بتحلّها بالأرقام.",
-     "audio": "audio/S04.00.mp3"
+     ]
     },
     {
      "id": "S04.01",
      "kind": "reveal",
      "label": "Consider a university that wants to classify students into t",
+     "text": "الحالة: جامعة عايزة تصنّف الطلبة لفئتين.",
+     "audio": "audio/S04.01.mp3",
      "rect": [
       2.46,
       20.62,
       42.68,
       7.16
-     ],
-     "text": "الحالة: جامعة عايزة تصنّف الطلبة لفئتين.",
-     "audio": "audio/S04.01.mp3"
+     ]
     },
     {
      "id": "S04.02",
      "kind": "reveal",
      "label": "Class A: Pass / Class B: Fail",
+     "text": "الفئتين هما Class A اللي هو Pass، و Class B اللي هو Fail. يعني مسألة classification بـ class اثنين.",
+     "audio": "audio/S04.02.mp3",
      "rect": [
       9.7,
       29.65,
       33.04,
       3.13
-     ],
-     "text": "الفئتين هما Class A اللي هو Pass، و Class B اللي هو Fail. يعني مسألة classification بـ class اثنين.",
-     "audio": "audio/S04.02.mp3"
+     ]
     },
     {
      "id": "S04.03",
      "kind": "reveal",
      "label": "Suppose each student is represented by two features",
+     "text": "وكل طالب بيتمثّل بـ feature اثنين.",
+     "audio": "audio/S04.03.mp3",
      "rect": [
       2.46,
       35.28,
       46.22,
       6.6
-     ],
-     "text": "وكل طالب بيتمثّل بـ feature اثنين.",
-     "audio": "audio/S04.03.mp3"
+     ]
     },
     {
      "id": "S04.04",
      "kind": "reveal",
      "label": "X1: Number of hours studied per week",
+     "text": "الـ feature الأول: X_1، عدد ساعات الدراسة في الأسبوع.",
+     "audio": "audio/S04.04.mp3",
      "rect": [
       6.37,
       44.23,
       38.3,
       3.48
-     ],
-     "text": "الـ feature الأول: X_1، عدد ساعات الدراسة في الأسبوع.",
-     "audio": "audio/S04.04.mp3"
+     ]
     },
     {
      "id": "S04.05",
      "kind": "reveal",
      "label": "X2: Number of hours spent playing games per week",
+     "text": "والتاني: X_2، عدد ساعات اللعب في الأسبوع. يعني كل طالب بقى نقطة في مستوى محوريه الساعتين دول.",
+     "audio": "audio/S04.05.mp3",
      "rect": [
       6.37,
       49.51,
       41.01,
       6.39
-     ],
-     "text": "والتاني: X_2، عدد ساعات اللعب في الأسبوع. يعني كل طالب بقى نقطة في مستوى محوريه الساعتين دول.",
-     "audio": "audio/S04.05.mp3"
+     ]
     },
     {
      "id": "S04.06",
      "kind": "reveal",
      "label": "Our training dataset contains students whose outcomes are al",
+     "text": "والـ training dataset فيه طلبة نتايجهم معروفة أصلاً، ودول اللي هنستخدمهم كجيران.",
+     "audio": "audio/S04.06.mp3",
      "rect": [
       2.46,
       57.78,
       44.19,
       7.09
-     ],
-     "text": "والـ training dataset فيه طلبة نتايجهم معروفة أصلاً، ودول اللي هنستخدمهم كجيران.",
-     "audio": "audio/S04.06.mp3"
+     ]
     },
     {
      "id": "S04.07",
      "kind": "reveal",
      "label": "Now consider a new student: Xnew = (5,4)",
+     "text": "وبعدين طالب جديد: X_new يساوي (5، 4). يعني بيدرس 5 ساعات في الأسبوع، وبيلعب 4 ساعات.",
+     "audio": "audio/S04.07.mp3",
      "rect": [
       2.46,
       66.8,
       34.55,
       9.45
-     ],
-     "text": "وبعدين طالب جديد: X_new يساوي (5، 4). يعني بيدرس 5 ساعات في الأسبوع، وبيلعب 4 ساعات.",
-     "audio": "audio/S04.07.mp3"
+     ]
     },
     {
      "id": "S04.08",
      "kind": "reveal",
      "label": "We do not know whether this student will pass or fail",
+     "text": "واحنا مش عارفين الطالب ده هيعدّي ولا هيسقط. ده بالظبط الـ instance اللي عايزين نصنّفه.",
+     "audio": "audio/S04.08.mp3",
      "rect": [
       2.46,
       78.05,
       43.77,
       7.16
-     ],
-     "text": "واحنا مش عارفين الطالب ده هيعدّي ولا هيسقط. ده بالظبط الـ instance اللي عايزين نصنّفه.",
-     "audio": "audio/S04.08.mp3"
+     ]
     },
     {
      "id": "S04.09",
      "kind": "reveal",
      "label": "KNN attempts to answer this question...",
+     "text": "والـ KNN بيجاوب على السؤال ده بطريقة واحدة: بيبص على الطلبة اللي قيم الـ features بتاعتهم قريبة منه.",
+     "audio": "audio/S04.09.mp3",
      "rect": [
       2.46,
       87.08,
       47.16,
       9.94
-     ],
-     "text": "والـ KNN بيجاوب على السؤال ده بطريقة واحدة: بيبص على الطلبة اللي قيم الـ features بتاعتهم قريبة منه.",
-     "audio": "audio/S04.09.mp3"
+     ]
     },
     {
      "id": "S04.10",
      "kind": "reveal",
      "label": "figure: scatter plot, K=5, Pass=4, Fail=1",
+     "text": "والرسم على اليمين هو الحالة كلها في صورة: المحور الأفقي Study Time، والرأسي Play Time، والنقط الحمرا Fail والخضرا Pass.",
+     "audio": "audio/S04.10.mp3",
      "rect": [
       51.21,
       36.18,
       43.46,
       43.55
-     ],
-     "text": "والرسم على اليمين هو الحالة كلها في صورة: المحور الأفقي Study Time، والرأسي Play Time، والنقط الحمرا Fail والخضرا Pass.",
-     "audio": "audio/S04.10.mp3"
+     ]
     },
     {
      "id": "S04.11",
      "kind": "reveal",
      "label": "figure: scatter plot, K=5, Pass=4, Fail=1",
+     "text": "والدايرة حوالين النقطة الجديدة، والمكتوب فوقها: K يساوي 5، و Pass يساوي 4، و Fail يساوي 1، والـ new point output هو Pass. يعني الأغلبية اللي حواليه Pass.",
+     "audio": "audio/S04.11.mp3",
      "rect": [
       51.21,
       36.18,
       43.46,
       43.55
-     ],
-     "text": "والدايرة حوالين النقطة الجديدة، والمكتوب فوقها: K يساوي 5، و Pass يساوي 4، و Fail يساوي 1، والـ new point output هو Pass. يعني الأغلبية اللي حواليه Pass.",
-     "audio": "audio/S04.11.mp3"
+     ]
     },
     {
      "id": "S04.12",
      "kind": "reveal",
      "label": "figure: scatter plot, K=5, Pass=4, Fail=1",
+     "text": "وخد بالك إن الرسمة في بعدين بس عشان تترسم. في الشغل الحقيقي ممكن يكون عندك عشرات الـ features، والفكرة نفسها.",
+     "audio": "audio/S04.12.mp3",
      "rect": [
       51.21,
       36.18,
       43.46,
       43.55
-     ],
-     "text": "وخد بالك إن الرسمة في بعدين بس عشان تترسم. في الشغل الحقيقي ممكن يكون عندك عشرات الـ features، والفكرة نفسها.",
-     "audio": "audio/S04.12.mp3"
+     ]
     },
     {
      "id": "S04.13",
      "kind": "reveal",
      "label": "KNN attempts to answer this question...",
+     "text": "وفي الامتحان: لو جالك مثال، اكتب الـ features، والنقطة الجديدة، والـ k، وبعدين قول إن التصنيف بييجي من تصويت الجيران.",
+     "audio": "audio/S04.13.mp3",
      "rect": [
       2.46,
       87.08,
       47.16,
       9.94
-     ],
-     "text": "وفي الامتحان: لو جالك مثال، اكتب الـ features، والنقطة الجديدة، والـ k، وبعدين قول إن التصنيف بييجي من تصويت الجيران.",
-     "audio": "audio/S04.13.mp3"
+     ]
     }
    ]
   },
@@ -619,66 +619,66 @@ window.CH1_MANIFEST = {
      "id": "S05.00",
      "kind": "title",
      "label": "title",
+     "text": "نكمّل المثال ونحله بالأرقام. الشريحة دي فيها الخطوات واحد واتنين وتلاتة.",
+     "audio": "audio/S05.00.mp3",
      "rect": [
       6.89,
       7.64,
       85.49,
       6.05
-     ],
-     "text": "نكمّل المثال ونحله بالأرقام. الشريحة دي فيها الخطوات واحد واتنين وتلاتة.",
-     "audio": "audio/S05.00.mp3"
+     ]
     },
     {
      "id": "S05.01",
      "kind": "reveal",
      "label": "Step 1: Calculate distances",
+     "text": "الخطوة الأولى: احسب المسافات.",
+     "audio": "audio/S05.01.mp3",
      "rect": [
       4.91,
       21.11,
       41.95,
       4.24
-     ],
-     "text": "الخطوة الأولى: احسب المسافات.",
-     "audio": "audio/S05.01.mp3"
+     ]
     },
     {
      "id": "S05.02",
      "kind": "reveal",
      "label": "Suppose we use Euclidean distance + formula",
+     "text": "هنستخدم الـ Euclidean distance، والمعادلة على اليمين: جذر مجموع مربعات الفروق بين الإحداثيين.",
+     "audio": "audio/S05.02.mp3",
      "rect": [
       8.82,
       25.48,
       76.22,
       4.73
-     ],
-     "text": "هنستخدم الـ Euclidean distance، والمعادلة على اليمين: جذر مجموع مربعات الفروق بين الإحداثيين.",
-     "audio": "audio/S05.02.mp3"
+     ]
     },
     {
      "id": "S05.03",
      "kind": "reveal",
      "label": "Step 2: Identify the K nearest neighbours",
+     "text": "الخطوة التانية: حدّد أقرب k جار.",
+     "audio": "audio/S05.03.mp3",
      "rect": [
       4.91,
       31.32,
       62.21,
       4.24
-     ],
-     "text": "الخطوة التانية: حدّد أقرب k جار.",
-     "audio": "audio/S05.03.mp3"
+     ]
     },
     {
      "id": "S05.04",
      "kind": "reveal",
      "label": "Suppose the calculated distances are:",
+     "text": "والجدول فيه المسافات المحسوبة لكل طالب، ومعاها الـ actual class بتاعه.",
+     "audio": "audio/S05.04.mp3",
      "rect": [
       8.82,
       36.39,
       44.81,
       3.89
      ],
-     "text": "والجدول فيه المسافات المحسوبة لكل طالب، ومعاها الـ actual class بتاعه.",
-     "audio": "audio/S05.04.mp3",
      "rects": [
       [
        8.82,
@@ -698,131 +698,131 @@ window.CH1_MANIFEST = {
      "id": "S05.05",
      "kind": "reveal",
      "label": "distance table: A..F with Distance and Actual class",
+     "text": "اقرا الجدول: A مسافته 1.414، و B مسافته 1.000، و C مسافته 2.236، و D مسافته 1.414، و E مسافته 3.606، و F مسافته 2.828. الـ actual class: A و B و C و D ناجحين، و E و F ساقطين.",
+     "audio": "audio/S05.05.mp3",
      "rect": [
       3.0,
       41.73,
       47.4,
       33.89
-     ],
-     "text": "اقرا الجدول: A مسافته 1.414، و B مسافته 1.000، و C مسافته 2.236، و D مسافته 1.414، و E مسافته 3.606، و F مسافته 2.828. الـ actual class: A و B و C و D ناجحين، و E و F ساقطين.",
-     "audio": "audio/S05.05.mp3"
+     ]
     },
     {
      "id": "S05.06",
      "kind": "reveal",
      "label": "distance table: A..F with Distance and Actual class",
+     "text": "أقرب واحد هو B بمسافة 1.000، وأبعد واحد هو E بمسافة 3.606.",
+     "audio": "audio/S05.06.mp3",
      "rect": [
       3.0,
       41.73,
       47.4,
       33.89
-     ],
-     "text": "أقرب واحد هو B بمسافة 1.000، وأبعد واحد هو E بمسافة 3.606.",
-     "audio": "audio/S05.06.mp3"
+     ]
     },
     {
      "id": "S05.07",
      "kind": "reveal",
      "label": "Suppose we choose K=5 ... Student A, B, C, D, and F",
+     "text": "وفي العمود اليمين: K يساوي 5، والاختيار وقع على الطلبة A و B و C و D و F.",
+     "audio": "audio/S05.07.mp3",
      "rect": [
       54.81,
       53.19,
       37.89,
       14.17
-     ],
-     "text": "وفي العمود اليمين: K يساوي 5، والاختيار وقع على الطلبة A و B و C و D و F.",
-     "audio": "audio/S05.07.mp3"
+     ]
     },
     {
      "id": "S05.08",
      "kind": "reveal",
      "label": "Suppose we choose K=5 ... Student A, B, C, D, and F",
+     "text": "وخد بالك من حاجة في الشريحة نفسها: السطر مكتوب فيه the three instances، وهو مختار خمسة. ده typo في السلايد — العدد اللي ماشي عليه الحل هو خمسة، زي ما مكتوب K يساوي 5.",
+     "audio": "audio/S05.08.mp3",
      "rect": [
       54.81,
       53.19,
       37.89,
       14.17
-     ],
-     "text": "وخد بالك من حاجة في الشريحة نفسها: السطر مكتوب فيه the three instances، وهو مختار خمسة. ده typo في السلايد — العدد اللي ماشي عليه الحل هو خمسة، زي ما مكتوب K يساوي 5.",
-     "audio": "audio/S05.08.mp3"
+     ]
     },
     {
      "id": "S05.09",
      "kind": "reveal",
      "label": "Suppose we choose K=5 ... Student A, B, C, D, and F",
+     "text": "واللي اتشال من الاختيار هو E، لأنه أبعد واحد بمسافة 3.606.",
+     "audio": "audio/S05.09.mp3",
      "rect": [
       54.81,
       53.19,
       37.89,
       14.17
-     ],
-     "text": "واللي اتشال من الاختيار هو E، لأنه أبعد واحد بمسافة 3.606.",
-     "audio": "audio/S05.09.mp3"
+     ]
     },
     {
      "id": "S05.10",
      "kind": "reveal",
      "label": "Step 3: Apply majority voting",
+     "text": "الخطوة التالتة: طبّق الـ majority voting على الخمسة اللي اخترتهم.",
+     "audio": "audio/S05.10.mp3",
      "rect": [
       4.91,
       78.82,
       45.08,
       4.24
-     ],
-     "text": "الخطوة التالتة: طبّق الـ majority voting على الخمسة اللي اخترتهم.",
-     "audio": "audio/S05.10.mp3"
+     ]
     },
     {
      "id": "S05.11",
      "kind": "reveal",
      "label": "voting table: Pass 3 / Fail 2",
+     "text": "والنتيجة في الجدول: Pass عدد الجيران 3، و Fail عدد الجيران 2.",
+     "audio": "audio/S05.11.mp3",
      "rect": [
       8.82,
       83.89,
       62.42,
       14.1
-     ],
-     "text": "والنتيجة في الجدول: Pass عدد الجيران 3، و Fail عدد الجيران 2.",
-     "audio": "audio/S05.11.mp3"
+     ]
     },
     {
      "id": "S05.12",
      "kind": "reveal",
      "label": "The new student is classified as Pass.",
+     "text": "والأغلبية مع Pass، فالطالب الجديد بيتصنّف Pass.",
+     "audio": "audio/S05.12.mp3",
      "rect": [
       73.24,
       87.84,
       19.29,
       6.53
-     ],
-     "text": "والأغلبية مع Pass، فالطالب الجديد بيتصنّف Pass.",
-     "audio": "audio/S05.12.mp3"
+     ]
     },
     {
      "id": "S05.13",
      "kind": "reveal",
      "label": "The new student is classified as Pass.",
+     "text": "وبص على الفرق: لو كان الـ k تلاتة بس، كان الاختيار هيبقى B و A و D، وكلهم Pass، والنتيجة برضه Pass بس بالأغلبية 3 صفر. عشان كده الـ k نفسه هو اللي بيحدد النتيجة.",
+     "audio": "audio/S05.13.mp3",
      "rect": [
       73.24,
       87.84,
       19.29,
       6.53
-     ],
-     "text": "وبص على الفرق: لو كان الـ k تلاتة بس، كان الاختيار هيبقى B و A و D، وكلهم Pass، والنتيجة برضه Pass بس بالأغلبية 3 صفر. عشان كده الـ k نفسه هو اللي بيحدد النتيجة.",
-     "audio": "audio/S05.13.mp3"
+     ]
     },
     {
      "id": "S05.14",
      "kind": "reveal",
      "label": "The new student is classified as Pass.",
+     "text": "وفي الامتحان: الخطوات التلاتة بالترتيب، وحاسب المسافات بالمعادلة، وبعدين الـ voting. والدرجة بتضيع غالباً في آخر خطوة مش في الأولى.",
+     "audio": "audio/S05.14.mp3",
      "rect": [
       73.24,
       87.84,
       19.29,
       6.53
-     ],
-     "text": "وفي الامتحان: الخطوات التلاتة بالترتيب، وحاسب المسافات بالمعادلة، وبعدين الـ voting. والدرجة بتضيع غالباً في آخر خطوة مش في الأولى.",
-     "audio": "audio/S05.14.mp3"
+     ]
     }
    ]
   },
@@ -830,6 +830,12 @@ window.CH1_MANIFEST = {
    "page": 5.1,
    "label": "مثال محلول",
    "rail": "مثال",
+   "titleRect": [
+    4.3,
+    3.59,
+    91.4,
+    14.29
+   ],
    "title": "مثال محلول: نبتة جديدة سريعة ولا بطيئة؟",
    "note": "authored example, not a deck page",
    "image": "slides/slide-5a.webp",
@@ -840,10 +846,10 @@ window.CH1_MANIFEST = {
      "kind": "title",
      "label": "title",
      "rect": [
-      20.14,
-      4.58,
-      59.71,
-      5.6
+      4.65,
+      3.74,
+      90.7,
+      13.99
      ],
      "text": "المثال ده محلول من عندنا، وهنحله خطوة خطوة: نبتة جديدة، وعايزين نعرف هي سريعة النمو ولا بطيئة.",
      "audio": "audio/S5A.00.mp3"
@@ -853,10 +859,10 @@ window.CH1_MANIFEST = {
      "kind": "reveal",
      "label": "tag",
      "rect": [
-      36.71,
-      13.86,
-      26.58,
-      4.24
+      32.43,
+      20.69,
+      35.13,
+      3.29
      ],
      "text": "وأول حاجة: المثال ده إحنا اللي عاملينه، مش من شرائح المحاضرة — يعني مش هتلاقيه في السلايدات، وهو مثال تاني مستقل عن مثال الطلبة اللي فات.",
      "audio": "audio/S5A.01.mp3"
@@ -866,10 +872,10 @@ window.CH1_MANIFEST = {
      "kind": "reveal",
      "label": "story",
      "rect": [
-      5,
-      19.77,
-      90,
-      8.18
+      4.65,
+      25.07,
+      90.7,
+      8.85
      ],
      "text": "الحكاية: مشتل عنده سبع نباتات، كل واحدة منهم متصنّفة قبل كده — يا إما سريعة النمو، يا إما بطيئة النمو. وجاله نبتة جديدة، وصاحب المشتل عايز يعرف هي من أنهي فئة.",
      "audio": "audio/S5A.02.mp3"
@@ -879,10 +885,10 @@ window.CH1_MANIFEST = {
      "kind": "reveal",
      "label": "features",
      "rect": [
-      5,
-      29.61,
-      90,
-      8.18
+      4.65,
+      35.01,
+      90.7,
+      8.85
      ],
      "text": "وبنوصف كل نبتة برقمين بس. الأول X واحد: عدد الأوراق الجديدة اللي طلعت في الأسبوع. والتاني X اتنين: طول الساق اللي زاد في الأسبوع بالسنتيمتر. يعني كل نبتة بقت نقطة في مستوى، والرقمين هما المحورين.",
      "audio": "audio/S5A.03.mp3"
@@ -892,10 +898,10 @@ window.CH1_MANIFEST = {
      "kind": "reveal",
      "label": "table",
      "rect": [
-      5,
-      39.18,
-      90,
-      46.46
+      8.6,
+      45.11,
+      82.8,
+      36.25
      ],
      "text": "والجدول ده هو البيانات اللي معانا: سبع نقط، من P واحد لـ P سبعة، وكل واحدة ليها إحداثيين وفئة.",
      "audio": "audio/S5A.04.mp3"
@@ -905,10 +911,10 @@ window.CH1_MANIFEST = {
      "kind": "reveal",
      "label": "table",
      "rect": [
-      5,
-      39.18,
-      90,
-      46.46
+      8.6,
+      45.11,
+      82.8,
+      36.25
      ],
      "text": "خد بالك من الفئات: P واحد سريعة، P اتنين بطيئة، P تلاتة سريعة، P أربعة سريعة، P خمسة بطيئة، P ستة بطيئة، وP سبعة سريعة. يعني الفئتين متداخلين في نفس المساحة، ومفيش خط بسيط بيفصلهم.",
      "audio": "audio/S5A.05.mp3"
@@ -918,10 +924,10 @@ window.CH1_MANIFEST = {
      "kind": "reveal",
      "label": "new",
      "rect": [
-      29.58,
-      87.3,
-      65.42,
-      4.23
+      4.65,
+      82.6,
+      81.29,
+      5.03
      ],
      "text": "والنبتة الجديدة: X new بتساوي ستة واتنين — ست ورقات جديدة في الأسبوع، وسنتيمترين طول زيادة.",
      "audio": "audio/S5A.06.mp3"
@@ -931,10 +937,10 @@ window.CH1_MANIFEST = {
      "kind": "reveal",
      "label": "ask",
      "rect": [
-      74.3,
-      93.2,
-      20.7,
-      4.09
+      4.65,
+      88.72,
+      24.47,
+      4.58
      ],
      "text": "والمطلوب: نصنّفها بـ k يساوي تلاتة. يعني هنبص على أقرب تلات نقط ليها ونصوّت.",
      "audio": "audio/S5A.07.mp3"
@@ -945,20 +951,26 @@ window.CH1_MANIFEST = {
    "page": 5.2,
    "label": "مثال محلول",
    "rail": "مثال",
-   "title": "قاعدة المسافة، وبعدها الحساب",
+   "titleRect": [
+    29.73,
+    3.59,
+    40.54,
+    7.45
+   ],
+   "title": "مثال محلول: قاعدة المسافة",
    "note": "authored example, not a deck page",
-   "image": "slides/slide-5b.webp",
-   "plate": "slides/plate-5b.webp",
+   "image": "slides/slide-5b1.webp",
+   "plate": "slides/plate-5b1.webp",
    "segments": [
     {
      "id": "S5B.00",
      "kind": "title",
      "label": "title",
      "rect": [
-      30.88,
-      3.33,
-      38.25,
-      4.72
+      30.08,
+      3.74,
+      39.84,
+      7.15
      ],
      "text": "الشريحة دي فيها الحاجة اللي قبل أي حساب، وبعدها الحساب نفسه: نختار قاعدة المسافة، وبعدها نعوّض، ونرتّب، ونصوّت.",
      "audio": "audio/S5B.00.mp3"
@@ -968,10 +980,10 @@ window.CH1_MANIFEST = {
      "kind": "reveal",
      "label": "why",
      "rect": [
-      20.7,
-      10.97,
-      74.3,
-      3.32
+      4.65,
+      13.85,
+      90.7,
+      8.85
      ],
      "text": "أول قرار في الـ KNN مش حساب، هو اختيار: المسافة بين نقطتين تُحسب إزاي؟ إحنا هنختار الـ Euclidean distance، يعني المسافة المستقيمة بين النقطتين.",
      "audio": "audio/S5B.01.mp3"
@@ -981,9 +993,9 @@ window.CH1_MANIFEST = {
      "kind": "reveal",
      "label": "formula",
      "rect": [
-      33.54,
-      15.27,
-      32.92,
+      28.07,
+      24.36,
+      43.86,
       7.85
      ],
      "text": "والمعادلة: d بين p و q بتساوي الجذر التربيعي لـ (x اتنين ناقص x واحد) تربيع، زائد (y اتنين ناقص y واحد) تربيع.",
@@ -994,10 +1006,10 @@ window.CH1_MANIFEST = {
      "kind": "reveal",
      "label": "sym-p",
      "rect": [
-      50.57,
-      23.95,
-      44.43,
-      3.45
+      5,
+      34.01,
+      44.32,
+      5.97
      ],
      "text": "تعالَ نفكّك الرموز واحدة واحدة. p هي النقطة اللي بنصنّفها — يعني النبات الجديد بتاعنا.",
      "audio": "audio/S5B.03.mp3"
@@ -1007,10 +1019,10 @@ window.CH1_MANIFEST = {
      "kind": "reveal",
      "label": "sym-q",
      "rect": [
-      5,
-      23.95,
-      44.43,
-      3.45
+      50.68,
+      34.01,
+      44.32,
+      5.97
      ],
      "text": "و q هي أي نقطة من نقاط التدريب، اللي إحنا بنقيس المسافة بينها وبين p.",
      "audio": "audio/S5B.04.mp3"
@@ -1020,10 +1032,10 @@ window.CH1_MANIFEST = {
      "kind": "reveal",
      "label": "sym-xy1",
      "rect": [
-      50.57,
-      27.96,
-      44.43,
-      3.45
+      5,
+      41.23,
+      44.32,
+      5.97
      ],
      "text": "و (x واحد، y واحد) هما إحداثيات p. عندنا p بتساوي ستة واتنين، يعني x واحد ستة، و y واحد اتنين.",
      "audio": "audio/S5B.05.mp3"
@@ -1033,23 +1045,40 @@ window.CH1_MANIFEST = {
      "kind": "reveal",
      "label": "sym-xy2",
      "rect": [
-      5,
-      27.96,
-      44.43,
-      3.45
+      50.68,
+      41.23,
+      44.32,
+      5.97
      ],
      "text": "و (x اتنين، y اتنين) هما إحداثيات q — إحداثيات نقطة التدريب اللي بنقيس لها في اللحظة دي.",
      "audio": "audio/S5B.06.mp3"
-    },
+    }
+   ]
+  },
+  {
+   "page": 5.3,
+   "label": "مثال محلول",
+   "rail": "مثال",
+   "titleRect": [
+    18.14,
+    2.79,
+    63.72,
+    8.68
+   ],
+   "title": "مثال محلول: الحساب خطوة خطوة",
+   "note": "authored example, not a deck page",
+   "image": "slides/slide-5b2.webp",
+   "plate": "slides/plate-5b2.webp",
+   "segments": [
     {
      "id": "S5B.07",
      "kind": "reveal",
      "label": "step2",
      "rect": [
-      59.08,
-      32.46,
-      35.92,
-      3.32
+      4.65,
+      13.48,
+      61.84,
+      4.58
      ],
      "text": "دلوقتي نبدأ الحساب. الخطوة الأولى فيه: نعوّض بنفس المعادلة لكل نقطة من السبع، واحدة واحدة.",
      "audio": "audio/S5B.07.mp3"
@@ -1060,9 +1089,9 @@ window.CH1_MANIFEST = {
      "label": "table",
      "rect": [
       5,
-      37.17,
+      19.3,
       90,
-      35.14
+      36.25
      ],
      "text": "نبدأ بـ P واحد: إحداثياتها ستة وأربعة. الفرق في x صفر، والفرق في y اتنين. صفر تربيع زائد اتنين تربيع بأربعة، والجذر اتنين. يعني المسافة اتنين.",
      "audio": "audio/S5B.08.mp3"
@@ -1073,9 +1102,9 @@ window.CH1_MANIFEST = {
      "label": "table",
      "rect": [
       5,
-      37.17,
+      19.3,
       90,
-      35.14
+      36.25
      ],
      "text": "وP اتنين: تسعة واتنين. الفرق في x تلاتة، وفي y صفر. تلاتة تربيع تسعة، والجذر تلاتة. المسافة تلاتة.",
      "audio": "audio/S5B.09.mp3"
@@ -1086,9 +1115,9 @@ window.CH1_MANIFEST = {
      "label": "table",
      "rect": [
       5,
-      37.17,
+      19.3,
       90,
-      35.14
+      36.25
      ],
      "text": "وP تلاتة: اتنين واتنين. الفرق في x أربعة، وفي y صفر. أربعة تربيع ستاشر، والجذر أربعة.",
      "audio": "audio/S5B.10.mp3"
@@ -1099,9 +1128,9 @@ window.CH1_MANIFEST = {
      "label": "table",
      "rect": [
       5,
-      37.17,
+      19.3,
       90,
-      35.14
+      36.25
      ],
      "text": "وP أربعة: تسعة وستة. الفرق تلاتة وأربعة — دي الحالة اللي بتطلع خمسة بالضبط: تلاتة تربيع تسعة، وأربعة تربيع ستاشر، والمجموع خمسة وعشرين، والجذر خمسة. وP خمسة: اتنين وخمسة، الفرق أربعة وتلاتة، ونفس الحكاية: خمسة وعشرين، والجذر خمسة.",
      "audio": "audio/S5B.11.mp3"
@@ -1112,9 +1141,9 @@ window.CH1_MANIFEST = {
      "label": "table",
      "rect": [
       5,
-      37.17,
+      19.3,
       90,
-      35.14
+      36.25
      ],
      "text": "وP ستة: ستة وتمانية. الفرق صفر وستة، والجذر ستة. وأخيراً P سبعة: اتناشر وعشرة. الفرق ستة وتمانية، ستة تربيع ستة وتلاتين، وتمانية تربيع أربعة وستين، والمجموع مية، والجذر عشرة.",
      "audio": "audio/S5B.12.mp3"
@@ -1124,10 +1153,10 @@ window.CH1_MANIFEST = {
      "kind": "reveal",
      "label": "step3",
      "rect": [
-      57.73,
-      73.35,
-      37.27,
-      3.32
+      4.65,
+      56.78,
+      59.12,
+      4.58
      ],
      "text": "وبعد ما خلّصنا التعويض، الخطوة التانية في الحساب: نرتّب المسافات تصاعدي، وناخد أقرب k يساوي تلاتة.",
      "audio": "audio/S5B.13.mp3"
@@ -1137,10 +1166,10 @@ window.CH1_MANIFEST = {
      "kind": "reveal",
      "label": "nearest",
      "rect": [
-      32.39,
-      77.71,
-      62.61,
-      3.32
+      4.65,
+      62.45,
+      53.32,
+      4.58
      ],
      "text": "أقرب تلاتة: P واحد بمسافة اتنين وفئتها سريعة، P اتنين بمسافة تلاتة وفئتها بطيئة، P تلاتة بمسافة أربعة وفئتها سريعة.",
      "audio": "audio/S5B.14.mp3"
@@ -1150,10 +1179,10 @@ window.CH1_MANIFEST = {
      "kind": "reveal",
      "label": "vote",
      "rect": [
-      65.34,
-      82.08,
-      29.66,
-      3.32
+      4.65,
+      68.12,
+      39.92,
+      4.58
      ],
      "text": "التصويت: سريع اتنين، وبطيء واحد — الأغلبية سريعة.",
      "audio": "audio/S5B.15.mp3"
@@ -1163,10 +1192,10 @@ window.CH1_MANIFEST = {
      "kind": "reveal",
      "label": "result",
      "rect": [
-      64.04,
-      86.44,
-      30.96,
-      3.42
+      4.65,
+      73.78,
+      41.69,
+      4.58
      ],
      "text": "يبقى التصنيف النهائي: النبات الجديد سريع النمو.",
      "audio": "audio/S5B.16.mp3"
@@ -1176,10 +1205,10 @@ window.CH1_MANIFEST = {
      "kind": "reveal",
      "label": "exam",
      "rect": [
-      37.32,
-      90.91,
-      57.68,
-      3.32
+      4.65,
+      79.45,
+      83.12,
+      4.58
      ],
      "text": "وفي الامتحان: اكتب المعادلة بالرموز، وعوّض تعويض واحد كامل، وبعدين رتّب وصوّت. الدرجة في الترتيب والتصويت، مش في الجمع.",
      "audio": "audio/S5B.17.mp3"
@@ -1197,157 +1226,157 @@ window.CH1_MANIFEST = {
      "id": "S06.00",
      "kind": "title",
      "label": "title",
+     "text": "الشريحة دي عن الـ distance metrics، ومكتوب في عنوانها إنه قرار حاسم — critical choice.",
+     "audio": "audio/S06.00.mp3",
      "rect": [
       12.98,
       7.22,
       73.15,
       6.74
-     ],
-     "text": "الشريحة دي عن الـ distance metrics، ومكتوب في عنوانها إنه قرار حاسم — critical choice.",
-     "audio": "audio/S06.00.mp3"
+     ]
     },
     {
      "id": "S06.01",
      "kind": "reveal",
      "label": "The performance and geometric behaviour of KNN...",
+     "text": "الجملة اللي فوق: أداء الـ KNN وسلوكه الهندسي بيعتمدوا بشكل كبير على الـ distance metric اللي انت اختارته.",
+     "audio": "audio/S06.01.mp3",
      "rect": [
       4.91,
       21.11,
       89.35,
       8.13
-     ],
-     "text": "الجملة اللي فوق: أداء الـ KNN وسلوكه الهندسي بيعتمدوا بشكل كبير على الـ distance metric اللي انت اختارته.",
-     "audio": "audio/S06.01.mp3"
+     ]
     },
     {
      "id": "S06.02",
      "kind": "reveal",
      "label": "The performance and geometric behaviour of KNN...",
+     "text": "والفكرة إن اختيار الـ metric بيغيّر أقرب الجيران نفسهم، يعني بيغيّر التصنيف مش بس الرقم.",
+     "audio": "audio/S06.02.mp3",
      "rect": [
       4.91,
       21.11,
       89.35,
       8.13
-     ],
-     "text": "والفكرة إن اختيار الـ metric بيغيّر أقرب الجيران نفسهم، يعني بيغيّر التصنيف مش بس الرقم.",
-     "audio": "audio/S06.02.mp3"
+     ]
     },
     {
      "id": "S06.03",
      "kind": "reveal",
      "label": "table header: Metric | Mathematical Formula | Geometric Inte",
+     "text": "وأعمدة الجدول تلاتة: اسم الـ Metric، والمعادلة الرياضية، والتفسير الهندسي والاستخدام.",
+     "audio": "audio/S06.03.mp3",
      "rect": [
       14.49,
       33.54,
       67.78,
       5.49
-     ],
-     "text": "وأعمدة الجدول تلاتة: اسم الـ Metric، والمعادلة الرياضية، والتفسير الهندسي والاستخدام.",
-     "audio": "audio/S06.03.mp3"
+     ]
     },
     {
      "id": "S06.04",
      "kind": "reveal",
      "label": "Euclidean Distance row",
+     "text": "الأول: Euclidean distance، المسافة المستقيمة، معادلة الجذر بتاع مجموع مربعات الفروق. دي الاختيار القياسي.",
+     "audio": "audio/S06.04.mp3",
      "rect": [
       14.49,
       43.82,
       67.78,
       8.96
-     ],
-     "text": "الأول: Euclidean distance، المسافة المستقيمة، معادلة الجذر بتاع مجموع مربعات الفروق. دي الاختيار القياسي.",
-     "audio": "audio/S06.04.mp3"
+     ]
     },
     {
      "id": "S06.05",
      "kind": "reveal",
      "label": "Euclidean Distance row",
+     "text": "بس فيها تحذير مكتوب في عمود الاستخدام: حساسة للـ scale. لو الـ features بمقاييس مختلفة، الـ feature الكبير بياخد كل الوزن.",
+     "audio": "audio/S06.05.mp3",
      "rect": [
       14.49,
       43.82,
       67.78,
       8.96
-     ],
-     "text": "بس فيها تحذير مكتوب في عمود الاستخدام: حساسة للـ scale. لو الـ features بمقاييس مختلفة، الـ feature الكبير بياخد كل الوزن.",
-     "audio": "audio/S06.05.mp3"
+     ]
     },
     {
      "id": "S06.06",
      "kind": "reveal",
      "label": "Manhattan Distance row",
+     "text": "التاني: Manhattan distance، مجموع القيم المطلقة للفروق. دي مسافة زي ما بتمشي في شوارع المدينة، grid-like.",
+     "audio": "audio/S06.06.mp3",
      "rect": [
       14.49,
       57.08,
       69.66,
       9.87
-     ],
-     "text": "التاني: Manhattan distance، مجموع القيم المطلقة للفروق. دي مسافة زي ما بتمشي في شوارع المدينة، grid-like.",
-     "audio": "audio/S06.06.mp3"
+     ]
     },
     {
      "id": "S06.07",
      "kind": "reveal",
      "label": "Manhattan Distance row",
+     "text": "وميزتها إنها robust للـ outliers، وفعّالة في الـ high-dimensional sparse spaces.",
+     "audio": "audio/S06.07.mp3",
      "rect": [
       14.49,
       57.08,
       69.66,
       9.87
-     ],
-     "text": "وميزتها إنها robust للـ outliers، وفعّالة في الـ high-dimensional sparse spaces.",
-     "audio": "audio/S06.07.mp3"
+     ]
     },
     {
      "id": "S06.08",
      "kind": "reveal",
      "label": "Minkowski Distance row",
+     "text": "التالت: Minkowski distance، وهي العائلة اللي بتجمع الاتنين: لما p يساوي 1 بتبقى Manhattan، ولما p يساوي 2 بتبقى Euclidean.",
+     "audio": "audio/S06.08.mp3",
      "rect": [
       14.49,
       71.25,
       69.5,
       9.87
-     ],
-     "text": "التالت: Minkowski distance، وهي العائلة اللي بتجمع الاتنين: لما p يساوي 1 بتبقى Manhattan، ولما p يساوي 2 بتبقى Euclidean.",
-     "audio": "audio/S06.08.mp3"
+     ]
     },
     {
      "id": "S06.09",
      "kind": "reveal",
      "label": "Cosine Distance row",
+     "text": "الرابع: Cosine distance، واحد ناقص الـ cosine similarity. دي بتقيس الزاوية مش الطول.",
+     "audio": "audio/S06.09.mp3",
      "rect": [
       14.49,
       85.48,
       68.72,
       12.58
-     ],
-     "text": "الرابع: Cosine distance، واحد ناقص الـ cosine similarity. دي بتقيس الزاوية مش الطول.",
-     "audio": "audio/S06.09.mp3"
+     ]
     },
     {
      "id": "S06.10",
      "kind": "reveal",
      "label": "Cosine Distance row",
+     "text": "وعشان كده هي أساسية في الـ text mining وفي الـ vector embeddings عالية الأبعاد، لأن هناك الاتجاه أهم من المقدار.",
+     "audio": "audio/S06.10.mp3",
      "rect": [
       14.49,
       85.48,
       68.72,
       12.58
-     ],
-     "text": "وعشان كده هي أساسية في الـ text mining وفي الـ vector embeddings عالية الأبعاد، لأن هناك الاتجاه أهم من المقدار.",
-     "audio": "audio/S06.10.mp3"
+     ]
     },
     {
      "id": "S06.11",
      "kind": "reveal",
      "label": "The performance and geometric behaviour of KNN...",
+     "text": "وفي الامتحان: أربع metrics، ولكل واحدة المعادلة والتفسير وحالة الاستخدام. وأول حاجة تتقال إن اختيار الـ metric قرار حاسم مش تفصيلة.",
+     "audio": "audio/S06.11.mp3",
      "rect": [
       4.91,
       21.11,
       89.35,
       8.13
-     ],
-     "text": "وفي الامتحان: أربع metrics، ولكل واحدة المعادلة والتفسير وحالة الاستخدام. وأول حاجة تتقال إن اختيار الـ metric قرار حاسم مش تفصيلة.",
-     "audio": "audio/S06.11.mp3"
+     ]
     }
    ]
   },
@@ -1362,131 +1391,131 @@ window.CH1_MANIFEST = {
      "id": "S07.00",
      "kind": "title",
      "label": "title",
+     "text": "الشريحة دي عن الـ hyperparameter K، وعنوانها بيقول إنه bias-variance trade-off.",
+     "audio": "audio/S07.00.mp3",
      "rect": [
       11.73,
       1.46,
       75.54,
       6.39
-     ],
-     "text": "الشريحة دي عن الـ hyperparameter K، وعنوانها بيقول إنه bias-variance trade-off.",
-     "audio": "audio/S07.00.mp3"
+     ]
     },
     {
      "id": "S07.01",
      "kind": "reveal",
      "label": "Variance Trade-Off (second title line)",
+     "text": "وعنوان الشريحة بيكمّل: bias-variance trade-off. يعني الـ K هو اللي بيحرّك التوازن بين الاتنين.",
+     "audio": "audio/S07.01.mp3",
      "rect": [
       27.67,
       9.37,
       43.88,
       5.56
-     ],
-     "text": "وعنوان الشريحة بيكمّل: bias-variance trade-off. يعني الـ K هو اللي بيحرّك التوازن بين الاتنين.",
-     "audio": "audio/S07.01.mp3"
+     ]
     },
     {
      "id": "S07.02",
      "kind": "reveal",
      "label": "The parameter K represents the number of nearest neighbours.",
+     "text": "التعريف الأول: الـ K هو عدد الجيران اللي بنبص عليهم وقت تصنيف instance جديد.",
+     "audio": "audio/S07.02.mp3",
      "rect": [
       4.91,
       21.11,
       81.85,
       8.82
-     ],
-     "text": "التعريف الأول: الـ K هو عدد الجيران اللي بنبص عليهم وقت تصنيف instance جديد.",
-     "audio": "audio/S07.02.mp3"
+     ]
     },
     {
      "id": "S07.03",
      "kind": "reveal",
      "label": "Choosing K is one of the most important decisions...",
+     "text": "واختيار الـ K من أهم القرارات في الـ KNN، لأنه اللي بيحدد مرونة الـ decision boundary ونعومتها.",
+     "audio": "audio/S07.03.mp3",
      "rect": [
       4.91,
       33.33,
       89.45,
       8.69
-     ],
-     "text": "واختيار الـ K من أهم القرارات في الـ KNN، لأنه اللي بيحدد مرونة الـ decision boundary ونعومتها.",
-     "audio": "audio/S07.03.mp3"
+     ]
     },
     {
      "id": "S07.04",
      "kind": "reveal",
      "label": "Small K (K=1): Highly complex...",
+     "text": "لو الـ K صغير، وأصغر حالة K يساوي 1: الـ boundary بيبقى حاد جداً ومعقّد.",
+     "audio": "audio/S07.04.mp3",
      "rect": [
       9.91,
       45.55,
       84.29,
       13.2
-     ],
-     "text": "لو الـ K صغير، وأصغر حالة K يساوي 1: الـ boundary بيبقى حاد جداً ومعقّد.",
-     "audio": "audio/S07.04.mp3"
+     ]
     },
     {
      "id": "S07.05",
      "kind": "reveal",
      "label": "Small K (K=1): Highly complex...",
+     "text": "وده بيخلي الموديل يلتقط الـ noise والـ outliers المحليين، فيبقى low bias بس high variance، يعني overfitting.",
+     "audio": "audio/S07.05.mp3",
      "rect": [
       9.91,
       45.55,
       84.29,
       13.2
-     ],
-     "text": "وده بيخلي الموديل يلتقط الـ noise والـ outliers المحليين، فيبقى low bias بس high variance، يعني overfitting.",
-     "audio": "audio/S07.05.mp3"
+     ]
     },
     {
      "id": "S07.06",
      "kind": "reveal",
      "label": "Large K (K to N): Smooth, heavily regularized...",
+     "text": "ولو الـ K كبير، لحد ما يقرب من N: الـ boundary بيبقى ناعم ومظبّط زيادة، وقريب من توزيع الـ classes العام.",
+     "audio": "audio/S07.06.mp3",
      "rect": [
       9.91,
       62.22,
       85.86,
       17.71
-     ],
-     "text": "ولو الـ K كبير، لحد ما يقرب من N: الـ boundary بيبقى ناعم ومظبّط زيادة، وقريب من توزيع الـ classes العام.",
-     "audio": "audio/S07.06.mp3"
+     ]
     },
     {
      "id": "S07.07",
      "kind": "reveal",
      "label": "Large K (K to N): Smooth, heavily regularized...",
+     "text": "وده high bias و underfitting، والـ minority classes بتتاكل في الأغلبية.",
+     "audio": "audio/S07.07.mp3",
      "rect": [
       9.91,
       62.22,
       85.86,
       17.71
-     ],
-     "text": "وده high bias و underfitting، والـ minority classes بتتاكل في الأغلبية.",
-     "audio": "audio/S07.07.mp3"
+     ]
     },
     {
      "id": "S07.08",
      "kind": "reveal",
      "label": "Large K (K to N): Smooth, heavily regularized...",
+     "text": "فالـ trade-off واضح: K صغير بيوصل لـ overfitting، و K كبير بيوصل لـ underfitting، والمطلوب K في النص.",
+     "audio": "audio/S07.08.mp3",
      "rect": [
       9.91,
       62.22,
       85.86,
       17.71
-     ],
-     "text": "فالـ trade-off واضح: K صغير بيوصل لـ overfitting، و K كبير بيوصل لـ underfitting، والمطلوب K في النص.",
-     "audio": "audio/S07.08.mp3"
+     ]
     },
     {
      "id": "S07.09",
      "kind": "reveal",
      "label": "Large K (K to N): Smooth, heavily regularized...",
+     "text": "وفي الامتحان، لو اتسألت عن الـ K الكبير ده: bias عالي و underfitting، والـ minority classes بتتاكل. وقابله بالـ K الصغير: variance عالية و overfitting. والـ trade-off هو اللي بينهم.",
+     "audio": "audio/S07.09.mp3",
      "rect": [
       9.91,
       62.22,
       85.86,
       17.71
-     ],
-     "text": "وفي الامتحان، لو اتسألت عن الـ K الكبير ده: bias عالي و underfitting، والـ minority classes بتتاكل. وقابله بالـ K الصغير: variance عالية و overfitting. والـ trade-off هو اللي بينهم.",
-     "audio": "audio/S07.09.mp3"
+     ]
     }
    ]
   },
@@ -1501,131 +1530,131 @@ window.CH1_MANIFEST = {
      "id": "S08.00",
      "kind": "title",
      "label": "title",
+     "text": "الشريحة دي جدول مزايا وعيوب، وكل صف فيه ميزة قدامها العيب اللي بيقابلها.",
+     "audio": "audio/S08.00.mp3",
      "rect": [
       4.91,
       7.15,
       89.19,
       6.39
-     ],
-     "text": "الشريحة دي جدول مزايا وعيوب، وكل صف فيه ميزة قدامها العيب اللي بيقابلها.",
-     "audio": "audio/S08.00.mp3"
+     ]
     },
     {
      "id": "S08.01",
      "kind": "reveal",
      "label": "table header: Advantages | Disadvantages",
+     "text": "العمود الشمال Advantages، واليمين Disadvantages.",
+     "audio": "audio/S08.01.mp3",
      "rect": [
       4.55,
       24.0,
       92.52,
       9.48
-     ],
-     "text": "العمود الشمال Advantages، واليمين Disadvantages.",
-     "audio": "audio/S08.01.mp3"
+     ]
     },
     {
      "id": "S08.02",
      "kind": "reveal",
      "label": "Simple and intuitive | Prediction can be computationally exp",
+     "text": "أول صف: Simple and intuitive، بسيط ومفهوم، قدامه Prediction can be computationally expensive: التنبؤ ممكن يبقى مكلف حسابياً.",
+     "audio": "audio/S08.02.mp3",
      "rect": [
       4.55,
       32.91,
       92.52,
       11.74
-     ],
-     "text": "أول صف: Simple and intuitive، بسيط ومفهوم، قدامه Prediction can be computationally expensive: التنبؤ ممكن يبقى مكلف حسابياً.",
-     "audio": "audio/S08.02.mp3"
+     ]
     },
     {
      "id": "S08.03",
      "kind": "reveal",
      "label": "Easy to implement | Requires storing the training dataset",
+     "text": "تاني صف: Easy to implement، سهل التنفيذ، قدامه Requires storing the training dataset: لازم تخزّن بيانات التدريب كلها.",
+     "audio": "audio/S08.03.mp3",
      "rect": [
       4.55,
       44.09,
       92.52,
       6.05
-     ],
-     "text": "تاني صف: Easy to implement، سهل التنفيذ، قدامه Requires storing the training dataset: لازم تخزّن بيانات التدريب كلها.",
-     "audio": "audio/S08.03.mp3"
+     ]
     },
     {
      "id": "S08.04",
      "kind": "reveal",
      "label": "No explicit model-building process | Sensitive to feature sc",
+     "text": "تالت صف: No explicit model-building process، مفيش مرحلة بناء موديل أصلاً، قدامه Sensitive to feature scaling: حساس لـ scaling الـ features.",
+     "audio": "audio/S08.04.mp3",
      "rect": [
       4.55,
       49.65,
       92.52,
       5.21
-     ],
-     "text": "تالت صف: No explicit model-building process، مفيش مرحلة بناء موديل أصلاً، قدامه Sensitive to feature scaling: حساس لـ scaling الـ features.",
-     "audio": "audio/S08.04.mp3"
+     ]
     },
     {
      "id": "S08.05",
      "kind": "reveal",
      "label": "Can handle multiple classes | Sensitive to noise and irrelev",
+     "text": "رابع صف: Can handle multiple classes، بيشتغل مع أكتر من class، قدامه Sensitive to noise and irrelevant features: بيتأثر بالـ noise والـ features اللي مش مفيدة.",
+     "audio": "audio/S08.05.mp3",
      "rect": [
       4.55,
       54.3,
       92.52,
       8.96
-     ],
-     "text": "رابع صف: Can handle multiple classes، بيشتغل مع أكتر من class، قدامه Sensitive to noise and irrelevant features: بيتأثر بالـ noise والـ features اللي مش مفيدة.",
-     "audio": "audio/S08.05.mp3"
+     ]
     },
     {
      "id": "S08.06",
      "kind": "reveal",
      "label": "Can model nonlinear decision boundaries | Performance degrad",
+     "text": "خامس صف: Can model nonlinear decision boundaries، يقدر يمثّل boundaries غير خطية، قدامه Performance degrades in high dimensions: الأداء بينزل في الأبعاد العالية.",
+     "audio": "audio/S08.06.mp3",
      "rect": [
       4.55,
       62.71,
       92.52,
       10.56
-     ],
-     "text": "خامس صف: Can model nonlinear decision boundaries، يقدر يمثّل boundaries غير خطية، قدامه Performance degrades in high dimensions: الأداء بينزل في الأبعاد العالية.",
-     "audio": "audio/S08.06.mp3"
+     ]
     },
     {
      "id": "S08.07",
      "kind": "reveal",
      "label": "Can be adapted to weighted voting | Imbalanced classes: majo",
+     "text": "سادس صف: Can be adapted to weighted voting، ينفع نضيف له أوزان، قدامه Imbalanced classes: majority class dominates the vote، الأغلبية بتسحب التصويت.",
+     "audio": "audio/S08.07.mp3",
      "rect": [
       4.55,
       72.71,
       92.52,
       10.14
-     ],
-     "text": "سادس صف: Can be adapted to weighted voting، ينفع نضيف له أوزان، قدامه Imbalanced classes: majority class dominates the vote، الأغلبية بتسحب التصويت.",
-     "audio": "audio/S08.07.mp3"
+     ]
     },
     {
      "id": "S08.08",
      "kind": "reveal",
      "label": "Can be adapted to weighted voting | Imbalanced classes: majo",
+     "text": "وخد بالك من الترابط: العيوب دي هي بالظبط اللي بتتعالج في باقي المحاضرة — الـ scaling، والـ high dimensions، والـ weighted voting.",
+     "audio": "audio/S08.08.mp3",
      "rect": [
       4.55,
       72.71,
       92.52,
       10.14
-     ],
-     "text": "وخد بالك من الترابط: العيوب دي هي بالظبط اللي بتتعالج في باقي المحاضرة — الـ scaling، والـ high dimensions، والـ weighted voting.",
-     "audio": "audio/S08.08.mp3"
+     ]
     },
     {
      "id": "S08.09",
      "kind": "reveal",
      "label": "table header: Advantages | Disadvantages",
+     "text": "وفي الامتحان: ستة مزايا وستة عيوب، والدرجة في إنك تجيب العيب اللي بيقابل الميزة، مش أي عيب.",
+     "audio": "audio/S08.09.mp3",
      "rect": [
       4.55,
       24.0,
       92.52,
       9.48
-     ],
-     "text": "وفي الامتحان: ستة مزايا وستة عيوب، والدرجة في إنك تجيب العيب اللي بيقابل الميزة، مش أي عيب.",
-     "audio": "audio/S08.09.mp3"
+     ]
     }
    ]
   },
@@ -1640,131 +1669,131 @@ window.CH1_MANIFEST = {
      "id": "S09.00",
      "kind": "title",
      "label": "title",
+     "text": "الشريحة دي عن الـ curse of dimensionality، يعني إيه بيحصل للـ KNN لما الأبعاد تكتر.",
+     "audio": "audio/S09.00.mp3",
      "rect": [
       9.6,
       7.22,
       79.71,
       6.46
-     ],
-     "text": "الشريحة دي عن الـ curse of dimensionality، يعني إيه بيحصل للـ KNN لما الأبعاد تكتر.",
-     "audio": "audio/S09.00.mp3"
+     ]
     },
     {
      "id": "S09.01",
      "kind": "reveal",
      "label": "KNN relies on the assumption that nearby instances are meani",
+     "text": "الأساس الأول: الـ KNN بيعتمد على إن الـ instances القريبة من بعض فعلاً ليها معنى.",
+     "audio": "audio/S09.01.mp3",
      "rect": [
       4.86,
       21.11,
       87.73,
       4.31
-     ],
-     "text": "الأساس الأول: الـ KNN بيعتمد على إن الـ instances القريبة من بعض فعلاً ليها معنى.",
-     "audio": "audio/S09.01.mp3"
+     ]
     },
     {
      "id": "S09.02",
      "kind": "reveal",
      "label": "However, as the number of dimensions increases...",
+     "text": "بس كل ما عدد الأبعاد يزيد، فكرة القرب نفسها بتبقى أقل فايدة.",
+     "audio": "audio/S09.02.mp3",
      "rect": [
       4.86,
       28.96,
       84.14,
       8.69
-     ],
-     "text": "بس كل ما عدد الأبعاد يزيد، فكرة القرب نفسها بتبقى أقل فايدة.",
-     "audio": "audio/S09.02.mp3"
+     ]
     },
     {
      "id": "S09.03",
      "kind": "reveal",
      "label": "In high-dimensional spaces:",
+     "text": "وفي المساحات عالية الأبعاد تلات حاجات بتحصل:",
+     "audio": "audio/S09.03.mp3",
      "rect": [
       4.86,
       41.11,
       38.36,
       4.31
-     ],
-     "text": "وفي المساحات عالية الأبعاد تلات حاجات بتحصل:",
-     "audio": "audio/S09.03.mp3"
+     ]
     },
     {
      "id": "S09.04",
      "kind": "reveal",
      "label": "Data becomes increasingly sparse",
+     "text": "الأولى: البيانات بتبقى sparse، يعني النقط بتتفرّق والفراغ بينها بيكبر.",
+     "audio": "audio/S09.04.mp3",
      "rect": [
       9.86,
       48.82,
       41.53,
       3.96
-     ],
-     "text": "الأولى: البيانات بتبقى sparse، يعني النقط بتتفرّق والفراغ بينها بيكبر.",
-     "audio": "audio/S09.04.mp3"
+     ]
     },
     {
      "id": "S09.05",
      "kind": "reveal",
      "label": "Distances between instances can become less distinguishable",
+     "text": "التانية: المسافات بين الـ instances بتبقى أقل قابلية للتمييز، الأرقام بتقرب من بعض.",
+     "audio": "audio/S09.05.mp3",
      "rect": [
       9.86,
       56.18,
       71.95,
       3.89
-     ],
-     "text": "التانية: المسافات بين الـ instances بتبقى أقل قابلية للتمييز، الأرقام بتقرب من بعض.",
-     "audio": "audio/S09.05.mp3"
+     ]
     },
     {
      "id": "S09.06",
      "kind": "reveal",
      "label": "Nearest and farthest instances may have relatively similar d",
+     "text": "والتالتة: أقرب instance وأبعد instance ممكن تكون مسافاتهم متقاربة نسبياً.",
+     "audio": "audio/S09.06.mp3",
      "rect": [
       9.86,
       63.47,
       78.93,
       3.89
-     ],
-     "text": "والتالتة: أقرب instance وأبعد instance ممكن تكون مسافاتهم متقاربة نسبياً.",
-     "audio": "audio/S09.06.mp3"
+     ]
     },
     {
      "id": "S09.07",
      "kind": "reveal",
      "label": "Meaning: nearest neighbour loses meaning...",
+     "text": "ومعنى ده كله: كلمة nearest neighbour بتفقد معناها، لأن كل النقط بتبقى تقريباً على نفس البعد.",
+     "audio": "audio/S09.07.mp3",
      "rect": [
       4.86,
       70.97,
       85.08,
       8.69
-     ],
-     "text": "ومعنى ده كله: كلمة nearest neighbour بتفقد معناها، لأن كل النقط بتبقى تقريباً على نفس البعد.",
-     "audio": "audio/S09.07.mp3"
+     ]
     },
     {
      "id": "S09.08",
      "kind": "reveal",
      "label": "KNN works best with d small ... or with dimension reduction",
+     "text": "والقاعدة العملية في آخر الشريحة: الـ KNN بيشتغل أحسن لما d صغير، تقريباً 20 بعد فعّال أو أقل، أو مع dimension reduction.",
+     "audio": "audio/S09.08.mp3",
      "rect": [
       4.86,
       83.12,
       88.36,
       8.06
-     ],
-     "text": "والقاعدة العملية في آخر الشريحة: الـ KNN بيشتغل أحسن لما d صغير، تقريباً 20 بعد فعّال أو أقل، أو مع dimension reduction.",
-     "audio": "audio/S09.08.mp3"
+     ]
     },
     {
      "id": "S09.09",
      "kind": "reveal",
      "label": "KNN relies on the assumption that nearby instances are meani",
+     "text": "وفي الامتحان: المشكلة مش في الخوارزمية نفسها، لكن في إن مفهوم المسافة بيبقى ضعيف، والحل تقليل الأبعاد.",
+     "audio": "audio/S09.09.mp3",
      "rect": [
       4.86,
       21.11,
       87.73,
       4.31
-     ],
-     "text": "وفي الامتحان: المشكلة مش في الخوارزمية نفسها، لكن في إن مفهوم المسافة بيبقى ضعيف، والحل تقليل الأبعاد.",
-     "audio": "audio/S09.09.mp3"
+     ]
     }
    ]
   },
@@ -1779,118 +1808,118 @@ window.CH1_MANIFEST = {
      "id": "S10.00",
      "kind": "title",
      "label": "title",
+     "text": "السؤال في العنوان: ليه normalization الـ features مهم في الـ KNN؟",
+     "audio": "audio/S10.00.mp3",
      "rect": [
       15.85,
       1.46,
       67.37,
       6.46
-     ],
-     "text": "السؤال في العنوان: ليه normalization الـ features مهم في الـ KNN؟",
-     "audio": "audio/S10.00.mp3"
+     ]
     },
     {
      "id": "S10.01",
      "kind": "reveal",
      "label": "Important in KNN? (second title line)",
+     "text": "والسؤال بيكمّل: important in KNN؟ يعني ليه الـ normalization بالذات في الـ KNN، مش في أي خوارزمية تانية.",
+     "audio": "audio/S10.01.mp3",
      "rect": [
       28.14,
       9.51,
       42.99,
       6.32
-     ],
-     "text": "والسؤال بيكمّل: important in KNN؟ يعني ليه الـ normalization بالذات في الـ KNN، مش في أي خوارزمية تانية.",
-     "audio": "audio/S10.01.mp3"
+     ]
     },
     {
      "id": "S10.02",
      "kind": "reveal",
      "label": "Feature scaling is particularly important in KNN...",
+     "text": "الإجابة: لأن حساب المسافة بيتأثر مباشرة بمقدار قيمة كل feature. الـ feature اللي أرقامه كبيرة بيسيطر على المسافة.",
+     "audio": "audio/S10.02.mp3",
      "rect": [
       4.91,
       21.11,
       89.45,
       7.85
-     ],
-     "text": "الإجابة: لأن حساب المسافة بيتأثر مباشرة بمقدار قيمة كل feature. الـ feature اللي أرقامه كبيرة بيسيطر على المسافة.",
-     "audio": "audio/S10.02.mp3"
+     ]
     },
     {
      "id": "S10.03",
      "kind": "reveal",
      "label": "Scaling parameters must be calculated using the training set",
+     "text": "وفيه نقطة تانية مهمة: الـ scaling parameters بتتحسب من الـ training set بس، وبعدين تتطبّق على validation و test.",
+     "audio": "audio/S10.03.mp3",
      "rect": [
       4.91,
       31.32,
       88.1,
       11.95
-     ],
-     "text": "وفيه نقطة تانية مهمة: الـ scaling parameters بتتحسب من الـ training set بس، وبعدين تتطبّق على validation و test.",
-     "audio": "audio/S10.03.mp3"
+     ]
     },
     {
      "id": "S10.04",
      "kind": "reveal",
      "label": "Scaling parameters must be calculated using the training set",
+     "text": "ولو حسبتها من الداتا كلها، معلومات من الـ test set بتتسرّب للتدريب، وده اسمه data leakage.",
+     "audio": "audio/S10.04.mp3",
      "rect": [
       4.91,
       31.32,
       88.1,
       11.95
-     ],
-     "text": "ولو حسبتها من الداتا كلها، معلومات من الـ test set بتتسرّب للتدريب، وده اسمه data leakage.",
-     "audio": "audio/S10.04.mp3"
+     ]
     },
     {
      "id": "S10.05",
      "kind": "reveal",
      "label": "Consider a dataset with two features:",
+     "text": "والشريحة بعدها بتدّي مثال بـ feature اثنين:",
+     "audio": "audio/S10.05.mp3",
      "rect": [
       4.91,
       45.48,
       45.54,
       3.34
-     ],
-     "text": "والشريحة بعدها بتدّي مثال بـ feature اثنين:",
-     "audio": "audio/S10.05.mp3"
+     ]
     },
     {
      "id": "S10.06",
      "kind": "reveal",
      "label": "Age: ranges from 18 to 70",
+     "text": "الأول: Age، من 18 لـ 70، يعني مداه 52 سنة.",
+     "audio": "audio/S10.06.mp3",
      "rect": [
       9.91,
       51.73,
       30.13,
       3.55
-     ],
-     "text": "الأول: Age، من 18 لـ 70، يعني مداه 52 سنة.",
-     "audio": "audio/S10.06.mp3"
+     ]
     },
     {
      "id": "S10.07",
      "kind": "reveal",
      "label": "Annual income: ranges from 10,000 to 200,000",
+     "text": "والتاني: Annual income، من 10,000 لـ 200,000، يعني مداه 190,000.",
+     "audio": "audio/S10.07.mp3",
      "rect": [
       9.91,
       57.43,
       50.7,
       3.55
-     ],
-     "text": "والتاني: Annual income، من 10,000 لـ 200,000، يعني مداه 190,000.",
-     "audio": "audio/S10.07.mp3"
+     ]
     },
     {
      "id": "S10.08",
      "kind": "reveal",
      "label": "Suppose we calculate Euclidean distance:",
+     "text": "لو حسبنا الـ Euclidean distance على الاتنين دول زي ما هما:",
+     "audio": "audio/S10.08.mp3",
      "rect": [
       4.91,
       63.33,
       49.87,
       3.89
      ],
-     "text": "لو حسبنا الـ Euclidean distance على الاتنين دول زي ما هما:",
-     "audio": "audio/S10.08.mp3",
      "rects": [
       [
        4.91,
@@ -1910,79 +1939,79 @@ window.CH1_MANIFEST = {
      "id": "S10.09",
      "kind": "reveal",
      "label": "formula: d(P,Q) = sqrt((AgeP-AgeQ)^2 + (IncomeP-IncomeQ)^2)",
+     "text": "المعادلة على الشريحة: جذر مربع فرق الـ Age زائد مربع فرق الـ Income.",
+     "audio": "audio/S10.09.mp3",
      "rect": [
       16.99,
       67.91,
       56.32,
       6.26
-     ],
-     "text": "المعادلة على الشريحة: جذر مربع فرق الـ Age زائد مربع فرق الـ Income.",
-     "audio": "audio/S10.09.mp3"
+     ]
     },
     {
      "id": "S10.10",
      "kind": "reveal",
      "label": "formula: d(P,Q) = sqrt((AgeP-AgeQ)^2 + (IncomeP-IncomeQ)^2)",
+     "text": "وخد بالك من الأرقام: فرق سنة واحدة في الـ Age بيدخل للمعادلة كـ 1، لكن فرق 10,000 في الـ Income بيدخل كـ 10,000.",
+     "audio": "audio/S10.10.mp3",
      "rect": [
       16.99,
       67.91,
       56.32,
       6.26
-     ],
-     "text": "وخد بالك من الأرقام: فرق سنة واحدة في الـ Age بيدخل للمعادلة كـ 1، لكن فرق 10,000 في الـ Income بيدخل كـ 10,000.",
-     "audio": "audio/S10.10.mp3"
+     ]
     },
     {
      "id": "S10.11",
      "kind": "reveal",
      "label": "The numerical differences in income can be much larger than ",
+     "text": "وعشان كده الفروق الرقمية في الـ income ممكن تبقى أكبر بكتير من فروق الـ age.",
+     "audio": "audio/S10.11.mp3",
      "rect": [
       4.91,
       75.76,
       87.05,
       3.89
-     ],
-     "text": "وعشان كده الفروق الرقمية في الـ income ممكن تبقى أكبر بكتير من فروق الـ age.",
-     "audio": "audio/S10.11.mp3"
+     ]
     },
     {
      "id": "S10.12",
      "kind": "reveal",
      "label": "As a result, income may dominate the distance calculation",
+     "text": "والنتيجة إن الـ income بيسيطر على حساب المسافة.",
+     "audio": "audio/S10.12.mp3",
      "rect": [
       4.91,
       82.01,
       69.14,
       3.89
-     ],
-     "text": "والنتيجة إن الـ income بيسيطر على حساب المسافة.",
-     "audio": "audio/S10.12.mp3"
+     ]
     },
     {
      "id": "S10.13",
      "kind": "reveal",
      "label": "This means that the algorithm might effectively classify cus",
+     "text": "يعني الخوارزمية ممكن تصنّف العملاء على أساس الـ income فعلياً، وتدي الـ age اعتبار صغير جداً.",
+     "audio": "audio/S10.13.mp3",
      "rect": [
       4.91,
       88.12,
       88.67,
       7.92
-     ],
-     "text": "يعني الخوارزمية ممكن تصنّف العملاء على أساس الـ income فعلياً، وتدي الـ age اعتبار صغير جداً.",
-     "audio": "audio/S10.13.mp3"
+     ]
     },
     {
      "id": "S10.14",
      "kind": "reveal",
      "label": "Feature scaling is particularly important in KNN...",
+     "text": "وفي الامتحان: مثال الرقمين دول هو اللي بيبرهن على الحاجة للـ normalization — اكتب الفرق 1 قدام 10,000، وقول إن الحل scaling قبل أي مسافة.",
+     "audio": "audio/S10.14.mp3",
      "rect": [
       4.91,
       21.11,
       89.45,
       7.85
-     ],
-     "text": "وفي الامتحان: مثال الرقمين دول هو اللي بيبرهن على الحاجة للـ normalization — اكتب الفرق 1 قدام 10,000، وقول إن الحل scaling قبل أي مسافة.",
-     "audio": "audio/S10.14.mp3"
+     ]
     }
    ]
   },
@@ -1997,118 +2026,199 @@ window.CH1_MANIFEST = {
      "id": "S11.00",
      "kind": "title",
      "label": "title",
+     "text": "السؤال في العنوان: هل كل الجيران متساويين في الأهمية؟ الشريحة دي بتجاوب بـ weighted KNN.",
+     "audio": "audio/S11.00.mp3",
      "rect": [
       10.07,
       2.64,
       78.41,
       6.26
-     ],
-     "text": "السؤال في العنوان: هل كل الجيران متساويين في الأهمية؟ الشريحة دي بتجاوب بـ weighted KNN.",
-     "audio": "audio/S11.00.mp3"
+     ]
     },
     {
      "id": "S11.01",
      "kind": "reveal",
-     "label": "Equally Important? (second title line)",
+     "label": "title2",
+     "text": "والسؤال بيكمّل: are all neighbours equally important؟ والإجابة اللي الشريحة هتوصلها: لأ، فيه أوزان.",
+     "audio": "audio/S11.01.mp3",
      "rect": [
       27.51,
       10.69,
       43.77,
       6.32
-     ],
-     "text": "والسؤال بيكمّل: are all neighbours equally important؟ والإجابة اللي الشريحة هتوصلها: لأ، فيه أوزان.",
-     "audio": "audio/S11.01.mp3"
+     ]
     },
     {
      "id": "S11.02",
      "kind": "reveal",
-     "label": "Plain KNN gives all k neighbours equal say",
+     "label": "b1",
+     "text": "في الـ plain KNN، كل الـ k جيران ليهم نفس الصوت بالظبط. الجار اللي على بعد 1 واللي على بعد 5، الاتنين بصوت واحد.",
+     "audio": "audio/S11.02.mp3",
      "rect": [
       4.91,
       21.11,
       56.9,
       4.31
-     ],
-     "text": "في الـ plain KNN، كل الـ k جيران ليهم نفس الصوت بالظبط. الجار اللي على بعد 1 واللي على بعد 5، الاتنين بصوت واحد.",
-     "audio": "audio/S11.02.mp3"
+     ]
     },
     {
      "id": "S11.03",
      "kind": "reveal",
-     "label": "Distance-weighted KNN gives closer neighbours more influence",
+     "label": "b2",
+     "text": "والـ distance-weighted KNN بيقول حاجة تانية: الجيران الأقرب ليهم تأثير أكبر في التصويت.",
+     "audio": "audio/S11.03.mp3",
      "rect": [
       4.91,
       26.46,
       82.31,
       4.31
-     ],
-     "text": "والـ distance-weighted KNN بيقول حاجة تانية: الجيران الأقرب ليهم تأثير أكبر في التصويت.",
-     "audio": "audio/S11.03.mp3"
+     ]
     },
     {
      "id": "S11.04",
      "kind": "reveal",
-     "label": "Instead of assigning one vote to each neighbour, we assign a",
-     "rect": [
-      4.91,
-      31.8,
-      88.93,
-      6.81
-     ],
+     "label": "b3",
      "text": "بدل ما كل جار ياخد صوت واحد، كل جار بياخد وزن محسوب من مسافته.",
-     "audio": "audio/S11.04.mp3"
+     "audio": "audio/S11.04.mp3",
+     "rect": [
+      4.6,
+      31.3,
+      90.6,
+      4.8
+     ],
+     "rects": [
+      [
+       4.6,
+       31.3,
+       90.6,
+       4.8
+      ],
+      [
+       4.6,
+       36.3,
+       33.4,
+       3.9
+      ]
+     ]
     },
     {
      "id": "S11.05",
      "kind": "reveal",
-     "label": "A common weighting function is w=1/d OR w=1/d^2 (+ note: eve",
-     "rect": [
-      4.91,
-      38.12,
-      92.37,
-      10.07
-     ],
+     "label": "b4",
      "text": "وأشهر وزن: w تساوي 1 على d، أو 1 على d تربيع. وكل ما المسافة تكبر، الوزن يصغر.",
-     "audio": "audio/S11.05.mp3"
+     "audio": "audio/S11.05.mp3",
+     "rect": [
+      4.6,
+      41.4,
+      45.2,
+      4.8
+     ],
+     "rects": [
+      [
+       4.6,
+       41.4,
+       45.2,
+       4.8
+      ],
+      [
+       50.3,
+       38.6,
+       26.3,
+       9.9
+      ]
+     ]
     },
     {
-     "id": "S11.06",
+     "id": "S11.15",
      "kind": "reveal",
-     "label": "A common weighting function is w=1/d OR w=1/d^2 (+ note: eve",
+     "label": "d_i",
+     "text": "",
+     "audio": "audio/S11.15.mp3",
      "rect": [
-      4.91,
-      38.12,
-      92.37,
-      10.07
-     ],
-     "text": "والنسخة اللي بالتربيع بتدي أهمية أكبر بكتير للجيران القريبين جداً، وده اللي مكتوب في الملاحظة على اليمين.",
-     "audio": "audio/S11.06.mp3"
+      56.8,
+      44.2,
+      3.0,
+      3.6
+     ]
+    },
+    {
+     "id": "S11.16",
+     "kind": "reveal",
+     "label": "d_i^2",
+     "text": "",
+     "audio": "audio/S11.16.mp3",
+     "rect": [
+      72.3,
+      43.9,
+      3.2,
+      4.2
+     ]
     },
     {
      "id": "S11.07",
      "kind": "reveal",
-     "label": "Where d_i is the distance between the new instance and neigh",
-     "rect": [
-      4.91,
-      50.21,
-      88.56,
-      4.45
-     ],
+     "label": "b5",
      "text": "و d_i هنا هي المسافة بين النقطة الجديدة والجار رقم i.",
-     "audio": "audio/S11.07.mp3"
+     "audio": "audio/S11.07.mp3",
+     "rect": [
+      4.6,
+      49.9,
+      90.6,
+      5.1
+     ]
+    },
+    {
+     "id": "S11.06",
+     "kind": "reveal",
+     "label": "b4 explained",
+     "text": "والنسخة اللي بالتربيع بتدي أهمية أكبر بكتير للجيران القريبين جداً، وده اللي مكتوب في الملاحظة على اليمين.",
+     "audio": "audio/S11.06.mp3",
+     "rect": [
+      4.6,
+      41.4,
+      45.2,
+      4.8
+     ],
+     "rects": [
+      [
+       4.6,
+       41.4,
+       45.2,
+       4.8
+      ],
+      [
+       50.3,
+       38.6,
+       26.3,
+       9.9
+      ]
+     ]
+    },
+    {
+     "id": "S11.17",
+     "kind": "reveal",
+     "label": "side note",
+     "text": "",
+     "audio": "audio/S11.17.mp3",
+     "rect": [
+      78.4,
+      38.7,
+      19.0,
+      9.6
+     ]
     },
     {
      "id": "S11.08",
      "kind": "reveal",
-     "label": "figure: both panels, K=3, the new point",
+     "label": "drawing",
+     "text": "والرسم تحت بيوضح الفرق على نفس الحالة: K يساوي 3، والنجمة هي النقطة الجديدة.",
+     "audio": "audio/S11.08.mp3",
      "rect": [
       19.6,
       64.4,
       20.4,
       31.2
      ],
-     "text": "والرسم تحت بيوضح الفرق على نفس الحالة: K يساوي 3، والنجمة هي النقطة الجديدة.",
-     "audio": "audio/S11.08.mp3",
      "rects": [
       [
        19.6,
@@ -2127,80 +2237,185 @@ window.CH1_MANIFEST = {
     {
      "id": "S11.09",
      "kind": "reveal",
-     "label": "figure: KNN panel, K=3, result = triangle",
+     "label": "plain KNN panel",
+     "text": "على الشمال في الـ KNN العادي: الجيران التلاتة اتنين مثلث وواحد دايرة، فالأغلبية مثلث.",
+     "audio": "audio/S11.09.mp3",
      "rect": [
       19.2,
       58.5,
       30.2,
       39.2
-     ],
-     "text": "على الشمال في الـ KNN العادي: الجيران التلاتة اتنين مثلث وواحد دايرة، فالأغلبية مثلث.",
-     "audio": "audio/S11.09.mp3"
+     ]
     },
     {
-     "id": "S11.10",
+     "id": "S11.18",
      "kind": "reveal",
-     "label": "figure: Weighted KNN panel, result = circle, distances",
+     "label": "r1 = 30",
+     "text": "",
+     "audio": "audio/S11.18.mp3",
      "rect": [
-      49.4,
-      58.5,
-      31.8,
-      27.8
-     ],
-     "text": "وعلى اليمين المسافات مكتوبة: r1 يساوي 30، و r2 يساوي 10، و r3 يساوي 25. الدايرة هي الأقرب بمسافة 10.",
-     "audio": "audio/S11.10.mp3"
+      72.2,
+      78.95,
+      5.9,
+      2.5
+     ]
     },
     {
-     "id": "S11.11",
+     "id": "S11.19",
      "kind": "reveal",
-     "label": "figure: distances r1=30 r2=10 r3=25",
+     "label": "r2 = 10",
+     "text": "",
+     "audio": "audio/S11.19.mp3",
      "rect": [
-      72.9,
-      78.2,
-      7.0,
-      7.8
-     ],
-     "text": "تعالَ نحسب الأوزان: المثلثين وزنهم 1 على 30 زائد 1 على 25، يعني حوالي 0.033 زائد 0.04، يعني 0.073. والدايرة وزنها 1 على 10، يعني 0.1.",
-     "audio": "audio/S11.11.mp3"
+      72.2,
+      81.45,
+      5.9,
+      2.15
+     ]
     },
     {
-     "id": "S11.12",
+     "id": "S11.20",
      "kind": "reveal",
-     "label": "figure: weight comparison 1/r1 > 2/(r1+r2)",
+     "label": "r3 = 25",
+     "text": "",
+     "audio": "audio/S11.20.mp3",
      "rect": [
-      72.1,
-      86.6,
-      7.7,
-      5.7
-     ],
-     "text": "والدايرة 0.1 أكبر من 0.073، فالقرار بيتقلب: الـ weighted KNN بيصنّف دايرة، مع إن الـ KNN العادي صنّف مثلث.",
-     "audio": "audio/S11.12.mp3"
+      72.2,
+      83.6,
+      5.9,
+      2.2
+     ]
+    },
+    {
+     "id": "S11.21",
+     "kind": "reveal",
+     "label": "calculation",
+     "text": "",
+     "audio": "audio/S11.21.mp3",
+     "overlay": {
+      "rect": [
+       4.8,
+       60.0,
+       13.6,
+       30.0
+      ],
+      "lines": [
+       "w2 = 1/10 = 0.100"
+      ],
+      "note": "الحساب ده مش جزء من الشريحة، ده شرح بس"
+     }
+    },
+    {
+     "id": "S11.22",
+     "kind": "reveal",
+     "label": "calculation",
+     "text": "",
+     "audio": "audio/S11.22.mp3",
+     "overlay": {
+      "rect": [
+       4.8,
+       60.0,
+       13.6,
+       30.0
+      ],
+      "lines": [
+       "w2 = 1/10 = 0.100",
+       "w1 = 1/30 ≈ 0.033"
+      ],
+      "note": "الحساب ده مش جزء من الشريحة، ده شرح بس"
+     }
+    },
+    {
+     "id": "S11.23",
+     "kind": "reveal",
+     "label": "calculation",
+     "text": "",
+     "audio": "audio/S11.23.mp3",
+     "overlay": {
+      "rect": [
+       4.8,
+       60.0,
+       13.6,
+       30.0
+      ],
+      "lines": [
+       "w2 = 1/10 = 0.100",
+       "w1 = 1/30 ≈ 0.033",
+       "w3 = 1/25 = 0.040"
+      ],
+      "note": "الحساب ده مش جزء من الشريحة، ده شرح بس"
+     }
+    },
+    {
+     "id": "S11.24",
+     "kind": "reveal",
+     "label": "calculation",
+     "text": "",
+     "audio": "audio/S11.24.mp3",
+     "overlay": {
+      "rect": [
+       4.8,
+       60.0,
+       13.6,
+       30.0
+      ],
+      "lines": [
+       "w2 = 1/10 = 0.100",
+       "w1 = 1/30 ≈ 0.033",
+       "w3 = 1/25 = 0.040",
+       "w1 + w3 ≈ 0.073"
+      ],
+      "note": "الحساب ده مش جزء من الشريحة، ده شرح بس"
+     }
+    },
+    {
+     "id": "S11.25",
+     "kind": "reveal",
+     "label": "calculation",
+     "text": "",
+     "audio": "audio/S11.25.mp3",
+     "overlay": {
+      "rect": [
+       4.8,
+       60.0,
+       13.6,
+       30.0
+      ],
+      "lines": [
+       "w2 = 1/10 = 0.100",
+       "w1 = 1/30 ≈ 0.033",
+       "w3 = 1/25 = 0.040",
+       "w1 + w3 ≈ 0.073",
+       "0.100 > 0.073  →  circle"
+      ],
+      "note": "الحساب ده مش جزء من الشريحة، ده شرح بس"
+     }
     },
     {
      "id": "S11.13",
      "kind": "reveal",
-     "label": "figure: weighted result, star = circle",
+     "label": "important point",
+     "text": "ودي أهم نقطة: الوزن بيدي الجار القريب جداً كلمة أقوى، فلو الجار القريب من class مختلف، القرار بيتقلب. وحالة لازم تعرفها: لو المسافة صفر، الوزن بيبقى ما لا نهاية، وعملياً بتاخد تصنيف النقطة المطابقة.",
+     "audio": "audio/S11.13.mp3",
      "rect": [
       71.3,
       69.8,
       8.9,
       7.1
-     ],
-     "text": "ودي أهم نقطة: الوزن بيدي الجار القريب جداً كلمة أقوى، فلو الجار القريب من class مختلف، القرار بيتقلب. وحالة لازم تعرفها: لو المسافة صفر، الوزن بيبقى ما لا نهاية، وعملياً بتاخد تصنيف النقطة المطابقة.",
-     "audio": "audio/S11.13.mp3"
+     ]
     },
     {
      "id": "S11.14",
      "kind": "reveal",
-     "label": "Plain KNN gives all k neighbours equal say",
+     "label": "exam",
+     "text": "وفي الامتحان: اكتب المعادلتين، واحسب الأوزان بالأرقام، وقول إن الـ weighting بيدي الجار الأقرب تأثير أكبر وممكن يقلب القرار.",
+     "audio": "audio/S11.14.mp3",
      "rect": [
       4.91,
       21.11,
       56.9,
       4.31
-     ],
-     "text": "وفي الامتحان: اكتب المعادلتين، واحسب الأوزان بالأرقام، وقول إن الـ weighting بيدي الجار الأقرب تأثير أكبر وممكن يقلب القرار.",
-     "audio": "audio/S11.14.mp3"
+     ]
     }
    ]
   },
@@ -2215,170 +2430,170 @@ window.CH1_MANIFEST = {
      "id": "S12.00",
      "kind": "title",
      "label": "title",
+     "text": "خلّصنا الـ KNN، وندخل على أهم خوارزمية في المحاضرة: الـ Support Vector Machine.",
+     "audio": "audio/S12.00.mp3",
      "rect": [
       15.64,
       7.27,
       67.74,
       6.64
-     ],
-     "text": "خلّصنا الـ KNN، وندخل على أهم خوارزمية في المحاضرة: الـ Support Vector Machine.",
-     "audio": "audio/S12.00.mp3"
+     ]
     },
     {
      "id": "S12.01",
      "kind": "reveal",
      "label": "SVM is a robust supervised learning algorithm for classifica",
+     "text": "أول جملة على الشريحة: الـ SVM خوارزمية supervised learning قوية، بتستخدم في الـ classification، وكذلك في الـ regression بنسخة اسمها SVR.",
+     "audio": "audio/S12.01.mp3",
      "rect": [
       4.96,
       21.16,
       85.44,
       8.1
-     ],
-     "text": "أول جملة على الشريحة: الـ SVM خوارزمية supervised learning قوية، بتستخدم في الـ classification، وكذلك في الـ regression بنسخة اسمها SVR.",
-     "audio": "audio/S12.01.mp3"
+     ]
     },
     {
      "id": "S12.02",
      "kind": "reveal",
      "label": "At its core, an SVM does not merely find a boundary; it sear",
+     "text": "والفكرة الأساسية: مش بس بتدوّر على أي حد فاصل بين الـ classes، هي بتدوّر على الـ optimal separating hyperplane.",
+     "audio": "audio/S12.02.mp3",
      "rect": [
       4.96,
       33.45,
       90.91,
       13.1
-     ],
-     "text": "والفكرة الأساسية: مش بس بتدوّر على أي حد فاصل بين الـ classes، هي بتدوّر على الـ optimal separating hyperplane.",
-     "audio": "audio/S12.02.mp3"
+     ]
     },
     {
      "id": "S12.03",
      "kind": "reveal",
      "label": "At its core, an SVM does not merely find a boundary; it sear",
+     "text": "والأفضل هنا معناه حاجة محددة: الحد اللي بيكبّر الـ geometric margin بينه وبين أقرب نقطة من كل class.",
+     "audio": "audio/S12.03.mp3",
      "rect": [
       4.96,
       33.45,
       90.91,
       13.1
-     ],
-     "text": "والأفضل هنا معناه حاجة محددة: الحد اللي بيكبّر الـ geometric margin بينه وبين أقرب نقطة من كل class.",
-     "audio": "audio/S12.03.mp3"
+     ]
     },
     {
      "id": "S12.04",
      "kind": "reveal",
      "label": "It is an important algorithm because it introduces several f",
+     "text": "والشريحة بتقول ليه الخوارزمية مهمة: لأنها بتقدّم مفاهيم أساسية في الـ machine learning كلها، مش بس فيها.",
+     "audio": "audio/S12.04.mp3",
      "rect": [
       4.96,
       50.12,
       90.6,
       8.17
-     ],
-     "text": "والشريحة بتقول ليه الخوارزمية مهمة: لأنها بتقدّم مفاهيم أساسية في الـ machine learning كلها، مش بس فيها.",
-     "audio": "audio/S12.04.mp3"
+     ]
     },
     {
      "id": "S12.05",
      "kind": "reveal",
      "label": "Decision boundaries and hyperplanes",
+     "text": "أول مفهوم في القايمة: الـ decision boundaries والـ hyperplanes.",
+     "audio": "audio/S12.05.mp3",
      "rect": [
       8.87,
       61.16,
       45.03,
       3.38
-     ],
-     "text": "أول مفهوم في القايمة: الـ decision boundaries والـ hyperplanes.",
-     "audio": "audio/S12.05.mp3"
+     ]
     },
     {
      "id": "S12.06",
      "kind": "reveal",
      "label": "Maximum-margin classification",
+     "text": "التاني: الـ maximum-margin classification.",
+     "audio": "audio/S12.06.mp3",
      "rect": [
       8.87,
       63.17,
       45.03,
       6.71
-     ],
-     "text": "التاني: الـ maximum-margin classification.",
-     "audio": "audio/S12.06.mp3"
+     ]
     },
     {
      "id": "S12.07",
      "kind": "reveal",
      "label": "Support vectors",
+     "text": "التالت: الـ support vectors، النقط القليلة اللي القرار متوقف عليها.",
+     "audio": "audio/S12.07.mp3",
      "rect": [
       8.87,
       71.44,
       21.28,
       3.52
-     ],
-     "text": "التالت: الـ support vectors، النقط القليلة اللي القرار متوقف عليها.",
-     "audio": "audio/S12.07.mp3"
+     ]
     },
     {
      "id": "S12.08",
      "kind": "reveal",
      "label": "Linear and non-linear classification",
+     "text": "الرابع: التصنيف الخطي وغير الخطي.",
+     "audio": "audio/S12.08.mp3",
      "rect": [
       8.87,
       76.44,
       42.06,
       3.24
-     ],
-     "text": "الرابع: التصنيف الخطي وغير الخطي.",
-     "audio": "audio/S12.08.mp3"
+     ]
     },
     {
      "id": "S12.09",
      "kind": "reveal",
      "label": "Kernel functions and the kernel trick",
+     "text": "الخامس: الـ kernel functions والـ kernel trick.",
+     "audio": "audio/S12.09.mp3",
      "rect": [
       8.87,
       81.51,
       43.88,
       3.24
-     ],
-     "text": "الخامس: الـ kernel functions والـ kernel trick.",
-     "audio": "audio/S12.09.mp3"
+     ]
     },
     {
      "id": "S12.10",
      "kind": "reveal",
      "label": "Soft margins and regularization",
+     "text": "السادس: الـ soft margins والـ regularization.",
+     "audio": "audio/S12.10.mp3",
      "rect": [
       8.87,
       86.71,
       38.46,
       3.59
-     ],
-     "text": "السادس: الـ soft margins والـ regularization.",
-     "audio": "audio/S12.10.mp3"
+     ]
     },
     {
      "id": "S12.11",
      "kind": "reveal",
      "label": "Optimization using mathematical programming",
+     "text": "والسابع: التحسين بالـ mathematical programming.",
+     "audio": "audio/S12.11.mp3",
      "rect": [
       8.87,
       91.78,
       55.5,
       3.79
-     ],
-     "text": "والسابع: التحسين بالـ mathematical programming.",
-     "audio": "audio/S12.11.mp3"
+     ]
     },
     {
      "id": "S12.12",
      "kind": "reveal",
      "label": "At its core, an SVM does not merely find a boundary; it sear",
+     "text": "وفي الامتحان: تعريف الـ SVM لازم يذكر optimal separating hyperplane، و maximum margin، والـ support vectors. والباقي تفاصيل.",
+     "audio": "audio/S12.12.mp3",
      "rect": [
       4.96,
       33.45,
       90.91,
       13.1
-     ],
-     "text": "وفي الامتحان: تعريف الـ SVM لازم يذكر optimal separating hyperplane، و maximum margin، والـ support vectors. والباقي تفاصيل.",
-     "audio": "audio/S12.12.mp3"
+     ]
     }
    ]
   },
@@ -2393,131 +2608,131 @@ window.CH1_MANIFEST = {
      "id": "S13.00",
      "kind": "title",
      "label": "title",
+     "text": "الشريحة دي بتوضح المشكلة اللي الـ SVM بيحلها.",
+     "audio": "audio/S13.00.mp3",
      "rect": [
       15.64,
       7.27,
       67.74,
       6.64
-     ],
-     "text": "الشريحة دي بتوضح المشكلة اللي الـ SVM بيحلها.",
-     "audio": "audio/S13.00.mp3"
+     ]
     },
     {
      "id": "S13.01",
      "kind": "reveal",
      "label": "Given labelled data, there are infinitely separating hyperpl",
+     "text": "عندنا بيانات مسمّاة، وفيه ما لا نهاية من الـ hyperplanes اللي بتفصل بين الـ classes.",
+     "audio": "audio/S13.01.mp3",
      "rect": [
       4.18,
       21.16,
       81.64,
       4.21
-     ],
-     "text": "عندنا بيانات مسمّاة، وفيه ما لا نهاية من الـ hyperplanes اللي بتفصل بين الـ classes.",
-     "audio": "audio/S13.01.mp3"
+     ]
     },
     {
      "id": "S13.02",
      "kind": "reveal",
      "label": "SVM picks the one that is farthest from the closest points o",
+     "text": "الـ SVM بيختار واحد بس: اللي أبعد ما يكون عن أقرب نقطة في كل class.",
+     "audio": "audio/S13.02.mp3",
      "rect": [
       4.18,
       29.01,
       92.37,
       4.14
-     ],
-     "text": "الـ SVM بيختار واحد بس: اللي أبعد ما يكون عن أقرب نقطة في كل class.",
-     "audio": "audio/S13.02.mp3"
+     ]
     },
     {
      "id": "S13.03",
      "kind": "reveal",
      "label": "We have three important elements",
+     "text": "وعشان نفهم الاختيار ده، الشريحة بتسمّي تلات عناصر مهمة.",
+     "audio": "audio/S13.03.mp3",
      "rect": [
       4.18,
       37.41,
       47.32,
       4.21
-     ],
-     "text": "وعشان نفهم الاختيار ده، الشريحة بتسمّي تلات عناصر مهمة.",
-     "audio": "audio/S13.03.mp3"
+     ]
     },
     {
      "id": "S13.04",
      "kind": "reveal",
      "label": "1. Decision boundary: the central line separating the classe",
+     "text": "الأول: الـ decision boundary، الخط الأوسط اللي بيفصل بين الـ classes.",
+     "audio": "audio/S13.04.mp3",
      "rect": [
       6.16,
       41.3,
       50.34,
       11.5
-     ],
-     "text": "الأول: الـ decision boundary، الخط الأوسط اللي بيفصل بين الـ classes.",
-     "audio": "audio/S13.04.mp3"
+     ]
     },
     {
      "id": "S13.05",
      "kind": "reveal",
      "label": "2. Margin boundaries: two parallel lines on either side of t",
+     "text": "التاني: الـ margin boundaries، خطين متوازيين على جنبي الحد الفاصل، واحد في كل ناحية.",
+     "audio": "audio/S13.05.mp3",
      "rect": [
       6.0,
       52.69,
       54.25,
       15.11
-     ],
-     "text": "التاني: الـ margin boundaries، خطين متوازيين على جنبي الحد الفاصل، واحد في كل ناحية.",
-     "audio": "audio/S13.05.mp3"
+     ]
     },
     {
      "id": "S13.06",
      "kind": "reveal",
      "label": "3. Support vectors: the observations closest to the decision",
+     "text": "التالت: الـ support vectors، النقط الأقرب للحد الفاصل، وهي اللي بتحدد مكان الخطين بالظبط.",
+     "audio": "audio/S13.06.mp3",
      "rect": [
       6.0,
       68.66,
       54.25,
       11.64
-     ],
-     "text": "التالت: الـ support vectors، النقط الأقرب للحد الفاصل، وهي اللي بتحدد مكان الخطين بالظبط.",
-     "audio": "audio/S13.06.mp3"
+     ]
     },
     {
      "id": "S13.07",
      "kind": "reveal",
      "label": "figure: hyperplane, margins, support vectors (x1/x2 plot)",
+     "text": "والرسم على اليمين بيسمّي كل حاجة: الـ hyperplane في النص، والـ maximum margin بين الخطين، والـ support vectors على الخطين.",
+     "audio": "audio/S13.07.mp3",
      "rect": [
       61.68,
       17.48,
       37.21,
       65.39
-     ],
-     "text": "والرسم على اليمين بيسمّي كل حاجة: الـ hyperplane في النص، والـ maximum margin بين الخطين، والـ support vectors على الخطين.",
-     "audio": "audio/S13.07.mp3"
+     ]
     },
     {
      "id": "S13.08",
      "kind": "reveal",
      "label": "figure: hyperplane, margins, support vectors (x1/x2 plot)",
+     "text": "ولاحظ إن الـ margin بيتقاس بين الخطين، والنقط اللي على الخطين هي الوحيدة اللي ليها صوت في تحديدهم.",
+     "audio": "audio/S13.08.mp3",
      "rect": [
       61.68,
       17.48,
       37.21,
       65.39
-     ],
-     "text": "ولاحظ إن الـ margin بيتقاس بين الخطين، والنقط اللي على الخطين هي الوحيدة اللي ليها صوت في تحديدهم.",
-     "audio": "audio/S13.08.mp3"
+     ]
     },
     {
      "id": "S13.09",
      "kind": "reveal",
      "label": "The objective is to maximize the margin between the two marg",
+     "text": "والهدف اللي في آخر الشريحة: نكبّر الـ margin بين الخطين على أكبر قدر ممكن.",
+     "audio": "audio/S13.09.mp3",
      "rect": [
       4.39,
       85.33,
       83.88,
       7.89
-     ],
-     "text": "والهدف اللي في آخر الشريحة: نكبّر الـ margin بين الخطين على أكبر قدر ممكن.",
-     "audio": "audio/S13.09.mp3"
+     ]
     }
    ]
   },
@@ -2532,157 +2747,157 @@ window.CH1_MANIFEST = {
      "id": "S14.00",
      "kind": "title",
      "label": "title",
+     "text": "الشريحة دي بتفكك الحد الفاصل رياضياً، لأن الاسم اللي بيستخدمه الـ SVM هو الـ hyperplane.",
+     "audio": "audio/S14.00.mp3",
      "rect": [
       14.91,
       7.34,
       69.51,
       6.29
-     ],
-     "text": "الشريحة دي بتفكك الحد الفاصل رياضياً، لأن الاسم اللي بيستخدمه الـ SVM هو الـ hyperplane.",
-     "audio": "audio/S14.00.mp3"
+     ]
     },
     {
      "id": "S14.01",
      "kind": "reveal",
      "label": "A hyperplane is the decision boundary that separates classes",
+     "text": "الـ hyperplane هو الحد الفاصل اللي بيفصل بين الـ classes.",
+     "audio": "audio/S14.01.mp3",
      "rect": [
       4.96,
       21.16,
       79.56,
       4.21
-     ],
-     "text": "الـ hyperplane هو الحد الفاصل اللي بيفصل بين الـ classes.",
-     "audio": "audio/S14.01.mp3"
+     ]
     },
     {
      "id": "S14.02",
      "kind": "reveal",
      "label": "Its mathematical representation is w^T x + b = 0",
+     "text": "وتمثيله الرياضي: w ترانسبوز مضروبة في x، زائد b، بتساوي صفر.",
+     "audio": "audio/S14.02.mp3",
      "rect": [
       4.96,
       27.89,
       67.89,
       5.18
-     ],
-     "text": "وتمثيله الرياضي: w ترانسبوز مضروبة في x، زائد b، بتساوي صفر.",
-     "audio": "audio/S14.02.mp3"
+     ]
     },
     {
      "id": "S14.03",
      "kind": "reveal",
      "label": "Where: x, w, b, w^T.x",
+     "text": "وشرح الرموز: x هو الـ feature vector للنقطة، يعني إحداثياتها.",
+     "audio": "audio/S14.03.mp3",
      "rect": [
       4.96,
       33.87,
       65.29,
       27.68
-     ],
-     "text": "وشرح الرموز: x هو الـ feature vector للنقطة، يعني إحداثياتها.",
-     "audio": "audio/S14.03.mp3"
+     ]
     },
     {
      "id": "S14.04",
      "kind": "reveal",
      "label": "Where: x, w, b, w^T.x",
+     "text": "و w هو الـ weight vector، واتجاهه عمودي على الحد الفاصل نفسه.",
+     "audio": "audio/S14.04.mp3",
      "rect": [
       4.96,
       33.87,
       65.29,
       27.68
-     ],
-     "text": "و w هو الـ weight vector، واتجاهه عمودي على الحد الفاصل نفسه.",
-     "audio": "audio/S14.04.mp3"
+     ]
     },
     {
      "id": "S14.05",
      "kind": "reveal",
      "label": "Where: x, w, b, w^T.x",
+     "text": "و b هو الـ bias أو الـ intercept، وهو اللي بيزحزح الخط بعيد عن نقطة الأصل.",
+     "audio": "audio/S14.05.mp3",
      "rect": [
       4.96,
       33.87,
       65.29,
       27.68
-     ],
-     "text": "و b هو الـ bias أو الـ intercept، وهو اللي بيزحزح الخط بعيد عن نقطة الأصل.",
-     "audio": "audio/S14.05.mp3"
+     ]
     },
     {
      "id": "S14.06",
      "kind": "reveal",
      "label": "Where: x, w, b, w^T.x",
+     "text": "و w ترانسبوز في x دي الـ dot product: كل وزن مضروب في الـ feature المقابلة، وبعدين جمع.",
+     "audio": "audio/S14.06.mp3",
      "rect": [
       4.96,
       33.87,
       65.29,
       27.68
-     ],
-     "text": "و w ترانسبوز في x دي الـ dot product: كل وزن مضروب في الـ feature المقابلة، وبعدين جمع.",
-     "audio": "audio/S14.06.mp3"
+     ]
     },
     {
      "id": "S14.07",
      "kind": "reveal",
      "label": "note: the learned weights can be positive, negative or zero",
+     "text": "والملاحظة على اليمين: الأوزان اللي الموديل بيتعلمها ممكن تطلع موجبة أو سالبة أو صفر، على حسب البيانات والحد الأمثل.",
+     "audio": "audio/S14.07.mp3",
      "rect": [
       69.7,
       33.87,
       27.27,
       27.68
-     ],
-     "text": "والملاحظة على اليمين: الأوزان اللي الموديل بيتعلمها ممكن تطلع موجبة أو سالبة أو صفر، على حسب البيانات والحد الأمثل.",
-     "audio": "audio/S14.07.mp3"
+     ]
     },
     {
      "id": "S14.08",
      "kind": "reveal",
      "label": "For a dataset with two features the hyperplane is a straight",
+     "text": "ولو البيانات فيها feature اتنين، الـ hyperplane بيبقى خط مستقيم، ومعادلته w1 x1 زائد w2 x2 زائد b بتساوي صفر.",
+     "audio": "audio/S14.08.mp3",
      "rect": [
       4.96,
       64.14,
       86.8,
       11.36
-     ],
-     "text": "ولو البيانات فيها feature اتنين، الـ hyperplane بيبقى خط مستقيم، ومعادلته w1 x1 زائد w2 x2 زائد b بتساوي صفر.",
-     "audio": "audio/S14.08.mp3"
+     ]
     },
     {
      "id": "S14.09",
      "kind": "reveal",
      "label": "For example: 2x1 - 2x2 - 4 = 0 or -x1 + x2 - 2 = 0",
+     "text": "والمثال: 2x1 ناقص 2x2 ناقص 4 بتساوي صفر. ولو قسمنا على 2: x1 ناقص x2 ناقص 2 بتساوي صفر — نفس الخط بالظبط.",
+     "audio": "audio/S14.09.mp3",
      "rect": [
       6.68,
       77.55,
       74.4,
       10.74
-     ],
-     "text": "والمثال: 2x1 ناقص 2x2 ناقص 4 بتساوي صفر. ولو قسمنا على 2: x1 ناقص x2 ناقص 2 بتساوي صفر — نفس الخط بالظبط.",
-     "audio": "audio/S14.09.mp3"
+     ]
     },
     {
      "id": "S14.10",
      "kind": "reveal",
      "label": "This equation represents a line in two-dimensional feature s",
+     "text": "والمعادلة دي بتمثّل خط مستقيم في فضاء الـ features ثنائي الأبعاد.",
+     "audio": "audio/S14.10.mp3",
      "rect": [
       6.68,
       90.81,
       86.22,
       4.21
-     ],
-     "text": "والمعادلة دي بتمثّل خط مستقيم في فضاء الـ features ثنائي الأبعاد.",
-     "audio": "audio/S14.10.mp3"
+     ]
     },
     {
      "id": "S14.11",
      "kind": "reveal",
      "label": "This equation represents a line in two-dimensional feature s",
+     "text": "وفي الامتحان: اكتب المعادلة، وفسّر x و w و b، وقول إن إشارة الناتج بتحدد الـ class، وإن w عمودي على الحد.",
+     "audio": "audio/S14.11.mp3",
      "rect": [
       6.68,
       90.81,
       86.22,
       4.21
-     ],
-     "text": "وفي الامتحان: اكتب المعادلة، وفسّر x و w و b، وقول إن إشارة الناتج بتحدد الـ class، وإن w عمودي على الحد.",
-     "audio": "audio/S14.11.mp3"
+     ]
     }
    ]
   },
@@ -2697,118 +2912,118 @@ window.CH1_MANIFEST = {
      "id": "S15.00",
      "kind": "title",
      "label": "title",
+     "text": "بعد ما عرفنا الـ hyperplane، السؤال: لما تيجي نقطة جديدة، بنصنّفها إزاي؟",
+     "audio": "audio/S15.00.mp3",
      "rect": [
       15.95,
       7.27,
       67.11,
       6.36
-     ],
-     "text": "بعد ما عرفنا الـ hyperplane، السؤال: لما تيجي نقطة جديدة، بنصنّفها إزاي؟",
-     "audio": "audio/S15.00.mp3"
+     ]
     },
     {
      "id": "S15.01",
      "kind": "reveal",
      "label": "SVM uses the sign of the decision function + formula",
+     "text": "الـ SVM بيستخدم إشارة الـ decision function، والدالة هي w ترانسبوز x زائد b.",
+     "audio": "audio/S15.01.mp3",
      "rect": [
       4.96,
       21.16,
       56.85,
       13.59
-     ],
-     "text": "الـ SVM بيستخدم إشارة الـ decision function، والدالة هي w ترانسبوز x زائد b.",
-     "audio": "audio/S15.01.mp3"
+     ]
     },
     {
      "id": "S15.02",
      "kind": "reveal",
      "label": "The classification rule is +1 if f(x)>0 and -1 if f(x)<0",
+     "text": "والقاعدة: لو الناتج أكبر من صفر، التصنيف +1. ولو أصغر من صفر، التصنيف -1.",
+     "audio": "audio/S15.02.mp3",
      "rect": [
       4.96,
       36.78,
       58.73,
       21.16
-     ],
-     "text": "والقاعدة: لو الناتج أكبر من صفر، التصنيف +1. ولو أصغر من صفر، التصنيف -1.",
-     "audio": "audio/S15.02.mp3"
+     ]
     },
     {
      "id": "S15.03",
      "kind": "reveal",
      "label": "The classification rule is +1 if f(x)>0 and -1 if f(x)<0",
+     "text": "ولو الناتج طلع صفر بالظبط، النقطة على الحد نفسه، ومفيش class ليها — وده نادر عملياً.",
+     "audio": "audio/S15.03.mp3",
      "rect": [
       4.96,
       36.78,
       58.73,
       21.16
-     ],
-     "text": "ولو الناتج طلع صفر بالظبط، النقطة على الحد نفسه، ومفيش class ليها — وده نادر عملياً.",
-     "audio": "audio/S15.03.mp3"
+     ]
     },
     {
      "id": "S15.04",
      "kind": "reveal",
      "label": "Therefore:",
+     "text": "وعلى أساس كده، الشريحة بتقول Therefore وتشرح معنى القاعدة هندسياً.",
+     "audio": "audio/S15.04.mp3",
      "rect": [
       4.96,
       60.12,
       16.85,
       3.45
-     ],
-     "text": "وعلى أساس كده، الشريحة بتقول Therefore وتشرح معنى القاعدة هندسياً.",
-     "audio": "audio/S15.04.mp3"
+     ]
     },
     {
      "id": "S15.05",
      "kind": "reveal",
      "label": "If the observation falls on one side it belongs to Class +1",
+     "text": "لو النقطة وقعت في ناحية من الحد الفاصل، بتبقى Class +1.",
+     "audio": "audio/S15.05.mp3",
      "rect": [
       9.96,
       67.83,
       82.27,
       8.03
-     ],
-     "text": "لو النقطة وقعت في ناحية من الحد الفاصل، بتبقى Class +1.",
-     "audio": "audio/S15.05.mp3"
+     ]
     },
     {
      "id": "S15.06",
      "kind": "reveal",
      "label": "If it falls on the other side it belongs to Class -1",
+     "text": "ولو وقعت في الناحية التانية، بتبقى Class -1.",
+     "audio": "audio/S15.06.mp3",
      "rect": [
       9.96,
       80.12,
       63.52,
       4.14
-     ],
-     "text": "ولو وقعت في الناحية التانية، بتبقى Class -1.",
-     "audio": "audio/S15.06.mp3"
+     ]
     },
     {
      "id": "S15.07",
      "kind": "reveal",
      "label": "The hyperplane itself represents the decision boundary",
+     "text": "والـ hyperplane نفسه هو الـ decision boundary، يعني الحالة اللي الناتج فيها صفر.",
+     "audio": "audio/S15.07.mp3",
      "rect": [
       4.96,
       87.89,
       72.32,
       4.21
-     ],
-     "text": "والـ hyperplane نفسه هو الـ decision boundary، يعني الحالة اللي الناتج فيها صفر.",
-     "audio": "audio/S15.07.mp3"
+     ]
     },
     {
      "id": "S15.08",
      "kind": "reveal",
      "label": "The hyperplane itself represents the decision boundary",
+     "text": "وفي الامتحان: اكتب الـ decision function، وقاعدة الإشارة، وقول إن الحد الفاصل هو اللي الناتج عنده صفر.",
+     "audio": "audio/S15.08.mp3",
      "rect": [
       4.96,
       87.89,
       72.32,
       4.21
-     ],
-     "text": "وفي الامتحان: اكتب الـ decision function، وقاعدة الإشارة، وقول إن الحد الفاصل هو اللي الناتج عنده صفر.",
-     "audio": "audio/S15.08.mp3"
+     ]
     }
    ]
   },
@@ -2823,131 +3038,131 @@ window.CH1_MANIFEST = {
      "id": "S16.00",
      "kind": "title",
      "label": "title",
+     "text": "الشريحة دي أهم مفهوم في الـ SVM كله: مبدأ أكبر margin.",
+     "audio": "audio/S16.00.mp3",
      "rect": [
       13.92,
       7.34,
       71.28,
       6.29
-     ],
-     "text": "الشريحة دي أهم مفهوم في الـ SVM كله: مبدأ أكبر margin.",
-     "audio": "audio/S16.00.mp3"
+     ]
     },
     {
      "id": "S16.01",
      "kind": "reveal",
      "label": "This is the most important concept in SVM",
+     "text": "والشريحة بتبدأ بجملة صريحة: ده أهم مفهوم في الـ SVM.",
+     "audio": "audio/S16.01.mp3",
      "rect": [
       4.65,
       19.7,
       56.69,
       4.14
-     ],
-     "text": "والشريحة بتبدأ بجملة صريحة: ده أهم مفهوم في الـ SVM.",
-     "audio": "audio/S16.01.mp3"
+     ]
     },
     {
      "id": "S16.02",
      "kind": "reveal",
      "label": "SVM does not simply search for any separating hyperplane",
+     "text": "الـ SVM مش بيدوّر على أي hyperplane بيفصل، لأن أي خط عدّى من النص كان كفاية.",
+     "audio": "audio/S16.02.mp3",
      "rect": [
       4.65,
       26.99,
       76.69,
       4.21
-     ],
-     "text": "الـ SVM مش بيدوّر على أي hyperplane بيفصل، لأن أي خط عدّى من النص كان كفاية.",
-     "audio": "audio/S16.02.mp3"
+     ]
     },
     {
      "id": "S16.03",
      "kind": "reveal",
      "label": "It searches for the hyperplane that maximizes the distance (",
+     "text": "هو بيدوّر على الحد اللي بيكبّر المسافة، يعني الـ margin، بينه وبين أقرب نقطة من كل class.",
+     "audio": "audio/S16.03.mp3",
      "rect": [
       4.65,
       34.35,
       92.42,
       11.5
-     ],
-     "text": "هو بيدوّر على الحد اللي بيكبّر المسافة، يعني الـ margin، بينه وبين أقرب نقطة من كل class.",
-     "audio": "audio/S16.03.mp3"
+     ]
     },
     {
      "id": "S16.04",
      "kind": "reveal",
      "label": "A wider margin leads to better generalization",
+     "text": "والسبب: الـ margin الأوسع غالباً بيدي generalization أحسن مع البيانات اللي مشفناهاش.",
+     "audio": "audio/S16.04.mp3",
      "rect": [
       8.55,
       50.05,
       51.69,
       7.75
-     ],
-     "text": "والسبب: الـ margin الأوسع غالباً بيدي generalization أحسن مع البيانات اللي مشفناهاش.",
-     "audio": "audio/S16.04.mp3"
+     ]
     },
     {
      "id": "S16.05",
      "kind": "reveal",
      "label": "The two margin boundaries are w^T x + b = +1 and -1",
+     "text": "والخطين اللي بيحدّوا الـ margin معادلتهم w ترانسبوز x زائد b بتساوي +1، و−1.",
+     "audio": "audio/S16.05.mp3",
      "rect": [
       4.96,
       58.52,
       55.29,
       12.75
-     ],
-     "text": "والخطين اللي بيحدّوا الـ margin معادلتهم w ترانسبوز x زائد b بتساوي +1، و−1.",
-     "audio": "audio/S16.05.mp3"
+     ]
     },
     {
      "id": "S16.06",
      "kind": "reveal",
      "label": "The perpendicular distance between them is 2/||w|| (Euclidea",
+     "text": "والمسافة العمودية بينهم تساوي 2 على طول متجه الأوزان، يعني 2 على norm w.",
+     "audio": "audio/S16.06.mp3",
      "rect": [
       4.96,
       71.64,
       55.29,
       20.11
-     ],
-     "text": "والمسافة العمودية بينهم تساوي 2 على طول متجه الأوزان، يعني 2 على norm w.",
-     "audio": "audio/S16.06.mp3"
+     ]
     },
     {
      "id": "S16.07",
      "kind": "reveal",
      "label": "The perpendicular distance between them is 2/||w|| (Euclidea",
+     "text": "يعني تكبير الـ margin معناه تصغير طول w، وده اللي بيحوّل المسألة لمسألة تحسين.",
+     "audio": "audio/S16.07.mp3",
      "rect": [
       4.96,
       71.64,
       55.29,
       20.11
-     ],
-     "text": "يعني تكبير الـ margin معناه تصغير طول w، وده اللي بيحوّل المسألة لمسألة تحسين.",
-     "audio": "audio/S16.07.mp3"
+     ]
     },
     {
      "id": "S16.08",
      "kind": "reveal",
      "label": "figure: hyperplane, maximum margin, support vectors",
+     "text": "والرسم على اليمين بيوضح الـ hyperplane في النص، والـ maximum margin بين الخطين، والـ support vectors على الخطين.",
+     "audio": "audio/S16.08.mp3",
      "rect": [
       51.68,
       50.05,
       47.06,
       48.03
-     ],
-     "text": "والرسم على اليمين بيوضح الـ hyperplane في النص، والـ maximum margin بين الخطين، والـ support vectors على الخطين.",
-     "audio": "audio/S16.08.mp3"
+     ]
     },
     {
      "id": "S16.09",
      "kind": "reveal",
      "label": "figure: hyperplane, maximum margin, support vectors",
+     "text": "وفي الامتحان: الهدف تكبير الـ margin، ورياضياً ده تصغير طول w، والمسافة بين الخطين 2 على طول w.",
+     "audio": "audio/S16.09.mp3",
      "rect": [
       51.68,
       50.05,
       47.06,
       48.03
-     ],
-     "text": "وفي الامتحان: الهدف تكبير الـ margin، ورياضياً ده تصغير طول w، والمسافة بين الخطين 2 على طول w.",
-     "audio": "audio/S16.09.mp3"
+     ]
     }
    ]
   },
@@ -2962,79 +3177,79 @@ window.CH1_MANIFEST = {
      "id": "S17.00",
      "kind": "title",
      "label": "title",
+     "text": "الشريحة دي بتجاوب سؤال بديهي: ليه نكبّر الـ margin أصلاً؟",
+     "audio": "audio/S17.00.mp3",
      "rect": [
       18.76,
       7.34,
       61.59,
       6.29
-     ],
-     "text": "الشريحة دي بتجاوب سؤال بديهي: ليه نكبّر الـ margin أصلاً؟",
-     "audio": "audio/S17.00.mp3"
+     ]
     },
     {
      "id": "S17.01",
      "kind": "reveal",
      "label": "Classifier A, narrow margin: plot + its note",
+     "text": "على الشمال Classifier A، والـ margin بتاعه ضيق: الحد الفاصل بيعدي قريب جداً من نقط كتير.",
+     "audio": "audio/S17.01.mp3",
      "rect": [
       8.03,
       17.48,
       40.18,
       61.64
-     ],
-     "text": "على الشمال Classifier A، والـ margin بتاعه ضيق: الحد الفاصل بيعدي قريب جداً من نقط كتير.",
-     "audio": "audio/S17.01.mp3"
+     ]
     },
     {
      "id": "S17.02",
      "kind": "reveal",
      "label": "Classifier A, narrow margin: plot + its note",
+     "text": "والملاحظة تحته: margin صغير معناها خطر أعلى للغلط على بيانات جديدة.",
+     "audio": "audio/S17.02.mp3",
      "rect": [
       8.03,
       17.48,
       40.18,
       61.64
-     ],
-     "text": "والملاحظة تحته: margin صغير معناها خطر أعلى للغلط على بيانات جديدة.",
-     "audio": "audio/S17.02.mp3"
+     ]
     },
     {
      "id": "S17.03",
      "kind": "reveal",
      "label": "Classifier B, wide margin: plot + its note",
+     "text": "وعلى اليمين Classifier B، والـ margin عريض: الحد بعيد عن أقرب النقط، والخطين على مسافة أكبر.",
+     "audio": "audio/S17.03.mp3",
      "rect": [
       49.7,
       17.48,
       46.75,
       61.64
-     ],
-     "text": "وعلى اليمين Classifier B، والـ margin عريض: الحد بعيد عن أقرب النقط، والخطين على مسافة أكبر.",
-     "audio": "audio/S17.03.mp3"
+     ]
     },
     {
      "id": "S17.04",
      "kind": "reveal",
      "label": "Classifier B, wide margin: plot + its note",
+     "text": "والملاحظة تحته: margin أوسع معناها generalization أحسن على اللي مشفناهوش.",
+     "audio": "audio/S17.04.mp3",
      "rect": [
       49.7,
       17.48,
       46.75,
       61.64
-     ],
-     "text": "والملاحظة تحته: margin أوسع معناها generalization أحسن على اللي مشفناهوش.",
-     "audio": "audio/S17.04.mp3"
+     ]
     },
     {
      "id": "S17.05",
      "kind": "reveal",
      "label": "Key Takeaway box",
+     "text": "والخلاصة: الاتنين بيصنّفوا بيانات التدريب صح، بس Classifier B هو المفضّل، لأن الـ margin الأوسع بيقلّل خطر الغلط على البيانات الجديدة.",
+     "audio": "audio/S17.05.mp3",
      "rect": [
       9.8,
       81.71,
       79.45,
       11.29
-     ],
-     "text": "والخلاصة: الاتنين بيصنّفوا بيانات التدريب صح، بس Classifier B هو المفضّل، لأن الـ margin الأوسع بيقلّل خطر الغلط على البيانات الجديدة.",
-     "audio": "audio/S17.05.mp3"
+     ]
     }
    ]
   },
@@ -3049,105 +3264,105 @@ window.CH1_MANIFEST = {
      "id": "S18.00",
      "kind": "title",
      "label": "title",
+     "text": "السؤال في العنوان: ليه الـ SVM فعّال في البيانات عالية الأبعاد؟",
+     "audio": "audio/S18.00.mp3",
      "rect": [
       3.03,
       2.55,
       93.83,
       13.45
-     ],
-     "text": "السؤال في العنوان: ليه الـ SVM فعّال في البيانات عالية الأبعاد؟",
-     "audio": "audio/S18.00.mp3"
+     ]
     },
     {
      "id": "S18.01",
      "kind": "reveal",
      "label": "complexity is characterized by the number of support vectors",
+     "text": "الإجابة في أول سطر: تعقيد الـ classifier بعد التدريب بيتحدد بعدد الـ support vectors، مش بعدد الأبعاد.",
+     "audio": "audio/S18.01.mp3",
      "rect": [
       4.96,
       21.09,
       91.59,
       10.32
-     ],
-     "text": "الإجابة في أول سطر: تعقيد الـ classifier بعد التدريب بيتحدد بعدد الـ support vectors، مش بعدد الأبعاد.",
-     "audio": "audio/S18.01.mp3"
+     ]
     },
     {
      "id": "S18.02",
      "kind": "reveal",
      "label": "the support vectors are the essential critical training exam",
+     "text": "والـ support vectors هي الأمثلة الحرجة في التدريب، يعني النقط الأقرب للحد الفاصل.",
+     "audio": "audio/S18.02.mp3",
      "rect": [
       4.96,
       34.42,
       87.79,
       10.32
-     ],
-     "text": "والـ support vectors هي الأمثلة الحرجة في التدريب، يعني النقط الأقرب للحد الفاصل.",
-     "audio": "audio/S18.02.mp3"
+     ]
     },
     {
      "id": "S18.03",
      "kind": "reveal",
      "label": "if all other training examples are removed, the same hyperpl",
+     "text": "وتجربة ذهنية بتثبت ده: لو شلت كل بيانات التدريب ما عدا النقط الحرجة، وأعدت التدريب، هتوصل لنفس الـ separating hyperplane.",
+     "audio": "audio/S18.03.mp3",
      "rect": [
       8.87,
       47.76,
       87.84,
       9.42
-     ],
-     "text": "وتجربة ذهنية بتثبت ده: لو شلت كل بيانات التدريب ما عدا النقط الحرجة، وأعدت التدريب، هتوصل لنفس الـ separating hyperplane.",
-     "audio": "audio/S18.03.mp3"
+     ]
     },
     {
      "id": "S18.04",
      "kind": "reveal",
      "label": "the number of support vectors gives an upper bound on the er",
+     "text": "وأحسن من كده: عدد الـ support vectors بيتستخدم في حساب حد أعلى متوقع لمعدل الخطأ.",
+     "audio": "audio/S18.04.mp3",
      "rect": [
       4.96,
       62.27,
       88.99,
       16.5
-     ],
-     "text": "وأحسن من كده: عدد الـ support vectors بيتستخدم في حساب حد أعلى متوقع لمعدل الخطأ.",
-     "audio": "audio/S18.04.mp3"
+     ]
     },
     {
      "id": "S18.05",
      "kind": "reveal",
      "label": "the number of support vectors gives an upper bound on the er",
+     "text": "والحد الأعلى ده مستقل عن عدد الأبعاد، يعني الأبعاد الكتير مش بتأثر فيه.",
+     "audio": "audio/S18.05.mp3",
      "rect": [
       4.96,
       62.27,
       88.99,
       16.5
-     ],
-     "text": "والحد الأعلى ده مستقل عن عدد الأبعاد، يعني الأبعاد الكتير مش بتأثر فيه.",
-     "audio": "audio/S18.05.mp3"
+     ]
     },
     {
      "id": "S18.06",
      "kind": "reveal",
      "label": "SVM with a small number of support vectors generalizes well ",
+     "text": "فالنتيجة: SVM بعدد قليل من الـ support vectors بيعمّم كويس حتى لو الأبعاد عالية.",
+     "audio": "audio/S18.06.mp3",
      "rect": [
       4.96,
       81.85,
       88.83,
       10.39
-     ],
-     "text": "فالنتيجة: SVM بعدد قليل من الـ support vectors بيعمّم كويس حتى لو الأبعاد عالية.",
-     "audio": "audio/S18.06.mp3"
+     ]
     },
     {
      "id": "S18.07",
      "kind": "reveal",
      "label": "SVM with a small number of support vectors generalizes well ",
+     "text": "وفي الامتحان: التعقيد بيعتمد على عدد الـ support vectors مش على عدد الأبعاد، والحد الأعلى للخطأ مستقل عن الأبعاد.",
+     "audio": "audio/S18.07.mp3",
      "rect": [
       4.96,
       81.85,
       88.83,
       10.39
-     ],
-     "text": "وفي الامتحان: التعقيد بيعتمد على عدد الـ support vectors مش على عدد الأبعاد، والحد الأعلى للخطأ مستقل عن الأبعاد.",
-     "audio": "audio/S18.07.mp3"
+     ]
     }
    ]
   },
@@ -3162,66 +3377,66 @@ window.CH1_MANIFEST = {
      "id": "S19.00",
      "kind": "title",
      "label": "title",
+     "text": "لحد دلوقتي كل الكلام عن حد فاصل خطي. بس في بيانات مش بتتفصل بخط.",
+     "audio": "audio/S19.00.mp3",
      "rect": [
       32.04,
       7.62,
       35.03,
       5.46
-     ],
-     "text": "لحد دلوقتي كل الكلام عن حد فاصل خطي. بس في بيانات مش بتتفصل بخط.",
-     "audio": "audio/S19.00.mp3"
+     ]
     },
     {
      "id": "S19.01",
      "kind": "reveal",
      "label": "When classes are non-linearly separable in the input space (",
+     "text": "لما الـ classes مش قابلة للفصل خطياً في الفضاء الأصلي، زي الدواير المتحدة المركز، الـ linear hyperplanes بتفشل.",
+     "audio": "audio/S19.01.mp3",
      "rect": [
       4.96,
       23.03,
       85.96,
       7.54
-     ],
-     "text": "لما الـ classes مش قابلة للفصل خطياً في الفضاء الأصلي، زي الدواير المتحدة المركز، الـ linear hyperplanes بتفشل.",
-     "audio": "audio/S19.01.mp3"
+     ]
     },
     {
      "id": "S19.02",
      "kind": "reveal",
      "label": "figure: linearly separable vs not linearly separable",
+     "text": "والرسم بيوضح الفرق: على الشمال Linearly Separable، خط واحد بيفصل. وعلى اليمين Not Linearly Separable، دايرة جوه دايرة.",
+     "audio": "audio/S19.02.mp3",
      "rect": [
       8.76,
       29.14,
       81.02,
       53.31
-     ],
-     "text": "والرسم بيوضح الفرق: على الشمال Linearly Separable، خط واحد بيفصل. وعلى اليمين Not Linearly Separable، دايرة جوه دايرة.",
-     "audio": "audio/S19.02.mp3"
+     ]
     },
     {
      "id": "S19.03",
      "kind": "reveal",
      "label": "figure: linearly separable vs not linearly separable",
+     "text": "عشان كده أي خط هتصنّف بيه هيغلط في جزء من الدايرة الداخلية أو جزء من الخارجية.",
+     "audio": "audio/S19.03.mp3",
      "rect": [
       8.76,
       29.14,
       81.02,
       53.31
-     ],
-     "text": "عشان كده أي خط هتصنّف بيه هيغلط في جزء من الدايرة الداخلية أو جزء من الخارجية.",
-     "audio": "audio/S19.03.mp3"
+     ]
     },
     {
      "id": "S19.04",
      "kind": "reveal",
      "label": "Map data into a higher-dimensional space where it is linearl",
+     "text": "والحل اللي في آخر الشريحة: انقل البيانات لفضاء أعلى أبعاد، تكون فيه قابلة للفصل بخط.",
+     "audio": "audio/S19.04.mp3",
      "rect": [
       16.37,
       88.24,
       67.32,
       7.75
-     ],
-     "text": "والحل اللي في آخر الشريحة: انقل البيانات لفضاء أعلى أبعاد، تكون فيه قابلة للفصل بخط.",
-     "audio": "audio/S19.04.mp3"
+     ]
     }
    ]
   },
@@ -3236,118 +3451,118 @@ window.CH1_MANIFEST = {
      "id": "S20.00",
      "kind": "title",
      "label": "title",
+     "text": "الشريحة دي فيها الحيلة اللي بقت اسمها الـ kernel trick، وهي أشهر فكرة في الـ SVM.",
+     "audio": "audio/S20.00.mp3",
      "rect": [
       11.16,
       7.34,
       76.95,
       5.39
-     ],
-     "text": "الشريحة دي فيها الحيلة اللي بقت اسمها الـ kernel trick، وهي أشهر فكرة في الـ SVM.",
-     "audio": "audio/S20.00.mp3"
+     ]
     },
     {
      "id": "S20.01",
      "kind": "reveal",
      "label": "Some datasets cannot be separated using a straight line",
+     "text": "نبدأ من الحقيقة: فيه datasets مفيش خط مستقيم بيفصلها.",
+     "audio": "audio/S20.01.mp3",
      "rect": [
       4.96,
       20.74,
       66.9,
       3.79
-     ],
-     "text": "نبدأ من الحقيقة: فيه datasets مفيش خط مستقيم بيفصلها.",
-     "audio": "audio/S20.01.mp3"
+     ]
     },
     {
      "id": "S20.02",
      "kind": "reveal",
      "label": "We can transform the data into a different feature space whe",
+     "text": "والفكرة إننا نحوّل البيانات لفضاء features تاني، تكون فيه القابلية للفصل ممكنة.",
+     "audio": "audio/S20.02.mp3",
      "rect": [
       4.96,
       27.62,
       86.59,
       7.41
-     ],
-     "text": "والفكرة إننا نحوّل البيانات لفضاء features تاني، تكون فيه القابلية للفصل ممكنة.",
-     "audio": "audio/S20.02.mp3"
+     ]
     },
     {
      "id": "S20.03",
      "kind": "reveal",
      "label": "A kernel function allows SVM to perform this transformation ",
+     "text": "والـ kernel function هي الدالة اللي بتخلي الـ SVM يعمل التحويل ده رياضياً، من غير ما ينشئ الـ features الجديدة فعلاً.",
+     "audio": "audio/S20.03.mp3",
      "rect": [
       4.96,
       38.17,
       87.63,
       7.48
-     ],
-     "text": "والـ kernel function هي الدالة اللي بتخلي الـ SVM يعمل التحويل ده رياضياً، من غير ما ينشئ الـ features الجديدة فعلاً.",
-     "audio": "audio/S20.03.mp3"
+     ]
     },
     {
      "id": "S20.04",
      "kind": "reveal",
      "label": "The Kernel Trick implicitly maps input vectors into a higher",
+     "text": "والـ Kernel Trick معناه إسقاط ضمني للمتجهات في فضاء أعلى، بحيث البيانات تبقى قابلة للفصل خطياً، من غير حساب الإحداثيات الجديدة.",
+     "audio": "audio/S20.04.mp3",
      "rect": [
       4.96,
       49.14,
       88.57,
       11.78
-     ],
-     "text": "والـ Kernel Trick معناه إسقاط ضمني للمتجهات في فضاء أعلى، بحيث البيانات تبقى قابلة للفصل خطياً، من غير حساب الإحداثيات الجديدة.",
-     "audio": "audio/S20.04.mp3"
+     ]
     },
     {
      "id": "S20.05",
      "kind": "reveal",
      "label": "Instead of evaluating dot products in high dimensions, a ker",
+     "text": "بدل ما نحسب الـ dot products في الأبعاد العالية، الـ kernel بيحسبها بكفاءة في الفضاء الأصلي:",
+     "audio": "audio/S20.05.mp3",
      "rect": [
       4.96,
       64.42,
       83.72,
       7.82
-     ],
-     "text": "بدل ما نحسب الـ dot products في الأبعاد العالية، الـ kernel بيحسبها بكفاءة في الفضاء الأصلي:",
-     "audio": "audio/S20.05.mp3"
+     ]
     },
     {
      "id": "S20.06",
      "kind": "reveal",
      "label": "formula K(xi,xj) = phi(xi).phi(xj)",
+     "text": "والمعادلة: K من xi و xj بتساوي phi من xi في phi من xj، يعني الـ dot product في الفضاء الجديد.",
+     "audio": "audio/S20.06.mp3",
      "rect": [
       35.53,
       75.53,
       29.56,
       5.18
-     ],
-     "text": "والمعادلة: K من xi و xj بتساوي phi من xi في phi من xj، يعني الـ dot product في الفضاء الجديد.",
-     "audio": "audio/S20.06.mp3"
+     ]
     },
     {
      "id": "S20.07",
      "kind": "reveal",
      "label": "The kernel is the dot product in feature space, computed wit",
+     "text": "والجملة اللي تحت بتلخّص كل حاجة: الـ kernel هو الـ dot product في فضاء الـ features، محسوب من غير ما نروح لفضاء الـ features.",
+     "audio": "audio/S20.07.mp3",
      "rect": [
       12.72,
       85.19,
       74.92,
       7.82
-     ],
-     "text": "والجملة اللي تحت بتلخّص كل حاجة: الـ kernel هو الـ dot product في فضاء الـ features، محسوب من غير ما نروح لفضاء الـ features.",
-     "audio": "audio/S20.07.mp3"
+     ]
     },
     {
      "id": "S20.08",
      "kind": "reveal",
      "label": "The kernel is the dot product in feature space, computed wit",
+     "text": "وفي الامتحان: عرّف الـ kernel trick، واكتب المعادلة، وقول إن الفايدة إننا بنحسب التشابه من غير التحويل.",
+     "audio": "audio/S20.08.mp3",
      "rect": [
       12.72,
       85.19,
       74.92,
       7.82
-     ],
-     "text": "وفي الامتحان: عرّف الـ kernel trick، واكتب المعادلة، وقول إن الفايدة إننا بنحسب التشابه من غير التحويل.",
-     "audio": "audio/S20.08.mp3"
+     ]
     }
    ]
   },
@@ -3362,144 +3577,144 @@ window.CH1_MANIFEST = {
      "id": "S21.00",
      "kind": "title",
      "label": "title bar: The Kernel Function in SVM - A Simple Intuition",
+     "text": "الشريحة دي لوحة واحدة كبيرة بتلخّص الـ kernel من الأول للآخر، وكل جزء فيها هنقف عنده.",
+     "audio": "audio/S21.00.mp3",
      "rect": [
       1.0,
       1.9,
       98.0,
       6.8
-     ],
-     "text": "الشريحة دي لوحة واحدة كبيرة بتلخّص الـ kernel من الأول للآخر، وكل جزء فيها هنقف عنده.",
-     "audio": "audio/S21.00.mp3"
+     ]
     },
     {
      "id": "S21.01",
      "kind": "reveal",
      "label": "1. The Problem: Non-linear Data",
+     "text": "الجزء الأول: المشكلة. بيانات دايرية متحدة المركز، والسؤال تحتها: هل خط مستقيم يفصلها؟ والإجابة: لأ.",
+     "audio": "audio/S21.01.mp3",
      "rect": [
       0.79,
       7.27,
       32.42,
       22.82
-     ],
-     "text": "الجزء الأول: المشكلة. بيانات دايرية متحدة المركز، والسؤال تحتها: هل خط مستقيم يفصلها؟ والإجابة: لأ.",
-     "audio": "audio/S21.01.mp3"
+     ]
     },
     {
      "id": "S21.02",
      "kind": "reveal",
      "label": "2. Transform to Higher Dimension",
+     "text": "الجزء التاني: التحويل. بنضيف feature جديدة: x3 بتساوي x1 تربيع زائد x2 تربيع، يعني مربع المسافة من الأصل.",
+     "audio": "audio/S21.02.mp3",
      "rect": [
       33.19,
       7.27,
       33.52,
       22.82
-     ],
-     "text": "الجزء التاني: التحويل. بنضيف feature جديدة: x3 بتساوي x1 تربيع زائد x2 تربيع، يعني مربع المسافة من الأصل.",
-     "audio": "audio/S21.02.mp3"
+     ]
     },
     {
      "id": "S21.03",
      "kind": "reveal",
      "label": "2. Transform to Higher Dimension",
+     "text": "وبكده النقط بقت على مستويين، وفيه مستوى بسيط بيفصل بينهم، فالبيانات بقت قابلة للفصل بخط.",
+     "audio": "audio/S21.03.mp3",
      "rect": [
       33.19,
       7.27,
       33.52,
       22.82
-     ],
-     "text": "وبكده النقط بقت على مستويين، وفيه مستوى بسيط بيفصل بينهم، فالبيانات بقت قابلة للفصل بخط.",
-     "audio": "audio/S21.03.mp3"
+     ]
     },
     {
      "id": "S21.04",
      "kind": "reveal",
      "label": "3. The Kernel Trick",
+     "text": "الجزء التالت: الـ kernel trick. بدل ما نحسب x3 صراحة، بنستخدم دالة kernel بتقيس التشابه في الفضاء المحوّل.",
+     "audio": "audio/S21.04.mp3",
      "rect": [
       66.68,
       7.27,
       32.47,
       22.82
-     ],
-     "text": "الجزء التالت: الـ kernel trick. بدل ما نحسب x3 صراحة، بنستخدم دالة kernel بتقيس التشابه في الفضاء المحوّل.",
-     "audio": "audio/S21.04.mp3"
+     ]
     },
     {
      "id": "S21.05",
      "kind": "reveal",
      "label": "3. The Kernel Trick",
+     "text": "والمعادلة: K من x و z بتساوي phi من x ترانسبوز في phi من z، يعني بنعرف التشابه من غير ما نعمل التحويل.",
+     "audio": "audio/S21.05.mp3",
      "rect": [
       66.68,
       7.27,
       32.47,
       22.82
-     ],
-     "text": "والمعادلة: K من x و z بتساوي phi من x ترانسبوز في phi من z، يعني بنعرف التشابه من غير ما نعمل التحويل.",
-     "audio": "audio/S21.05.mp3"
+     ]
     },
     {
      "id": "S21.06",
      "kind": "reveal",
      "label": "4. Common Kernel Functions table",
+     "text": "الجزء الرابع: جدول الـ kernels. الـ Linear لما البيانات قريبة من الخطية، والـ Polynomial للحدود متعددة الحدود، والـ RBF للأشكال المعقدة، والـ Sigmoid شبه شبكات الأعصاب.",
+     "audio": "audio/S21.06.mp3",
      "rect": [
       0.79,
       28.66,
       49.45,
       29.91
-     ],
-     "text": "الجزء الرابع: جدول الـ kernels. الـ Linear لما البيانات قريبة من الخطية، والـ Polynomial للحدود متعددة الحدود، والـ RBF للأشكال المعقدة، والـ Sigmoid شبه شبكات الأعصاب.",
-     "audio": "audio/S21.06.mp3"
+     ]
     },
     {
      "id": "S21.07",
      "kind": "reveal",
      "label": "5. Example: RBF Kernel (small/medium/large gamma)",
+     "text": "الجزء الخامس: مثال الـ RBF. مع gamma صغيرة الحد ناعم جداً، ومع متوسطة بيبقى مرن ومعقول، ومع كبيرة بيلفّ حوالين كل نقطة، وده overfitting.",
+     "audio": "audio/S21.07.mp3",
      "rect": [
       50.17,
       28.66,
       48.99,
       29.91
-     ],
-     "text": "الجزء الخامس: مثال الـ RBF. مع gamma صغيرة الحد ناعم جداً، ومع متوسطة بيبقى مرن ومعقول، ومع كبيرة بيلفّ حوالين كل نقطة، وده overfitting.",
-     "audio": "audio/S21.07.mp3"
+     ]
     },
     {
      "id": "S21.08",
      "kind": "reveal",
      "label": "6. What Do the Parameters Do? C and gamma",
+     "text": "الجزء السادس: الباراميترين. الـ C الكبيرة معناها أخطاء أقل في التدريب و margin أضيق، والصغيرة margin أوسع وتسامح أكتر. والـ gamma بتتحكم في تعقيد الحد.",
+     "audio": "audio/S21.08.mp3",
      "rect": [
       0.79,
       57.2,
       49.45,
       36.09
-     ],
-     "text": "الجزء السادس: الباراميترين. الـ C الكبيرة معناها أخطاء أقل في التدريب و margin أضيق، والصغيرة margin أوسع وتسامح أكتر. والـ gamma بتتحكم في تعقيد الحد.",
-     "audio": "audio/S21.08.mp3"
+     ]
     },
     {
      "id": "S21.09",
      "kind": "reveal",
      "label": "7. Key Takeaways",
+     "text": "الجزء السابع: الخلاصات — الـ kernel function بيخلي الـ SVM يتعامل مع بيانات non-linear، وبيشتغل بقياس التشابه مش بتحويل صريح، والـ kernels الشائعة أربعة، والـ C و gamma بيتحكموا في تعقيد الموديل.",
+     "audio": "audio/S21.09.mp3",
      "rect": [
       50.17,
       57.2,
       21.54,
       36.09
-     ],
-     "text": "الجزء السابع: الخلاصات — الـ kernel function بيخلي الـ SVM يتعامل مع بيانات non-linear، وبيشتغل بقياس التشابه مش بتحويل صريح، والـ kernels الشائعة أربعة، والـ C و gamma بيتحكموا في تعقيد الموديل.",
-     "audio": "audio/S21.09.mp3"
+     ]
     },
     {
      "id": "S21.10",
      "kind": "reveal",
      "label": "8. In One Sentence",
+     "text": "والجملة الأخيرة بتلخّص: الـ kernel function بتساعد الـ SVM يعمل حدود قرار مرنة في فضاءات معقدة، من غير تحويل صريح.",
+     "audio": "audio/S21.10.mp3",
      "rect": [
       71.68,
       57.2,
       27.48,
       36.09
-     ],
-     "text": "والجملة الأخيرة بتلخّص: الـ kernel function بتساعد الـ SVM يعمل حدود قرار مرنة في فضاءات معقدة، من غير تحويل صريح.",
-     "audio": "audio/S21.10.mp3"
+     ]
     }
    ]
   },
@@ -3514,170 +3729,170 @@ window.CH1_MANIFEST = {
      "id": "S22.00",
      "kind": "title",
      "label": "title",
+     "text": "السؤال في العنوان: الـ SVM أصلاً binary. طيب لو عندنا أكتر من class؟",
+     "audio": "audio/S22.00.mp3",
      "rect": [
       5.59,
       7.34,
       88.15,
       5.39
-     ],
-     "text": "السؤال في العنوان: الـ SVM أصلاً binary. طيب لو عندنا أكتر من class؟",
-     "audio": "audio/S22.00.mp3"
+     ]
     },
     {
      "id": "S22.01",
      "kind": "reveal",
      "label": "The original SVM formulation is a binary classifier, extenda",
+     "text": "التركيبة الأصلية للـ SVM بتفصل بين اتنين، بس ممكن تتوسّع لـ multiclass classification.",
+     "audio": "audio/S22.01.mp3",
      "rect": [
       4.75,
       19.98,
       91.49,
       7.2
-     ],
-     "text": "التركيبة الأصلية للـ SVM بتفصل بين اتنين، بس ممكن تتوسّع لـ multiclass classification.",
-     "audio": "audio/S22.01.mp3"
+     ]
     },
     {
      "id": "S22.02",
      "kind": "reveal",
      "label": "For example, suppose we want to classify news articles into",
+     "text": "والشريحة بتدّي مثال: تصنيف مقالات أخبار لـ",
+     "audio": "audio/S22.02.mp3",
      "rect": [
       4.75,
       30.19,
       70.76,
       3.79
-     ],
-     "text": "والشريحة بتدّي مثال: تصنيف مقالات أخبار لـ",
-     "audio": "audio/S22.02.mp3"
+     ]
     },
     {
      "id": "S22.03",
      "kind": "reveal",
      "label": "Politics, Sports, Business, or Technology",
+     "text": "أربع تصنيفات: Politics و Sports و Business و Technology.",
+     "audio": "audio/S22.03.mp3",
      "rect": [
       28.09,
       36.44,
       45.29,
       3.86
-     ],
-     "text": "أربع تصنيفات: Politics و Sports و Business و Technology.",
-     "audio": "audio/S22.03.mp3"
+     ]
     },
     {
      "id": "S22.04",
      "kind": "reveal",
      "label": "Two commonly used strategies are",
+     "text": "وفيه استراتيجيتين شائعتين للتوسيع.",
+     "audio": "audio/S22.04.mp3",
      "rect": [
       4.75,
       42.69,
       43.31,
       3.86
-     ],
-     "text": "وفيه استراتيجيتين شائعتين للتوسيع.",
-     "audio": "audio/S22.04.mp3"
+     ]
     },
     {
      "id": "S22.05",
      "kind": "reveal",
      "label": "A. One-vs-Rest (OvR): we train one binary classifier for eac",
+     "text": "الأولى: One-vs-Rest. بنعمل classifier لكل class، بيفصل بينه وبين كل الباقي.",
+     "audio": "audio/S22.05.mp3",
      "rect": [
       4.86,
       48.52,
       43.31,
       10.04
-     ],
-     "text": "الأولى: One-vs-Rest. بنعمل classifier لكل class، بيفصل بينه وبين كل الباقي.",
-     "audio": "audio/S22.05.mp3"
+     ]
     },
     {
      "id": "S22.06",
      "kind": "reveal",
      "label": "OvR table: SVM1 Politics, SVM2 Sports, SVM3 Business, SVM4 T",
+     "text": "والجدول: SVM 1 بيفصل Politics ضد الباقي، و SVM 2 Sports، و SVM 3 Business، و SVM 4 Technology. أربع classifiers لأربع classes.",
+     "audio": "audio/S22.06.mp3",
      "rect": [
       6.52,
       57.2,
       44.61,
       32.54
-     ],
-     "text": "والجدول: SVM 1 بيفصل Politics ضد الباقي، و SVM 2 Sports، و SVM 3 Business، و SVM 4 Technology. أربع classifiers لأربع classes.",
-     "audio": "audio/S22.06.mp3"
+     ]
     },
     {
      "id": "S22.07",
      "kind": "reveal",
      "label": "note: all four classifiers evaluate a new article; highest d",
+     "text": "ولما تيجي مقالة جديدة، الأربع classifiers بيقيّموها، والـ class اللي بيدي أعلى decision score هو اللي بيتختار.",
+     "audio": "audio/S22.07.mp3",
      "rect": [
       2.88,
       88.66,
       45.81,
       9.07
-     ],
-     "text": "ولما تيجي مقالة جديدة، الأربع classifiers بيقيّموها، والـ class اللي بيدي أعلى decision score هو اللي بيتختار.",
-     "audio": "audio/S22.07.mp3"
+     ]
     },
     {
      "id": "S22.08",
      "kind": "reveal",
      "label": "B. One-vs-One (OvO): we train a classifier for every pair of",
+     "text": "التانية: One-vs-One. بنعمل classifier لكل زوج من الـ classes.",
+     "audio": "audio/S22.08.mp3",
      "rect": [
       50.43,
       48.52,
       46.85,
       10.04
-     ],
-     "text": "التانية: One-vs-One. بنعمل classifier لكل زوج من الـ classes.",
-     "audio": "audio/S22.08.mp3"
+     ]
     },
     {
      "id": "S22.09",
      "kind": "reveal",
      "label": "For four classes the number of classifiers is k(k-1)/2 = 6",
+     "text": "وعدد الـ classifiers من المعادلة: k في (k ناقص 1) على 2. لأربع classes: 4 في 3 على 2، يعني 6.",
+     "audio": "audio/S22.09.mp3",
      "rect": [
       53.35,
       57.2,
       43.78,
       16.57
-     ],
-     "text": "وعدد الـ classifiers من المعادلة: k في (k ناقص 1) على 2. لأربع classes: 4 في 3 على 2، يعني 6.",
-     "audio": "audio/S22.09.mp3"
+     ]
     },
     {
      "id": "S22.10",
      "kind": "reveal",
      "label": "The classifiers are: Politics vs Sports, ... Business vs Tec",
+     "text": "والستة دول: Politics ضد Sports، Politics ضد Business، Politics ضد Technology، Sports ضد Business، Sports ضد Technology، Business ضد Technology.",
+     "audio": "audio/S22.10.mp3",
      "rect": [
       53.19,
       73.66,
       44.98,
       16.43
-     ],
-     "text": "والستة دول: Politics ضد Sports، Politics ضد Business، Politics ضد Technology، Sports ضد Business، Sports ضد Technology، Business ضد Technology.",
-     "audio": "audio/S22.10.mp3"
+     ]
     },
     {
      "id": "S22.11",
      "kind": "reveal",
      "label": "note: each classifier votes; the class with most votes is se",
+     "text": "وكل classifier بيصوّت لصالح class، والـ class اللي بياخد أعلى عدد أصوات هو الفايز.",
+     "audio": "audio/S22.11.mp3",
      "rect": [
       50.43,
       88.66,
       45.03,
       9.07
-     ],
-     "text": "وكل classifier بيصوّت لصالح class، والـ class اللي بياخد أعلى عدد أصوات هو الفايز.",
-     "audio": "audio/S22.11.mp3"
+     ]
     },
     {
      "id": "S22.12",
      "kind": "reveal",
      "label": "Two commonly used strategies are",
+     "text": "وفي الامتحان: الطريقتين، وعدد الـ classifiers في كل واحدة، وإزاي القرار النهائي بيتاخد.",
+     "audio": "audio/S22.12.mp3",
      "rect": [
       4.75,
       42.69,
       43.31,
       3.86
-     ],
-     "text": "وفي الامتحان: الطريقتين، وعدد الـ classifiers في كل واحدة، وإزاي القرار النهائي بيتاخد.",
-     "audio": "audio/S22.12.mp3"
+     ]
     }
    ]
   },
@@ -3692,118 +3907,118 @@ window.CH1_MANIFEST = {
      "id": "S23.00",
      "kind": "title",
      "label": "title",
+     "text": "السؤال هنا زي سؤال الـ KNN: ليه الـ feature scaling مهم في الـ SVM؟",
+     "audio": "audio/S23.00.mp3",
      "rect": [
       10.43,
       2.55,
       78.46,
       6.09
-     ],
-     "text": "السؤال هنا زي سؤال الـ KNN: ليه الـ feature scaling مهم في الـ SVM؟",
-     "audio": "audio/S23.00.mp3"
+     ]
     },
     {
      "id": "S23.01",
      "kind": "reveal",
      "label": "SVM? (second title line)",
+     "text": "بس السبب هنا مختلف شوية، وهنشوفه في الشريحة دي.",
+     "audio": "audio/S23.01.mp3",
      "rect": [
       43.81,
       10.67,
       11.85,
       5.39
-     ],
-     "text": "بس السبب هنا مختلف شوية، وهنشوفه في الشريحة دي.",
-     "audio": "audio/S23.01.mp3"
+     ]
     },
     {
      "id": "S23.02",
      "kind": "reveal",
      "label": "If one feature has a much larger scale than the others, it c",
+     "text": "لو فيه feature مقياسه أكبر بكتير من الباقي، ممكن يهيمن على التعبير كله.",
+     "audio": "audio/S23.02.mp3",
      "rect": [
       5.17,
       22.41,
       87.94,
       10.32
-     ],
-     "text": "لو فيه feature مقياسه أكبر بكتير من الباقي، ممكن يهيمن على التعبير كله.",
-     "audio": "audio/S23.02.mp3"
+     ]
     },
     {
      "id": "S23.03",
      "kind": "reveal",
      "label": "If we calculate distances between observations",
+     "text": "ولو حسبنا مسافات بين النقط:",
+     "audio": "audio/S23.03.mp3",
      "rect": [
       10.12,
       36.37,
       62.01,
       3.45
-     ],
-     "text": "ولو حسبنا مسافات بين النقط:",
-     "audio": "audio/S23.03.mp3"
+     ]
     },
     {
      "id": "S23.04",
      "kind": "reveal",
      "label": "Age: ranges between 18-60",
+     "text": "الـ Age من 18 لـ 60.",
+     "audio": "audio/S23.04.mp3",
      "rect": [
       15.12,
       43.94,
       30.08,
       3.45
-     ],
-     "text": "الـ Age من 18 لـ 60.",
-     "audio": "audio/S23.04.mp3"
+     ]
     },
     {
      "id": "S23.05",
      "kind": "reveal",
      "label": "Income: ranges between 10,000-200,000",
+     "text": "والـ Income من 10,000 لـ 200,000.",
+     "audio": "audio/S23.05.mp3",
      "rect": [
       15.12,
       50.88,
       43.52,
       3.38
-     ],
-     "text": "والـ Income من 10,000 لـ 200,000.",
-     "audio": "audio/S23.05.mp3"
+     ]
     },
     {
      "id": "S23.06",
      "kind": "reveal",
      "label": "The income may dominate the distance calculation",
+     "text": "فالـ income ممكن يهيمن على حساب المسافة تماماً.",
+     "audio": "audio/S23.06.mp3",
      "rect": [
       10.12,
       57.83,
       66.33,
       4.14
-     ],
-     "text": "فالـ income ممكن يهيمن على حساب المسافة تماماً.",
-     "audio": "audio/S23.06.mp3"
+     ]
     },
     {
      "id": "S23.07",
      "kind": "reveal",
      "label": "Therefore, SVM generally benefits from feature scaling",
+     "text": "وعشان كده الـ SVM عموماً بيستفيد من الـ feature scaling.",
+     "audio": "audio/S23.07.mp3",
      "rect": [
       5.17,
       65.88,
       85.18,
       4.91
-     ],
-     "text": "وعشان كده الـ SVM عموماً بيستفيد من الـ feature scaling.",
-     "audio": "audio/S23.07.mp3"
+     ]
     },
     {
      "id": "S23.08",
      "kind": "reveal",
      "label": "Therefore, SVM generally benefits from feature scaling",
+     "text": "وفي الامتحان: السبب إن الـ feature الكبيرة بتهيمن على حاصل الضرب والمسافة، فالحد الفاصل والـ margin بيتحددوا بيها هي.",
+     "audio": "audio/S23.08.mp3",
      "rect": [
       5.17,
       65.88,
       85.18,
       4.91
-     ],
-     "text": "وفي الامتحان: السبب إن الـ feature الكبيرة بتهيمن على حاصل الضرب والمسافة، فالحد الفاصل والـ margin بيتحددوا بيها هي.",
-     "audio": "audio/S23.08.mp3"
+     ]
     }
    ]
   },
@@ -3818,118 +4033,118 @@ window.CH1_MANIFEST = {
      "id": "S24.00",
      "kind": "title",
      "label": "title",
+     "text": "الشريحة دي مقارنة مباشرة بين الاتنين، وهي سؤال امتحان كلاسيكي.",
+     "audio": "audio/S24.00.mp3",
      "rect": [
       31.31,
       7.34,
       36.43,
       5.39
-     ],
-     "text": "الشريحة دي مقارنة مباشرة بين الاتنين، وهي سؤال امتحان كلاسيكي.",
-     "audio": "audio/S24.00.mp3"
+     ]
     },
     {
      "id": "S24.01",
      "kind": "reveal",
      "label": "figure: k-NN classification regions (k=5)",
+     "text": "على الشمال الـ KNN: الحدود متعرجة ومحلية، وكل منطقة اتحددت بجيرانها.",
+     "audio": "audio/S24.01.mp3",
      "rect": [
       3.87,
       17.48,
       45.34,
       46.29
-     ],
-     "text": "على الشمال الـ KNN: الحدود متعرجة ومحلية، وكل منطقة اتحددت بجيرانها.",
-     "audio": "audio/S24.01.mp3"
+     ]
     },
     {
      "id": "S24.02",
      "kind": "reveal",
      "label": "KNN",
+     "text": "فالـ KNN بيعتمد على الجيران.",
+     "audio": "audio/S24.02.mp3",
      "rect": [
       5.22,
       64.42,
       8.72,
       5.81
-     ],
-     "text": "فالـ KNN بيعتمد على الجيران.",
-     "audio": "audio/S24.02.mp3"
+     ]
     },
     {
      "id": "S24.03",
      "kind": "reveal",
      "label": "Classification depends on the neighbouring observations arou",
+     "text": "التصنيف بيعتمد على الـ observations القريبة من النقطة الجديدة.",
+     "audio": "audio/S24.03.mp3",
      "rect": [
       5.01,
       70.81,
       41.75,
       12.34
-     ],
-     "text": "التصنيف بيعتمد على الـ observations القريبة من النقطة الجديدة.",
-     "audio": "audio/S24.03.mp3"
+     ]
     },
     {
      "id": "S24.04",
      "kind": "reveal",
      "label": "Which class do the nearest observations belong to?",
+     "text": "والسؤال اللي بيسأله: الجيران الأقرب بينتموا لأنهي class؟",
+     "audio": "audio/S24.04.mp3",
      "rect": [
       5.01,
       84.98,
       33.83,
       10.32
-     ],
-     "text": "والسؤال اللي بيسأله: الجيران الأقرب بينتموا لأنهي class؟",
-     "audio": "audio/S24.04.mp3"
+     ]
     },
     {
      "id": "S24.05",
      "kind": "reveal",
      "label": "figure: optimal hyperplane, margin, support vectors",
+     "text": "وعلى اليمين الـ SVM: خط واحد أمثل، والـ margin حواليه، والنقط اللي على الخطين هي الـ support vectors.",
+     "audio": "audio/S24.05.mp3",
      "rect": [
       49.7,
       17.48,
       46.75,
       46.29
-     ],
-     "text": "وعلى اليمين الـ SVM: خط واحد أمثل، والـ margin حواليه، والنقط اللي على الخطين هي الـ support vectors.",
-     "audio": "audio/S24.05.mp3"
+     ]
     },
     {
      "id": "S24.06",
      "kind": "reveal",
      "label": "SVM",
+     "text": "فالـ SVM بيعتمد على الحد الفاصل.",
+     "audio": "audio/S24.06.mp3",
      "rect": [
       55.79,
       64.42,
       8.72,
       5.81
-     ],
-     "text": "فالـ SVM بيعتمد على الحد الفاصل.",
-     "audio": "audio/S24.06.mp3"
+     ]
     },
     {
      "id": "S24.07",
      "kind": "reveal",
      "label": "Classification depends on the learned decision boundary, det",
+     "text": "التصنيف بيعتمد على الـ decision boundary اللي اتعلمه، واللي بتحدده الـ support vectors.",
+     "audio": "audio/S24.07.mp3",
      "rect": [
       55.79,
       70.81,
       38.52,
       12.34
-     ],
-     "text": "التصنيف بيعتمد على الـ decision boundary اللي اتعلمه، واللي بتحدده الـ support vectors.",
-     "audio": "audio/S24.07.mp3"
+     ]
     },
     {
      "id": "S24.08",
      "kind": "reveal",
      "label": "On which side of the optimal decision boundary does this obs",
+     "text": "والسؤال اللي بيسأله: النقطة الجديدة واقعة في أنهي ناحية من الحد؟",
+     "audio": "audio/S24.08.mp3",
      "rect": [
       55.79,
       84.98,
       35.7,
       10.32
-     ],
-     "text": "والسؤال اللي بيسأله: النقطة الجديدة واقعة في أنهي ناحية من الحد؟",
-     "audio": "audio/S24.08.mp3"
+     ]
     }
    ]
   },
@@ -3944,118 +4159,118 @@ window.CH1_MANIFEST = {
      "id": "S25.00",
      "kind": "title",
      "label": "title",
+     "text": "آخر شريحة في الـ SVM: المزايا والقيود، وكل صف فيه ميزة قدامها القيد المقابل.",
+     "audio": "audio/S25.00.mp3",
      "rect": [
       10.22,
       7.27,
       78.46,
       6.22
-     ],
-     "text": "آخر شريحة في الـ SVM: المزايا والقيود، وكل صف فيه ميزة قدامها القيد المقابل.",
-     "audio": "audio/S25.00.mp3"
+     ]
     },
     {
      "id": "S25.01",
      "kind": "reveal",
      "label": "table header: Advantages | Limitations",
+     "text": "العمود الشمال Advantages، واليمين Limitations.",
+     "audio": "audio/S25.01.mp3",
      "rect": [
       3.76,
       25.95,
       92.42,
       7.61
-     ],
-     "text": "العمود الشمال Advantages، واليمين Limitations.",
-     "audio": "audio/S25.01.mp3"
+     ]
     },
     {
      "id": "S25.02",
      "kind": "reveal",
      "label": "Effective in high-dimensional feature spaces | Training can ",
+     "text": "أول صف: فعّال في الفضاءات عالية الأبعاد، قدامه التدريب ممكن يبقى مكلف حسابياً على بيانات كبيرة.",
+     "audio": "audio/S25.02.mp3",
      "rect": [
       3.76,
       32.2,
       92.42,
       10.39
-     ],
-     "text": "أول صف: فعّال في الفضاءات عالية الأبعاد، قدامه التدريب ممكن يبقى مكلف حسابياً على بيانات كبيرة.",
-     "audio": "audio/S25.02.mp3"
+     ]
     },
     {
      "id": "S25.03",
      "kind": "reveal",
      "label": "Can handle linear and non-linear classification | Requires c",
+     "text": "تاني صف: بيتعامل مع التصنيف الخطي وغير الخطي، قدامه محتاج اختيار باراميترات بعناية.",
+     "audio": "audio/S25.03.mp3",
      "rect": [
       3.76,
       41.16,
       92.42,
       9.42
-     ],
-     "text": "تاني صف: بيتعامل مع التصنيف الخطي وغير الخطي، قدامه محتاج اختيار باراميترات بعناية.",
-     "audio": "audio/S25.03.mp3"
+     ]
     },
     {
      "id": "S25.04",
      "kind": "reveal",
      "label": "Maximum-margin principle supports good generalization | Sens",
+     "text": "تالت صف: مبدأ أكبر margin بيدعم تعميم كويس، قدامه حساس للـ feature scaling.",
+     "audio": "audio/S25.04.mp3",
      "rect": [
       3.76,
       49.14,
       92.42,
       9.42
-     ],
-     "text": "تالت صف: مبدأ أكبر margin بيدعم تعميم كويس، قدامه حساس للـ feature scaling.",
-     "audio": "audio/S25.04.mp3"
+     ]
     },
     {
      "id": "S25.05",
      "kind": "reveal",
      "label": "Only support vectors determine the decision function | Less ",
+     "text": "رابع صف: الـ support vectors بس هي اللي بتحدد القرار، قدامه أقل قابلية للتفسير من شجرة قرار.",
+     "audio": "audio/S25.05.mp3",
      "rect": [
       3.76,
       57.2,
       92.42,
       10.39
-     ],
-     "text": "رابع صف: الـ support vectors بس هي اللي بتحدد القرار، قدامه أقل قابلية للتفسير من شجرة قرار.",
-     "audio": "audio/S25.05.mp3"
+     ]
     },
     {
      "id": "S25.06",
      "kind": "reveal",
      "label": "Effective in text classification | Performance deteriorates ",
+     "text": "خامس صف: فعّال في تصنيف النصوص وتطبيقات كتير، قدامه الأداء بيضعف لما الـ classes متداخلة.",
+     "audio": "audio/S25.06.mp3",
      "rect": [
       3.76,
       66.16,
       92.42,
       11.43
-     ],
-     "text": "خامس صف: فعّال في تصنيف النصوص وتطبيقات كتير، قدامه الأداء بيضعف لما الـ classes متداخلة.",
-     "audio": "audio/S25.06.mp3"
+     ]
     },
     {
      "id": "S25.07",
      "kind": "reveal",
      "label": "Kernel trick handles complex boundaries | Probability estima",
+     "text": "سادس صف: الـ kernel trick بيغطي الحدود المعقدة، قدامه تقدير الاحتمالات محتاج معايرة إضافية.",
+     "audio": "audio/S25.07.mp3",
      "rect": [
       3.76,
       76.16,
       92.42,
       12.27
-     ],
-     "text": "سادس صف: الـ kernel trick بيغطي الحدود المعقدة، قدامه تقدير الاحتمالات محتاج معايرة إضافية.",
-     "audio": "audio/S25.07.mp3"
+     ]
     },
     {
      "id": "S25.08",
      "kind": "reveal",
      "label": "title",
+     "text": "وفي الامتحان: تلات مزايا وتلات قيود تكفي، بشرط تربط كل واحدة بسببها.",
+     "audio": "audio/S25.08.mp3",
      "rect": [
       10.22,
       7.27,
       78.46,
       6.22
-     ],
-     "text": "وفي الامتحان: تلات مزايا وتلات قيود تكفي، بشرط تربط كل واحدة بسببها.",
-     "audio": "audio/S25.08.mp3"
+     ]
     }
    ]
   },
@@ -4070,92 +4285,92 @@ window.CH1_MANIFEST = {
      "id": "S26.00",
      "kind": "title",
      "label": "title",
+     "text": "خلّصنا الخوارزميات، وندخل على الجزء اللي بيقول: إزاي نتأكد إن الموديل ده كويس أصلاً؟",
+     "audio": "audio/S26.00.mp3",
      "rect": [
       14.7,
       7.34,
       69.71,
       5.39
-     ],
-     "text": "خلّصنا الخوارزميات، وندخل على الجزء اللي بيقول: إزاي نتأكد إن الموديل ده كويس أصلاً؟",
-     "audio": "audio/S26.00.mp3"
+     ]
     },
     {
      "id": "S26.01",
      "kind": "reveal",
      "label": "Model evaluation is a method of assessing the correctness of",
+     "text": "التعريف: تقييم الموديل طريقة لقياس صحة توقعاته على الـ test data.",
+     "audio": "audio/S26.01.mp3",
      "rect": [
       5.01,
       22.96,
       89.66,
       11.78
-     ],
-     "text": "التعريف: تقييم الموديل طريقة لقياس صحة توقعاته على الـ test data.",
-     "audio": "audio/S26.01.mp3"
+     ]
     },
     {
      "id": "S26.02",
      "kind": "reveal",
      "label": "Model evaluation is a method of assessing the correctness of",
+     "text": "والـ test data دي نقط الموديل ما شفهاش قبل كده، وده شرط أساسي. لو قيّمته على اللي اتدرب عليه، هتاخد رقم متفائل مش حقيقي.",
+     "audio": "audio/S26.02.mp3",
      "rect": [
       5.01,
       22.96,
       89.66,
       11.78
-     ],
-     "text": "والـ test data دي نقط الموديل ما شفهاش قبل كده، وده شرط أساسي. لو قيّمته على اللي اتدرب عليه، هتاخد رقم متفائل مش حقيقي.",
-     "audio": "audio/S26.02.mp3"
+     ]
     },
     {
      "id": "S26.03",
      "kind": "reveal",
      "label": "The test data consists of data points that have not been see",
+     "text": "والجملة اللي جوه بتأكد الشرط ده: بيانات الاختبار لازم تكون نقط ما شفهاش الموديل قبل كده.",
+     "audio": "audio/S26.03.mp3",
      "rect": [
       9.96,
       39.42,
       82.68,
       10.18
-     ],
-     "text": "والجملة اللي جوه بتأكد الشرط ده: بيانات الاختبار لازم تكون نقط ما شفهاش الموديل قبل كده.",
-     "audio": "audio/S26.03.mp3"
+     ]
     },
     {
      "id": "S26.04",
      "kind": "reveal",
      "label": "Models can be evaluated using multiple metrics",
+     "text": "والموديلات بتتقيّم بأكتر من مقياس، ومفيش مقياس واحد صالح لكل الحالات.",
+     "audio": "audio/S26.04.mp3",
      "rect": [
       5.01,
       54.28,
       74.45,
       4.91
-     ],
-     "text": "والموديلات بتتقيّم بأكتر من مقياس، ومفيش مقياس واحد صالح لكل الحالات.",
-     "audio": "audio/S26.04.mp3"
+     ]
     },
     {
      "id": "S26.05",
      "kind": "reveal",
      "label": "However, the right choice of an evaluation metric is crucial",
+     "text": "واختيار المقياس الصح قرار حرج، وبيعتمد على المشكلة اللي بتحلها. مشكلة طبية غير مشكلة فلترة إيميلات.",
+     "audio": "audio/S26.05.mp3",
      "rect": [
       5.01,
       63.24,
       88.36,
       20.04
-     ],
-     "text": "واختيار المقياس الصح قرار حرج، وبيعتمد على المشكلة اللي بتحلها. مشكلة طبية غير مشكلة فلترة إيميلات.",
-     "audio": "audio/S26.05.mp3"
+     ]
     },
     {
      "id": "S26.06",
      "kind": "reveal",
      "label": "However, the right choice of an evaluation metric is crucial",
+     "text": "وفي الامتحان: عرّف تقييم الموديل، وقول ليه لازم بيانات مشفهاش، وليه اختيار المقياس بيعتمد على المشكلة.",
+     "audio": "audio/S26.06.mp3",
      "rect": [
       5.01,
       63.24,
       88.36,
       20.04
-     ],
-     "text": "وفي الامتحان: عرّف تقييم الموديل، وقول ليه لازم بيانات مشفهاش، وليه اختيار المقياس بيعتمد على المشكلة.",
-     "audio": "audio/S26.06.mp3"
+     ]
     }
    ]
   },
@@ -4170,144 +4385,144 @@ window.CH1_MANIFEST = {
      "id": "S27.00",
      "kind": "title",
      "label": "title",
+     "text": "أهم أداة تقييم في التصنيف: الـ confusion matrix.",
+     "audio": "audio/S27.00.mp3",
      "rect": [
       30.48,
       7.69,
       38.2,
       5.46
-     ],
-     "text": "أهم أداة تقييم في التصنيف: الـ confusion matrix.",
-     "audio": "audio/S27.00.mp3"
+     ]
     },
     {
      "id": "S27.01",
      "kind": "reveal",
      "label": "A matrix that demonstrates the number of test cases correctl",
+     "text": "التعريف: مصفوفة بتوضح عدد حالات الاختبار اللي اتصنّفت صح، وعدد اللي اتصنّفت غلط.",
+     "audio": "audio/S27.01.mp3",
      "rect": [
       3.35,
       21.23,
       82.68,
       9.35
-     ],
-     "text": "التعريف: مصفوفة بتوضح عدد حالات الاختبار اللي اتصنّفت صح، وعدد اللي اتصنّفت غلط.",
-     "audio": "audio/S27.01.mp3"
+     ]
     },
     {
      "id": "S27.02",
      "kind": "reveal",
      "label": "left matrix: axes Predicted/Actual and the four cells",
+     "text": "والرسم على الشمال: عمودين للـ Predicted، positive و negative، وصفتين للـ Actual، وكل خلية ليها اسم.",
+     "audio": "audio/S27.02.mp3",
      "rect": [
       1.11,
       29.14,
       53.1,
       65.6
-     ],
-     "text": "والرسم على الشمال: عمودين للـ Predicted، positive و negative، وصفتين للـ Actual، وكل خلية ليها اسم.",
-     "audio": "audio/S27.02.mp3"
+     ]
     },
     {
      "id": "S27.03",
      "kind": "reveal",
      "label": "True Positive cell (Correct objects)",
+     "text": "الخلية الأولى: True Positive، النموذج قال موجب والحقيقة موجب. توقع صح، ومكتوب تحتها Correct objects.",
+     "audio": "audio/S27.03.mp3",
      "rect": [
       1.16,
       37.48,
       26.07,
       21.57
-     ],
-     "text": "الخلية الأولى: True Positive، النموذج قال موجب والحقيقة موجب. توقع صح، ومكتوب تحتها Correct objects.",
-     "audio": "audio/S27.03.mp3"
+     ]
     },
     {
      "id": "S27.04",
      "kind": "reveal",
      "label": "False Negative cell (Missed objects)",
+     "text": "وجنبها: False Negative، النموذج قال سالب والحقيقة موجب. دي الحالة اللي فاتت، ومكتوب Missed objects — ودي اللي بنسميها Type II Error.",
+     "audio": "audio/S27.04.mp3",
      "rect": [
       26.68,
       37.48,
       27.53,
       21.57
-     ],
-     "text": "وجنبها: False Negative، النموذج قال سالب والحقيقة موجب. دي الحالة اللي فاتت، ومكتوب Missed objects — ودي اللي بنسميها Type II Error.",
-     "audio": "audio/S27.04.mp3"
+     ]
     },
     {
      "id": "S27.05",
      "kind": "reveal",
      "label": "False Positive cell (Extra objects)",
+     "text": "وتحت على الشمال: False Positive، النموذج قال موجب والحقيقة سالب. ده الإنذار الكاذب، ومكتوب Extra objects — ودي اللي بنسميها Type I Error.",
+     "audio": "audio/S27.05.mp3",
      "rect": [
       1.16,
       57.69,
       26.07,
       31.09
-     ],
-     "text": "وتحت على الشمال: False Positive، النموذج قال موجب والحقيقة سالب. ده الإنذار الكاذب، ومكتوب Extra objects — ودي اللي بنسميها Type I Error.",
-     "audio": "audio/S27.05.mp3"
+     ]
     },
     {
      "id": "S27.06",
      "kind": "reveal",
      "label": "True Negative cell (No objects)",
+     "text": "وتحت على اليمين: True Negative، النموذج قال سالب والحقيقة سالب. توقع صح، ومكتوب No objects.",
+     "audio": "audio/S27.06.mp3",
      "rect": [
       26.68,
       57.69,
       27.53,
       31.09
-     ],
-     "text": "وتحت على اليمين: True Negative، النموذج قال سالب والحقيقة سالب. توقع صح، ومكتوب No objects.",
-     "audio": "audio/S27.06.mp3"
+     ]
     },
     {
      "id": "S27.07",
      "kind": "reveal",
      "label": "left matrix: axes Predicted/Actual and the four cells",
+     "text": "والسهمين اللي فوق وتحت مكتوب عليهم Type I Error و Type II Error. بس رسمهم هنا بالعكس: سهم Type I رايح للـ False Negative، وسهم Type II رايح للـ False Positive.",
+     "audio": "audio/S27.07.mp3",
      "rect": [
       1.11,
       29.14,
       53.1,
       65.6
-     ],
-     "text": "والسهمين اللي فوق وتحت مكتوب عليهم Type I Error و Type II Error. بس رسمهم هنا بالعكس: سهم Type I رايح للـ False Negative، وسهم Type II رايح للـ False Positive.",
-     "audio": "audio/S27.07.mp3"
+     ]
     },
     {
      "id": "S27.08",
      "kind": "reveal",
      "label": "left matrix: axes Predicted/Actual and the four cells",
+     "text": "والشريحة اللي بعدها مكتوبة صح: False Positive هو Type 1، و False Negative هو Type 2. فامشي على القاعدة دي في الامتحان.",
+     "audio": "audio/S27.08.mp3",
      "rect": [
       1.11,
       29.14,
       53.1,
       65.6
-     ],
-     "text": "والشريحة اللي بعدها مكتوبة صح: False Positive هو Type 1، و False Negative هو Type 2. فامشي على القاعدة دي في الامتحان.",
-     "audio": "audio/S27.08.mp3"
+     ]
     },
     {
      "id": "S27.09",
      "kind": "reveal",
      "label": "right matrix: the disease wording",
+     "text": "والمصفوفة اللي على اليمين نفس الحاجة بمثال المرض: Correctly predicted disease، و Predicted no disease but disease exists، و Predicted disease but no disease exists، و Correctly predicted no disease.",
+     "audio": "audio/S27.09.mp3",
      "rect": [
       53.66,
       37.48,
       43.93,
       51.29
-     ],
-     "text": "والمصفوفة اللي على اليمين نفس الحاجة بمثال المرض: Correctly predicted disease، و Predicted no disease but disease exists، و Predicted disease but no disease exists، و Correctly predicted no disease.",
-     "audio": "audio/S27.09.mp3"
+     ]
     },
     {
      "id": "S27.10",
      "kind": "reveal",
      "label": "right matrix: the disease wording",
+     "text": "وفي الامتحان: ارسم المصفوفة، وسمّي الخلايا الأربع، واربط كل واحدة بنوع الخطأ.",
+     "audio": "audio/S27.10.mp3",
      "rect": [
       53.66,
       37.48,
       43.93,
       51.29
-     ],
-     "text": "وفي الامتحان: ارسم المصفوفة، وسمّي الخلايا الأربع، واربط كل واحدة بنوع الخطأ.",
-     "audio": "audio/S27.10.mp3"
+     ]
     }
    ]
   },
@@ -4322,105 +4537,105 @@ window.CH1_MANIFEST = {
      "id": "S28.00",
      "kind": "title",
      "label": "title",
+     "text": "الشريحة دي بتوضح الأربع حالات بأمثلة من الحياة، والمثال هنا مثال حمل، عشان الفكرة تثبت.",
+     "audio": "audio/S28.00.mp3",
      "rect": [
       19.96,
       9.42,
       60.13,
       6.36
-     ],
-     "text": "الشريحة دي بتوضح الأربع حالات بأمثلة من الحياة، والمثال هنا مثال حمل، عشان الفكرة تثبت.",
-     "audio": "audio/S28.00.mp3"
+     ]
     },
     {
      "id": "S28.01",
      "kind": "reveal",
      "label": "TRUE POSITIVE panel",
+     "text": "الربع الأول: الطبيبة بتقول انت حامل، وهي فعلاً حامل. ده True Positive، التوقع الصح.",
+     "audio": "audio/S28.01.mp3",
      "rect": [
       3.87,
       17.48,
       46.38,
       29.56
-     ],
-     "text": "الربع الأول: الطبيبة بتقول انت حامل، وهي فعلاً حامل. ده True Positive، التوقع الصح.",
-     "audio": "audio/S28.01.mp3"
+     ]
     },
     {
      "id": "S28.02",
      "kind": "reveal",
      "label": "FALSE NEGATIVE panel (TYPE 2 ERROR)",
+     "text": "التاني: الطبيبة بتقول انت مش حامل، وهي فعلاً حامل. ده False Negative، ومكتوب تحته Type 2 Error.",
+     "audio": "audio/S28.02.mp3",
      "rect": [
       49.7,
       17.48,
       46.54,
       29.56
-     ],
-     "text": "التاني: الطبيبة بتقول انت مش حامل، وهي فعلاً حامل. ده False Negative، ومكتوب تحته Type 2 Error.",
-     "audio": "audio/S28.02.mp3"
+     ]
     },
     {
      "id": "S28.03",
      "kind": "reveal",
      "label": "FALSE NEGATIVE panel (TYPE 2 ERROR)",
+     "text": "وده أخطر خطأ في السياق ده، لأن الحمل موجود ومحدش عارف، ومفيش متابعة.",
+     "audio": "audio/S28.03.mp3",
      "rect": [
       49.7,
       17.48,
       46.54,
       29.56
-     ],
-     "text": "وده أخطر خطأ في السياق ده، لأن الحمل موجود ومحدش عارف، ومفيش متابعة.",
-     "audio": "audio/S28.03.mp3"
+     ]
     },
     {
      "id": "S28.04",
      "kind": "reveal",
      "label": "FALSE POSITIVE panel (TYPE 1 ERROR)",
+     "text": "التالت: الطبيبة بتقول انت حامل، والشخص راجل ومفيش حمل أصلاً. ده False Positive، ومكتوب تحته Type 1 Error.",
+     "audio": "audio/S28.04.mp3",
      "rect": [
       11.47,
       45.67,
       38.78,
       48.03
-     ],
-     "text": "التالت: الطبيبة بتقول انت حامل، والشخص راجل ومفيش حمل أصلاً. ده False Positive، ومكتوب تحته Type 1 Error.",
-     "audio": "audio/S28.04.mp3"
+     ]
     },
     {
      "id": "S28.05",
      "kind": "reveal",
      "label": "FALSE POSITIVE panel (TYPE 1 ERROR)",
+     "text": "وده بيسبب قلق وتحاليل زيادة، لكنه مش بيضيّع حالة حقيقية.",
+     "audio": "audio/S28.05.mp3",
      "rect": [
       11.47,
       45.67,
       38.78,
       48.03
-     ],
-     "text": "وده بيسبب قلق وتحاليل زيادة، لكنه مش بيضيّع حالة حقيقية.",
-     "audio": "audio/S28.05.mp3"
+     ]
     },
     {
      "id": "S28.06",
      "kind": "reveal",
      "label": "TRUE NEGATIVE panel",
+     "text": "والرابع: الطبيبة بتقول انت مش حامل، وفعلاً مش حامل. ده True Negative.",
+     "audio": "audio/S28.06.mp3",
      "rect": [
       49.7,
       45.67,
       37.48,
       48.03
-     ],
-     "text": "والرابع: الطبيبة بتقول انت مش حامل، وفعلاً مش حامل. ده True Negative.",
-     "audio": "audio/S28.06.mp3"
+     ]
     },
     {
      "id": "S28.07",
      "kind": "reveal",
      "label": "TRUE NEGATIVE panel",
+     "text": "وفي الامتحان: لو طلب مثال على المصفوفة، اكتب مثال طبي زي ده، وسمّي الخلايا الأربع بالأسماء دي بالظبط.",
+     "audio": "audio/S28.07.mp3",
      "rect": [
       49.7,
       45.67,
       37.48,
       48.03
-     ],
-     "text": "وفي الامتحان: لو طلب مثال على المصفوفة، اكتب مثال طبي زي ده، وسمّي الخلايا الأربع بالأسماء دي بالظبط.",
-     "audio": "audio/S28.07.mp3"
+     ]
     }
    ]
   },
@@ -4435,144 +4650,144 @@ window.CH1_MANIFEST = {
      "id": "S29.00",
      "kind": "title",
      "label": "title",
+     "text": "الشريحة دي فيها كل المعادلات في مكان واحد، وهي أهم شريحة في الجزء ده.",
+     "audio": "audio/S29.00.mp3",
      "rect": [
       30.48,
       7.27,
       38.2,
       5.46
-     ],
-     "text": "الشريحة دي فيها كل المعادلات في مكان واحد، وهي أهم شريحة في الجزء ده.",
-     "audio": "audio/S29.00.mp3"
+     ]
     },
     {
      "id": "S29.01",
      "kind": "reveal",
      "label": "the 2x2 matrix with axes and the four cells",
+     "text": "بص على المصفوفة: فوق Predicted، وعلى الشمال Actual. والخلية فوق على الشمال True Positive، وتحتها Correct objects.",
+     "audio": "audio/S29.01.mp3",
      "rect": [
       3.87,
       22.41,
       59.35,
       49.63
-     ],
-     "text": "بص على المصفوفة: فوق Predicted، وعلى الشمال Actual. والخلية فوق على الشمال True Positive، وتحتها Correct objects.",
-     "audio": "audio/S29.01.mp3"
+     ]
     },
     {
      "id": "S29.02",
      "kind": "reveal",
      "label": "the 2x2 matrix with axes and the four cells",
+     "text": "وجنبها False Negative وتحتها Missed objects، وتحت على الشمال False Positive و Extra objects، وتحت على اليمين True Negative و No objects.",
+     "audio": "audio/S29.02.mp3",
      "rect": [
       3.87,
       22.41,
       59.35,
       49.63
-     ],
-     "text": "وجنبها False Negative وتحتها Missed objects، وتحت على الشمال False Positive و Extra objects، وتحت على اليمين True Negative و No objects.",
-     "audio": "audio/S29.02.mp3"
+     ]
     },
     {
      "id": "S29.03",
      "kind": "reveal",
      "label": "Recall = TP/(TP+FN) beside the positive row",
+     "text": "والـ Recall على جنب الصف الموجب: TP على (TP زائد FN). يعني من كل الحالات الموجبة الحقيقية، كام واحد لقيناه.",
+     "audio": "audio/S29.03.mp3",
      "rect": [
       63.61,
       28.66,
       7.84,
       15.11
-     ],
-     "text": "والـ Recall على جنب الصف الموجب: TP على (TP زائد FN). يعني من كل الحالات الموجبة الحقيقية، كام واحد لقيناه.",
-     "audio": "audio/S29.03.mp3"
+     ]
     },
     {
      "id": "S29.04",
      "kind": "reveal",
      "label": "Specificity = TN/(TN+FP) beside the negative row",
+     "text": "والـ Specificity على جنب الصف السالب: TN على (TN زائد FP). يعني من كل الحالات السالبة الحقيقية، كام واحد اتصنّف صح.",
+     "audio": "audio/S29.04.mp3",
      "rect": [
       62.67,
       48.66,
       9.98,
       17.13
-     ],
-     "text": "والـ Specificity على جنب الصف السالب: TN على (TN زائد FP). يعني من كل الحالات السالبة الحقيقية، كام واحد اتصنّف صح.",
-     "audio": "audio/S29.04.mp3"
+     ]
     },
     {
      "id": "S29.05",
      "kind": "reveal",
      "label": "Precision = TP/(TP+FP) under the positive column",
+     "text": "والـ Precision تحت العمود الموجب: TP على (TP زائد FP). يعني من كل اللي قلنا عليهم موجب، كام واحد فعلاً موجب.",
+     "audio": "audio/S29.05.mp3",
      "rect": [
       5.69,
       70.67,
       28.52,
       16.64
-     ],
-     "text": "والـ Precision تحت العمود الموجب: TP على (TP زائد FP). يعني من كل اللي قلنا عليهم موجب، كام واحد فعلاً موجب.",
-     "audio": "audio/S29.05.mp3"
+     ]
     },
     {
      "id": "S29.06",
      "kind": "reveal",
      "label": "Negative predictive value = TN/(TN+TP)",
+     "text": "والـ Negative predictive value تحت العمود السالب: TN على (TN زائد TP). يعني من كل اللي قلنا عليهم سالب، كام واحد فعلاً سالب.",
+     "audio": "audio/S29.06.mp3",
      "rect": [
       33.66,
       70.67,
       28.1,
       16.64
-     ],
-     "text": "والـ Negative predictive value تحت العمود السالب: TN على (TN زائد TP). يعني من كل اللي قلنا عليهم سالب، كام واحد فعلاً سالب.",
-     "audio": "audio/S29.06.mp3"
+     ]
     },
     {
      "id": "S29.07",
      "kind": "reveal",
      "label": "Accuracy = (TP+TN)/(TP+TN+FP+FN)",
+     "text": "والـ Accuracy: (TP زائد TN) على المجموع الكلي، يعني (TP زائد TN زائد FP زائد FN).",
+     "audio": "audio/S29.07.mp3",
      "rect": [
       68.19,
       68.66,
       25.81,
       15.04
-     ],
-     "text": "والـ Accuracy: (TP زائد TN) على المجموع الكلي، يعني (TP زائد TN زائد FP زائد FN).",
-     "audio": "audio/S29.07.mp3"
+     ]
     },
     {
      "id": "S29.08",
      "kind": "reveal",
      "label": "F1 = 2 x Recall x Precision / (Recall + Precision)",
+     "text": "والـ F1: 2 في Recall في Precision، على (Recall زائد Precision)، وهو الـ harmonic mean بينهم.",
+     "audio": "audio/S29.08.mp3",
      "rect": [
       68.03,
       83.73,
       26.8,
       11.85
-     ],
-     "text": "والـ F1: 2 في Recall في Precision، على (Recall زائد Precision)، وهو الـ harmonic mean بينهم.",
-     "audio": "audio/S29.08.mp3"
+     ]
     },
     {
      "id": "S29.09",
      "kind": "reveal",
      "label": "the 2x2 matrix with axes and the four cells",
+     "text": "والدرس: كل معادلة بتستخدم خليتين من الأربعة، عشان كده المصفوفة هي المصدر.",
+     "audio": "audio/S29.09.mp3",
      "rect": [
       3.87,
       22.41,
       59.35,
       49.63
-     ],
-     "text": "والدرس: كل معادلة بتستخدم خليتين من الأربعة، عشان كده المصفوفة هي المصدر.",
-     "audio": "audio/S29.09.mp3"
+     ]
     },
     {
      "id": "S29.10",
      "kind": "reveal",
      "label": "the 2x2 matrix with axes and the four cells",
+     "text": "وفي الامتحان: احفظ الخمسة دول بالبسط والمقام، ولو عرفت الخلايا الأربع تقدر تستنتج أي مقياس.",
+     "audio": "audio/S29.10.mp3",
      "rect": [
       3.87,
       22.41,
       59.35,
       49.63
-     ],
-     "text": "وفي الامتحان: احفظ الخمسة دول بالبسط والمقام، ولو عرفت الخلايا الأربع تقدر تستنتج أي مقياس.",
-     "audio": "audio/S29.10.mp3"
+     ]
     }
    ]
   },
@@ -4587,144 +4802,144 @@ window.CH1_MANIFEST = {
      "id": "S30.00",
      "kind": "title",
      "label": "left panel: Precision in ML diagram, its question and formul",
+     "text": "الشريحة دي بتقارن Precision و Recall، والاتنين بيسألوا سؤالين مختلفين. نبدأ بالـ Precision في الرسم الشمال.",
+     "audio": "audio/S30.00.mp3",
      "rect": [
       1.5,
       0.0,
       48.5,
       42.6
-     ],
-     "text": "الشريحة دي بتقارن Precision و Recall، والاتنين بيسألوا سؤالين مختلفين. نبدأ بالـ Precision في الرسم الشمال.",
-     "audio": "audio/S30.00.mp3"
+     ]
     },
     {
      "id": "S30.01",
      "kind": "reveal",
      "label": "left panel: Precision in ML diagram, its question and formul",
+     "text": "الرسم بيوضح الـ relevant elements والـ selected elements، والـ True Positives جوه الاتنين، والـ False Positives اللي اتاخدوا وهم مش relevant. والسؤال: من كل اللي اخترناه، كام واحد relevant؟",
+     "audio": "audio/S30.01.mp3",
      "rect": [
       1.5,
       0.0,
       48.5,
       42.6
-     ],
-     "text": "الرسم بيوضح الـ relevant elements والـ selected elements، والـ True Positives جوه الاتنين، والـ False Positives اللي اتاخدوا وهم مش relevant. والسؤال: من كل اللي اخترناه، كام واحد relevant؟",
-     "audio": "audio/S30.01.mp3"
+     ]
     },
     {
      "id": "S30.02",
      "kind": "reveal",
      "label": "Precision (Exactness) heading and its two bullets",
+     "text": "وتعريف الـ Precision: قدرة الموديل إنه يحدد الحاجات المناسبة بس.",
+     "audio": "audio/S30.02.mp3",
      "rect": [
       1.63,
       42.69,
       48.05,
       23.1
-     ],
-     "text": "وتعريف الـ Precision: قدرة الموديل إنه يحدد الحاجات المناسبة بس.",
-     "audio": "audio/S30.02.mp3"
+     ]
     },
     {
      "id": "S30.03",
      "kind": "reveal",
      "label": "Precision (Exactness) heading and its two bullets",
+     "text": "والسؤال بتاعه: من كل اللي قلنا عليهم موجب، كام واحد فعلاً موجب؟",
+     "audio": "audio/S30.03.mp3",
      "rect": [
       1.63,
       42.69,
       48.05,
       23.1
-     ],
-     "text": "والسؤال بتاعه: من كل اللي قلنا عليهم موجب، كام واحد فعلاً موجب؟",
-     "audio": "audio/S30.03.mp3"
+     ]
     },
     {
      "id": "S30.04",
      "kind": "reveal",
      "label": "TP/(TP+FP) formula",
+     "text": "والمعادلة: TP على (TP زائد FP).",
+     "audio": "audio/S30.04.mp3",
      "rect": [
       5.32,
       64.7,
       25.65,
       19.35
-     ],
-     "text": "والمعادلة: TP على (TP زائد FP).",
-     "audio": "audio/S30.04.mp3"
+     ]
     },
     {
      "id": "S30.05",
      "kind": "reveal",
      "label": "Of all patients predicted to have the disease, how many actu",
+     "text": "وبالمثال الطبي: من كل المرضى اللي الموديل قال عليهم عندهم المرض، كام واحد فعلاً عنده المرض؟",
+     "audio": "audio/S30.05.mp3",
      "rect": [
       2.93,
       82.69,
       46.75,
       15.04
-     ],
-     "text": "وبالمثال الطبي: من كل المرضى اللي الموديل قال عليهم عندهم المرض، كام واحد فعلاً عنده المرض؟",
-     "audio": "audio/S30.05.mp3"
+     ]
     },
     {
      "id": "S30.06",
      "kind": "reveal",
      "label": "right panel: Recall in ML diagram, its question and formula",
+     "text": "وعلى اليمين الـ Recall: نفس الرسم، بس السؤال مختلف — من كل الـ relevant، كام واحد اتاخد؟",
+     "audio": "audio/S30.06.mp3",
      "rect": [
       50.0,
       0.0,
       49.0,
       42.6
-     ],
-     "text": "وعلى اليمين الـ Recall: نفس الرسم، بس السؤال مختلف — من كل الـ relevant، كام واحد اتاخد؟",
-     "audio": "audio/S30.06.mp3"
+     ]
     },
     {
      "id": "S30.07",
      "kind": "reveal",
      "label": "Recall (Completeness) heading and its two bullets",
+     "text": "وتعريف الـ Recall: قدرة الموديل إنه يلاقي كل الحالات المناسبة في البيانات.",
+     "audio": "audio/S30.07.mp3",
      "rect": [
       52.15,
       42.69,
       46.28,
       23.1
-     ],
-     "text": "وتعريف الـ Recall: قدرة الموديل إنه يلاقي كل الحالات المناسبة في البيانات.",
-     "audio": "audio/S30.07.mp3"
+     ]
     },
     {
      "id": "S30.08",
      "kind": "reveal",
      "label": "TP/(TP+FN) formula",
+     "text": "والمعادلة: TP على (TP زائد FN).",
+     "audio": "audio/S30.08.mp3",
      "rect": [
       55.95,
       64.7,
       23.88,
       19.35
-     ],
-     "text": "والمعادلة: TP على (TP زائد FN).",
-     "audio": "audio/S30.08.mp3"
+     ]
     },
     {
      "id": "S30.09",
      "kind": "reveal",
      "label": "Of all patients who actually have the disease, how many did ",
+     "text": "وبالمثال الطبي: من كل المرضى اللي فعلاً عندهم المرض، كام واحد الموديل عرفه؟",
+     "audio": "audio/S30.09.mp3",
      "rect": [
       52.15,
       82.69,
       45.76,
       15.04
-     ],
-     "text": "وبالمثال الطبي: من كل المرضى اللي فعلاً عندهم المرض، كام واحد الموديل عرفه؟",
-     "audio": "audio/S30.09.mp3"
+     ]
     },
     {
      "id": "S30.10",
      "kind": "reveal",
      "label": "Of all patients who actually have the disease, how many did ",
+     "text": "وفي الامتحان: تعريف كل واحد، والسؤال اللي بيجاوبه، والمعادلة، وليه الاتنين بيتعارضوا.",
+     "audio": "audio/S30.10.mp3",
      "rect": [
       52.15,
       82.69,
       45.76,
       15.04
-     ],
-     "text": "وفي الامتحان: تعريف كل واحد، والسؤال اللي بيجاوبه، والمعادلة، وليه الاتنين بيتعارضوا.",
-     "audio": "audio/S30.10.mp3"
+     ]
     }
    ]
   },
@@ -4739,131 +4954,131 @@ window.CH1_MANIFEST = {
      "id": "S31.00",
      "kind": "title",
      "label": "title",
+     "text": "الشريحة دي اسمها Classifier Evaluation Metrics، وفيها التلات مقاييس الأساسية اللي هنمشي عليهم.",
+     "audio": "audio/S31.00.mp3",
      "rect": [
       18.24,
       7.27,
       62.63,
       5.46
-     ],
-     "text": "الشريحة دي اسمها Classifier Evaluation Metrics، وفيها التلات مقاييس الأساسية اللي هنمشي عليهم.",
-     "audio": "audio/S31.00.mp3"
+     ]
     },
     {
      "id": "S31.01",
      "kind": "reveal",
      "label": "Classifier Accuracy: percentage of test set tuples correctly",
+     "text": "الـ Classifier Accuracy، أو recognition rate: نسبة صفوف بيانات الاختبار اللي اتصنّفت صح.",
+     "audio": "audio/S31.01.mp3",
      "rect": [
       4.02,
       29.77,
       91.69,
       12.96
-     ],
-     "text": "الـ Classifier Accuracy، أو recognition rate: نسبة صفوف بيانات الاختبار اللي اتصنّفت صح.",
-     "audio": "audio/S31.01.mp3"
+     ]
     },
     {
      "id": "S31.02",
      "kind": "reveal",
      "label": "Accuracy = (TP+TN)/All",
+     "text": "ومعادلتها: (TP زائد TN) على الكل.",
+     "audio": "audio/S31.02.mp3",
      "rect": [
       36.42,
       48.45,
       31.59,
       4.14
-     ],
-     "text": "ومعادلتها: (TP زائد TN) على الكل.",
-     "audio": "audio/S31.02.mp3"
+     ]
     },
     {
      "id": "S31.03",
      "kind": "reveal",
      "label": "Accuracy = (TP+TN)/All",
+     "text": "ولاحظ إن كل الحالات ليها نفس الوزن في المعادلة دي، موجبة أو سالبة.",
+     "audio": "audio/S31.03.mp3",
      "rect": [
       36.42,
       48.45,
       31.59,
       4.14
-     ],
-     "text": "ولاحظ إن كل الحالات ليها نفس الوزن في المعادلة دي، موجبة أو سالبة.",
-     "audio": "audio/S31.03.mp3"
+     ]
     },
     {
      "id": "S31.04",
      "kind": "reveal",
      "label": "Error rate: 1 - accuracy",
+     "text": "والـ Error rate هو 1 ناقص الـ accuracy، يعني نسبة الغلط.",
+     "audio": "audio/S31.04.mp3",
      "rect": [
       4.02,
       58.31,
       39.19,
       4.0
-     ],
-     "text": "والـ Error rate هو 1 ناقص الـ accuracy، يعني نسبة الغلط.",
-     "audio": "audio/S31.04.mp3"
+     ]
     },
     {
      "id": "S31.05",
      "kind": "reveal",
      "label": "Error rate = (FP+FN)/All",
+     "text": "أو (FP زائد FN) على الكل. والاتنين لازم يجمعوا 100%.",
+     "audio": "audio/S31.05.mp3",
      "rect": [
       36.37,
       68.03,
       31.9,
       4.14
-     ],
-     "text": "أو (FP زائد FN) على الكل. والاتنين لازم يجمعوا 100%.",
-     "audio": "audio/S31.05.mp3"
+     ]
     },
     {
      "id": "S31.06",
      "kind": "reveal",
      "label": "F measure (F1): harmonic mean of precision and recall",
+     "text": "والـ F measure، أو F1: الـ harmonic mean بين الـ precision والـ recall.",
+     "audio": "audio/S31.06.mp3",
      "rect": [
       4.02,
       77.76,
       89.3,
       4.14
-     ],
-     "text": "والـ F measure، أو F1: الـ harmonic mean بين الـ precision والـ recall.",
-     "audio": "audio/S31.06.mp3"
+     ]
     },
     {
      "id": "S31.07",
      "kind": "reveal",
      "label": "F1 = 2 x Recall x Precision / (Recall + Precision)",
+     "text": "والمعادلة: 2 في Recall في Precision، على (Recall زائد Precision).",
+     "audio": "audio/S31.07.mp3",
      "rect": [
       36.42,
       85.12,
       33.52,
       8.24
-     ],
-     "text": "والمعادلة: 2 في Recall في Precision، على (Recall زائد Precision).",
-     "audio": "audio/S31.07.mp3"
+     ]
     },
     {
      "id": "S31.08",
      "kind": "reveal",
      "label": "F1 = 2 x Recall x Precision / (Recall + Precision)",
+     "text": "وليه harmonic مش متوسط عادي؟ لأن المتوسط العادي بيرفع الرقم لو واحد منهم عالي والتاني واطي. الـ harmonic ما بيعملش كده: لو الـ precision 100% والـ recall صفر، الـ F1 بيبقى صفر.",
+     "audio": "audio/S31.08.mp3",
      "rect": [
       36.42,
       85.12,
       33.52,
       8.24
-     ],
-     "text": "وليه harmonic مش متوسط عادي؟ لأن المتوسط العادي بيرفع الرقم لو واحد منهم عالي والتاني واطي. الـ harmonic ما بيعملش كده: لو الـ precision 100% والـ recall صفر، الـ F1 بيبقى صفر.",
-     "audio": "audio/S31.08.mp3"
+     ]
     },
     {
      "id": "S31.09",
      "kind": "reveal",
      "label": "F1 = 2 x Recall x Precision / (Recall + Precision)",
+     "text": "وفي الامتحان: احفظ التلات معادلات، واعرف تحسبهم من مصفوفة معطاة.",
+     "audio": "audio/S31.09.mp3",
      "rect": [
       36.42,
       85.12,
       33.52,
       8.24
-     ],
-     "text": "وفي الامتحان: احفظ التلات معادلات، واعرف تحسبهم من مصفوفة معطاة.",
-     "audio": "audio/S31.09.mp3"
+     ]
     }
    ]
   },
@@ -4878,131 +5093,131 @@ window.CH1_MANIFEST = {
      "id": "S32.00",
      "kind": "title",
      "label": "title",
+     "text": "الشريحة دي هي نفس صفحة Classifier Evaluation Metrics، بس المرة دي عن مشكلة في التقييم اسمها class imbalance.",
+     "audio": "audio/S32.00.mp3",
      "rect": [
       18.24,
       7.27,
       62.63,
       5.46
-     ],
-     "text": "الشريحة دي هي نفس صفحة Classifier Evaluation Metrics، بس المرة دي عن مشكلة في التقييم اسمها class imbalance.",
-     "audio": "audio/S32.00.mp3"
+     ]
     },
     {
      "id": "S32.01",
      "kind": "reveal",
      "label": "Class Imbalance Problem:",
+     "text": "الـ Class Imbalance Problem:",
+     "audio": "audio/S32.01.mp3",
      "rect": [
       3.76,
       23.31,
       39.35,
       3.66
-     ],
-     "text": "الـ Class Imbalance Problem:",
-     "audio": "audio/S32.01.mp3"
+     ]
     },
     {
      "id": "S32.02",
      "kind": "reveal",
      "label": "One class may be rare, e.g. fraud, or HIV-positive",
+     "text": "class ممكن يبقى نادر جداً، زي حالات الغش أو الإيجابي في تحليل HIV.",
+     "audio": "audio/S32.02.mp3",
      "rect": [
       8.76,
       32.41,
       69.25,
       4.42
-     ],
-     "text": "class ممكن يبقى نادر جداً، زي حالات الغش أو الإيجابي في تحليل HIV.",
-     "audio": "audio/S32.02.mp3"
+     ]
     },
     {
      "id": "S32.03",
      "kind": "reveal",
      "label": "Significant majority of the negative class and minority of t",
+     "text": "والبيانات بتبقى غالبية ساحقة من الـ negative، وقلّة صغيرة من الـ positive.",
+     "audio": "audio/S32.03.mp3",
      "rect": [
       11.63,
       40.81,
       80.44,
       9.84
-     ],
-     "text": "والبيانات بتبقى غالبية ساحقة من الـ negative، وقلّة صغيرة من الـ positive.",
-     "audio": "audio/S32.03.mp3"
+     ]
     },
     {
      "id": "S32.04",
      "kind": "reveal",
      "label": "Sensitivity: True Positive recognition rate",
+     "text": "وعشان كده بنحتاج مقياسين تانيين. الأول: الـ Sensitivity، أو نسبة اكتشاف الـ positive الحقيقي.",
+     "audio": "audio/S32.04.mp3",
      "rect": [
       8.76,
       55.74,
       88.41,
       2.89
-     ],
-     "text": "وعشان كده بنحتاج مقياسين تانيين. الأول: الـ Sensitivity، أو نسبة اكتشاف الـ positive الحقيقي.",
-     "audio": "audio/S32.04.mp3"
+     ]
     },
     {
      "id": "S32.05",
      "kind": "reveal",
      "label": "Sensitivity = TP/P with the question beside it",
+     "text": "ومعادلته: TP على P، يعني TP على (TP زائد FN). والسؤال: من كل اللي فعلاً عندهم المرض، كام واحد الموديل عرفه؟",
+     "audio": "audio/S32.05.mp3",
      "rect": [
       8.76,
       57.27,
       88.41,
       11.85
-     ],
-     "text": "ومعادلته: TP على P، يعني TP على (TP زائد FN). والسؤال: من كل اللي فعلاً عندهم المرض، كام واحد الموديل عرفه؟",
-     "audio": "audio/S32.05.mp3"
+     ]
     },
     {
      "id": "S32.06",
      "kind": "reveal",
      "label": "Specificity: True Negative recognition rate",
+     "text": "والتاني: الـ Specificity، أو نسبة اكتشاف الـ negative الحقيقي.",
+     "audio": "audio/S32.06.mp3",
      "rect": [
       8.76,
       73.8,
       60.08,
       3.79
-     ],
-     "text": "والتاني: الـ Specificity، أو نسبة اكتشاف الـ negative الحقيقي.",
-     "audio": "audio/S32.06.mp3"
+     ]
     },
     {
      "id": "S32.07",
      "kind": "reveal",
      "label": "Specificity = TN/N with the question beside it",
+     "text": "ومعادلته: TN على N، يعني TN على (TN زائد FP). والسؤال: من كل الأصحاء، كام واحد الموديل قال عليه سليم؟",
+     "audio": "audio/S32.07.mp3",
      "rect": [
       8.76,
       76.16,
       88.46,
       16.85
-     ],
-     "text": "ومعادلته: TN على N، يعني TN على (TN زائد FP). والسؤال: من كل الأصحاء، كام واحد الموديل قال عليه سليم؟",
-     "audio": "audio/S32.07.mp3"
+     ]
     },
     {
      "id": "S32.08",
      "kind": "reveal",
      "label": "Specificity = TN/N with the question beside it",
+     "text": "وخد بالك: الـ Sensitivity هو نفسه الـ Recall، نفس المعادلة باسم تاني.",
+     "audio": "audio/S32.08.mp3",
      "rect": [
       8.76,
       76.16,
       88.46,
       16.85
-     ],
-     "text": "وخد بالك: الـ Sensitivity هو نفسه الـ Recall، نفس المعادلة باسم تاني.",
-     "audio": "audio/S32.08.mp3"
+     ]
     },
     {
      "id": "S32.09",
      "kind": "reveal",
      "label": "Specificity = TN/N with the question beside it",
+     "text": "وفي الامتحان: اكتب المعادلتين، وقول إن الـ sensitivity هي الـ recall نفسها.",
+     "audio": "audio/S32.09.mp3",
      "rect": [
       8.76,
       76.16,
       88.46,
       16.85
-     ],
-     "text": "وفي الامتحان: اكتب المعادلتين، وقول إن الـ sensitivity هي الـ recall نفسها.",
-     "audio": "audio/S32.09.mp3"
+     ]
     }
    ]
   },
@@ -5017,118 +5232,118 @@ window.CH1_MANIFEST = {
      "id": "S33.00",
      "kind": "title",
      "label": "title",
+     "text": "الشريحة دي بتوضح أخطر فكرة في التقييم، وبأرقام. خلينا نحسبها سوا.",
+     "audio": "audio/S33.00.mp3",
      "rect": [
       29.91,
       7.69,
       40.91,
       6.29
-     ],
-     "text": "الشريحة دي بتوضح أخطر فكرة في التقييم، وبأرقام. خلينا نحسبها سوا.",
-     "audio": "audio/S33.00.mp3"
+     ]
     },
     {
      "id": "S33.01",
      "kind": "reveal",
      "label": "Given the following Two Scenario:",
+     "text": "الشريحة بتحط سيناريوهين، وكل واحد فيهم مصفوفة على 10 آلاف حالة.",
+     "audio": "audio/S33.01.mp3",
      "rect": [
       5.01,
       21.37,
       54.09,
       4.91
-     ],
-     "text": "الشريحة بتحط سيناريوهين، وكل واحد فيهم مصفوفة على 10 آلاف حالة.",
-     "audio": "audio/S33.01.mp3"
+     ]
     },
     {
      "id": "S33.02",
      "kind": "reveal",
      "label": "Scenario 1 table and its accuracy line",
+     "text": "السيناريو الأول: 9,700 صح سالب، و150 سالب اتقال عليه موجب، و50 موجب اتقال عليه سالب، و100 صح موجب.",
+     "audio": "audio/S33.02.mp3",
      "rect": [
       14.49,
       28.94,
       31.69,
       44.42
-     ],
-     "text": "السيناريو الأول: 9,700 صح سالب، و150 سالب اتقال عليه موجب، و50 موجب اتقال عليه سالب، و100 صح موجب.",
-     "audio": "audio/S33.02.mp3"
+     ]
     },
     {
      "id": "S33.03",
      "kind": "reveal",
      "label": "Scenario 1 table and its accuracy line",
+     "text": "والـ accuracy: الصح هو 9,700 زائد 100، يعني 9,800 على 10,000، يعني 98%.",
+     "audio": "audio/S33.03.mp3",
      "rect": [
       14.49,
       28.94,
       31.69,
       44.42
-     ],
-     "text": "والـ accuracy: الصح هو 9,700 زائد 100، يعني 9,800 على 10,000، يعني 98%.",
-     "audio": "audio/S33.03.mp3"
+     ]
     },
     {
      "id": "S33.04",
      "kind": "reveal",
      "label": "Scenario 2 table and its accuracy line",
+     "text": "والسيناريو التاني: 9,850 صح سالب، وصفر سالب اتقال عليه موجب، و150 موجب اتقال عليه سالب، وصفر صح موجب. يعني الموديل ما قالش موجب ولا مرة.",
+     "audio": "audio/S33.04.mp3",
      "rect": [
       56.42,
       28.94,
       32.16,
       44.42
-     ],
-     "text": "والسيناريو التاني: 9,850 صح سالب، وصفر سالب اتقال عليه موجب، و150 موجب اتقال عليه سالب، وصفر صح موجب. يعني الموديل ما قالش موجب ولا مرة.",
-     "audio": "audio/S33.04.mp3"
+     ]
     },
     {
      "id": "S33.05",
      "kind": "reveal",
      "label": "Scenario 2 table and its accuracy line",
+     "text": "والـ accuracy: 9,850 على 10,000، يعني 98.5%، أعلى من الأول.",
+     "audio": "audio/S33.05.mp3",
      "rect": [
       56.42,
       28.94,
       32.16,
       44.42
-     ],
-     "text": "والـ accuracy: 9,850 على 10,000، يعني 98.5%، أعلى من الأول.",
-     "audio": "audio/S33.05.mp3"
+     ]
     },
     {
      "id": "S33.06",
      "kind": "reveal",
      "label": "The accuracy will jump from 98% to 98.5%, which is not corre",
+     "text": "والـ accuracy طلعت من 98% لـ 98.5%، وده مش صح، لأن الموديل وقف عن الشغل تماماً.",
+     "audio": "audio/S33.06.mp3",
      "rect": [
       4.13,
       77.69,
       90.08,
       7.41
-     ],
-     "text": "والـ accuracy طلعت من 98% لـ 98.5%، وده مش صح، لأن الموديل وقف عن الشغل تماماً.",
-     "audio": "audio/S33.06.mp3"
+     ]
     },
     {
      "id": "S33.07",
      "kind": "reveal",
      "label": "Model evaluation should not be based only on the accuracy ra",
+     "text": "وعشان كده التقييم ماينفعش يبقى على الـ accuracy لوحدها، لأنها ساعات بتضلّل.",
+     "audio": "audio/S33.07.mp3",
      "rect": [
       4.13,
       83.66,
       89.66,
       12.13
-     ],
-     "text": "وعشان كده التقييم ماينفعش يبقى على الـ accuracy لوحدها، لأنها ساعات بتضلّل.",
-     "audio": "audio/S33.07.mp3"
+     ]
     },
     {
      "id": "S33.08",
      "kind": "reveal",
      "label": "Model evaluation should not be based only on the accuracy ra",
+     "text": "وفي الامتحان: السؤال بيجي بالأرقام دي بالظبط. احسب الـ accuracy في الحالتين، وبيّن إن الموديل التاني مبقاش بيكتشف أي حالة موجبة.",
+     "audio": "audio/S33.08.mp3",
      "rect": [
       4.13,
       83.66,
       89.66,
       12.13
-     ],
-     "text": "وفي الامتحان: السؤال بيجي بالأرقام دي بالظبط. احسب الـ accuracy في الحالتين، وبيّن إن الموديل التاني مبقاش بيكتشف أي حالة موجبة.",
-     "audio": "audio/S33.08.mp3"
+     ]
     }
    ]
   },
@@ -5143,79 +5358,79 @@ window.CH1_MANIFEST = {
      "id": "S34.00",
      "kind": "title",
      "label": "title",
+     "text": "آخر شريحة: الـ CAP، أو الـ Cumulative Accuracy Profile.",
+     "audio": "audio/S34.00.mp3",
      "rect": [
       6.89,
       7.2,
       85.5,
       6.43
-     ],
-     "text": "آخر شريحة: الـ CAP، أو الـ Cumulative Accuracy Profile.",
-     "audio": "audio/S34.00.mp3"
+     ]
     },
     {
      "id": "S34.01",
      "kind": "reveal",
      "label": "Used to visualize the discriminative power of a model",
+     "text": "بيتستخدم لتصوير القدرة التمييزية للموديل.",
+     "audio": "audio/S34.01.mp3",
      "rect": [
       5.01,
       21.44,
       77.11,
       4.42
-     ],
-     "text": "بيتستخدم لتصوير القدرة التمييزية للموديل.",
-     "audio": "audio/S34.01.mp3"
+     ]
     },
     {
      "id": "S34.02",
      "kind": "reveal",
      "label": "It represents the cumulative number of positive outcomes vs ",
+     "text": "وبيمثّل العدد التراكمي للنتايج الموجبة على المحور الرأسي، مقابل العدد التراكمي للباراميتر اللي بترتّب بيه على المحور الأفقي.",
+     "audio": "audio/S34.02.mp3",
      "rect": [
       5.01,
       31.23,
       91.07,
       13.86
-     ],
-     "text": "وبيمثّل العدد التراكمي للنتايج الموجبة على المحور الرأسي، مقابل العدد التراكمي للباراميتر اللي بترتّب بيه على المحور الأفقي.",
-     "audio": "audio/S34.02.mp3"
+     ]
     },
     {
      "id": "S34.03",
      "kind": "reveal",
      "label": "CAP chart: Crystal Ball, Good Model, Poor Model, Random, axe",
+     "text": "والرسم فيه أربع حالات: Crystal Ball وده الخط المثالي اللي بيطلع من الأول، و Good Model اللي قريب منه، و Random اللي هو الخط المستقيم العشوائي، و Poor Model اللي تحت الخط العشوائي. وفيه علامة عند 10% على المحور الأفقي.",
+     "audio": "audio/S34.03.mp3",
      "rect": [
       9.7,
       43.66,
       80.6,
       49.56
-     ],
-     "text": "والرسم فيه أربع حالات: Crystal Ball وده الخط المثالي اللي بيطلع من الأول، و Good Model اللي قريب منه، و Random اللي هو الخط المستقيم العشوائي، و Poor Model اللي تحت الخط العشوائي. وفيه علامة عند 10% على المحور الأفقي.",
-     "audio": "audio/S34.03.mp3"
+     ]
     },
     {
      "id": "S34.04",
      "kind": "reveal",
      "label": "CAP chart: Crystal Ball, Good Model, Poor Model, Random, axe",
+     "text": "والموديل الحقيقي بيقع بين المثالي والعشوائي، وكل ما المنحنى يقرب من المثالي، كل ما القدرة التمييزية أعلى.",
+     "audio": "audio/S34.04.mp3",
      "rect": [
       9.7,
       43.66,
       80.6,
       49.56
-     ],
-     "text": "والموديل الحقيقي بيقع بين المثالي والعشوائي، وكل ما المنحنى يقرب من المثالي، كل ما القدرة التمييزية أعلى.",
-     "audio": "audio/S34.04.mp3"
+     ]
     },
     {
      "id": "S34.05",
      "kind": "reveal",
      "label": "CAP chart: Crystal Ball, Good Model, Poor Model, Random, axe",
+     "text": "وفي الامتحان: عرّف الـ CAP، وارسم الحالتين المثالية والعشوائية، وقول إن المسافة بينهم بتقيس القدرة التمييزية.",
+     "audio": "audio/S34.05.mp3",
      "rect": [
       9.7,
       43.66,
       80.6,
       49.56
-     ],
-     "text": "وفي الامتحان: عرّف الـ CAP، وارسم الحالتين المثالية والعشوائية، وقول إن المسافة بينهم بتقيس القدرة التمييزية.",
-     "audio": "audio/S34.05.mp3"
+     ]
     }
    ]
   }

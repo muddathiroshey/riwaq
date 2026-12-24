@@ -28,10 +28,10 @@ PARTS
 
 CONSISTENCY (already set, do not edit by hand)
   manifest.js         version 2, 33 slides, 343 segments
-  sw.js               var VERSION = 'dad4925617'
-  offline-version.js  window.DM_OFFLINE = {version:'dad4925617', bytes:27619365, files:[418]}
+  sw.js               var VERSION = '6b62a53ff4'
+  offline-version.js  window.DM_OFFLINE = {version:'6b62a53ff4', bytes:28913040, files:[429]}
   The service worker version and the offline manifest version must stay equal.
-  offline-version.js must list every file in the folder (418 files, audio included),
+  offline-version.js must list every file in the folder (429 files, audio included),
   otherwise the offline download button under-reports. Both were generated from the
   actual folder contents; if any file changes, regenerate both.
 

@@ -22,10 +22,10 @@
   }
   recount();
 
-  var si = 0, gi = 0, playing = false, crops = {}, debug = false;
+  var si = 0, gi = 0, playing = false, crops = {}, debug = false, BR = null;
   var SPEED_MIN = 0.75, SPEED_MAX = 3, KEY_STEP = 0.1, UI_STEP = 0.25;
 
-  function slide() { return M.slides[si]; }
+  function slide() { return BR ? BR.slide : M.slides[si]; }
   function seg() { return slide().segments[gi]; }
 
   /* clock: time passed in the whole lecture over the lecture's full time.
@@ -60,49 +60,165 @@
   }
   function updateClock() {
     if (!slide() || !seg()) return;
-    var g = seg(), t = (g.off || 0) - skippedBefore(si);
-    if (aud && aud.getAttribute('src') === g.audio && isFinite(aud.currentTime)) t += aud.currentTime;
+    var g = seg(), t;
+    if (BR) t = BR.clock || 0;
+    else {
+      t = (g.off || 0) - skippedBefore(si);
+      if (aud && aud.getAttribute('src') === g.audio && isFinite(aud.currentTime)) t += aud.currentTime;
+    }
     var total = (M.totalDur || 0) - skippedBefore(M.slides.length);
     countEl.textContent = fmtClock(Math.max(0, t)) + ' / ' + fmtClock(Math.max(0, total));
   }
-  /* the choice point: asked once at the end of a slide that an example follows */
-  var choiceEl = null;
-  function hideChoice() { if (choiceEl) { choiceEl.style.display = 'none'; } }
-  function showChoice() {
-    var s = slide();
-    if (!choiceEl) { choiceEl = document.createElement('div'); choiceEl.className = 'choice'; wrap.appendChild(choiceEl); }
-    choiceEl.innerHTML = '';
-    var q = document.createElement('div'); q.className = 'q';
-    q.textContent = 'قبل ما نكمل: تحب تشوف مثال محلول؟';
-    choiceEl.appendChild(q);
-    [['example', s.choice.label + ' (' + s.choice.mins + ')'], ['skip', 'Continue with the slides']].forEach(function (pair) {
-      var b = document.createElement('button');
-      b.textContent = pair[1];
-      b.addEventListener('click', function () {
-        remember(s, pair[0] === 'skip' ? 'skip' : 'take');
-        hideChoice();
-        if (pair[0] === 'skip') {
-          var idx = 0;
-          for (var i = 0; i < M.slides.length; i++) if (M.slides[i].page === s.choice.next) { idx = i; break; }
-          loadSlide(idx, 0, true);
-        } else {
-          loadSlide(si + 1, 0, true);
-        }
-      });
-      choiceEl.appendChild(b);
-    });
-    choiceEl.style.display = 'flex';
+  /* ---- branches: a solved example that hangs off one segment of the lecture ----------
+     M.branches = { Q2: { title, afterSegment, image, plate, ask, dur, segments:[...] } }
+     The offer is made once, when that segment's clip finishes on a forward play. A branch
+     plays as a slide of its own: prev/next stay inside it, the clock and the progress bar
+     stay on the lecture, and "back to the lecture" returns to the segment after the offer. */
+  function branchFor(segId) {
+    var bs = M.branches || {};
+    for (var k in bs) if (bs[k] && bs[k].afterSegment === segId) return { id: k, b: bs[k] };
+    return null;
   }
-  function afterSlide() {
-    var s = slide();
-    if (s.choice) {
-      var a = answered(s);
-      if (!a) { showChoice(); return true; }
-      if (a === 'skip') {
-        for (var i = 0; i < M.slides.length; i++) if (M.slides[i].page === s.choice.next) { loadSlide(i, 0, true); return true; }
-      }
+  function branchSlide(id, b) {
+    return { page: 'b.' + id, label: 'مثال إضافي', rail: 'مثال', image: b.image,
+             plate: b.plate || b.image, segments: b.segments, branch: true, bid: id };
+  }
+  function seenKey(id) { return 'dm7b.' + (M.version || 'v') + '.' + id; }
+  function seenBranch(id) { try { return !!localStorage.getItem(seenKey(id)); } catch (e) { return false; } }
+  function markSeen(id) { try { localStorage.setItem(seenKey(id), '1'); } catch (e) {} }
+
+  var offerEl = null, offerAud = null, offerCur = null, extraBtn = null, backBtn = null;
+  function offerOpen() { return !!(offerEl && offerEl.style.display !== 'none'); }
+  function hideOffer() { if (offerEl) offerEl.style.display = 'none'; offerCur = null; }
+  function fmtLen(sec) {
+    sec = Math.round(sec || 0);
+    var m = Math.floor(sec / 60), t = sec % 60;
+    return m + ':' + (t < 10 ? '0' : '') + t;
+  }
+  function playAsk(b) {
+    if (!b || !b.ask) return;
+    if (!offerAud) {
+      offerAud = document.createElement('audio');
+      offerAud.preload = 'auto';
+      offerAud.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(offerAud);
     }
-    return false;
+    offerAud.pause();
+    offerAud.src = b.ask;
+    try { offerAud.load(); } catch (e) {}
+    var p = offerAud.play();
+    if (p && p.catch) p.catch(function () {
+      /* a phone wants the tap first: the first touch anywhere gives the card its voice */
+      var once = function () {
+        document.removeEventListener('pointerdown', once, true);
+        try { var q = offerAud.play(); if (q && q.catch) q.catch(function () {}); } catch (e) {}
+      };
+      document.addEventListener('pointerdown', once, true);
+    });
+  }
+  function stopAsk() { if (offerAud) { try { offerAud.pause(); } catch (e) {} } }
+  function showOffer(id, b) {
+    if (!offerEl) { offerEl = document.createElement('div'); offerEl.className = 'offer'; wrap.appendChild(offerEl); }
+    offerEl.innerHTML = '';
+    var ttl = document.createElement('div'); ttl.className = 'ot'; ttl.textContent = b.title || 'مثال إضافي';
+    var q = document.createElement('div'); q.className = 'oq'; q.textContent = 'تحب تشوف مثال من بره السلايدز؟';
+    var len = document.createElement('div'); len.className = 'olen';
+    len.textContent = 'المثال حوالي ' + fmtLen(b.dur) + ' · ' + (b.segments.length) + ' جزء';
+    var row = document.createElement('div'); row.className = 'orow';
+    var yes = document.createElement('button'); yes.type = 'button'; yes.className = 'ob yes'; yes.textContent = 'أيوه، وريني';
+    var no = document.createElement('button'); no.type = 'button'; no.className = 'ob no'; no.textContent = 'لأ، كمّل';
+    yes.addEventListener('click', function (e) { e.stopPropagation(); takeOffer(); });
+    no.addEventListener('click', function (e) { e.stopPropagation(); skipOffer(); });
+    row.appendChild(yes); row.appendChild(no);
+    offerEl.appendChild(ttl); offerEl.appendChild(q); offerEl.appendChild(len); offerEl.appendChild(row);
+    offerEl.style.display = 'flex';
+  }
+  /* the offer comes from a forward play only: it is opened when that clip ends, never on a jump */
+  function openOffer(off, segIdx) {
+    var s = M.slides[si];
+    var at = (s.segments[segIdx] && s.segments[segIdx].off) || 0;
+    offerCur = { id: off.id, b: off.b, segIdx: segIdx, si: si,
+                 ret: { si: si, gi: segIdx + 1 }, clock: at + (s.segments[segIdx].dur || 0) };
+    setPlaying(false);
+    stopAudio();
+    showOffer(off.id, off.b);
+    playAsk(off.b);
+  }
+  function takeOffer() {
+    if (!offerCur) return;
+    var o = offerCur; hideOffer(); stopAsk();
+    enterBranch(o.id, o.b, 0, true, o.ret, o.clock);
+  }
+  function skipOffer() {
+    if (!offerCur) { hideOffer(); return; }
+    var o = offerCur; hideOffer(); stopAsk();
+    continueMain(true);
+  }
+  function continueMain(play) {
+    var s = M.slides[si];
+    if (gi < s.segments.length - 1) { go(gi + 1); if (play) playSeg(); else stopAudio(); }
+    else if (si < M.slides.length - 1) loadSlide(si + 1, 0, play);
+    else setPlaying(false);
+  }
+  function enterBranch(id, b, idx, play, ret, clock) {
+    if (!BR) BR = { id: id, b: b, ret: ret || { si: si, gi: gi + 1 }, clock: clock || 0 };
+    BR.slide = branchSlide(id, b);
+    gi = idx || 0;
+    stopAudio();
+    hideOffer();
+    crops = {}; cellLayer = null; cellKey = '';
+    clearOverlay();
+    elems.innerHTML = '';
+    plate.src = BR.slide.plate;
+    buildDebug();
+    document.body.classList.add('inbranch');
+    applyState();
+    if (side) syncSide();
+    if (play) { setPlaying(true); playSeg(); } else setPlaying(false);
+  }
+  function exitBranch(play) {
+    if (!BR) return;
+    var r = BR.ret; BR = null;
+    document.body.classList.remove('inbranch');
+    stopAudio();
+    if (r.gi >= M.slides[r.si].segments.length) {
+      if (r.si < M.slides.length - 1) loadSlide(r.si + 1, 0, play);
+      else { loadSlide(r.si, M.slides[r.si].segments.length - 1, false); }
+      return;
+    }
+    loadSlide(r.si, r.gi, play);
+  }
+  /* the example stays one tap away on the slide it belongs to */
+  function extraForSlide() {
+    if (BR) return null;
+    var s = M.slides[si];
+    if (!s) return null;
+    for (var i = 0; i < s.segments.length; i++) {
+      var off = branchFor(s.segments[i].id);
+      if (off) return { off: off, segIdx: i };
+    }
+    return null;
+  }
+  function updateExtra() {
+    if (!extraBtn) {
+      extraBtn = document.createElement('button');
+      extraBtn.type = 'button'; extraBtn.className = 'exbtn'; extraBtn.textContent = 'مثال إضافي';
+      extraBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var o = extraForSlide();
+        if (o) openOffer(o.off, o.segIdx);
+      });
+      wrap.appendChild(extraBtn);
+    }
+    var o = extraForSlide();
+    extraBtn.style.display = (o && !offerOpen()) ? 'block' : 'none';
+    if (!backBtn) {
+      backBtn = document.createElement('button');
+      backBtn.type = 'button'; backBtn.className = 'backbtn'; backBtn.textContent = 'رجوع للمحاضرة';
+      backBtn.addEventListener('click', function (e) { e.stopPropagation(); exitBranch(playing); });
+      wrap.appendChild(backBtn);
+    }
+    backBtn.style.display = BR ? 'block' : 'none';
   }
 
   function clampSpeed(v) {
@@ -337,7 +453,8 @@
     var hr = cur.noHL ? [] : (cur.rects || (cur.rect ? [cur.rect] : []));
     while (hl.children.length < Math.max(1, hr.length)) {
       var bx = document.createElement('div');
-      bx.className = 'box' + (hl.children.length ? ' noveil' : '');
+      /* a worked example keeps the whole page readable: no veil on a branch */
+      bx.className = 'box' + ((hl.children.length || (slide() && slide().branch)) ? ' noveil' : '');
       hl.appendChild(bx);
     }
     for (var k = 0; k < hl.children.length; k++) {
@@ -351,12 +468,18 @@
       });
     }
     updateClock();
-    var done = (BEFORE[si] || 0) + gi + 1;
+    var done = BR ? ((BEFORE[BR.ret.si] || 0) + BR.ret.gi) : ((BEFORE[si] || 0) + gi + 1);
     barFill.style.width = (TOTAL ? (done / TOTAL * 100) : 0) + '%';
     renderCells();
     capMeta.textContent = capName() + ' · ' + cur.id;
-    btnPrev.disabled = (gi === 0 && si === 0);
-    btnNext.disabled = (gi === segs.length - 1 && si === M.slides.length - 1);
+    if (BR) {
+      btnPrev.disabled = (gi === 0);
+      btnNext.disabled = false;
+    } else {
+      btnPrev.disabled = (gi === 0 && si === 0);
+      btnNext.disabled = (gi === segs.length - 1 && si === M.slides.length - 1);
+    }
+    updateExtra();
   }
 
   function stopAudio() {
@@ -387,8 +510,8 @@
   var preloadEl = null;
   function preloadNext() {
     var nx = null;
-    if (gi < slide().segments.length - 1) nx = M.slides[si].segments[gi + 1];
-    else if (si < M.slides.length - 1) nx = M.slides[si + 1].segments[0];
+    if (gi < slide().segments.length - 1) nx = slide().segments[gi + 1];
+    else if (!BR && si < M.slides.length - 1) nx = M.slides[si + 1].segments[0];
     if (!nx || !nx.audio) return;
     if (!preloadEl) {
       preloadEl = document.createElement('audio');
@@ -429,8 +552,14 @@
   aud.addEventListener('stalled', capLoad);
   aud.addEventListener('ended', function () {
     if (!playing) return;
+    if (BR) {
+      if (gi < BR.slide.segments.length - 1) { go(gi + 1); playSeg(); }
+      else { exitBranch(true); }
+      return;
+    }
+    var off = branchFor(seg().id);
+    if (off && !seenBranch(off.id)) { markSeen(off.id); openOffer(off, gi); return; }
     if (gi < slide().segments.length - 1) { go(gi + 1); playSeg(); }
-    else if (afterSlide()) { setPlaying(false); }
     else if (si < M.slides.length - 1) { loadSlide(si + 1, 0, true); }
     else { setPlaying(false); }
   });
@@ -445,10 +574,11 @@
     applyState();
   }
   function loadSlide(index, segIndex, keepPlaying) {
+    if (BR) { BR = null; document.body.classList.remove('inbranch'); }
+    hideOffer(); stopAsk();
     si = Math.max(0, Math.min(M.slides.length - 1, index));
     gi = segIndex || 0;
     stopAudio();
-    hideChoice();
     if (!keepPlaying) setPlaying(false);
     crops = {};
     cellLayer = null; cellKey = '';
@@ -461,11 +591,19 @@
     if (keepPlaying) playSeg();
   }
   function nextSeg() {
+    if (BR) {
+      if (gi < BR.slide.segments.length - 1) { go(gi + 1); if (playing) playSeg(); else stopAudio(); }
+      else exitBranch(playing);
+      return;
+    }
     if (gi < slide().segments.length - 1) { go(gi + 1); if (playing) playSeg(); else stopAudio(); }
-    else if (afterSlide()) { if (playing) setPlaying(false); }
     else if (si < M.slides.length - 1) loadSlide(si + 1, 0, playing);
   }
   function prevSeg() {
+    if (BR) {
+      if (gi > 0) { go(gi - 1); if (playing) playSeg(); else stopAudio(); }
+      return;
+    }
     if (gi > 0) { go(gi - 1); if (playing) playSeg(); else stopAudio(); }
     else if (si > 0) loadSlide(si - 1, M.slides[si - 1].segments.length - 1, playing);
   }
@@ -675,6 +813,13 @@
   document.addEventListener('keydown', function (e) {
     var t = e.target;
     if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) return;
+    if (offerOpen()) {
+      var k = (e.key || '').toLowerCase();
+      if (k === 'y' || e.key === 'Y') { e.preventDefault(); takeOffer(); return; }
+      if (k === 'n' || e.key === 'N' || e.key === 'Escape') { e.preventDefault(); skipOffer(); return; }
+      if (e.key === 'Escape') { e.preventDefault(); skipOffer(); return; }
+    }
+    if (e.key === 'Escape' && BR) { e.preventDefault(); exitBranch(playing); return; }
     if (e.key === 'Escape' && side.classList.contains('open')) { closeSide(); return; }
     if (e.code === 'KeyM' || e.key === 'm' || e.key === 'M') { e.preventDefault(); openSide(); return; }
     if (e.key === ' ' || e.key === 'Spacebar' || e.code === 'Space') { e.preventDefault(); togglePlay(); return; }
@@ -702,7 +847,22 @@
       if (idx >= 0) loadSlide(idx, i || 0);
     },
     debug: setDebug,
-    speed: setSpeed
+    speed: setSpeed,
+    offer: function (id) {
+      var bs = M.branches || {};
+      if (!bs[id]) return false;
+      for (var i = 0; i < M.slides.length; i++)
+        for (var j = 0; j < M.slides[i].segments.length; j++)
+          if (M.slides[i].segments[j].id === bs[id].afterSegment) {
+            si = i; gi = j; applyState(); openOffer({ id: id, b: bs[id] }, j); return true;
+          }
+      return false;
+    },
+    take: function () { takeOffer(); },
+    skip: function () { skipOffer(); },
+    back: function () { exitBranch(playing); },
+    bgo: function (i) { if (BR) { gi = Math.max(0, Math.min(BR.slide.segments.length - 1, i)); applyState(); if (playing) playSeg(); } },
+    state: function () { return { si: si, gi: gi, branch: BR ? BR.id : null, offer: offerOpen(), playing: playing }; }
   };
 
   fit();

@@ -266,10 +266,18 @@
   })();
   function syncSide() {
     Object.keys(items).forEach(function (p) { items[p].classList.toggle('cur', Number(p) === slide().page); });
+    if (side.classList.contains('open')) centreCurrent();
+  }
+  /* put the current slide in the middle of the list: as much room above it as below */
+  function centreCurrent() {
     var cur = items[slide().page];
-    if (cur && side.classList.contains('open')) {
-      try { cur.scrollIntoView({ block: 'nearest' }); } catch (e) {}
-    }
+    if (!cur) return;
+    var lr = sideList.getBoundingClientRect(), cr = cur.getBoundingClientRect();
+    if (!lr.height || !cr.height) return;
+    var delta = (cr.top - lr.top) - (lr.height - cr.height) / 2;
+    var max = Math.max(0, sideList.scrollHeight - sideList.clientHeight);
+    sideList.scrollTop = Math.max(0, Math.min(max, sideList.scrollTop + delta));
+    syncBar();
   }
   /* custom scrollbar: the native one is hidden, this one is drawn and dragged */
   var sbar = $('sbar'), sthumb = $('sthumb'), barDrag = null;
@@ -308,7 +316,13 @@
   window.addEventListener('resize', syncBar);
 
   function openSide() { side.classList.add('open'); side.setAttribute('aria-hidden', 'false');
-    document.querySelector('.player').classList.add('sideopen'); syncSide(); syncBar(); }
+    document.querySelector('.player').classList.add('sideopen');
+    syncSide();
+    /* the panel is only translated, so its layout is ready now; centre again once the
+       open transition has finished in case a thumbnail image changed a row's height */
+    centreCurrent();
+    setTimeout(centreCurrent, 300);
+    syncBar(); }
   function closeSide() { side.classList.remove('open'); side.setAttribute('aria-hidden', 'true');
     document.querySelector('.player').classList.remove('sideopen'); }
   $('slides').addEventListener('click', function () {
@@ -351,11 +365,52 @@
   });
   if (bigPlay) bigPlay.addEventListener('click', function (e) { e.stopPropagation(); togglePlay(); });
 
-  function toggleFull() {
-    var el = $('panel');
-    if (document.fullscreenElement) document.exitFullscreen();
-    else if (el.requestFullscreen) el.requestFullscreen();
+  /* ---- fullscreen ----------------------------------------------------------
+     Opened on its own the page goes fullscreen itself. Inside the hub this page lives
+     in an iframe with a fixed height, so fullscreening anything inside it only fills
+     the iframe; the frame itself has to be the fullscreen element. So the request goes
+     up to the hub, which fullscreens the frame and tells us the state back. Either way
+     the layout hangs off html.fs rather than :fullscreen. */
+  var embedded = window.self !== window.top;
+  var rootEl = document.documentElement;
+  function fsOn() { return rootEl.classList.contains('fs'); }
+  function setFs(on) {
+    rootEl.classList.toggle('fs', !!on);
+    requestAnimationFrame(function () { fit(); });
+    setTimeout(fit, 60);
+    setTimeout(fit, 240);
   }
+  function exitFs() {
+    if (document.exitFullscreen) document.exitFullscreen();
+    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+  }
+  function toggleFull() {
+    if (fsOn()) {
+      if (document.fullscreenElement || document.webkitFullscreenElement) exitFs();
+      else if (embedded) { parent.postMessage({ dm: 'fs-exit' }, '*'); setFs(false); }
+      else setFs(false);
+      return;
+    }
+    /* the request comes from this document's root: when the lecture is embedded, the browser
+       promotes the hub's iframe to the fullscreen element, so the frame itself fills the screen */
+    var fn = rootEl.requestFullscreen || rootEl.webkitRequestFullscreen;
+    if (!fn) { setFs(true); return; }
+    var p = fn.call(rootEl);
+    if (p && p.catch) p.catch(function () {
+      if (embedded) parent.postMessage({ dm: 'fs-request' }, '*');
+      else setFs(true);
+    });
+  }
+  document.addEventListener('fullscreenchange', function () {
+    var on = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    setFs(on);
+    if (embedded) parent.postMessage({ dm: 'fs-state', on: on }, '*');
+  });
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.dm === 'fs-state') setFs(!!d.on);
+    else if (d.dm === 'fs-exit' && (document.fullscreenElement || document.webkitFullscreenElement)) exitFs();
+  });
 
   document.addEventListener('keydown', function (e) {
     var t = e.target;

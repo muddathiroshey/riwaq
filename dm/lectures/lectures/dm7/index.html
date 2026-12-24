@@ -116,6 +116,12 @@ body.debug .crop { outline: 1px dashed rgba(0, 150, 255, .7); }
 .sideitem.cur img { box-shadow: 0 0 0 3px #fff, 0 2px 9px rgba(28, 25, 23, .18); }
 .sideitem img { width: 66px; height: 51px; object-fit: cover; border-radius: 5px; background: #fff;
     border: 1px solid var(--hair); flex: none; }
+/* every slide except the one being played is quieter, thumbnail and label alike */
+.sideitem img { opacity: .42; filter: saturate(.3); transition: opacity .16s ease, filter .16s ease; }
+.sideitem .num, .sideitem .ttl { opacity: .55; transition: opacity .16s ease; }
+.sideitem:hover img { opacity: .75; }
+.sideitem.cur img { opacity: 1; filter: none; }
+.sideitem.cur .num, .sideitem.cur .ttl { opacity: 1; }
 .sideitem .txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .sideitem .num { font-size: 13px; color: var(--ink-2); direction: ltr; font-variant-numeric: tabular-nums; min-width: 14px; text-align: right; flex: none; }
 .sideitem.cur .num { color: var(--ink); font-weight: 600; }
@@ -191,18 +197,7 @@ body.debug .crop { outline: 1px dashed rgba(0, 150, 255, .7); }
     .side.open::before { opacity: 1; }
 }
 
-/* ---- fullscreen: player fills the viewport, slide fits the height ---- */
-.player:fullscreen, .player:-webkit-full-screen, .player.fs {
-    width: 100vw; height: 100vh; border-radius: 0; background: #0a0908;
-    display: flex; flex-direction: column; }
-.player.fs { position: fixed; inset: 0; z-index: 999; }
-.player:fullscreen .stagewrap, .player:-webkit-full-screen .stagewrap, .player.fs .stagewrap {
-    flex: 1 1 auto; height: auto; min-height: 0; display: flex;
-    align-items: center; justify-content: center; }
-.player:fullscreen .stage, .player:-webkit-full-screen .stage, .player.fs .stage {
-    width: auto; height: 100%; max-width: 100%; max-height: 100%;
-    aspect-ratio: var(--slide-ar, 1.2938); margin: 0 auto; }
-.player:fullscreen .topbtn, .player:-webkit-full-screen .topbtn, .player.fs .topbtn { top: 14px; right: 14px; }
+
 /* when this lecture is shown inside the tabbed page, the page owns the header */
 html.embedded .head, html.embedded .foot { display: none; }
 html.embedded, html.embedded body { height: 100%; }
@@ -223,17 +218,34 @@ html.embedded .caption { flex: 0 0 auto; }
     .player, html.embedded .player { display: flex; flex-direction: column; }
     .stagewrap, html.embedded .stagewrap { flex: 0 0 auto; min-height: 0;
         height: calc((100vw - 24px) / var(--slide-ar, 1.2938)); }
-    .dock { position: static; inset: auto; padding: 7px 8px 6px; border-radius: 0 0 12px 12px;
-        background: rgba(10, 9, 8, .94); transition: none; }
-    .player.idle .dock { opacity: 1; pointer-events: auto; }
+    /* one dock everywhere: the same translucent overlay, only the sizing changes */
+    .dock { padding: 30px 8px 6px; }
     .dock .row { gap: 7px; }
     .cbtn { width: 44px; height: 44px; border-radius: 12px; }
     #play { width: 52px; height: 44px; }
     .sbtn { width: 34px; height: 38px; }
     .seekrow { margin: 5px 2px 0; }
     .bigplay { width: 58px; height: 58px; font-size: 22px; }
-    html.embedded .dock, .dock { position: static; }
 }
+
+/* ---- fullscreen -------------------------------------------------------------
+   The request goes to the element that really fills the screen: the hub's frame when the
+   lecture is embedded (an iframe cannot fill the screen from inside itself), the document
+   itself when the lecture is opened on its own. Either way the layout hangs off html.fs,
+   because when the frame is the fullscreen element nothing inside this document matches
+   :fullscreen. The stage keeps its fixed pixel size and fit() scales it to the viewport. */
+html.fs, html.fs body { height: 100%; overflow: hidden; }
+html.fs body { padding: 0; }
+html.fs .wrap { width: 100%; height: 100%; display: flex; flex-direction: column; }
+html.fs .head, html.fs .foot, html.fs .caption { display: none !important; }
+html.fs .panel { flex: 1 1 0; display: flex; flex-direction: column; min-height: 0;
+    padding: 0; border: 0; border-radius: 0; box-shadow: none; background: #0a0908; }
+html.fs .player { flex: 1 1 0; display: flex; flex-direction: column; min-height: 0;
+    border-radius: 0; background: #0a0908; }
+html.fs .stagewrap { flex: 1 1 0 !important; height: auto !important; min-height: 0 !important;
+    display: flex; align-items: center; justify-content: center; }
+html.fs .dock { position: absolute !important; inset-inline: 0; bottom: 0; border-radius: 0; }
+html.fs .player .topbtn { top: 14px; right: 14px; }
 </style>
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>

@@ -139,6 +139,7 @@ function open(id, push) {
         f.dataset.id = id;
         f.title = lec.title;
         f.setAttribute('allow', 'fullscreen');
+        f.setAttribute('allowfullscreen', '');
         f.src = lec.src;            /* first open: fetch the lecture's manifest, slides and clips */
         frames[id] = f;
         panel.appendChild(f);
@@ -161,12 +162,42 @@ function subText() {
 /* on a phone the frame is sized from the lecture's own slide shape */
 function sizeFrame(f) {
     if (f.tagName !== 'IFRAME') return;
+    if (document.fullscreenElement || document.webkitFullscreenElement) return;
     var lec = LECTURES.filter(function (l) { return l.id === f.dataset.id; })[0] || {};
     if (window.innerWidth > 760) { f.style.height = ''; return; }
     var w = f.getBoundingClientRect().width || panel.clientWidth || 340;
     /* slide + its own padding + the dock that sits under it on a phone */
     f.style.height = Math.round((w - 12) / (lec.ar || 1.2938) + 12 + 92 + 26) + 'px';
 }
+
+/* fullscreen: an iframe cannot fill the screen from inside itself, so the lecture asks us
+   to fullscreen its own frame. While the frame is the fullscreen element its inline height
+   is dropped so the UA can size it to the viewport, and the player is told to switch its
+   layout (html.fs) because nothing inside the frame matches :fullscreen in that state. */
+window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    var f = e.source && e.source.frameElement;
+    if (!f || f.tagName !== 'IFRAME') return;
+    if (d.dm === 'fs-request') {
+        var fn = f.requestFullscreen || f.webkitRequestFullscreen;
+        if (fn) { try { fn.call(f); } catch (err) {} }
+    } else if (d.dm === 'fs-exit') {
+        if (document.exitFullscreen) document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    }
+});
+document.addEventListener('fullscreenchange', function () {
+    var el = document.fullscreenElement || document.webkitFullscreenElement;
+    var isFrame = !!(el && el.tagName === 'IFRAME');
+    Object.keys(frames).forEach(function (id) {
+        var f = frames[id];
+        if (!f || f.tagName !== 'IFRAME') return;
+        var mine = isFrame && f === el;
+        if (mine) { f.style.height = ''; f.style.minHeight = '0'; }
+        else if (!isFrame) sizeFrame(f);
+        try { f.contentWindow.postMessage({ dm: 'fs-state', on: mine }, '*'); } catch (err) {}
+    });
+});
 window.addEventListener('resize', function () {
     var f = frames[current]; if (f) sizeFrame(f);
 });

@@ -847,6 +847,28 @@ body.body-home {
     color: var(--ink-2);
 }
 
+/* A chapter that plays its interactive deck inside this page */
+
+.frame {
+    margin: 0;
+}
+
+.frame iframe {
+    display: block;
+    width: 100%;
+    height: calc(100vh - 240px);
+    min-height: 460px;
+    border: 0;
+    background: var(--card);
+}
+
+@media (max-width: 760px) {
+    .frame iframe {
+        height: 460px;
+        min-height: 0;
+    }
+}
+
 /* Footer */
 
 .foot {
@@ -1260,7 +1282,7 @@ body.body-home {
     </header>
     <nav class="tabs" id="tabs" role="tablist" aria-label="المحاضرات"></nav>
     <main class="panel" id="panel"></main>
-    <p class="foot">آخر تحديث 24/12/2026 · <a href="lectures/">المحاضرة السابعة · شرح تفاعلي</a> · <a href="../downloads.html">المحتوى الذي تم تنزيله</a></p>
+    <p class="foot">آخر تحديث 25/12/2026 · <a href="lectures/">المحاضرة السابعة · شرح تفاعلي</a> · <a href="../downloads.html">المحتوى الذي تم تنزيله</a></p>
 </div>
 <script src="../offline.js?v=9103c080"></script>
 <script>
@@ -1270,7 +1292,7 @@ window.PAGE = {
     soonText: "المحاضرة {n} · بتتبني من جديد",
     defaultChapter: 1,
     chapters: [
-        {"n": 1},
+        {"n": 1, "frame": "lectures/dm1/index.html"},
         {"n": 2},
         {"n": 3},
         {"n": 4},
@@ -1428,6 +1450,17 @@ window.PAGE = {
 
         if (!chapter) {
             panelEl.appendChild(el('p', 'empty', soonText('')));
+            return;
+        }
+
+        if (chapter.frame) {
+            var holder = el('div', 'frame');
+            var frame = document.createElement('iframe');
+            frame.src = chapter.frame;
+            frame.title = tabName(chapter.n);
+            frame.setAttribute('allow', 'autoplay; fullscreen');
+            holder.appendChild(frame);
+            panelEl.appendChild(holder);
             return;
         }
 

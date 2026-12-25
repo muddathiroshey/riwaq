@@ -1407,14 +1407,19 @@ window.PAGE = {
         if (!frameSizer) return;
         var frame = frameSizer.el;
         if (!frame.isConnected || !frame.clientWidth) return;
+        var innerW = frame.clientWidth;
         var chrome = 0;
         try {
             var wrap = frame.contentDocument && frame.contentDocument.getElementById('stagewrap');
-            if (wrap) chrome = frame.clientHeight - wrap.getBoundingClientRect().height;
+            if (wrap) {
+                var box = wrap.getBoundingClientRect();
+                if (box.width) innerW = box.width;
+                chrome = frame.clientHeight - box.height;
+            }
         } catch (err) {
             chrome = 0;
         }
-        frame.style.height = Math.round(frame.clientWidth / frameSizer.ar + chrome) + 'px';
+        frame.style.height = Math.round(innerW / frameSizer.ar + chrome) + 'px';
     }
 
     var watchdogs = [];
@@ -1482,7 +1487,10 @@ window.PAGE = {
             panelEl.appendChild(holder);
             if (chapter.ar) {
                 frameSizer = { el: frame, ar: chapter.ar };
-                frame.addEventListener('load', sizeFrame);
+                frame.addEventListener('load', function () {
+                    sizeFrame();
+                    setTimeout(sizeFrame, 500);
+                });
                 sizeFrame();
             }
             return;

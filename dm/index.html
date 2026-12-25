@@ -1410,16 +1410,24 @@ window.PAGE = {
         var innerW = frame.clientWidth;
         var chrome = 0;
         try {
-            var wrap = frame.contentDocument && frame.contentDocument.getElementById('stagewrap');
+            var doc = frame.contentDocument;
+            var wrap = doc && doc.getElementById('stagewrap');
             if (wrap) {
                 var box = wrap.getBoundingClientRect();
-                if (box.width) innerW = box.width;
+                if (box.width > 40) innerW = box.width;
                 chrome = frame.clientHeight - box.height;
             }
         } catch (err) {
             chrome = 0;
         }
-        frame.style.height = Math.round(innerW / frameSizer.ar + chrome) + 'px';
+        var next = Math.round(innerW / frameSizer.ar + chrome);
+        if (next > 200 && Math.abs(next - frame.clientHeight) > 1) {
+            frame.style.height = next + 'px';
+            /* the deck scales its slide on resize: tell it the box changed */
+            try {
+                frame.contentWindow.dispatchEvent(new Event('resize'));
+            } catch (err) {}
+        }
     }
 
     var watchdogs = [];
@@ -1487,11 +1495,11 @@ window.PAGE = {
             panelEl.appendChild(holder);
             if (chapter.ar) {
                 frameSizer = { el: frame, ar: chapter.ar };
-                frame.addEventListener('load', function () {
-                    sizeFrame();
-                    setTimeout(sizeFrame, 500);
+                /* the deck lays out late and its own box only settles once the
+                   fonts and the first slide are in: measure a few times, not once */
+                [0, 250, 700, 1500].forEach(function (delay) {
+                    setTimeout(sizeFrame, delay);
                 });
-                sizeFrame();
             }
             return;
         }

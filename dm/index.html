@@ -1403,30 +1403,41 @@ window.PAGE = {
        the slide needs, so the slide fills it instead of sitting between bars */
     var frameSizer = null;
 
+    function frameResize(frame) {
+        try {
+            frame.contentWindow.dispatchEvent(new Event('resize'));
+        } catch (err) {}
+    }
+
     function sizeFrame() {
         if (!frameSizer) return;
         var frame = frameSizer.el;
         if (!frame.isConnected || !frame.clientWidth) return;
-        var innerW = frame.clientWidth;
-        var chrome = 0;
+        var wrap = null;
         try {
             var doc = frame.contentDocument;
-            var wrap = doc && doc.getElementById('stagewrap');
-            if (wrap) {
-                var box = wrap.getBoundingClientRect();
-                if (box.width > 40) innerW = box.width;
-                chrome = frame.clientHeight - box.height;
-            }
+            wrap = doc && doc.getElementById('stagewrap');
         } catch (err) {
-            chrome = 0;
+            return;
         }
-        var next = Math.round(innerW / frameSizer.ar + chrome);
+        /* nothing measured until the deck is really there: guessing here is what
+           left a deck short and squeezed */
+        if (!wrap) return;
+        var box = wrap.getBoundingClientRect();
+        if (!box.width || !box.height) return;
+        var chrome = Math.max(0, frame.clientHeight - box.height);
+        var need = box.width / frameSizer.ar;
+        if (box.height + 2 < need) {
+            /* the deck has already sized itself by height, so its width is a lie:
+               give it a tall frame first, then measure again on the next pass */
+            frame.style.height = Math.round((frame.clientWidth / frameSizer.ar) * 1.5) + 'px';
+            frameResize(frame);
+            return;
+        }
+        var next = Math.round(need + chrome);
         if (next > 200 && Math.abs(next - frame.clientHeight) > 1) {
             frame.style.height = next + 'px';
-            /* the deck scales its slide on resize: tell it the box changed */
-            try {
-                frame.contentWindow.dispatchEvent(new Event('resize'));
-            } catch (err) {}
+            frameResize(frame);
         }
     }
 
@@ -1497,7 +1508,7 @@ window.PAGE = {
                 frameSizer = { el: frame, ar: chapter.ar };
                 /* the deck lays out late and its own box only settles once the
                    fonts and the first slide are in: measure a few times, not once */
-                [0, 250, 700, 1500].forEach(function (delay) {
+                [0, 250, 700, 1500, 2500, 4000].forEach(function (delay) {
                     setTimeout(sizeFrame, delay);
                 });
             }

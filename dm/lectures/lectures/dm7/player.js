@@ -14,7 +14,6 @@
   var btnSlower = $('slower'), btnFaster = $('faster'), speedVal = $('speedVal');
   var capMeta = $('capMeta'), countEl = $('count'), barFill = $('barFill');
   /* one switch: true - the clock counts only the path being walked; false - the fixed total */
-  var PATH_CLOCK = true;
   var TOTAL = 0, BEFORE = [];
   function recount() {
     TOTAL = 0; BEFORE = [];
@@ -22,10 +21,10 @@
   }
   recount();
 
-  var si = 0, gi = 0, playing = false, crops = {}, debug = false, BR = null;
+  var si = 0, gi = 0, playing = false, crops = {}, debug = false;
   var SPEED_MIN = 0.75, SPEED_MAX = 3, KEY_STEP = 0.1, UI_STEP = 0.25;
 
-  function slide() { return BR ? BR.slide : M.slides[si]; }
+  function slide() { return M.slides[si]; }
   function seg() { return slide().segments[gi]; }
 
   /* clock: time passed in the whole lecture over the lecture's full time.
@@ -36,184 +35,14 @@
     if (h > 0) return h + ':' + (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
     return m + ':' + (s < 10 ? '0' : '') + s;
   }
-  function slideDur(s) { var d = 0; s.segments.forEach(function (g) { d += g.dur || 0; }); return d; }
-  function choiceKey(s) { return 'dm7c.' + (M.version || 'v') + '.' + s.page; }
-  function answered(s) { try { return localStorage.getItem(choiceKey(s)); } catch (e) { return null; } }
-  function remember(s, v) { try { localStorage.setItem(choiceKey(s), v); } catch (e) {} }
-  function blockSlides(s) {
-    var out = [], on = false;
-    for (var i = 0; i < M.slides.length; i++) {
-      if (M.slides[i] === s) { on = true; continue; }
-      if (on) { if (M.slides[i].page === s.choice.next) break; out.push(M.slides[i]); }
-    }
-    return out;
-  }
-  function skippedBefore(index) {
-    if (!PATH_CLOCK) return 0;
-    var d = 0;
-    for (var i = 0; i < index; i++) {
-      var s = M.slides[i];
-      if (!s.choice || answered(s) !== 'skip') continue;
-      blockSlides(s).forEach(function (b) { d += slideDur(b); });
-    }
-    return d;
-  }
   function updateClock() {
     if (!slide() || !seg()) return;
     var g = seg(), t;
-    if (BR) t = BR.clock || 0;
-    else {
-      t = (g.off || 0) - skippedBefore(si);
-      if (aud && aud.getAttribute('src') === g.audio && isFinite(aud.currentTime)) t += aud.currentTime;
-    }
-    var total = (M.totalDur || 0) - skippedBefore(M.slides.length);
+    t = (g.off || 0);
+    if (aud && aud.getAttribute('src') === g.audio && isFinite(aud.currentTime)) t += aud.currentTime;
+    var total = (M.totalDur || 0);
     countEl.textContent = fmtClock(Math.max(0, t)) + ' / ' + fmtClock(Math.max(0, total));
   }
-  /* ---- branches: a solved example that hangs off one segment of the lecture ----------
-     M.branches = { Q2: { title, afterSegment, image, plate, ask, dur, segments:[...] } }
-     The offer is made once, when that segment's clip finishes on a forward play. A branch
-     plays as a slide of its own: prev/next stay inside it, the clock and the progress bar
-     stay on the lecture, and "back to the lecture" returns to the segment after the offer. */
-  function branchFor(segId) {
-    var bs = M.branches || {};
-    for (var k in bs) if (bs[k] && bs[k].afterSegment === segId) return { id: k, b: bs[k] };
-    return null;
-  }
-  function branchSlide(id, b) {
-    var sl = (b.slides && b.slides.length) ? b.slides
-           : [{ image: b.image, plate: b.plate || b.image, segments: b.segments }];
-    var f = sl[0];
-    return { page: 'b.' + id, label: 'مثال إضافي', rail: 'مثال', image: f.image,
-             plate: f.plate || f.image, segments: f.segments, branch: true, bid: id,
-             slides: sl, si: 0 };
-  }
-  /* a branch can hold several slides: move the plate and the segment list together */
-  function branchTo(n) {
-    if (!BR) return;
-    var sl = BR.slide.slides[n];
-    BR.slide.si = n;
-    BR.slide.image = sl.image;
-    BR.slide.plate = sl.plate || sl.image;
-    BR.slide.segments = sl.segments;
-    gi = 0;
-    stopAudio();
-    crops = {}; cellLayer = null; cellKey = '';
-    clearOverlay();
-    elems.innerHTML = '';
-    plate.src = BR.slide.plate;
-    applyState();
-  }
-  var offerEl = null, offerCur = null, extraBtn = null, backBtn = null;
-  function offerOpen() { return !!(offerEl && offerEl.style.display !== 'none'); }
-  function hideOffer() { if (offerEl) offerEl.style.display = 'none'; offerCur = null; }
-  function fmtLen(sec) {
-    sec = Math.round(sec || 0);
-    var m = Math.floor(sec / 60), t = sec % 60;
-    return m + ':' + (t < 10 ? '0' : '') + t;
-  }
-  function showOffer(id, b) {
-    if (!offerEl) { offerEl = document.createElement('div'); offerEl.className = 'offer'; wrap.appendChild(offerEl); }
-    offerEl.innerHTML = '';
-    var ttl = document.createElement('div'); ttl.className = 'ot'; ttl.textContent = b.title || 'مثال إضافي';
-    var q = document.createElement('div'); q.className = 'oq'; q.textContent = 'تحب تشوف مثال من بره السلايدز؟';
-    var len = document.createElement('div'); len.className = 'olen';
-    var nseg = b.count || (b.segments ? b.segments.length : 0);
-    len.textContent = 'المثال حوالي ' + fmtLen(b.dur) + ' · ' + nseg + ' جزء';
-    var row = document.createElement('div'); row.className = 'orow';
-    var yes = document.createElement('button'); yes.type = 'button'; yes.className = 'ob yes'; yes.textContent = 'أيوه، وريني';
-    var no = document.createElement('button'); no.type = 'button'; no.className = 'ob no'; no.textContent = 'لأ، كمّل';
-    yes.addEventListener('click', function (e) { e.stopPropagation(); takeOffer(); });
-    no.addEventListener('click', function (e) { e.stopPropagation(); skipOffer(); });
-    row.appendChild(yes); row.appendChild(no);
-    offerEl.appendChild(ttl); offerEl.appendChild(q); offerEl.appendChild(len); offerEl.appendChild(row);
-    offerEl.style.display = 'flex';
-  }
-  /* the offer comes from a forward play only: it is opened when that clip ends, never on a jump */
-  function openOffer(off, segIdx) {
-    var s = M.slides[si];
-    var at = (s.segments[segIdx] && s.segments[segIdx].off) || 0;
-    offerCur = { id: off.id, b: off.b, segIdx: segIdx, si: si,
-                 ret: { si: si, gi: segIdx + 1 }, clock: at + (s.segments[segIdx].dur || 0) };
-    setPlaying(false);
-    showOffer(off.id, off.b);
-  }
-  function takeOffer() {
-    if (!offerCur) return;
-    var o = offerCur; hideOffer();
-    enterBranch(o.id, o.b, 0, true, o.ret, o.clock);
-  }
-  function skipOffer() {
-    if (!offerCur) { hideOffer(); return; }
-    var o = offerCur; hideOffer();
-    continueMain(true);
-  }
-  function continueMain(play) {
-    var s = M.slides[si];
-    if (gi < s.segments.length - 1) { go(gi + 1); if (play) playSeg(); else stopAudio(); }
-    else if (si < M.slides.length - 1) loadSlide(si + 1, 0, play);
-    else setPlaying(false);
-  }
-  function enterBranch(id, b, idx, play, ret, clock) {
-    if (!BR) BR = { id: id, b: b, ret: ret || { si: si, gi: gi + 1 }, clock: clock || 0 };
-    BR.slide = branchSlide(id, b);
-    gi = idx || 0;
-    stopAudio();
-    hideOffer();
-    crops = {}; cellLayer = null; cellKey = '';
-    clearOverlay();
-    elems.innerHTML = '';
-    plate.src = BR.slide.plate;
-    buildDebug();
-    document.body.classList.add('inbranch');
-    applyState();
-    if (side) syncSide();
-    if (play) { setPlaying(true); playSeg(); } else setPlaying(false);
-  }
-  function exitBranch(play) {
-    if (!BR) return;
-    var r = BR.ret; BR = null;
-    document.body.classList.remove('inbranch');
-    stopAudio();
-    if (r.gi >= M.slides[r.si].segments.length) {
-      if (r.si < M.slides.length - 1) loadSlide(r.si + 1, 0, play);
-      else { loadSlide(r.si, M.slides[r.si].segments.length - 1, false); }
-      return;
-    }
-    loadSlide(r.si, r.gi, play);
-  }
-  /* the example stays one tap away on the slide it belongs to */
-  function extraForSlide() {
-    if (BR) return null;
-    var s = M.slides[si];
-    if (!s) return null;
-    for (var i = 0; i < s.segments.length; i++) {
-      var off = branchFor(s.segments[i].id);
-      if (off) return { off: off, segIdx: i };
-    }
-    return null;
-  }
-  function updateExtra() {
-    if (!extraBtn) {
-      extraBtn = document.createElement('button');
-      extraBtn.type = 'button'; extraBtn.className = 'exbtn'; extraBtn.textContent = 'مثال إضافي';
-      extraBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var o = extraForSlide();
-        if (o) openOffer(o.off, o.segIdx);
-      });
-      wrap.appendChild(extraBtn);
-    }
-    var o = extraForSlide();
-    extraBtn.style.display = (o && !offerOpen()) ? 'block' : 'none';
-    if (!backBtn) {
-      backBtn = document.createElement('button');
-      backBtn.type = 'button'; backBtn.className = 'backbtn'; backBtn.textContent = 'رجوع للمحاضرة';
-      backBtn.addEventListener('click', function (e) { e.stopPropagation(); exitBranch(playing); });
-      wrap.appendChild(backBtn);
-    }
-    backBtn.style.display = BR ? 'block' : 'none';
-  }
-
   function clampSpeed(v) {
     v = Math.round(Number(v) * 100) / 100;
     if (!isFinite(v)) v = 1;
@@ -445,14 +274,9 @@
     if (cur.overlay) showOverlay(cur.overlay);
     else clearOverlay();
     var hr = cur.noHL ? [] : (cur.rects || (cur.rect ? [cur.rect] : []));
-    /* a setup beat that puts several areas on the page at once is not a spotlight:
-       keep the veil, drop the outlines, or the whole page reads as outlined */
-    var veilOnly = (slide() && slide().branch && hr.length > 1);
-    if (veilOnly) hr = [];
     while (hl.children.length < Math.max(1, hr.length)) {
       var bx = document.createElement('div');
-      /* a worked example keeps the whole page readable: no veil on a branch */
-      bx.className = 'box' + ((hl.children.length || (slide() && slide().branch)) ? ' noveil' : '');
+      bx.className = 'box' + (hl.children.length ? ' noveil' : '');
       hl.appendChild(bx);
     }
     for (var k = 0; k < hl.children.length; k++) {
@@ -491,30 +315,19 @@
         ti.style.display = 'block';
       } else { ti.style.display = 'none'; }
     }
-    if (veilOnly) {
-      var bz = hl.children[0];
-      bz.className = 'box'; bz.style.outline = 'none';
-      bz.style.left = '0px'; bz.style.top = '0px'; bz.style.width = '0px'; bz.style.height = '0px';
-      bz.style.display = 'block'; hl.classList.add('on');
-    } else if (hr.length) { hl.classList.add('on'); } else { hl.classList.remove('on'); }
+    if (hr.length) { hl.classList.add('on'); } else { hl.classList.remove('on'); }
     if (debug) {
       Array.prototype.forEach.call(dbg.children, function (c) {
         c.classList.toggle('cur', Number(c.dataset.i) === gi);
       });
     }
     updateClock();
-    var done = BR ? ((BEFORE[BR.ret.si] || 0) + BR.ret.gi) : ((BEFORE[si] || 0) + gi + 1);
+    var done = (BEFORE[si] || 0) + gi + 1;
     barFill.style.width = (TOTAL ? (done / TOTAL * 100) : 0) + '%';
     renderCells();
     capMeta.textContent = capName() + ' · ' + cur.id;
-    if (BR) {
-      btnPrev.disabled = (gi === 0);
-      btnNext.disabled = false;
-    } else {
-      btnPrev.disabled = (gi === 0 && si === 0);
-      btnNext.disabled = (gi === segs.length - 1 && si === M.slides.length - 1);
-    }
-    updateExtra();
+    btnPrev.disabled = (gi === 0 && si === 0);
+    btnNext.disabled = (gi === segs.length - 1 && si === M.slides.length - 1);
   }
 
   function stopAudio() {
@@ -552,9 +365,9 @@
   /* warm the next clip while this one plays */
   var preloadEl = null;
   function preloadNext() {
-    var nx = null, list = (BR ? BR.slide : slide()).segments, k;
+    var nx = null, list = slide().segments, k;
     for (k = gi + 1; k < list.length; k++) { if (list[k].audio) { nx = list[k]; break; } }
-    if (!nx && !BR && si < M.slides.length - 1) nx = M.slides[si + 1].segments[0];
+    if (!nx && si < M.slides.length - 1) nx = M.slides[si + 1].segments[0];
     if (!nx || !nx.audio) return;
     if (!preloadEl) {
       preloadEl = document.createElement('audio');
@@ -605,14 +418,6 @@
   function advance() {
     clearSil();
     if (!playing) return;
-    if (BR) {
-      if (gi < BR.slide.segments.length - 1) { go(gi + 1); playSeg(); }
-      else if (BR.slide.si < BR.slide.slides.length - 1) { branchTo(BR.slide.si + 1); playSeg(); }
-      else { exitBranch(true); }
-      return;
-    }
-    var off = branchFor(seg().id);
-    if (off) { openOffer(off, gi); return; }
     if (gi < slide().segments.length - 1) { go(gi + 1); playSeg(); }
     else if (si < M.slides.length - 1) { loadSlide(si + 1, 0, true); }
     else { setPlaying(false); }
@@ -629,8 +434,6 @@
     applyState();
   }
   function loadSlide(index, segIndex, keepPlaying) {
-    if (BR) { BR = null; document.body.classList.remove('inbranch'); }
-    hideOffer();
     si = Math.max(0, Math.min(M.slides.length - 1, index));
     gi = segIndex || 0;
     stopAudio();
@@ -646,21 +449,10 @@
     if (keepPlaying) playSeg();
   }
   function nextSeg() {
-    if (BR) {
-      if (gi < BR.slide.segments.length - 1) { go(gi + 1); if (playing) playSeg(); else stopAudio(); }
-      else if (BR.slide.si < BR.slide.slides.length - 1) { branchTo(BR.slide.si + 1); if (playing) playSeg(); else stopAudio(); }
-      else exitBranch(playing);
-      return;
-    }
     if (gi < slide().segments.length - 1) { go(gi + 1); if (playing) playSeg(); else stopAudio(); }
     else if (si < M.slides.length - 1) loadSlide(si + 1, 0, playing);
   }
   function prevSeg() {
-    if (BR) {
-      if (gi > 0) { go(gi - 1); if (playing) playSeg(); else stopAudio(); }
-      else if (BR.slide.si > 0) { branchTo(BR.slide.si - 1); go(BR.slide.segments.length - 1); if (playing) playSeg(); else stopAudio(); }
-      return;
-    }
     if (gi > 0) { go(gi - 1); if (playing) playSeg(); else stopAudio(); }
     else if (si > 0) loadSlide(si - 1, M.slides[si - 1].segments.length - 1, playing);
   }
@@ -870,13 +662,6 @@
   document.addEventListener('keydown', function (e) {
     var t = e.target;
     if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) return;
-    if (offerOpen()) {
-      var k = (e.key || '').toLowerCase();
-      if (k === 'y' || e.key === 'Y') { e.preventDefault(); takeOffer(); return; }
-      if (k === 'n' || e.key === 'N' || e.key === 'Escape') { e.preventDefault(); skipOffer(); return; }
-      if (e.key === 'Escape') { e.preventDefault(); skipOffer(); return; }
-    }
-    if (e.key === 'Escape' && BR) { e.preventDefault(); exitBranch(playing); return; }
     if (e.key === 'Escape' && side.classList.contains('open')) { closeSide(); return; }
     if (e.code === 'KeyM' || e.key === 'm' || e.key === 'M') { e.preventDefault(); openSide(); return; }
     if (e.key === ' ' || e.key === 'Spacebar' || e.code === 'Space') { e.preventDefault(); togglePlay(); return; }
@@ -905,21 +690,7 @@
     },
     debug: setDebug,
     speed: setSpeed,
-    offer: function (id) {
-      var bs = M.branches || {};
-      if (!bs[id]) return false;
-      for (var i = 0; i < M.slides.length; i++)
-        for (var j = 0; j < M.slides[i].segments.length; j++)
-          if (M.slides[i].segments[j].id === bs[id].afterSegment) {
-            si = i; gi = j; applyState(); openOffer({ id: id, b: bs[id] }, j); return true;
-          }
-      return false;
-    },
-    take: function () { takeOffer(); },
-    skip: function () { skipOffer(); },
-    back: function () { exitBranch(playing); },
-    bgo: function (i) { if (BR) { gi = Math.max(0, Math.min(BR.slide.segments.length - 1, i)); applyState(); if (playing) playSeg(); } },
-    state: function () { return { si: si, gi: gi, branch: BR ? BR.id : null, offer: offerOpen(), playing: playing }; }
+    state: function () { return { si: si, gi: gi, playing: playing }; }
   };
 
   fit();

@@ -1292,9 +1292,9 @@ window.PAGE = {
     soonText: "المحاضرة {n} · بتتبني من جديد",
     defaultChapter: 1,
     chapters: [
-        {"n": 1, "frame": "lectures/lectures/dm1/index.html"},
-        {"n": 2, "frame": "lectures/lectures/dm2/index.html"},
-        {"n": 3},
+        {"n": 1, "frame": "lectures/lectures/dm1/index.html", "ar": 1.3333333},
+        {"n": 2, "frame": "lectures/lectures/dm2/index.html", "ar": 1.3333333},
+        {"n": 3, "frame": "lectures/lectures/dm3/index.html", "ar": 1.7777778},
         {"n": 4},
         {"n": 5},
         {"n": 6, "slots": [{}, {}]},
@@ -1399,6 +1399,24 @@ window.PAGE = {
         return node;
     }
 
+    /* an embedded deck is sized to its own aspect ratio: the panel is as tall as
+       the slide needs, so the slide fills it instead of sitting between bars */
+    var frameSizer = null;
+
+    function sizeFrame() {
+        if (!frameSizer) return;
+        var frame = frameSizer.el;
+        if (!frame.isConnected || !frame.clientWidth) return;
+        var chrome = 0;
+        try {
+            var wrap = frame.contentDocument && frame.contentDocument.getElementById('stagewrap');
+            if (wrap) chrome = frame.clientHeight - wrap.getBoundingClientRect().height;
+        } catch (err) {
+            chrome = 0;
+        }
+        frame.style.height = Math.round(frame.clientWidth / frameSizer.ar + chrome) + 'px';
+    }
+
     var watchdogs = [];
     var activeSavers = [];
 
@@ -1441,6 +1459,7 @@ window.PAGE = {
             return item.n === current;
         })[0];
         panelEl.innerHTML = '';
+        frameSizer = null;
         document.onkeydown = null;
         watchdogs.forEach(function (id) {
             clearInterval(id);
@@ -1461,6 +1480,11 @@ window.PAGE = {
             frame.setAttribute('allow', 'autoplay; fullscreen');
             holder.appendChild(frame);
             panelEl.appendChild(holder);
+            if (chapter.ar) {
+                frameSizer = { el: frame, ar: chapter.ar };
+                frame.addEventListener('load', sizeFrame);
+                sizeFrame();
+            }
             return;
         }
 
@@ -2017,6 +2041,8 @@ window.PAGE = {
             detail: { chapter: chapter, stage: stage, controls: controls, player: player, saveRow: saveRow }
         }));
     }
+
+    window.addEventListener('resize', sizeFrame);
 
     current = page.defaultChapter;
     renderTabs();

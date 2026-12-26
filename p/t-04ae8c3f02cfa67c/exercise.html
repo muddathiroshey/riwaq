@@ -405,8 +405,10 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
             t.style.setProperty('--ch', ch + 'px');
             t.style.setProperty('--cf', cf + 'px');
         }
-        mxW = (t ? t.offsetWidth : 0) + 14;
-        mxH = ((t ? t.offsetHeight : 0) + 4) + 22;
+        /* sized from the cells, not from the table on screen: a table caught
+           mid-collapse must not decide how big the surface becomes */
+        mxW = (mxCols + 1) * cw + 14;
+        mxH = (mxCols + 1) * ch + 26;
         layoutStage();
     }
 

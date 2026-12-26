@@ -291,7 +291,11 @@ html.fs .stagewrap { flex: 1 1 0 !important; height: auto !important; min-height
 html.fs .dock { position: absolute !important; inset-inline: 0; bottom: 0; border-radius: 0; }
 html.fs .player .topbtn { top: 14px; right: 14px; }
 /* the publisher's fullscreen fix: only the player survives, and it fills the screen */
-html.fs .wrap, .panel, .player { height: 100vh; height: 100dvh }
+/* each selector scoped to html.fs: a bare .player here sized the deck to the viewport
+   at all times, which inside the hub frame fed the height report and ran the frame away */
+html.fs .wrap { height: 100vh; height: 100dvh; }
+html.fs .panel { height: 100vh; height: 100dvh; }
+html.fs .player { height: 100vh; height: 100dvh; }
 html.fs .wrap > :not(.panel) { display: none }
 html.fs .panel > :not(.player) { display: none }
   .offer { position: absolute; inset: 0; display: none; z-index: 9; flex-direction: column;

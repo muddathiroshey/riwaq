@@ -425,7 +425,11 @@ html.fs .stagewrap { flex: 1 1 auto !important; height: auto !important; min-hei
         de.style.overflowY = 'hidden';
         var natural = de.scrollHeight;
         de.style.overflowY = prevOv;
-        var h = Math.ceil(Math.max(bottom, natural));
+        /* scrollHeight can never be smaller than the frame the deck sits in, so it only
+           says something when it is bigger: that is content the frame is cutting off.
+           Otherwise the content bottom above is the honest number, and it can shrink */
+        var h = Math.ceil(bottom);
+        if (natural > window.innerHeight + 2) h = Math.max(h, natural);
         if (h < 200) h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
         if (Math.abs(h - last) > 1) {
             last = h;

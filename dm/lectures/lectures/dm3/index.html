@@ -6,7 +6,7 @@
 <title>شرح Data Mining — المحاضرة الثالثة: Data Preprocessing I</title>
 <meta name="description" content="المحاضرة الثالثة: Data Preprocessing I · شرح تفاعلي">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="../../revision/revision.css?v=dc80777a00">
+<link rel="stylesheet" href="../../revision/revision.css?v=e2f93ab656">
 <style>
 :root {
     --paper: #f4efe7;
@@ -61,7 +61,8 @@ body { min-height: 100vh; padding: 12px 0 32px; }
 .cellpanel .src b { color: #d42a1e; font-size: 10px; }
 .cellpanel .ex { direction: ltr; text-align: left; font-family: 'Carlito', 'Calibri', sans-serif;
   font-size: 17px; line-height: 1.35; color: #111; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
-.crop { position: absolute; background-repeat: no-repeat; opacity: 0; transition: opacity .18s linear; pointer-events: none; }
+.crop { position: absolute; overflow: hidden; opacity: 0; transition: opacity .18s linear; pointer-events: none; }
+.crop img { display: block; max-width: none; }
 .crop.in { opacity: 1; }
 .ovl { position: absolute; z-index: 3; background: rgba(255,255,255,.95); border: 1px solid #d9d9d9;
   border-radius: 10px; padding: 14px 16px; direction: ltr; text-align: left; color: #111;
@@ -82,7 +83,7 @@ body { min-height: 100vh; padding: 12px 0 32px; }
     border-right: 9px solid transparent; border-top: 12px solid #cf3a2c; }
 #hl { pointer-events: none; display: none; }
 #hl.on { display: block; }
-#hl .box { position: absolute; outline: 3px solid var(--accent); outline-offset: -3px;
+#hl .box { position: absolute;
     box-shadow: 0 0 0 4000px rgba(250, 252, 255, .28); transition: left .16s ease, top .16s ease, width .16s ease, height .16s ease; }
 #hl .box.noveil { box-shadow: none; }
 #dbg { display: none; pointer-events: none; }
@@ -374,9 +375,9 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
 </div>
 <audio id="aud" preload="auto"></audio>
 <script src="manifest.js?v=d63fc24c"></script>
-<script src="player.js?v=d919926d"></script>
-<script src="../../revision/banks/L3.js?v=dc80777a00"></script>
-<script src="../../revision/revision.js?v=dc80777a00"></script>
+<script src="player.js?v=40f44095"></script>
+<script src="../../revision/banks/L3.js?v=e2f93ab656"></script>
+<script src="../../revision/revision.js?v=e2f93ab656"></script>
 <script>
 /* the hub sizes the frame to this document: report every real height change so
    the page is the only thing that ever scrolls */

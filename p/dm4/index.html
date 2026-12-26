@@ -9,7 +9,7 @@
 <base href="../../dm/lectures/lectures/dm4/">
 <meta name="description" content="المحاضرة الرابعة: Data Preprocessing II · شرح تفاعلي">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="../../revision/revision.css?v=d2a593ef39">
+<link rel="stylesheet" href="../../revision/revision.css?v=81dd849bb7">
 <style>
 :root {
     --paper: #f4efe7;
@@ -41,7 +41,10 @@ body { min-height: 100vh; padding: 12px 0 32px; }
     background: var(--card); border: 1px solid var(--hair); border-radius: var(--radius);
     padding: 10px; box-shadow: 0 10px 30px rgba(28, 25, 23, .06);
 }
-.player { position: relative; background: var(--player); border-radius: 14px; overflow: hidden; }
+.player { position: relative; background: var(--player); border-radius: 14px;
+    /* clip, not hidden: a hidden box is still a scroll container, and the slides
+       drawer opening used to scroll the whole player sideways and stay there */
+    overflow: clip; }
 .stagewrap { touch-action: manipulation; position: relative; height: min(64vh, 76vw); background: var(--player); overflow: hidden; }
 #stage { position: absolute; top: 0; left: 0; width: 1920px; height: 1484px; transform-origin: top left; background: #fff; }
 #plate { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; }
@@ -435,8 +438,8 @@ html.review.embedded .panel { flex: 0 0 auto; display: block; }
 <script src="manifest.js?v=e44146b3bb"></script>
 <script>/* under revision the player is never loaded, so nothing can pretend to play */
 if (!document.documentElement.classList.contains('review')) document.write('<script src="player.js?v=666c5a62"><\/script>');</script>
-<script src="../../revision/banks/L4.js?v=d2a593ef39"></script>
-<script src="../../revision/revision.js?v=d2a593ef39"></script>
+<script src="../../revision/banks/L4.js?v=81dd849bb7"></script>
+<script src="../../revision/revision.js?v=81dd849bb7"></script>
 <script>
 /* the hub sizes the frame to this document: report every real height change so
    the page is the only thing that ever scrolls */

@@ -6,7 +6,7 @@
 <title>شرح Data Mining — المحاضرة السابعة</title>
 <meta name="description" content="الفصل الأول: إدارة المعاملات والتحكم في التزامن · شرح تفاعلي">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="../../revision/revision.css?v=e205e13b4e">
+<link rel="stylesheet" href="../../revision/revision.css?v=3ed0acedae">
 <style>
 :root {
     --paper: #f4efe7;
@@ -907,8 +907,6 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
 #questions .wfld { width: 84px; padding: 6px 8px; border: 1px solid var(--hair-strong); border-radius: 9px; background: #fff; color: var(--ink); font: inherit; font-size: 12.5px; line-height: 1.2; direction: ltr; text-align: left; font-variant-numeric: tabular-nums; }
 #questions .wfld::placeholder { color: #bfb3a5; }
 #questions .wfld:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(154, 63, 38, 0.12); }
-#questions .wfld.ok { border-color: var(--ok); background: var(--ok-bg); }
-#questions .wfld.bad { border-color: var(--bad); background: var(--bad-bg); }
 #questions .wbtns { flex: 0 0 auto; display: flex; gap: 5px; }
 #questions .wbtn { padding: 6px 9px; border: 1px solid var(--hair-strong); border-radius: 9px; background: var(--paper); color: var(--ink); font: inherit; font-size: 11.5px; font-weight: 700; line-height: 1.1; cursor: pointer; }
 #questions .wbtn:active { transform: translateY(1px); }
@@ -1609,8 +1607,8 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
 <audio id="aud" preload="auto"></audio>
 <script src="manifest.js?v=9e8bd51c1f"></script>
 <script src="player.js?v=77c406f6"></script>
-<script src="../../revision/banks/L7.js?v=e205e13b4e"></script>
-<script src="../../revision/revision.js?v=e205e13b4e"></script>
+<script src="../../revision/banks/L7.js?v=3ed0acedae"></script>
+<script src="../../revision/revision.js?v=3ed0acedae"></script>
 <script>
 /* the worksheet asks for a number and checks it, one row at a time */
 (function () {
@@ -1667,25 +1665,16 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
         return null;
     }
 
-    var FORM = {
-        metric: 'Accepted: a decimal, a percentage or a fraction. Any of them is fine.',
-        count: 'Accepted: a whole number.'
-    };
-
     function judge(row, v) {
         var exact = parseFloat(row.getAttribute('data-val'));
         var tol = parseFloat(row.getAttribute('data-tol') || '0.005');
         var kind = row.getAttribute('data-kind') || 'metric';
         var disp = parseFloat(row.getAttribute('data-disp'));
         var d = Math.abs(v - exact);
-        if (kind === 'count') {
-            if (d < 1e-9) { return 'ok'; }
-            return d <= 1 ? 'close' : 'bad';
-        }
-        if (d <= tol + 1e-12) { return 'ok'; }
-        if (!isNaN(disp) && Math.abs(v - disp) <= 1e-9) { return 'ok'; }
-        if (d <= 0.02) { return 'close'; }
-        return 'bad';
+        if (kind === 'count') { return d < 1e-9; }
+        if (d <= tol + 1e-12) { return true; }
+        if (!isNaN(disp) && Math.abs(v - disp) <= 1e-9) { return true; }
+        return false;
     }
 
     function say(row, cls, text) {
@@ -1761,36 +1750,10 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
 
             function check() {
                 var v = parseNum(input.value);
-                if (!norm(input.value)) {
-                    say(row, 'mid', 'Write your answer in the field first.');
-                    input.focus();
-                    return;
-                }
-                if (v === null) {
-                    say(row, 'mid', 'I cannot read that as a number. A decimal, a percentage and a fraction all work: 0.8, 80%, 4/5.');
-                    input.focus();
-                    return;
-                }
-                var kind = row.getAttribute('data-kind') || 'metric';
-                var res = judge(row, v);
-                input.classList.remove('ok', 'bad', 'mid');
-                if (res === 'ok') {
-                    input.classList.add('ok');
-                    row.setAttribute('data-state', 'ok');
-                    say(row, 'ok', 'Correct ✓');
-                    setReveal(row, true, false);
-                } else if (res === 'close') {
-                    input.classList.add('mid');
-                    row.setAttribute('data-state', 'bad');
-                    say(row, 'mid', kind === 'count'
-                        ? 'Close, but not the expected count. Recheck the matrix arithmetic.'
-                        : 'Close, but not the expected value: you are within a couple of hundredths. Recheck the arithmetic.');
-                } else {
-                    input.classList.add('bad');
-                    row.setAttribute('data-state', 'bad');
-                    say(row, 'bad', 'Not right. ' + (FORM[kind] || FORM.metric) + ' The steps for this line are open below.');
-                    setReveal(row, true, false);
-                }
+                var right = v !== null && judge(row, v);
+                row.setAttribute('data-state', right ? 'ok' : 'bad');
+                say(row, right ? 'ok' : 'bad', right ? 'correct' : 'wrong');
+                setReveal(row, true, false);
                 refresh();
             }
 
@@ -1800,9 +1763,10 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
                     if (e.key === 'Enter') { e.preventDefault(); check(); }
                 });
                 input.addEventListener('input', function () {
-                    input.classList.remove('ok', 'bad', 'mid');
                     if (row.getAttribute('data-state')) {
                         row.removeAttribute('data-state');
+                        var m = row.querySelector('.wmsg');
+                        if (m) { m.className = 'wmsg'; m.textContent = ''; }
                         refresh();
                     }
                 });

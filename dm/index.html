@@ -863,6 +863,26 @@ body.body-home {
     margin: 0;
 }
 
+/* one live frame per lecture tab: the tab he is on is laid out, the others keep their
+   size but are not drawn, so their slide, audio position, quiz, revision block and open
+   drawer are all still there when he comes back. A refresh builds them again. */
+.framestack {
+    position: relative;
+}
+
+.framestack .frame {
+    margin: 0;
+}
+
+.framestack .frame.away {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
 .frame iframe {
     display: block;
     width: 100%;
@@ -1313,7 +1333,7 @@ body.body-home {
 <script src="../offline.js?v=9103c080"></script>
 <script>
 /* bumped on every publish: the deck URL changes with it */
-var DECK_STAMP = 'd5c3e812';
+var DECK_STAMP = 'c4a71e6b';
 
 window.PAGE = {
     source: "Data Mining",
@@ -1368,6 +1388,25 @@ window.PAGE = {
     var page = window.PAGE;
     var tabsEl = document.getElementById('tabs');
     var panelEl = document.getElementById('panel');
+    /* the lecture frames live here for the session; everything else in the panel is
+       rebuilt on every tab switch */
+    var stackEl = el('div', 'framestack');
+    panelEl.appendChild(stackEl);
+    var miscEl = el('div', 'misc');
+    panelEl.appendChild(miscEl);
+
+    /* A refresh starts a lecture from the beginning. The lecture pages keep their own
+       per-slide answers on the device, so those are cleared here, before any frame is
+       built. The tab he was on is the one thing a refresh has to keep, and it lives in
+       riwaq-lecture. */
+    try {
+        var stale = [];
+        for (var si = 0; si < window.localStorage.length; si += 1) {
+            var sk = window.localStorage.key(si) || '';
+            if (sk.indexOf('dm7c.') === 0 || sk.indexOf('dm-rev-') === 0 || sk.indexOf('dm-pos-') === 0) stale.push(sk);
+        }
+        stale.forEach(function (k) { window.localStorage.removeItem(k); });
+    } catch (err) {}
     var current = page.defaultChapter;
 
     /* the tab he was on last. A refresh has to come back to the same lecture,
@@ -1511,41 +1550,67 @@ window.PAGE = {
            believed only up to the space the window actually has: the frame can never be
            taller than the viewport minus the hub's chrome, so a report that depends on
            the frame cannot grow it without bound */
+        /* the player reports its own height ({ dm: 'height', h, w }), computed from the
+           width and the avail it was given, never from the frame. The frame then takes that
+           plus whatever the lecture has below it, so the hub page scrolls as one document:
+           player, then quiz, then revision. */
         if (d.dm === 'height') {
             if (document.fullscreenElement) return;
             if (frameSizer.settleUntil && Date.now() < frameSizer.settleUntil) return;
             var want = Math.ceil(Number(d.h) || 0);
             if (!want) return;
-            var limit = frameHeightFor(frameSizer.el);
-            var use = Math.min(want, limit);
-            if (use > 200 && Math.abs(use - frameSizer.el.clientHeight) >= 1) {
-                frameSizer.el.style.height = use + 'px';
-                frameResize(frameSizer.el);
-            }
+            frameSizer.playerH = want;
+            applyFrameHeight(frameSizer.el, want);
             return;
         }
         return;
     });
 
-    /* The frame height is computed from the hub's own layout, never from the lecture
-       document. The player inside an iframe fills the frame it is given (flex: 1), so
-       measuring its content and feeding that back grows the frame without limit - that
-       is the runaway that left the play button 168,000 px down the page.
-       Desktop: the frame takes the viewport height minus the hub's own chrome, so the
-       whole player, dock included, is on screen without scrolling. Phone: the deck is
-       width-bound anyway, so the frame takes the deck's own aspect plus the dock. */
-    function frameHeightFor(frame) {
-        var ar = (frameSizer && frameSizer.ar) || 1.3333;
-        if (window.innerWidth > 760) {
-            var top = 0;
-            try { top = frame.getBoundingClientRect().top + window.scrollY; } catch (err) { top = 0; }
-            var foot = document.querySelector('.foot');
-            var footH = foot ? foot.getBoundingClientRect().height + 24 : 24;
-            var avail = window.innerHeight - (top - window.scrollY) - footH - 16;
-            return Math.max(360, Math.round(avail));
+    /* The frame is as tall as its whole content: the player, then the quiz, then the
+       revision block, all in one document, so the hub page is the only scroller. The number
+       the player is given (avail) is the window's space, so the player still fits the
+       viewport and its dock is on screen the moment the tab opens. Nothing here measures
+       the frame's own height, so a taller frame cannot feed itself. */
+    function availSpaceFor(frame) {
+        var top = 0;
+        try { top = frame.getBoundingClientRect().top + window.scrollY; } catch (err) { top = 0; }
+        var foot = document.querySelector('.foot');
+        var footH = foot ? foot.getBoundingClientRect().height + 24 : 24;
+        return Math.max(360, Math.round(window.innerHeight - top - footH - 16));
+    }
+
+    /* what the lecture has below the player: the quiz and the revision block sit after the
+       caption, so the deepest of the body's children is the content's bottom. Measured in
+       the lecture document in its own coordinates, never from the frame's height. */
+    function contentBelow(frame) {
+        var doc = null;
+        try { doc = frame.contentDocument; } catch (err) { return 0; }
+        if (!doc || !doc.body) return 0;
+        var anchor = doc.querySelector('.caption') || doc.querySelector('.player');
+        if (!anchor) return 0;
+        var de = doc.documentElement;
+        var sy = (de && de.scrollTop) || (doc.body && doc.body.scrollTop) || 0;
+        var base = anchor.getBoundingClientRect().bottom + sy;
+        var bottom = base;
+        Array.prototype.forEach.call(doc.body.children, function (kid) {
+            var tag = kid.tagName;
+            if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'LINK' || tag === 'AUDIO') return;
+            var r = kid.getBoundingClientRect();
+            if (!r || r.height < 1) return;
+            if (r.bottom + sy > bottom) bottom = r.bottom + sy;
+        });
+        var pad = 0;
+        try { pad = parseFloat(doc.defaultView.getComputedStyle(doc.body).paddingBottom) || 0; } catch (err) { pad = 0; }
+        return Math.max(0, Math.round(bottom - base + pad));
+    }
+
+    function applyFrameHeight(frame, playerH) {
+        if (!frame || !frame.isConnected || !playerH) return;
+        var want = Math.round(playerH + contentBelow(frame) + 4);
+        if (want > 240 && Math.abs(want - frame.clientHeight) >= 2) {
+            frame.style.height = want + 'px';
+            frameResize(frame);
         }
-        var w = frame.clientWidth || panelEl.clientWidth || 340;
-        return Math.round((w - 24) / ar + 150);
     }
 
     function sizeFrame() {
@@ -1554,17 +1619,15 @@ window.PAGE = {
         if (!frame.isConnected || !frame.clientWidth) return;
         if (document.fullscreenElement) return;
         if (frameSizer.settleUntil && Date.now() < frameSizer.settleUntil) return;
-        var next = frameHeightFor(frame);
-        if (next > 200 && Math.abs(next - frame.clientHeight) >= 1) {
-            frame.style.height = next + 'px';
-            frameResize(frame);
-        }
+        var avail = availSpaceFor(frame);
+        frameSizer.avail = avail;
         /* the space the player has, so it can fit itself and letterbox the slide
            instead of guessing from the frame it was given */
         try {
-            frame.contentWindow.postMessage({ dm: 'avail', h: next, w: frame.clientWidth }, '*');
+            frame.contentWindow.postMessage({ dm: 'avail', h: avail, w: frame.clientWidth }, '*');
             frame.contentWindow.postMessage({ dm: 'height-query' }, '*');
         } catch (err) {}
+        if (frameSizer.playerH) applyFrameHeight(frame, frameSizer.playerH);
     }
 
     /* the deck's own keys only fire while the frame has the focus; forward the fullscreen
@@ -1627,10 +1690,15 @@ window.PAGE = {
             button.setAttribute('role', 'tab');
             button.setAttribute('aria-selected', String(chapter.n === current));
             button.addEventListener('click', function () {
+                if (chapter.n === current) return;
+                /* stop the lecture being left where it is, and put the one being opened
+                   back where it was left */
+                captureFrame(frameSizer);
                 current = chapter.n;
                 saveLastLecture(chapter.n);
                 renderTabs();
                 renderPanel();
+                resumeFrame(frameSizer);
             });
             tabsEl.appendChild(button);
             if (chapter.n === current) selected = button;
@@ -1640,12 +1708,104 @@ window.PAGE = {
         }
     }
 
+    /* one live frame per lecture tab, kept for the whole session: switching away only hides
+       it, so its slide, audio position, quiz answers, revision state and open drawer are all
+       still there when he comes back. A refresh builds them again from nothing, and that is
+       what starts a lecture over. */
+    var frameCache = {};
+
+    function frameEntry(chapter) {
+        var entry = frameCache[chapter.n];
+        if (entry) return entry;
+        var holder = el('div', 'frame');
+        var frame = document.createElement('iframe');
+        frame.title = chapter.label || tabName(chapter.n);
+        if (chapter.id) frame.setAttribute('data-id', chapter.id);
+        frame.setAttribute('allow', 'autoplay; fullscreen');
+        entry = { el: frame, holder: holder, ar: chapter.ar, since: Date.now(), playerH: 0, avail: 0, audio: null };
+        holder.appendChild(frame);
+        stackEl.appendChild(holder);
+        frame.addEventListener('load', function () {
+            if (frameCache[chapter.n] !== entry) return;
+            sizeFrame();
+            setTimeout(sizeFrame, 400);
+            setTimeout(sizeFrame, 1200);
+            /* fonts and pictures change the deck's height after load */
+            try {
+                var fd = frame.contentDocument;
+                if (fd && fd.fonts && fd.fonts.ready) fd.fonts.ready.then(function () {
+                    if (frameSizer === entry) sizeFrame();
+                });
+                if (fd) Array.prototype.forEach.call(fd.images, function (im) {
+                    if (!im.complete) im.addEventListener('load', function () {
+                        if (frameSizer === entry) sizeFrame();
+                    });
+                });
+                /* the quiz and the revision block grow when an answer opens: the frame
+                   follows them instead of trapping them in a box with its own scrollbar */
+                if (fd && fd.body && window.ResizeObserver) {
+                    var pending = 0;
+                    var ro = new ResizeObserver(function () {
+                        if (frameSizer !== entry || pending) return;
+                        pending = setTimeout(function () {
+                            pending = 0;
+                            if (frameSizer === entry) sizeFrame();
+                        }, 120);
+                    });
+                    ro.observe(fd.body);
+                }
+            } catch (err) {}
+        });
+        frame.src = chapter.frame + (chapter.frame.indexOf('?') < 0 ? '?' : '&') + 'v=' + DECK_STAMP;
+        frameCache[chapter.n] = entry;
+        return entry;
+    }
+
+    function showFrame(n) {
+        Object.keys(frameCache).forEach(function (key) {
+            frameCache[key].holder.classList.toggle('away', Number(key) !== n);
+        });
+        stackEl.style.display = (n === null) ? 'none' : '';
+    }
+
+    /* the lecture being left: remember where its audio was and stop it, so two lectures
+       never talk at once. The document itself is untouched. */
+    function captureFrame(entry) {
+        if (!entry) return;
+        try {
+            var doc = entry.el.contentDocument;
+            if (!doc) return;
+            var aud = doc.getElementById('aud');
+            if (!aud) return;
+            entry.audio = { playing: !aud.paused && !aud.ended, t: aud.currentTime || 0 };
+            if (!aud.paused) aud.pause();
+        } catch (err) {}
+    }
+
+    function resumeFrame(entry) {
+        if (!entry || !entry.audio) return;
+        var st = entry.audio;
+        entry.audio = null;
+        try {
+            var doc = entry.el.contentDocument;
+            if (!doc) return;
+            var aud = doc.getElementById('aud');
+            if (!aud) return;
+            if (st.t > 0.05 && Math.abs((aud.currentTime || 0) - st.t) > 0.35) {
+                try { aud.currentTime = st.t; } catch (err) {}
+            }
+            if (st.playing) {
+                var p = aud.play();
+                if (p && p.catch) p.catch(function () {});
+            }
+        } catch (err) {}
+    }
+
     function renderPanel() {
         var chapter = page.chapters.filter(function (item) {
             return item.n === current;
         })[0];
-        panelEl.innerHTML = '';
-        frameSizer = null;
+        miscEl.innerHTML = '';
         document.onkeydown = null;
         watchdogs.forEach(function (id) {
             clearInterval(id);
@@ -1654,57 +1814,36 @@ window.PAGE = {
         activeSavers = [];
 
         if (!chapter) {
-            panelEl.appendChild(el('p', 'empty', soonText('')));
+            showFrame(null);
+            frameSizer = null;
+            miscEl.appendChild(el('p', 'empty', soonText('')));
             return;
         }
 
         if (chapter.frame) {
-            var holder = el('div', 'frame');
-            var frame = document.createElement('iframe');
-            frame.title = chapter.label || tabName(chapter.n);
-            if (chapter.id) frame.setAttribute('data-id', chapter.id);
-            frame.setAttribute('allow', 'autoplay; fullscreen');
-            if (chapter.ar) {
-                frameSizer = { el: frame, ar: chapter.ar, since: Date.now(), reported: false };
-                /* the deck lays out late and its own box only settles once the
-                   fonts and the first slide are in: measure on its load and a
-                   few times after, not once */
-                frame.addEventListener('load', function () {
-                    sizeFrame();
-                    setTimeout(sizeFrame, 400);
-                    setTimeout(sizeFrame, 1200);
-                    /* fonts and pictures change the deck's height after load */
-                    try {
-                        var fd = frame.contentDocument;
-                        if (fd && fd.fonts && fd.fonts.ready) fd.fonts.ready.then(function () { sizeFrame(); });
-                        if (fd) Array.prototype.forEach.call(fd.images, function (im) {
-                            if (!im.complete) im.addEventListener('load', function () { sizeFrame(); });
-                        });
-                    } catch (err) {}
-                });
-            }
-            frame.src = chapter.frame + (chapter.frame.indexOf('?') < 0 ? '?' : '&') + 'v=' + DECK_STAMP;
-            holder.appendChild(frame);
-            panelEl.appendChild(holder);
-            if (chapter.ar) {
-                [0, 250, 700, 1500, 2500, 4000].forEach(function (delay) {
-                    setTimeout(sizeFrame, delay);
-                });
-            }
+            var entry = frameEntry(chapter);
+            showFrame(chapter.n);
+            frameSizer = entry;
+            sizeFrame();
+            [0, 250, 700, 1500, 2500, 4000].forEach(function (delay) {
+                setTimeout(sizeFrame, delay);
+            });
             return;
         }
 
+        showFrame(null);
+        frameSizer = null;
         var blocks = (chapter.slots && chapter.slots.length) ? chapter.slots : [chapter];
-        var host = panelEl;
+        var host = miscEl;
         var built = 0;
         if (blocks.length > 1) {
             host = el('div', 'videostack');
-            panelEl.appendChild(host);
+            miscEl.appendChild(host);
         }
         blocks.forEach(function (block) {
             if (!block || !block.src) return;
             var target = host;
-            if (host !== panelEl) {
+            if (host !== miscEl) {
                 target = el('div', 'vslot');
                 host.appendChild(target);
             }
@@ -1712,7 +1851,7 @@ window.PAGE = {
             built += 1;
         });
         if (!built) {
-            panelEl.appendChild(el('p', 'empty', chapter.soon || soonText(chapter.n)));
+            miscEl.appendChild(el('p', 'empty', chapter.soon || soonText(chapter.n)));
         }
     }
 

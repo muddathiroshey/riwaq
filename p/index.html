@@ -1444,6 +1444,7 @@ window.PAGE = {
         if (!d || d.type !== 'dm-height' || !frameSizer) return;
         if (e.source !== frameSizer.el.contentWindow) return;
         var h = Math.ceil(d.h);
+        frameSizer.reported = true;
         /* a 1px difference is exactly the one that draws a scrollbar inside the frame,
            so never ignore it, and keep a pixel of slack so rounding cannot bite */
         if (h > 200 && Math.abs((h + 1) - frameSizer.el.clientHeight) >= 1) {
@@ -1477,13 +1478,24 @@ window.PAGE = {
             frameResize(frame);
             return;
         }
-        /* the deck is a single scrolling column now (player, written block, questions),
-           so the frame is as tall as its whole content and the hub page does the scrolling */
-        var docEl = doc.documentElement;
-        var full = Math.max(docEl ? docEl.scrollHeight : 0, doc.body ? doc.body.scrollHeight : 0, need + chrome);
-        /* ceil, never round: rounding down leaves the deck a fraction taller than its
-           frame, and that fraction is all a scrollbar needs to appear */
-        var next = Math.ceil(full) + 1;
+        /* the deck measures its own content and reports it, and that number is the one
+           the frame follows - it is the only one that can also go down. This is just the
+           first guess for a deck that has not reported yet */
+        var next;
+        if (frameSizer.reported) {
+            next = Math.ceil(need + chrome) + 1;
+            if (Math.abs(next - frame.clientHeight) < 1) return;
+            /* a deck that reports owns its height: do not fight it with a guess */
+            return;
+        }
+        if (frameSizer.since && Date.now() - frameSizer.since > 4000) {
+            /* nothing arrived from the deck: fall back to what the document says */
+            var docEl = doc.documentElement;
+            var full = Math.max(docEl ? docEl.scrollHeight : 0, doc.body ? doc.body.scrollHeight : 0, need + chrome);
+            next = Math.ceil(full) + 1;
+        } else {
+            next = Math.ceil(need + chrome) + 1;
+        }
         if (next > 200 && Math.abs(next - frame.clientHeight) >= 1) {
             frame.style.height = next + 'px';
             frameResize(frame);
@@ -1552,7 +1564,7 @@ window.PAGE = {
             if (chapter.id) frame.setAttribute('data-id', chapter.id);
             frame.setAttribute('allow', 'autoplay; fullscreen');
             if (chapter.ar) {
-                frameSizer = { el: frame, ar: chapter.ar };
+                frameSizer = { el: frame, ar: chapter.ar, since: Date.now(), reported: false };
                 /* the deck lays out late and its own box only settles once the
                    fonts and the first slide are in: measure on its load and a
                    few times after, not once */

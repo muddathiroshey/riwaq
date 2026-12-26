@@ -304,11 +304,13 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","No
     function send() {
         var el = document.querySelector('.wrap') || document.body;
         var bottom = el.getBoundingClientRect().bottom + window.scrollY;
+        /* the body's own box carries the page's bottom padding, so it is the honest edge */
+        if (document.body) bottom = Math.max(bottom + 32, document.body.getBoundingClientRect().bottom + window.scrollY);
         var de = document.documentElement, prevOv = de.style.overflowY;
         de.style.overflowY = 'hidden';
         var natural = de.scrollHeight;
         de.style.overflowY = prevOv;
-        var h = Math.ceil(bottom + 32);
+        var h = Math.ceil(bottom + 2);
         if (natural > window.innerHeight + 2) h = Math.max(h, natural);
         if (Math.abs(h - last) > 1) {
             last = h;

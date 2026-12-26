@@ -1333,7 +1333,7 @@ body.body-home {
 <script src="../offline.js?v=9103c080"></script>
 <script>
 /* bumped on every publish: the deck URL changes with it */
-var DECK_STAMP = 'a19c4f70';
+var DECK_STAMP = 'f2d8b561';
 
 window.PAGE = {
     source: "Data Mining",
@@ -1614,9 +1614,35 @@ window.PAGE = {
         return Math.max(0, Math.round(bottom - base + pad));
     }
 
+    /* the content's own bottom, measured with the frame's scrollbar out of the way: while the
+       frame is a few pixels short the scrollbar narrows the deck, the deck rewraps taller, and
+       the number read back is the height of a deck that is already cut - which is how a frame
+       ends up permanently short. Hiding the scrollbar for the measurement breaks that. */
+    function contentHeight(frame) {
+        var doc = null;
+        try { doc = frame.contentDocument; } catch (err) { return 0; }
+        if (!doc || !doc.body) return 0;
+        var de = doc.documentElement;
+        var prev = de.style.overflowY;
+        de.style.overflowY = 'hidden';
+        var sy = (de && de.scrollTop) || (doc.body && doc.body.scrollTop) || 0;
+        var bottom = 0;
+        Array.prototype.forEach.call(doc.body.children, function (kid) {
+            var tag = kid.tagName;
+            if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'LINK' || tag === 'AUDIO') return;
+            var r = kid.getBoundingClientRect();
+            if (!r || r.height < 1) return;
+            if (r.bottom + sy > bottom) bottom = r.bottom + sy;
+        });
+        var pad = 0;
+        try { pad = parseFloat(doc.defaultView.getComputedStyle(doc.body).paddingBottom) || 0; } catch (err) { pad = 0; }
+        de.style.overflowY = prev;
+        return Math.max(0, Math.ceil(bottom + pad));
+    }
+
     function applyFrameHeight(frame, playerH) {
-        if (!frame || !frame.isConnected || !playerH) return;
-        var want = Math.round(playerH + contentBelow(frame) + 4);
+        if (!frame || !frame.isConnected) return;
+        var want = Math.max(Math.round((playerH || 0) + contentBelow(frame) + 4), contentHeight(frame));
         if (want > 240 && Math.abs(want - frame.clientHeight) >= 2) {
             frame.style.height = want + 'px';
             frameResize(frame);

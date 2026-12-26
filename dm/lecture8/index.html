@@ -29,7 +29,7 @@ h2{margin:0 0 8px;font-size:18px;line-height:1.4;font-weight:700}
 .drive .go{flex:none;font-size:12px;color:var(--accent)}
 /* the Drive card: the player box's own treatment and size, so it reads as the video
    area of this chapter, with the mark and "click here" inside it */
-.drivecard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;margin:0 22px;height:min(64vh,76vw);min-height:240px;background:var(--player);border-radius:16px;text-decoration:none}
+.drivecard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;margin:0 11px;height:min(64vh,76vw);min-height:240px;background:var(--player);border-radius:16px;text-decoration:none}
 .drivecard .drivemark{display:block}
 .drivecard .cl{font-size:15px;color:var(--player-ink);letter-spacing:.2px}
 .drivecard:hover .cl{color:#fff}
@@ -333,6 +333,30 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","No
         });
     });
     setInterval(send, 1200);
+})();
+</script>
+<script>
+/* the card is the video area of this chapter: the same box the player fills on the other
+   tabs, measured from the window that actually scrolls (this document lives in a frame
+   whose own height is the content, so its 100vh would be the whole page) */
+(function () {
+    var card = document.querySelector('.drivecard');
+    if (!card) return;
+    function size() {
+        var vh = window.innerHeight, vw = window.innerWidth;
+        try {
+            if (window.parent && window.parent !== window) {
+                vh = window.parent.innerHeight || vh;
+                vw = window.parent.innerWidth || vw;
+            }
+        } catch (e) {}
+        var h = Math.min(vh * 0.64, window.innerWidth * 0.76);
+        card.style.height = Math.max(240, Math.round(h)) + 'px';
+    }
+    size();
+    window.addEventListener('resize', size);
+    window.addEventListener('load', size);
+    setTimeout(size, 300);
 })();
 </script>
 </body>

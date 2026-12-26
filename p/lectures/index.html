@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شرح Data Mining</title>
+<style>
+:root {
+    --paper: #f4efe7;
+    --card: #fffdf8;
+    --ink: #1c1917;
+    --ink-2: #6f675e;
+    --hair: #e6dccf;
+    --hair-strong: #d5c8b6;
+    --accent: #9a3f26;
+    --player: #100f0e;
+    --player-ink: #f6f2eb;
+    --player-dim: rgba(246, 242, 235, 0.55);
+    --radius: 18px;
+}
+* { box-sizing: border-box; }
+html, body {
+    margin: 0; padding: 0; background: var(--paper); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Arabic", "Segoe UI", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+}
+body { min-height: 100vh; padding: 12px 0 32px; }
+.wrap { width: min(1080px, calc(100% - 24px)); margin: 0 auto; }
+.head { padding: 4px 4px 10px; }
+.crumb { color: var(--ink-2); text-decoration: none; font-size: 14px; }
+.crumb:hover { color: var(--accent); }
+.head h1 { margin: 4px 0 2px; font-size: 24px; letter-spacing: 0; }
+.head .sub { margin: 0; color: var(--ink-2); font-size: 14px; }
+.panel {
+    background: var(--card); border: 1px solid var(--hair); border-radius: var(--radius);
+    padding: 10px; box-shadow: 0 10px 30px rgba(28, 25, 23, .06);
+}
+
+
+/* tab strip: same pattern as the site's lecture pages */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 18px 10px; }
+.tab { position: relative; flex: 0 0 auto; min-width: 128px; max-width: 260px; min-height: 38px; padding: 0 10px; border: 1px solid var(--hair);
+    border-radius: 999px; background: transparent; color: var(--ink-2); font: inherit; font-size: 12.5px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+    transition: background .15s ease, color .15s ease, border-color .15s ease; }
+.tab:hover { border-color: var(--hair-strong); color: var(--ink); }
+.tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.panel { padding: 0 0 4px; }
+.blank { min-height: calc(100vh - 214px); }
+@media (max-width: 760px) { .blank { min-height: 320px; } }
+.panel iframe { display: block; width: 100%; height: calc(100vh - 214px); min-height: 420px; border: 0; background: transparent; }
+@media (max-width: 760px) { .tabs { padding: 0 8px 8px; gap: 5px; } .tab { min-height: 34px; font-size: 12px; }
+  .panel iframe { height: 320px; min-height: 0; } }
+
+/* offline: store this lecture on the device */
+.offrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 0 18px 10px; }
+.offbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 14px;
+    border: 1px solid var(--hair-strong); border-radius: 999px; background: var(--card);
+    color: var(--ink); font: inherit; font-size: 12.5px; cursor: pointer; }
+.offbtn:hover { border-color: var(--ink-2); }
+.offbtn[disabled] { opacity: .55; cursor: default; }
+.offbtn[hidden], .offbar[hidden] { display: none; }
+.offstate { font-size: 12.5px; color: var(--ink-2); }
+.offstate b { color: var(--ink); font-weight: 600; }
+.offstate a { color: var(--accent); }
+.offbar { width: 132px; height: 6px; border-radius: 999px; background: var(--hair); overflow: hidden; }
+.offbar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s ease; }
+@media (max-width: 760px) { .offrow { padding: 0 8px 8px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+    <header class="head">
+        <a class="crumb" href="../../index.html">→ كل الشروح</a>
+        <h1>شرح Data Mining</h1>
+        <p class="sub" id="sub">محاضرتان</p>
+    </header>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="المحاضرات"></nav>
+    <main class="panel" id="panel"></main>
+    <p class="foot">آخر تحديث 26/12/2026 · <a href="../../index.html">كل الشروح</a></p>
+</div>
+<script>
+/* one tab per lecture; a tab's player is only fetched the first time it is opened */
+var LECTURES = [
+    /* only the lectures that exist on the public tree; a missing one is not listed */
+    { id: "dm3", title: "المحاضرة الثالثة · Data Preprocessing I", src: "../dm3/index.html", ar: 1.7777778 }
+];
+var tabsEl = document.getElementById('tabs'), panel = document.getElementById('panel');
+var current = null, frames = {};
+
+LECTURES.forEach(function (lec) {
+    var b = document.createElement('button');
+    b.className = 'tab'; b.type = 'button'; b.role = 'tab';
+    b.setAttribute('aria-selected', 'false');
+    b.dataset.id = lec.id;
+    b.textContent = lec.title;
+    b.addEventListener('click', function () { open(lec.id, true); });
+    tabsEl.appendChild(b);
+});
+
+function open(id, push) {
+    var lec = LECTURES.filter(function (l) { return l.id === id; })[0];
+    if (!lec || current === id) return;
+    current = id;
+    Array.prototype.forEach.call(tabsEl.children, function (b) {
+        b.setAttribute('aria-selected', String(b.dataset.id === id));
+    });
+    /* stop whatever is playing: drop the live frame's document */
+    Array.prototype.forEach.call(panel.children, function (f) {
+        if (f.dataset.id !== id) { f.removeAttribute('src'); f.remove(); }
+    });
+    var offrow = document.querySelector('.offrow');
+    if (!lec.src) {
+        /* empty tab: a blank panel, no frame, no placeholder */
+        var blank = frames[id];
+        if (!blank) {
+            blank = document.createElement('div');
+            blank.className = 'blank';
+            blank.dataset.id = id;
+            frames[id] = blank;
+        }
+        panel.appendChild(blank);
+        if (offrow) offrow.style.display = 'none';
+        document.getElementById('sub').textContent = subText();
+        try { history.replaceState(null, '', '#' + id); } catch (e) { location.hash = id; }
+        return;
+    }
+    if (offrow) offrow.style.display = '';
+    var f = frames[id];
+    if (!f || f.tagName !== 'IFRAME') {
+        f = document.createElement('iframe');
+        f.dataset.id = id;
+        f.title = lec.title;
+        f.setAttribute('allow', 'fullscreen');
+        f.setAttribute('allowfullscreen', '');
+        f.src = lec.src;            /* first open: fetch the lecture's manifest, slides and clips */
+        frames[id] = f;
+        panel.appendChild(f);
+        sizeFrame(f);
+    } else {
+        f.src = lec.src;
+        panel.appendChild(f);
+        sizeFrame(f);
+    }
+    document.getElementById('sub').textContent = subText();
+    try { history.replaceState(null, '', '#' + id); } catch (e) { location.hash = id; }
+}
+
+function subText() {
+    if (LECTURES.length === 1) return 'محاضرة واحدة جاهزة';
+    if (LECTURES.length === 2) return 'محاضرتان';
+    return LECTURES.length + ' محاضرات';
+}
+
+/* on a phone the frame is sized from the lecture's own slide shape */
+function sizeFrame(f) {
+    if (f.tagName !== 'IFRAME') return;
+    if (document.fullscreenElement || document.webkitFullscreenElement) return;
+    var lec = LECTURES.filter(function (l) { return l.id === f.dataset.id; })[0] || {};
+    if (window.innerWidth > 760) { f.style.height = ''; return; }
+    var w = f.getBoundingClientRect().width || panel.clientWidth || 340;
+    /* slide + its own padding + the dock that sits under it on a phone */
+    f.style.height = Math.round((w - 12) / (lec.ar || 1.2938) + 12 + 92 + 26) + 'px';
+}
+
+/* fullscreen: an iframe cannot fill the screen from inside itself, so the lecture asks us
+   to fullscreen its own frame. While the frame is the fullscreen element its inline height
+   is dropped so the UA can size it to the viewport, and the player is told to switch its
+   layout (html.fs) because nothing inside the frame matches :fullscreen in that state. */
+window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    var f = e.source && e.source.frameElement;
+    if (!f || f.tagName !== 'IFRAME') return;
+    if (d.dm === 'fs-request') {
+        var fn = f.requestFullscreen || f.webkitRequestFullscreen;
+        if (fn) { try { fn.call(f); } catch (err) {} }
+    } else if (d.dm === 'fs-exit') {
+        if (document.exitFullscreen) document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    }
+});
+document.addEventListener('fullscreenchange', function () {
+    var el = document.fullscreenElement || document.webkitFullscreenElement;
+    var isFrame = !!(el && el.tagName === 'IFRAME');
+    Object.keys(frames).forEach(function (id) {
+        var f = frames[id];
+        if (!f || f.tagName !== 'IFRAME') return;
+        var mine = isFrame && f === el;
+        if (mine) { f.style.height = ''; f.style.minHeight = '0'; }
+        else if (!isFrame) sizeFrame(f);
+        try { f.contentWindow.postMessage({ dm: 'fs-state', on: mine }, '*'); } catch (err) {}
+    });
+});
+window.addEventListener('resize', function () {
+    var f = frames[current]; if (f) sizeFrame(f);
+});
+
+var start = (location.hash || '').replace('#', '');
+open(LECTURES.some(function (l) { return l.id === start; }) ? start : 'dm3');
+window.addEventListener('hashchange', function () {
+    var id = (location.hash || '').replace('#', '');
+    if (id && id !== current) open(id, false);
+});
+
+/* the public tree does not carry the offline download: no manifest, no worker */
+</script>
+</body>
+</html>

@@ -2,4 +2,4 @@
    1 = under revision: the video area shows "قيد المراجعة" and no player is loaded.
    0 = normal: the lecture plays exactly like his own copy.
    Flip a number here, commit, push. Nothing else has to be rebuilt. */
-window.RIWAQ_REVIEW = { 1: 0, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 0 };
+window.RIWAQ_REVIEW = { 1: 0, 2: 1, 3: 0, 4: 1, 5: 1, 6: 1, 7: 0 };

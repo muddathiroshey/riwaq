@@ -276,8 +276,13 @@
     el.style.width = p.w + 'px'; el.style.height = p.h + 'px';
     return p;
   }
+  var lastFitW = -1, lastFitH = -1;
   function fit() {
     var bw = wrap.clientWidth, bh = wrap.clientHeight;
+    /* nothing moved, nothing to do: a fit that changes no size cannot wake the observer below
+       and come back through here */
+    if (bw === lastFitW && bh === lastFitH) return;
+    lastFitW = bw; lastFitH = bh;
     var s = Math.min(bw / W, bh / H);
     stage.style.transform = 'translate(' + Math.round((bw - W * s) / 2) + 'px,' +
       Math.round((bh - H * s) / 2) + 'px) scale(' + s + ')';
@@ -929,11 +934,12 @@
      the answer smaller, never bigger. */
   var availH = 0;
   function stageHeight() {
+    if (!availH) return 0;          /* the hub has not spoken: plain CSS runs the layout */
     var w = (wrap && wrap.clientWidth) || Math.max(0, (window.innerWidth || 0) - 12);
     if (!w) return 0;
     var capEl = document.querySelector('.caption');
     var cap = (capEl && capEl.offsetHeight) ? capEl.offsetHeight : CAPTION_BAND;
-    var avail = availH || (window.innerHeight || 0);
+    var avail = availH;
     /* exactly the geometry lectures 1 and 7 use: min(64vh, 76vw), and on a phone the
        slide's own aspect at the width. avail is the hub's window space, never our layout. */
     var stage;
@@ -953,24 +959,18 @@
     return st + cap + CHROME;
   }
   function applyAvail(h) {
-    availH = Math.max(0, Math.round(h) || 0);
+    var n = Math.round(Number(h));
+    if (!isFinite(n) || n <= 0) return;      /* ignore anything that is not a real height */
+    availH = n;
     rootEl.style.setProperty('--avail', availH + 'px');
     postHeight();
     requestAnimationFrame(fit);
   }
   function postHeight() {
-    if (!embedded) return;
+    if (!embedded || !availH) return;
     parent.postMessage({ dm: 'height', h: reportedHeight(), w: Math.round(window.innerWidth || 0) }, '*');
   }
-  function seedAvail() {
-    /* before the hub speaks, the frame's own viewport is the best estimate; it is only ever a
-       starting point, replaced the moment the hub publishes the real window space */
-    if (!availH) { availH = window.innerHeight || 0; rootEl.style.setProperty('--avail', availH + 'px'); }
-  }
-  window.addEventListener('resize', function () { seedAvail(); postHeight(); });
-  if (document.readyState === 'complete') { seedAvail(); postHeight(); }
-  else window.addEventListener('load', function () { seedAvail(); postHeight(); });
-  setTimeout(function () { seedAvail(); postHeight(); }, 120);
+  window.addEventListener('resize', postHeight);
 
   window.addEventListener('message', function (e) {
     var d = e.data || {};
@@ -1056,7 +1056,11 @@
   window.addEventListener('resize', function () { fit(); drawMark(); drawCellPanel(); });
   /* a phone's viewport changes without a window resize: the address bar sliding away,
      the page being zoomed, an embedded frame being resized. Refit on all of them. */
-  if (window.ResizeObserver) { try { new ResizeObserver(function () { fit(); }).observe(wrap); } catch (e) {} }
+  var fitQueued = false;
+  if (window.ResizeObserver) { try { new ResizeObserver(function () {
+      if (fitQueued) return; fitQueued = true;
+      requestAnimationFrame(function () { fitQueued = false; fit(); });
+    }).observe(wrap); } catch (e) {} }
   if (window.visualViewport) { window.visualViewport.addEventListener('resize', function () { fit(); }); }
   window.addEventListener('orientationchange', function () { fit(); setTimeout(fit, 300); });
   window.addEventListener('load', fit);

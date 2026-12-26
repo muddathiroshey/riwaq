@@ -1456,7 +1456,11 @@ window.PAGE = {
             frameResize(frame);
             return;
         }
-        var next = Math.round(need + chrome);
+        /* the deck is a single scrolling column now (player, written block, questions),
+           so the frame is as tall as its whole content and the hub page does the scrolling */
+        var docEl = doc.documentElement;
+        var full = Math.max(docEl ? docEl.scrollHeight : 0, doc.body ? doc.body.scrollHeight : 0, Math.round(need + chrome));
+        var next = Math.round(full);
         if (next > 200 && Math.abs(next - frame.clientHeight) > 1) {
             frame.style.height = next + 'px';
             frameResize(frame);

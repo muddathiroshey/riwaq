@@ -6,7 +6,7 @@
 <title>شرح Data Mining — المحاضرة السابعة</title>
 <meta name="description" content="الفصل الأول: إدارة المعاملات والتحكم في التزامن · شرح تفاعلي">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="../../revision/revision.css?v=c2a13fd4c5">
+<link rel="stylesheet" href="../../revision/revision.css?v=d62f0c8e37">
 <style>
 :root {
     --paper: #f4efe7;
@@ -943,6 +943,11 @@ html.embedded { scrollbar-gutter: auto; }
 @media (min-width: 601px) {
     .panel { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
 }
+
+/* the bank's questions live in the questions section now: no second header, no bar, no total */
+#revision .rv-head, #revision .rv-bar, #revision .rv-total { display: none; }
+#revision .rv-wrap { margin: 0; padding: 0; }
+#revision .rv-q { margin-bottom: 12px; }
 </style>
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
@@ -1115,10 +1120,9 @@ html.embedded { scrollbar-gutter: auto; }
                         <p class="eyebrow">Test yourself</p>
                         <h2>Lecture questions</h2>
                     </div>
-                    <div class="sc"><b>0</b><i>/ 4</i></div>
+                    <div class="sc"><b>0</b><i>/ 60</i></div>
                 </div>
                 <p class="secsub">Tap the answer you pick and it grades on the spot; every answer carries the slide it comes from.</p>
-                <div class="qprog"><i style="width:0"></i></div>
 
                 <div class="wblock">
                     <p class="eyebrow">Written exam</p>
@@ -1533,89 +1537,14 @@ html.embedded { scrollbar-gutter: auto; }
                     </div>
                 </article>
 
-                <p class="eyebrow">Multiple choice and true / false</p>
-
-                <article class="q">
-                    <div class="qtop">
-                        <span class="qn">1</span>
-                        <span class="qt">Multiple choice · MCQ</span>
-                        <span class="qtag"></span>
-                    </div>
-                    <p class="stem">In the confusion matrix, which cell does the lecture label as the Type I Error?</p>
-                    <div class="opts">
-                        <div class="opt" role="button" tabindex="0" data-ok="1"><span class="k">A</span><span class="t">False Negative (FN): the case was positive and we predicted negative</span></div>
-                        <div class="opt" role="button" tabindex="0"><span class="k">B</span><span class="t">False Positive (FP): the case was negative and we predicted positive</span></div>
-                        <div class="opt" role="button" tabindex="0"><span class="k">C</span><span class="t">True Positive (TP): correctly predicted disease</span></div>
-                        <div class="opt" role="button" tabindex="0"><span class="k">D</span><span class="t">True Negative (TN): correctly predicted no disease</span></div>
-                    </div>
-                    <div class="expl">
-                        <div class="chip">Slide 27</div>
-                        <p>The Type I Error on slide 27 points at the FN cell: the case the model called negative that really was positive. The Type II Error points at the FP cell: it called it positive when it was not there.</p>
-                    </div>
-                </article>
-
-                <article class="q">
-                    <div class="qtop">
-                        <span class="qn">2</span>
-                        <span class="qt">True / False</span>
-                        <span class="qtag"></span>
-                    </div>
-                    <p class="stem">A model can report a higher accuracy after it has stopped working properly.</p>
-                    <div class="opts">
-                        <div class="opt" role="button" tabindex="0" data-ok="1"><span class="k">A</span><span class="t">True</span></div>
-                        <div class="opt" role="button" tabindex="0"><span class="k">B</span><span class="t">False</span></div>
-                    </div>
-                    <div class="expl">
-                        <div class="chip">Slide 33</div>
-                        <p>Answer: True. The slide shows accuracy climbing from 98% to 98.5% while the model stopped working, so evaluation cannot rest on accuracy alone.</p>
-                    </div>
-                </article>
-
-                <article class="q">
-                    <div class="qtop">
-                        <span class="qn">3</span>
-                        <span class="qt">Multiple choice · MCQ</span>
-                        <span class="qtag"></span>
-                    </div>
-                    <p class="stem">Which metric is defined as the harmonic mean of precision and recall?</p>
-                    <div class="opts">
-                        <div class="opt" role="button" tabindex="0"><span class="k">A</span><span class="t">Accuracy</span></div>
-                        <div class="opt" role="button" tabindex="0"><span class="k">B</span><span class="t">Error rate</span></div>
-                        <div class="opt" role="button" tabindex="0" data-ok="1"><span class="k">C</span><span class="t">F measure (F1)</span></div>
-                        <div class="opt" role="button" tabindex="0"><span class="k">D</span><span class="t">Specificity</span></div>
-                    </div>
-                    <div class="expl">
-                        <div class="chip">Slide 31</div>
-                        <p>The slide defines the F measure as the harmonic mean of precision and recall.</p>
-                    </div>
-                </article>
-
-                <article class="q">
-                    <div class="qtop">
-                        <span class="qn">4</span>
-                        <span class="qt">True / False</span>
-                        <span class="qtag"></span>
-                    </div>
-                    <p class="stem">Specificity is the true positive recognition rate, written as TP / P.</p>
-                    <div class="opts">
-                        <div class="opt" role="button" tabindex="0"><span class="k">A</span><span class="t">True</span></div>
-                        <div class="opt" role="button" tabindex="0" data-ok="1"><span class="k">B</span><span class="t">False</span></div>
-                    </div>
-                    <div class="expl">
-                        <div class="chip">Slide 32</div>
-                        <p>Answer: False. What is written TP / P is sensitivity (the true positive rate). Specificity is the true negative rate and is written TN / N.</p>
-                    </div>
-                </article>
-
-                <div class="res"><b>0 / 4</b> <span>4 questions left</span></div>
+                <section id="revision"></section>
             </section>
-    <section id="revision"></section>
 </div>
 <audio id="aud" preload="auto"></audio>
 <script src="manifest.js?v=9e8bd51c1f"></script>
 <script src="player.js?v=d919926d"></script>
-<script src="../../revision/banks/L7.js?v=c2a13fd4c5"></script>
-<script src="../../revision/revision.js?v=c2a13fd4c5"></script>
+<script src="../../revision/banks/L7.js?v=d62f0c8e37"></script>
+<script src="../../revision/revision.js?v=d62f0c8e37"></script>
 <script>
 /* the worksheet asks for a number and checks it, one row at a time */
 (function () {
@@ -1818,64 +1747,18 @@ html.embedded { scrollbar-gutter: auto; }
         });
     });
 
-    /* ---------- multiple choice ---------- */
-    var qs = Array.prototype.slice.call(document.querySelectorAll('#questions .q'));
+    /* ---------- the 60 bank questions feed the section counter ---------- */
     var scB = document.querySelector('#questions .sc b');
-    var prog = document.querySelector('#questions .qprog i');
-    var resB = document.querySelector('#questions .res b');
-    var resS = document.querySelector('#questions .res span');
-    var resBox = document.querySelector('#questions .res');
-
-    function tally() {
-        var done = 0, right = 0, i;
-        for (i = 0; i < qs.length; i++) {
-            if (qs[i].classList.contains('done')) {
-                done++;
-                if (qs[i].getAttribute('data-correct') === '1') { right++; }
-            }
-        }
-        if (scB) { scB.textContent = right; }
-        if (resB) { resB.textContent = right + ' / ' + qs.length; }
-        if (resS) {
-            var left = qs.length - done;
-            resS.textContent = left === 0 ? 'all answered' : (left === 1 ? '1 question left' : left + ' questions left');
-        }
-        if (prog) { prog.style.width = (qs.length ? (done / qs.length) * 100 : 0) + '%'; }
-        if (resBox) { resBox.classList.toggle('done', done === qs.length); }
+    var rvList = document.querySelector('#revision .rv-list');
+    if (rvList) {
+        var countDone = function () {
+            var done = rvList.querySelectorAll('.rv-q.rv-done').length;
+            if (scB) { scB.textContent = String(done); }
+        };
+        rvList.addEventListener('click', function () { setTimeout(countDone, 0); });
+        rvList.addEventListener('keydown', function () { setTimeout(countDone, 0); });
+        countDone();
     }
-
-    qs.forEach(function (q) {
-        var opts = Array.prototype.slice.call(q.querySelectorAll('.opt'));
-        var tag = q.querySelector('.qtag');
-
-        function pick(o) {
-            if (q.classList.contains('done')) { return; }
-            q.classList.add('done');
-            var hit = null, i;
-            for (i = 0; i < opts.length; i++) {
-                if (opts[i].getAttribute('data-ok') === '1') { hit = opts[i]; }
-            }
-            if (o.getAttribute('data-ok') === '1') {
-                o.classList.add('ok');
-                q.setAttribute('data-correct', '1');
-                if (tag) { tag.className = 'qtag ok'; tag.textContent = 'Correct ✓'; }
-            } else {
-                o.classList.add('bad');
-                if (hit) { hit.classList.add('ok'); }
-                if (tag) { tag.className = 'qtag bad'; tag.textContent = 'Wrong ✗'; }
-            }
-            tally();
-        }
-
-        opts.forEach(function (o) {
-            o.addEventListener('click', function () { pick(o); });
-            o.addEventListener('keydown', function (e) {
-                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(o); }
-            });
-        });
-    });
-
-    tally();
 })();
 </script>
 <script>

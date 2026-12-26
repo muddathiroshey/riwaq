@@ -139,7 +139,7 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
     <section class="card">
         <h2>الـ Dendrogram</h2>
         <div class="dendwrap">
-            <svg id="dend" viewBox="0 0 120 94" role="img" aria-label="dendrogram">
+            <svg id="dend" viewBox="0 -7 120 101" role="img" aria-label="dendrogram">
                 <g id="axis"></g>
                 <g id="merges"></g>
                 <g id="hlabels"></g>
@@ -281,6 +281,9 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
 
     function renderMatrix(idx) {
         var m = MATRICES[idx];
+        /* with a single cluster left there is no distance to show: keep the last
+           real matrix on screen instead of an empty one */
+        if (m.cols.length < 2) { return; }
         var cols = m.cols, html = '<table class="mx"><thead><tr><th></th>';
         cols.forEach(function (c) { html += '<th>' + c + '</th>'; });
         html += '</tr></thead><tbody>';
@@ -368,6 +371,7 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
             { swap: 4, note: 'كله بقى cluster واحد عند <b>5</b>.' }
           ] },
         { title: 'القطع', badge: '✂', from: 4, to: 4,
+          mxkeep: 'الجدول الأخير قبل الدمج: مسافة واحدة بين <b>AB</b> و <b>CDE</b> = <b>5</b>.',
           beats: [
             { html: 'بنسأل: لو قطعنا عند ارتفاع معين، هنطلع بكام cluster؟' },
             { cut: true },
@@ -406,7 +410,7 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
         document.getElementById('stepTitle').textContent = step.title;
         document.getElementById('stepBadge').textContent = step.badge;
         renderMatrix(step.from);
-        mxnote.innerHTML = '';
+        mxnote.innerHTML = step.mxkeep || '';
         drawMerges(step.from, false);
         gCut.innerHTML = '';
 

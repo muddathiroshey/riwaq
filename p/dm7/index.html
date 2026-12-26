@@ -1837,7 +1837,14 @@ if (!document.documentElement.classList.contains('review')) document.write('<scr
         /* the revision list is the last thing on the page: its bottom is the real
            content bottom even when the body is stretched to the frame */
         if (rev) bottom = Math.max(bottom, rev.getBoundingClientRect().bottom + window.scrollY);
-        var h = Math.ceil(bottom);
+        /* measure with the frame's own scrollbar out of the way: a scrollbar narrows the
+           deck, rewraps the text, and then the height we read is the height of a deck that
+           is already short - which is how a frame ends up permanently a few pixels small */
+        var de = document.documentElement, prevOv = de.style.overflowY;
+        de.style.overflowY = 'hidden';
+        var natural = de.scrollHeight;
+        de.style.overflowY = prevOv;
+        var h = Math.ceil(Math.max(bottom, natural));
         if (h < 200) h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
         if (Math.abs(h - last) > 1) {
             last = h;

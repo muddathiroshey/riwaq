@@ -325,6 +325,8 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","No
         ro.observe(document.body);
         var wr = document.querySelector('.wrap');
         if (wr) ro.observe(wr);
+        var cd = document.querySelector('.drivecard');
+        if (cd) ro.observe(cd);
     } catch (e) {} }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(send);
     window.addEventListener('load', function () {
@@ -342,17 +344,23 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","No
 (function () {
     var card = document.querySelector('.drivecard');
     if (!card) return;
+    var lastH = 0, lastW = 0;
     function size() {
-        var vh = window.innerHeight, vw = window.innerWidth;
+        var vh = window.innerHeight;
         try {
-            if (window.parent && window.parent !== window) {
-                vh = window.parent.innerHeight || vh;
-                vw = window.parent.innerWidth || vw;
-            }
+            if (window.parent && window.parent !== window) vh = window.parent.innerHeight || vh;
         } catch (e) {}
-        var h = Math.min(vh * 0.64, window.innerWidth * 0.76);
-        card.style.height = Math.max(240, Math.round(h)) + 'px';
-        card.style.width = Math.max(240, Math.round(window.innerWidth - 22)) + 'px';
+        var h = Math.max(240, Math.round(Math.min(vh * 0.64, window.innerWidth * 0.76)));
+        var w = Math.max(240, Math.round(window.innerWidth - 22));
+        if (h === lastH && w === lastW) return;
+        lastH = h; lastW = w;
+        card.style.height = h + 'px';
+        card.style.width = w + 'px';
+        /* the card just changed the height of the page: tell the hub, once, when the
+           layout has settled */
+        setTimeout(function () {
+            try { window.dispatchEvent(new Event('resize')); } catch (e) {}
+        }, 80);
     }
     size();
     window.addEventListener('resize', size);

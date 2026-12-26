@@ -96,6 +96,20 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
 .stepmx { margin-top: 12px; }
 .stepmx .mxnote { margin: 8px 0 0; font-size: 12.5px; color: var(--ink-2); }
 
+/* the bouncing pointer: one at a time, on whatever the sentence is about */
+.arrow { position: absolute; width: 20px; height: 20px; z-index: 6; opacity: 0; pointer-events: none;
+    transition: left .25s ease, top .25s ease, opacity .18s ease; }
+.arrow.on { opacity: 1; }
+.arrow svg { display: block; width: 20px; height: 20px; animation: bob .95s ease-in-out infinite; }
+.arrow.up svg { animation-name: bobUp; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+@keyframes bobUp { 0%, 100% { transform: rotate(180deg) translateY(0); } 50% { transform: rotate(180deg) translateY(4px); } }
+.btn.listen { min-height: 32px; padding: 0 12px; font-size: 13px; border-radius: 999px;
+    background: #fbe9e2; border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.btn.listen[hidden] { display: none; }
+.stephead .listen { margin-inline-start: auto; }
+.introline { margin-top: 10px; }
+
 /* controls */
 .bar { position: fixed; inset-inline: 0; bottom: 0; z-index: 5; background: rgba(244,239,231,.97);
     -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-top: 1px solid var(--hair);
@@ -145,6 +159,7 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
             </ol>
         </div>
         <p class="hint">جرّب تحلها بنفسك الأول، وبعدين دوس «التالي» — كل خطوة بتتشرح لوحدها على الرسم.</p>
+        <div class="introline"><button class="btn listen" id="introPlay" type="button" hidden>اسمع الشرح</button></div>
     </section>
 
     <section class="card">
@@ -164,10 +179,16 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
         <div class="stephead">
             <h2 id="stepTitle">الخطوة</h2>
             <span class="badge" id="stepBadge">1</span>
+            <button class="btn listen" id="stepPlay" type="button" hidden>اسمع الشرح</button>
         </div>
         <div class="beats" id="beats"></div>
         <div class="stepmx"><div class="mwrap" id="stepmx"></div><p class="mxnote" id="mxnote"></p></div>
     </section>
+</div>
+
+<audio id="nar" preload="metadata"></audio>
+<div id="arrow" class="arrow" aria-hidden="true">
+    <svg viewBox="0 0 20 20"><path d="M3 6 L10 14 L17 6" fill="none" stroke="#9a3f26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </div>
 
 <div class="bar">
@@ -217,10 +238,10 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
     function drawFrame() {
         gAxis.innerHTML = '';
         gLeaves.innerHTML = '';
-        gAxis.appendChild(el('line', { x1: 14, y1: y(0), x2: 14, y2: y(5) - 5, 'class': 'axisline' }));
+        gAxis.appendChild(el('line', { x1: 14, y1: y(0), x2: 14, y2: y(5) - 5, 'class': 'axisline', id: 'axline' }));
         for (var h = 0; h <= 5; h++) {
             gAxis.appendChild(el('line', { x1: 14, y1: y(h), x2: 112, y2: y(h), 'class': 'grid' }));
-            var t = el('text', { x: 11, y: y(h) + 1.2, 'class': 'tick', 'text-anchor': 'end' });
+            var t = el('text', { x: 11, y: y(h) + 1.2, 'class': 'tick', 'text-anchor': 'end', id: 't' + h });
             t.textContent = String(h);
             gAxis.appendChild(t);
         }
@@ -237,9 +258,9 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
         gHL.innerHTML = '';
         for (var i = 0; i < upto; i++) {
             (function (i) {
-                var p = el('path', { d: PATHS[i], 'class': 'merge' });
+                var p = el('path', { d: PATHS[i], 'class': 'merge', id: 'm' + (i + 1) });
                 gMerges.appendChild(p);
-                var lab = el('text', { x: BARX[i + 1] + 1.6, y: y(HEIGHTS[i]) - 1.2, 'class': 'hlab', 'text-anchor': 'start' });
+                var lab = el('text', { x: BARX[i + 1] + 1.6, y: y(HEIGHTS[i]) - 1.2, 'class': 'hlab', 'text-anchor': 'start', id: 'hl' + (i + 1) });
                 lab.textContent = String(HEIGHTS[i]);
                 gHL.appendChild(lab);
                 if (animateLast && i === upto - 1) {
@@ -264,15 +285,15 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
 
     function drawCut() {
         gCut.innerHTML = '';
-        var line = el('line', { x1: 15, y1: y(4.5), x2: 111, y2: y(4.5), 'class': 'cutline' });
+        var line = el('line', { x1: 15, y1: y(4.5), x2: 111, y2: y(4.5), 'class': 'cutline', id: 'cutline' });
         gCut.appendChild(line);
         /* the labels sit clear of the merge bars: cut above the line on the right,
            the two clusters under the line, either side of the AB stem */
-        var lab = el('text', { x: 111, y: y(4.5) - 1.4, 'class': 'cutlab', 'text-anchor': 'end' });
+        var lab = el('text', { x: 111, y: y(4.5) - 1.4, 'class': 'cutlab', 'text-anchor': 'end', id: 'cutlab' });
         lab.textContent = 'cut = 4.5';
-        var c1 = el('text', { x: 20, y: y(4.5) + 4.8, 'class': 'cutlab', 'text-anchor': 'middle' });
+        var c1 = el('text', { x: 20, y: y(4.5) + 4.8, 'class': 'cutlab', 'text-anchor': 'middle', id: 'cutc1' });
         c1.textContent = '{A, B}';
-        var c2 = el('text', { x: 84, y: y(4.5) + 4.8, 'class': 'cutlab', 'text-anchor': 'middle' });
+        var c2 = el('text', { x: 84, y: y(4.5) + 4.8, 'class': 'cutlab', 'text-anchor': 'middle', id: 'cutc2' });
         c2.textContent = '{C, D, E}';
         gCut.appendChild(lab);
         gCut.appendChild(c1);
@@ -333,72 +354,130 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
     }
 
     /* ---------- the beats of each step ----------------------------------- */
-    /* every beat is one line that lands on its own; the numbers it quotes are
-       highlighted in the matrix at the same moment */
+    /* one point, one sentence, one highlighted element. say is what the voice
+       reads for that point; at is what the arrow points at while it speaks. */
     var STEPS = [
         { title: 'الخطوة 1', badge: '1', from: 0, to: 1,
           beats: [
-            { html: 'بنبص على الجدول ونشوف أقرب نقطتين.' },
-            { chip: { a: 'A', b: 'B', v: 2 }, mark: ['A','B','use'] },
-            { chip: { a: 'D', b: 'E', v: 3 }, mark: ['D','E','use2'] },
-            { html: '<span class="why">2 أصغر من 3، يبقى A و B هما الأقرب.</span>', settle: [['A','B','min'], ['D','E','dim']] },
-            { html: 'أقل مسافة = 2، يبقى <b>الدمج: A + B عند ارتفاع 2</b>.' },
-            { merge: 1 },
-            { html: 'الـ cluster الجديد اسمه <b>AB</b>، وارتفاعه <b>2</b>.' },
-            { calc: 'd(AB,C) = min(d(A,C), d(B,C)) = min(6, 5) = <b>5</b>', mark: [['A','C','use'], ['B','C','use2']] },
-            { calc: 'd(AB,D) = min(10, 9) = <b>9</b>', mark: [['A','D','use'], ['B','D','use2']] },
-            { calc: 'd(AB,E) = min(9, 8) = <b>8</b>', mark: [['A','E','use'], ['B','E','use2']] },
-            { swap: 1, note: 'الجدول بعد الدمج فيه <b>AB</b> بدل <b>A</b> و <b>B</b>.' }
+            { say: 'أول حاجة بنبص على جدول المسافات، ونشوف أقرب نقطتين.',
+              html: 'بنبص على الجدول ونشوف أقرب نقطتين.' },
+            { say: 'المسافة بين A و B هي اتنين.',
+              chip: { a: 'A', b: 'B', v: 2 }, mark: ['A','B','use'], at: ['cell','A','B'] },
+            { say: 'والمسافة بين D و E هي تلاتة.',
+              chip: { a: 'D', b: 'E', v: 3 }, mark: ['D','E','use2'], at: ['cell','D','E'] },
+            { say: 'اتنين أصغر من تلاتة، يبقى A و B هما الأقرب.',
+              html: '<span class="why">2 أصغر من 3، يبقى A و B هما الأقرب.</span>', settle: [['A','B','min'], ['D','E','dim']], at: ['cell','A','B'] },
+            { say: 'أقل مسافة اتنين، يبقى أول دمج هو A مع B، عند ارتفاع اتنين.',
+              html: 'أقل مسافة = 2، يبقى <b>الدمج: A + B عند ارتفاع 2</b>.', at: ['svg','t2'] },
+            { say: 'بنرسم أول وصلة في الـ dendrogram عند ارتفاع اتنين.',
+              merge: 1, at: ['svg','m1'] },
+            { say: 'الـ cluster الجديد اسمه AB، وارتفاعه اتنين.',
+              html: 'الـ cluster الجديد اسمه <b>AB</b>، وارتفاعه <b>2</b>.', at: ['svg','hl1'] },
+            { say: 'دلوقتي مسافة AB مع C: الـ min بين ستة وخمسة، يساوي خمسة.',
+              calc: 'd(AB,C) = min(d(A,C), d(B,C)) = min(6, 5) = <b>5</b>', mark: [['A','C','use'], ['B','C','use2']], at: ['cell','B','C'] },
+            { say: 'ومع D: الـ min بين عشرة وتسعة، يساوي تسعة.',
+              calc: 'd(AB,D) = min(10, 9) = <b>9</b>', mark: [['A','D','use'], ['B','D','use2']], at: ['cell','B','D'] },
+            { say: 'ومع E: الـ min بين تسعة وتمانية، يساوي تمانية.',
+              calc: 'd(AB,E) = min(9, 8) = <b>8</b>', mark: [['A','E','use'], ['B','E','use2']], at: ['cell','B','E'] },
+            { say: 'والجدول بعد الدمج بقى فيه AB بدل A و B.',
+              swap: 1, note: 'الجدول بعد الدمج فيه <b>AB</b> بدل <b>A</b> و <b>B</b>.', at: ['cell','AB','C'] }
           ] },
         { title: 'الخطوة 2', badge: '2', from: 1, to: 2,
           beats: [
-            { html: 'الـ clusters دلوقتي: <b>AB</b> و <b>C</b> و <b>D</b> و <b>E</b>.' },
-            { chip: { a: 'D', b: 'E', v: 3 }, mark: ['D','E','use'] },
-            { chip: { a: 'C', b: 'D', v: 4 }, mark: ['C','D','use2'] },
-            { html: '<span class="why">3 أصغر من 4، يبقى D و E هما الأقرب.</span>', settle: [['D','E','min'], ['C','D','dim']] },
-            { html: '<b>الدمج: D + E عند ارتفاع 3</b>.' },
-            { merge: 2 },
-            { calc: 'd(C,DE) = min(d(C,D), d(C,E)) = min(4, 5) = <b>4</b>', mark: [['C','D','use'], ['C','E','use2']] },
-            { calc: 'd(AB,DE) = min(10, 9, 9, 8) = <b>8</b>', mark: [['AB','D','use'], ['AB','E','use2']] },
-            { swap: 2, note: 'الجدول بعد الدمج فيه <b>DE</b> بدل <b>D</b> و <b>E</b>.' }
+            { say: 'بعد أول دمج، الـ clusters هي AB و C و D و E.',
+              html: 'الـ clusters دلوقتي: <b>AB</b> و <b>C</b> و <b>D</b> و <b>E</b>.' },
+            { say: 'المسافة بين D و E هي تلاتة.',
+              chip: { a: 'D', b: 'E', v: 3 }, mark: ['D','E','use'], at: ['cell','D','E'] },
+            { say: 'والمسافة بين C و D هي أربعة.',
+              chip: { a: 'C', b: 'D', v: 4 }, mark: ['C','D','use2'], at: ['cell','C','D'] },
+            { say: 'تلاتة أصغر من أربعة، يبقى D و E هما الأقرب.',
+              html: '<span class="why">3 أصغر من 4، يبقى D و E هما الأقرب.</span>', settle: [['D','E','min'], ['C','D','dim']], at: ['cell','D','E'] },
+            { say: 'يبقى الدمج: D مع E، عند ارتفاع تلاتة.',
+              html: '<b>الدمج: D + E عند ارتفاع 3</b>.', at: ['svg','t3'] },
+            { say: 'بنرسم وصلة D و E عند ارتفاع تلاتة.',
+              merge: 2, at: ['svg','m2'] },
+            { say: 'ومسافة C مع DE: الـ min بين أربعة وخمسة، يساوي أربعة.',
+              calc: 'd(C,DE) = min(d(C,D), d(C,E)) = min(4, 5) = <b>4</b>', mark: [['C','D','use'], ['C','E','use2']], at: ['cell','C','D'] },
+            { say: 'ومسافة AB مع DE: الـ min بين عشرة وتسعة وتسعة وتمانية، يساوي تمانية.',
+              calc: 'd(AB,DE) = min(10, 9, 9, 8) = <b>8</b>', mark: [['AB','D','use'], ['AB','E','use2']], at: ['cell','AB','E'] },
+            { say: 'والجدول بعد الدمج بقى فيه DE بدل D و E.',
+              swap: 2, note: 'الجدول بعد الدمج فيه <b>DE</b> بدل <b>D</b> و <b>E</b>.', at: ['cell','C','DE'] }
           ] },
         { title: 'الخطوة 3', badge: '3', from: 2, to: 3,
           beats: [
-            { html: 'الـ clusters دلوقتي: <b>AB</b> و <b>C</b> و <b>DE</b>.' },
-            { chip: { a: 'C', b: 'DE', v: 4 }, mark: ['C','DE','use'] },
-            { chip: { a: 'AB', b: 'C', v: 5 }, mark: ['AB','C','use2'] },
-            { html: '<span class="why">4 أصغر من 5، يبقى C أقرب لـ DE.</span>', settle: [['C','DE','min'], ['AB','C','dim']] },
-            { html: '<b>الدمج: C + DE عند ارتفاع 4</b>.' },
-            { merge: 3 },
-            { html: 'الـ cluster الجديد اسمه <b>CDE</b>.' },
-            { calc: 'd(AB,CDE) = min(d(AB,C), d(AB,DE)) = min(5, 8) = <b>5</b>', mark: [['AB','C','use'], ['AB','DE','use2']] },
-            { swap: 3, note: 'الجدول بعد الدمج فاضل فيه <b>AB</b> و <b>CDE</b> بس.' }
+            { say: 'الـ clusters دلوقتي: AB و C و DE.',
+              html: 'الـ clusters دلوقتي: <b>AB</b> و <b>C</b> و <b>DE</b>.' },
+            { say: 'المسافة بين C و DE هي أربعة.',
+              chip: { a: 'C', b: 'DE', v: 4 }, mark: ['C','DE','use'], at: ['cell','C','DE'] },
+            { say: 'والمسافة بين AB و C هي خمسة.',
+              chip: { a: 'AB', b: 'C', v: 5 }, mark: ['AB','C','use2'], at: ['cell','AB','C'] },
+            { say: 'أربعة أصغر من خمسة، يبقى C أقرب لـ DE.',
+              html: '<span class="why">4 أصغر من 5، يبقى C أقرب لـ DE.</span>', settle: [['C','DE','min'], ['AB','C','dim']], at: ['cell','C','DE'] },
+            { say: 'الدمج: C مع DE، عند ارتفاع أربعة.',
+              html: '<b>الدمج: C + DE عند ارتفاع 4</b>.', at: ['svg','t4'] },
+            { say: 'بنرسم وصلة C مع DE عند ارتفاع أربعة.',
+              merge: 3, at: ['svg','m3'] },
+            { say: 'الـ cluster الجديد اسمه CDE.',
+              html: 'الـ cluster الجديد اسمه <b>CDE</b>.', at: ['svg','hl3'] },
+            { say: 'ومسافة AB مع CDE: الـ min بين خمسة وتمانية، يساوي خمسة.',
+              calc: 'd(AB,CDE) = min(d(AB,C), d(AB,DE)) = min(5, 8) = <b>5</b>', mark: [['AB','C','use'], ['AB','DE','use2']], at: ['cell','AB','C'] },
+            { say: 'والجدول بعد الدمج فاضل فيه AB و CDE.',
+              swap: 3, note: 'الجدول بعد الدمج فاضل فيه <b>AB</b> و <b>CDE</b> بس.', at: ['cell','AB','CDE'] }
           ] },
         { title: 'الخطوة 4', badge: '4', from: 3, to: 4,
           beats: [
-            { html: 'فاضل <b>AB</b> و <b>CDE</b>، ومسافة واحدة بينهم.' },
-            { chip: { a: 'AB', b: 'CDE', v: 5 }, mark: ['AB','CDE','use'] },
-            { html: 'دي آخر مسافة، يبقى <b>الدمج الأخير: AB + CDE عند ارتفاع 5</b>.' },
-            { merge: 4 },
-            { html: 'الـ <b>dendrogram</b> كمل، ومحور الارتفاع من <b>0</b> لـ <b>5</b>.' },
-            { swap: 4, note: 'كله بقى cluster واحد عند <b>5</b>.' }
+            { say: 'فاضل AB و CDE، ومسافة واحدة بينهم.',
+              html: 'فاضل <b>AB</b> و <b>CDE</b>، ومسافة واحدة بينهم.', at: ['cell','AB','CDE'] },
+            { say: 'والمسافة بينهم خمسة.',
+              chip: { a: 'AB', b: 'CDE', v: 5 }, mark: ['AB','CDE','use'], at: ['cell','AB','CDE'] },
+            { say: 'دي آخر مسافة، يبقى الدمج الأخير عند ارتفاع خمسة.',
+              html: 'دي آخر مسافة، يبقى <b>الدمج الأخير: AB + CDE عند ارتفاع 5</b>.', at: ['svg','t5'] },
+            { say: 'بنرسم آخر وصلة عند ارتفاع خمسة.',
+              merge: 4, at: ['svg','m4'] },
+            { say: 'الـ dendrogram كمل، ومحور الارتفاع من صفر لخمسة.',
+              html: 'الـ <b>dendrogram</b> كمل، ومحور الارتفاع من <b>0</b> لـ <b>5</b>.', at: ['svg','axline'] },
+            { say: 'كله بقى cluster واحد عند خمسة.',
+              swap: 4, note: 'كله بقى cluster واحد عند <b>5</b>.' }
           ] },
         { title: 'القطع', badge: '✂', from: 4, to: 4,
           mxkeep: 'الجدول الأخير قبل الدمج: مسافة واحدة بين <b>AB</b> و <b>CDE</b> = <b>5</b>.',
           beats: [
-            { html: '<span class="why">المطلوب التالت:</span> لو قطعنا عند ارتفاع معين، هنطلع بكام cluster؟' },
-            { cut: true },
-            { html: 'القطع عند <b>4.5</b> بيعدّي من فوق الدمج بتاع 4.' },
-            { html: 'تحت الخط: <b>{A, B}</b> و <b>{C, D, E}</b>.' },
-            { html: '<span class="why">ارتفاع القطع هو اللي بيحدد عدد الـ clusters.</span>' }
+            { say: 'المطلوب التالت: لو قطعنا عند ارتفاع معين، هنطلع بكام cluster؟',
+              html: '<span class="why">المطلوب التالت:</span> لو قطعنا عند ارتفاع معين، هنطلع بكام cluster؟' },
+            { say: 'هنرسم خط قطع أفقي عند أربعة ونص.',
+              cut: true, at: ['svg','cutline'] },
+            { say: 'الخط بيعدي من فوق الدمج بتاع أربعة، وتحت الدمج بتاع خمسة.',
+              html: 'القطع عند <b>4.5</b> بيعدّي من فوق الدمج بتاع 4.', at: ['svg','cutline'] },
+            { say: 'تحت الخط أول cluster: A و B.',
+              html: 'تحت الخط: <b>{A, B}</b>.', at: ['svg','cutc1'] },
+            { say: 'وتحته كمان التاني: C و D و E.',
+              html: 'وتحته التاني: <b>{C, D, E}</b>.', at: ['svg','cutc2'] },
+            { say: 'وارتفاع القطع هو اللي بيحدد عدد الـ clusters.',
+              html: '<span class="why">ارتفاع القطع هو اللي بيحدد عدد الـ clusters.</span>', at: ['svg','cutline'] }
           ] }
     ];
 
     /* ---------- the player ------------------------------------------------ */
+    var CLIPS = {
+        0: 'voice/01-intro.mp3',
+        1: 'voice/02-step1.mp3',
+        2: 'voice/03-step2.mp3',
+        3: 'voice/04-step3.mp3',
+        4: 'voice/05-step4.mp3',
+        5: 'voice/06-cut.mp3'
+    };
+
     var state = 0;
     var timers = [];
     var beatsEl = document.getElementById('beats');
     var stepCard = document.getElementById('stepcard');
+    var nar = document.getElementById('nar');
+    var arrow = document.getElementById('arrow');
+    var introBtn = document.getElementById('introPlay');
+    var stepBtn = document.getElementById('stepPlay');
+    var curAt = null;
+
+    var cues = [], cueI = 0, cueStep = null, audioOn = false, introWaiting = false;
 
     function clearTimers() {
         timers.forEach(clearTimeout);
@@ -415,9 +494,141 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
         return d;
     }
 
+    /* ---------- the pointer ----------------------------------------------- */
+    function targetEl(at) {
+        if (!at) { return null; }
+        if (at[0] === 'cell') { return cell(at[1], at[2]); }
+        if (at[0] === 'svg') { return document.getElementById(at[1]); }
+        return null;
+    }
+    function hideArrow() {
+        curAt = null;
+        arrow.classList.remove('on');
+    }
+    function placeArrow(at) {
+        var n = targetEl(at);
+        if (!n) { hideArrow(); return; }
+        var r = n.getBoundingClientRect();
+        var card = n.closest('section.card') || document.body;
+        var cr = card.getBoundingClientRect();
+        var above = (r.top - cr.top) > 30;
+        var x = r.left + r.width / 2 - 10;
+        var lo = cr.left + 4, hi = cr.right - 24;
+        if (x < lo) { x = lo; }
+        if (x > hi) { x = hi; }
+        var y = above ? (r.top - 24) : (r.bottom + 4);
+        arrow.classList.toggle('up', !above);
+        arrow.style.left = (x + window.scrollX) + 'px';
+        arrow.style.top = (y + window.scrollY) + 'px';
+        arrow.classList.add('on');
+        curAt = at;
+    }
+
+    /* ---------- one beat, in the order the voice says it ------------------- */
+    function applyBeat(step, i) {
+        var b = step.beats[i];
+        if (b.at) { placeArrow(b.at); } else { hideArrow(); }
+        if (b.merge) { drawMerges(b.merge, true); return; }
+        if (b.cut) {
+            var c = drawCut();
+            requestAnimationFrame(function () { c.line.classList.add('on'); });
+            later(function () { c.lab.classList.add('on'); }, 450);
+            later(function () { c.c1.classList.add('on'); }, 900);
+            later(function () { c.c2.classList.add('on'); }, 1400);
+            return;
+        }
+        if (b.swap !== undefined) { renderMatrix(b.swap); mxnote.innerHTML = b.note || ''; return; }
+        if (b.chip) {
+            var d = addBeat('');
+            d.classList.add('pair');
+            var c2 = document.createElement('span');
+            c2.className = 'chip';
+            c2.innerHTML = '<span class="who">d(' + b.chip.a + ',' + b.chip.b + ')</span> = <b>' + b.chip.v + '</b>';
+            d.appendChild(c2);
+            if (b.mark) { mark(b.mark[0], b.mark[1], b.mark[2]); }
+            return;
+        }
+        if (b.calc) {
+            if (b.mark) { b.mark.forEach(function (m) { mark(m[0], m[1], m[2]); }); }
+            addBeat('<div class="calc">' + b.calc + '</div>');
+            return;
+        }
+        addBeat(b.html);
+        if (b.settle) {
+            unmarkAll();
+            b.settle.forEach(function (m) { mark(m[0], m[1], m[2]); });
+        }
+    }
+
+    function revealAll(step) {
+        for (var i = 0; i < step.beats.length; i++) { applyBeat(step, i); }
+        cueI = step.beats.length;
+    }
+
+    function timerRun(step) {
+        step.beats.forEach(function (b, i) {
+            later(function () { applyBeat(step, i); }, 620 * (i + 1) * 0.9);
+        });
+        cueI = step.beats.length;
+    }
+
+    /* ---------- the voice, and the beats riding on it --------------------- */
+    function buildCues(step) {
+        var w = step.beats.map(function (b) { return (b.say || '').split(/\s+/).filter(Boolean).length || 5; });
+        var total = w.reduce(function (a, b) { return a + b; }, 0);
+        var acc = 0;
+        return w.map(function (n) { var mid = acc + n / 2; acc += n; return mid / total; });
+    }
+    function setButtons() {
+        var playing = nar && !nar.paused && !nar.ended;
+        introBtn.textContent = (playing && curClipKey === 0) ? 'إيقاف الشرح' : 'اسمع الشرح';
+        stepBtn.textContent = (playing && curClipKey !== 0) ? 'إيقاف الشرح' : 'اسمع الشرح';
+    }
+    var curClipKey = null;
+    function stopVoice() {
+        if (nar) { try { nar.pause(); } catch (e) {} }
+    }
+    function playClip(key, step, animate) {
+        stopVoice();
+        if (!audioOn) { if (animate && step) { timerRun(step); } return; }
+        curClipKey = key;
+        nar.src = CLIPS[key];
+        nar.currentTime = 0;
+        var pr = nar.play();
+        if (pr && pr.catch) {
+            pr.catch(function () { if (animate && step) { timerRun(step); } });
+        }
+        setButtons();
+    }
+
+    if (nar) {
+        nar.addEventListener('timeupdate', function () {
+            if (!cueStep) { return; }
+            var d = nar.duration;
+            if (!d || !isFinite(d)) { return; }
+            var f = nar.currentTime / d;
+            while (cueI < cues.length && f >= cues[cueI]) { applyBeat(cueStep, cueI); cueI++; }
+        });
+        nar.addEventListener('ended', function () {
+            if (cueStep && cueI < cues.length) { revealAll(cueStep); }
+            setButtons();
+            if (introWaiting) { introWaiting = false; state = 1; runStep(1, true); }
+        });
+        nar.addEventListener('play', setButtons);
+        nar.addEventListener('pause', setButtons);
+    }
+
+    window.addEventListener('scroll', function () { if (curAt) { placeArrow(curAt); } }, { passive: true });
+    window.addEventListener('resize', function () { if (curAt) { placeArrow(curAt); } });
+
+    /* ---------- steps ------------------------------------------------------ */
     function runStep(k, animate) {
         clearTimers();
+        stopVoice();
         var step = STEPS[k - 1];
+        cueStep = step;
+        cueI = 0;
+        cues = buildCues(step);
         beatsEl.innerHTML = '';
         stepCard.classList.add('on');
         document.getElementById('stepTitle').textContent = step.title;
@@ -426,48 +637,7 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
         mxnote.innerHTML = step.mxkeep || '';
         drawMerges(step.from, false);
         gCut.innerHTML = '';
-
-        var wait = animate ? 620 : 0;
-
-        step.beats.forEach(function (b, i) {
-            var at = wait * (i + 1) * 0.9;
-            later(function () {
-                if (b.merge) { drawMerges(b.merge, true); return; }
-                if (b.cut) {
-                    var c = drawCut();
-                    requestAnimationFrame(function () { c.line.classList.add('on'); });
-                    later(function () { c.lab.classList.add('on'); }, 450);
-                    later(function () { c.c1.classList.add('on'); }, 900);
-                    later(function () { c.c2.classList.add('on'); }, 1400);
-                    return;
-                }
-                if (b.swap !== undefined) {
-                    renderMatrix(b.swap);
-                    mxnote.innerHTML = b.note || '';
-                    return;
-                }
-                if (b.chip) {
-                    var d = addBeat('');
-                    d.classList.add('pair');
-                    var c = document.createElement('span');
-                    c.className = 'chip';
-                    c.innerHTML = '<span class="who">d(' + b.chip.a + ',' + b.chip.b + ')</span> = <b>' + b.chip.v + '</b>';
-                    d.appendChild(c);
-                    if (b.mark) mark(b.mark[0], b.mark[1], b.mark[2]);
-                    return;
-                }
-                if (b.calc) {
-                    if (b.mark) b.mark.forEach(function (m) { mark(m[0], m[1], m[2]); });
-                    addBeat('<div class="calc">' + b.calc + '</div>');
-                    return;
-                }
-                var node = addBeat(b.html);
-                if (b.settle) {
-                    unmarkAll();
-                    b.settle.forEach(function (s) { mark(s[0], s[1], s[2]); });
-                }
-            }, at);
-        });
+        hideArrow();
 
         var counter = document.getElementById('counter');
         counter.textContent = k <= 4 ? 'خطوة ' + k + ' من 4' : 'خطوة 4 من 4 · القطع';
@@ -475,10 +645,16 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
         var next = document.getElementById('next');
         next.disabled = k >= 5;
         next.textContent = k === 4 ? 'القطع' : 'التالي';
+
+        if (animate) { playClip(k, step, true); }
+        else { revealAll(step); }
     }
 
     function reset() {
         clearTimers();
+        stopVoice();
+        introWaiting = false;
+        cueStep = null;
         state = 0;
         beatsEl.innerHTML = '';
         stepCard.classList.remove('on');
@@ -486,15 +662,22 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
         stepMx.innerHTML = '';
         drawMerges(0, false);
         gCut.innerHTML = '';
+        hideArrow();
         document.getElementById('counter').textContent = 'خطوة 0 من 4';
         document.getElementById('back').disabled = true;
         var next = document.getElementById('next');
         next.disabled = false;
         next.textContent = 'التالي';
+        setButtons();
     }
 
     document.getElementById('next').addEventListener('click', function () {
-        if (state >= 5) return;
+        if (state >= 5) { return; }
+        if (state === 0) {
+            if (introWaiting) { introWaiting = false; state = 1; runStep(1, true); return; }
+            if (audioOn) { introWaiting = true; playClip(0, null, false); document.getElementById('next').textContent = 'تخطي'; return; }
+            state = 1; runStep(1, true); return;
+        }
         state += 1;
         runStep(state, true);
     });
@@ -504,6 +687,28 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
         runStep(state, false);
     });
     document.getElementById('reset').addEventListener('click', reset);
+    introBtn.addEventListener('click', function () {
+        if (!audioOn) { return; }
+        if (!nar.paused && curClipKey === 0) { stopVoice(); return; }
+        introWaiting = false;
+        playClip(0, null, false);
+    });
+    stepBtn.addEventListener('click', function () {
+        if (!audioOn || !state) { return; }
+        if (!nar.paused && curClipKey === state) { stopVoice(); return; }
+        runStep(state, true);
+    });
+
+    /* the voice clips land in voice/; until they are there the page runs on
+       the timed reveal and the listen buttons stay out of sight */
+    if (window.fetch) {
+        fetch(CLIPS[0], { method: 'HEAD' }).then(function (r) {
+            if (!r.ok) { throw new Error('no voice'); }
+            audioOn = true;
+            introBtn.hidden = false;
+            stepBtn.hidden = false;
+        }).catch(function () { audioOn = false; });
+    }
 
     drawFrame();
     reset();

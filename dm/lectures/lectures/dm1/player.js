@@ -1001,7 +1001,7 @@
   var RES_KEY = 'dm-pos-' + ((location.pathname.match(/dm(\d+)\//) || [0, 'x'])[1]);
   var restoring = false, pendingSeek = null;
   function curSegId() { var s = M.slides[si]; return (s && s.segments[gi] && s.segments[gi].id) || null; }
-  function savePos(withOffset) {
+  function savePos(withOffset) { return;
     if (restoring || BR) return;
     var id = curSegId();
     if (!id) return;
@@ -1057,7 +1057,8 @@
   }
 
   setSpeed(speed);
-  if (!fromHash()) { if (!restorePos()) loadSlide(0, 0); }
+  try { localStorage.removeItem(RES_KEY); } catch (e) {}
+  if (!fromHash()) loadSlide(0, 0);
 
 
   syncSide();

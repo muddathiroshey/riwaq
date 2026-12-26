@@ -297,6 +297,491 @@ html.fs .dock { position: absolute !important; inset-inline: 0; bottom: 0; borde
 html.fs .player .topbtn { top: 14px; right: 14px; }
   .celllayer { z-index: 30; }
   .celltext { z-index: 30; }
+
+/* palette for the written-question block, carried from the mockup */
+:root {
+    --ok: #1f7a3f;
+    --ok-bg: #e8f4ec;
+    --ok-line: #a9d3b8;
+    --bad: #b3261e;
+    --bad-bg: #fbeae8;
+    --bad-line: #e6b3ae;
+}
+
+/* written questions, carried from the lecture 7 mockup */
+/* ---------- sections ---------- */
+
+.secs { padding: 0 18px; }
+.sec { margin: 22px 0 0; }
+.sec + .sec { border-top: 1px solid var(--hair); padding-top: 20px; }
+.eyebrow {
+    display: inline-block;
+    margin: 0 0 8px;
+    padding: 2px 9px;
+    border: 1px solid #ead7c9;
+    border-radius: 999px;
+    background: #f7ece5;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+}
+.sec h2 { margin: 0 0 6px; font-size: 20px; line-height: 1.35; letter-spacing: -0.01em; }
+.secsub { margin: 0 0 14px; font-size: 12.5px; line-height: 1.75; color: var(--ink-2); }
+/* ---------- the four cells ---------- */
+
+.mx {
+    direction: ltr;
+    display: grid;
+    grid-template-columns: 52px 1fr 1fr;
+    gap: 6px;
+    align-items: stretch;
+}
+.mxh {
+    font-size: 10.5px;
+    line-height: 1.35;
+    color: var(--ink-2);
+    text-align: center;
+    padding: 0 2px 2px;
+    font-weight: 600;
+}
+.mxl {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    line-height: 1.3;
+    color: var(--ink-2);
+    text-align: center;
+    font-weight: 600;
+}
+.cell {
+    border: 1.6px solid var(--hair-strong);
+    border-radius: 12px;
+    background: #fff;
+    padding: 9px 7px 8px;
+    text-align: center;
+}
+.cell.ok { border-color: var(--ok); }
+.cell.bad { border-color: var(--bad); }
+.cell .abbr {
+    display: inline-block;
+    padding: 1px 7px;
+    border: 1px solid var(--hair);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink-2);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+.cell.ok .abbr { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok); }
+.cell.bad .abbr { background: var(--bad-bg); border-color: var(--bad-line); color: var(--bad); }
+.cell b { display: block; margin: 6px 0 1px; font-size: 12.5px; line-height: 1.3; }
+.cell .desc { display: block; font-size: 11.5px; color: var(--ink-2); line-height: 1.4; }
+.cell .mn { display: block; margin-top: 5px; font-size: 10px; font-style: italic; line-height: 1.4; color: var(--ink-2); }
+.mxnote {
+    margin: 10px 0 0;
+    padding: 9px 11px;
+    border: 1px solid var(--hair);
+    border-radius: 11px;
+    background: #fbf7f0;
+    font-size: 11.5px;
+    line-height: 1.8;
+    color: var(--ink-2);
+}
+.mxnote b { color: var(--ink); font-weight: 600; }
+/* ---------- formulas ---------- */
+
+.frow {
+    display: grid;
+    grid-template-columns: 122px 1fr;
+    gap: 12px;
+    align-items: center;
+    margin: 0 0 8px;
+    padding: 11px 12px;
+    border: 1px solid var(--hair);
+    border-radius: 14px;
+    background: #fff;
+}
+.fx { min-width: 0; }
+.fname { font-size: 12.5px; font-weight: 700; line-height: 1.35; }
+.fname i { display: block; margin-top: 1px; font-style: normal; font-weight: 400; font-size: 10.5px; color: var(--ink-2); }
+.fexpr {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 7px;
+    direction: ltr;
+    font-family: Georgia, "DejaVu Serif", "Times New Roman", serif;
+    font-size: 11.5px;
+    line-height: 1.2;
+}
+.frac { display: inline-flex; flex-direction: column; align-items: center; }
+.frac .n { padding: 0 5px 2px; border-bottom: 1.2px solid var(--ink); white-space: nowrap; }
+.frac .d { padding: 2px 5px 0; white-space: nowrap; }
+.f1 .fexpr { font-size: 10.5px; }
+.fgloss { margin: 0; font-size: 12.5px; line-height: 1.8; color: #2b2622; }
+.fs { display: inline-block; margin-inline-start: 3px; font-size: 10.5px; color: var(--ink-2); white-space: nowrap; }
+.callout {
+    margin: 10px 0 0;
+    padding: 10px 12px;
+    border: 1px solid #e6d3c9;
+    border-radius: 12px;
+    background: #fdf4f0;
+    font-size: 11.5px;
+    line-height: 1.8;
+    color: #7d3a26;
+}
+.callout b { color: var(--accent); }
+/* ---------- lecture questions ---------- */
+
+.qhead { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.qhead h2 { margin: 0; }
+.sc {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    margin-top: 2px;
+    padding: 6px 12px;
+    border: 1px solid var(--hair);
+    border-radius: 999px;
+    background: var(--card);
+    direction: ltr;
+}
+.sc b { font-size: 17px; font-variant-numeric: tabular-nums; }
+.sc i { font-style: normal; font-size: 12px; color: var(--ink-2); }
+.qprog { height: 3px; margin: 12px 0 14px; border-radius: 999px; background: var(--hair); overflow: hidden; }
+.qprog i { display: block; height: 100%; width: 50%; background: var(--accent); }
+.q {
+    margin: 0 0 10px;
+    padding: 14px 14px 12px;
+    border: 1px solid var(--hair);
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: 0 6px 18px rgba(28, 25, 23, 0.05);
+}
+.qtop { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.qn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 6px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+.qt { font-size: 11.5px; color: var(--ink-2); }
+.qtag { margin-inline-start: auto; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; display: none; }
+.q.done .qtag { display: inline-block; }
+.qtag.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-line); }
+.qtag.bad { background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad-line); }
+.stem { margin: 0 0 10px; font-size: 16px; line-height: 1.45; direction: ltr; text-align: left; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 13px;
+    border: 1px solid var(--hair-strong);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    line-height: 1.4;
+    text-align: left;
+    direction: ltr;
+}
+.opt .k {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--hair-strong);
+    border-radius: 7px;
+    background: var(--paper);
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 700;
+}
+.opt .t { flex: 1 1 auto; direction: ltr; unicode-bidi: isolate; }
+.q.done .opt { opacity: 0.55; }
+.q.done .opt.ok, .q.done .opt.bad { opacity: 1; }
+.opt.ok { background: var(--ok-bg); border-color: var(--ok); }
+.opt.ok .k { background: var(--ok); border-color: var(--ok); color: #fff; }
+.opt.bad { background: var(--bad-bg); border-color: var(--bad); }
+.opt.bad .k { background: var(--bad); border-color: var(--bad); color: #fff; }
+.expl { display: none; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--hair-strong); }
+.q.done .expl { display: block; }
+.expl .chip {
+    display: inline-block;
+    margin-bottom: 6px;
+    padding: 2px 9px;
+    border: 1px solid #ead7c9;
+    border-radius: 999px;
+    background: #f7ece5;
+    color: var(--accent);
+    font-size: 11.5px;
+    font-weight: 700;
+}
+.expl p { margin: 0; font-size: 14px; line-height: 1.7; color: #2b2622; }
+.res {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 12px 0 2px;
+    padding: 12px 14px;
+    border: 1px solid var(--hair);
+    border-radius: 14px;
+    background: var(--card);
+    font-size: 14px;
+}
+.res b { font-size: 17px; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+/* ---------- written-exam problems ---------- */
+
+.wblock { margin: 0 0 2px; }
+.sh3 { margin: 0 0 6px; font-size: 15.5px; font-weight: 700; line-height: 1.45; letter-spacing: -0.01em; }
+.pnote { margin: 0 0 14px; font-size: 12px; line-height: 1.8; color: var(--ink-2); }
+.prob {
+    margin: 0 0 12px;
+    padding: 14px 13px 13px;
+    border: 1px solid var(--hair);
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: 0 6px 18px rgba(28, 25, 23, 0.05);
+}
+.ptop { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+.pn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 0 10px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.pmeta { margin-inline-start: auto; font-size: 10.5px; line-height: 1.4; color: var(--ink-2); text-align: left; }
+.pstem { margin: 0 0 12px; font-size: 13.5px; line-height: 1.9; }
+/* number inside a drawn cell */
+.cell .num {
+    display: block;
+    margin-top: 4px;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+}
+.cell .num.unk { color: var(--ink-2); font-size: 22px; }
+/* given-values strip */
+.givens { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin: 0 0 12px; }
+.gv {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 5px;
+    padding: 4px 9px;
+    font-size: 11px;
+    border: 1px solid var(--hair);
+    border-radius: 999px;
+    background: #fbf7f0;
+    font-size: 11.5px;
+}
+.gv i { font-style: normal; color: var(--ink-2); }
+.gv b { font-variant-numeric: tabular-nums; direction: ltr; }
+/* dataset rows */
+.rows {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 8px;
+    font-size: 11.5px;
+    direction: ltr;
+}
+.rows th {
+    padding: 4px;
+    border: 1px solid var(--hair);
+    background: #fbf7f0;
+    color: var(--ink-2);
+    font-size: 10px;
+    font-weight: 600;
+    text-align: center;
+}
+.rows td {
+    padding: 4px;
+    border: 1px solid var(--hair);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+.rows td.id { color: var(--ink-2); font-size: 10.5px; }
+.rows .lab { font-weight: 600; }
+.rows tr.tp td, .rows tr.tn td { background: var(--ok-bg); }
+.rows tr.fn td, .rows tr.fp td { background: var(--bad-bg); }
+.rows tr.tp .lab, .rows tr.tn .lab { color: var(--ok); }
+.rows tr.fn .lab, .rows tr.fp .lab { color: var(--bad); }
+.rowsum {
+    margin: 0 0 12px;
+    padding: 7px 10px;
+    border: 1px dashed var(--hair-strong);
+    border-radius: 10px;
+    font-size: 11.5px;
+    line-height: 1.8;
+    color: var(--ink-2);
+}
+/* two models side by side */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 12px; }
+.duo .one {
+    padding: 8px 7px 7px;
+    border: 1px solid var(--hair);
+    border-radius: 13px;
+    background: #fff;
+}
+.duo .cap { margin: 0 0 7px; font-size: 11px; font-weight: 700; text-align: center; }
+.duo .acc {
+    margin: 7px 0 0;
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    text-align: center;
+}
+.duo .acc b { color: var(--ink); font-variant-numeric: tabular-nums; direction: ltr; }
+.m4 { direction: ltr; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.duo .cell { padding: 7px 4px 6px; border-radius: 10px; }
+.duo .cell .abbr { padding: 0 5px; font-size: 9px; }
+.duo .cell .num { margin-top: 3px; font-size: 15px; }
+/* comparison table */
+.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 0;
+    border: 1px solid var(--hair);
+    border-radius: 11px;
+    overflow: hidden;
+    font-size: 12px;
+}
+.cmp th, .cmp td {
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--hair);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+.cmp th {
+    background: #fbf7f0;
+    color: var(--ink-2);
+    font-size: 10.5px;
+    font-weight: 600;
+}
+.cmp th:first-child, .cmp td:first-child { text-align: right; font-variant-numeric: normal; }
+.cmp tr:last-child td { border-bottom: 0; }
+.cmp .win { color: var(--ok); font-weight: 700; }
+/* worked solution */
+.psol { margin-top: 13px; padding-top: 11px; border-top: 1px dashed var(--hair-strong); }
+.psol-h { margin: 0 0 10px; font-size: 11px; font-weight: 700; color: var(--accent); }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: st; }
+.steps li {
+    position: relative;
+    margin: 0 0 10px;
+    padding-inline-start: 25px;
+    font-size: 12.5px;
+    line-height: 1.8;
+}
+.steps li::before {
+    counter-increment: st;
+    content: counter(st);
+    position: absolute;
+    inset-inline-start: 0;
+    top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    border: 1px solid var(--hair-strong);
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--ink-2);
+    font-size: 10px;
+    font-weight: 700;
+}
+.calc {
+    display: block;
+    margin-top: 5px;
+    padding: 5px 8px;
+    border: 1px solid var(--hair);
+    border-radius: 8px;
+    background: #fbf7f0;
+    direction: ltr;
+    text-align: left;
+    font-family: Georgia, "DejaVu Serif", serif;
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: var(--ink);
+}
+.pans {
+    margin: 11px 0 0;
+    padding: 10px 11px;
+    border: 1px solid var(--ok-line);
+    border-radius: 11px;
+    background: var(--ok-bg);
+    font-size: 12.5px;
+    line-height: 1.9;
+    color: #17452a;
+}
+.pans b { color: var(--ok); }
+.eqline {
+    display: block;
+    margin: 7px 0 1px;
+    direction: ltr;
+    text-align: left;
+    font-family: Georgia, "DejaVu Serif", "Times New Roman", serif;
+    font-size: 12.5px;
+    line-height: 1.75;
+    font-variant-numeric: tabular-nums;
+    color: #17452a;
+}
+.rowsum .eqline { margin: 6px 0 0; font-size: 12px; color: var(--ink); }
+/* ---------- questions section: English, left to right ---------- */
+
+#questions { text-align: left; }
+#questions .secsub,
+#questions .pnote,
+#questions .pstem,
+#questions .expl p,
+#questions .pans,
+#questions .rowsum { text-align: left; }
+#questions .cmp th:first-child,
+#questions .cmp td:first-child { text-align: left; }
+#questions .pmeta { text-align: right; }
+@media (min-width: 640px) {
+    .frow { grid-template-columns: 152px 1fr; gap: 14px; }
+    .fgloss { font-size: 13px; }
+    .fexpr { font-size: 12.5px; }
+    .f1 .fexpr { font-size: 11.5px; }
+}
+@media (max-width: 359px) {
+    .prob { padding: 12px 10px; }
+    .cell .num { font-size: 17px; }
+    .duo .cell .num { font-size: 13.5px; }
+    .calc { font-size: 10.5px; }
+    .steps li { font-size: 12px; padding-inline-start: 22px; }
+}
+@media (max-width: 359px) {
+    .secs { padding: 0 14px; }
+    .frow { grid-template-columns: 108px 1fr; gap: 9px; padding: 10px; }
+}
 </style>
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
@@ -349,6 +834,407 @@ html.fs .player .topbtn { top: 14px; right: 14px; }
             <p class="meta" id="capMeta"></p>
         </div>
     </main>
+    <div class="secs" id="written">
+        <div class="secs">
+
+            <!-- 1. the four cells -->
+            <section class="sec">
+                <p class="eyebrow">شريحة 27</p>
+                <h2>الـ <bdi dir="ltr">Confusion Matrix</bdi></h2>
+                <p class="secsub">مصفوفة بتوريك عدد الـ <bdi dir="ltr">test cases</bdi> اللي اتصنّفت صح وغلط، ومنها بتتحسب كل المقاييس اللي تحت.</p>
+
+                <div class="mx">
+                    <div></div>
+                    <div class="mxh"><bdi dir="ltr">Predicted Positive</bdi></div>
+                    <div class="mxh"><bdi dir="ltr">Predicted Negative</bdi></div>
+
+                    <div class="mxl"><bdi dir="ltr">Actual</bdi><br><bdi dir="ltr">Positive</bdi></div>
+
+                    <div class="cell ok">
+                        <span class="abbr"><bdi dir="ltr">TP</bdi></span>
+                        <b><bdi dir="ltr">True Positive</bdi></b>
+                        <span class="desc"><bdi dir="ltr">Correct objects</bdi></span>
+                        <span class="mn"><bdi dir="ltr">we said yes, it was yes</bdi></span>
+                    </div>
+
+                    <div class="cell bad">
+                        <span class="abbr"><bdi dir="ltr">FN</bdi></span>
+                        <b><bdi dir="ltr">False Negative</bdi></b>
+                        <span class="desc"><bdi dir="ltr">Missed objects</bdi></span>
+                        <span class="mn"><bdi dir="ltr">we said no, it was yes</bdi></span>
+                    </div>
+
+                    <div class="mxl"><bdi dir="ltr">Actual</bdi><br><bdi dir="ltr">Negative</bdi></div>
+
+                    <div class="cell bad">
+                        <span class="abbr"><bdi dir="ltr">FP</bdi></span>
+                        <b><bdi dir="ltr">False Positive</bdi></b>
+                        <span class="desc"><bdi dir="ltr">Extra objects</bdi></span>
+                        <span class="mn"><bdi dir="ltr">we said yes, it was no</bdi></span>
+                    </div>
+
+                    <div class="cell ok">
+                        <span class="abbr"><bdi dir="ltr">TN</bdi></span>
+                        <b><bdi dir="ltr">True Negative</bdi></b>
+                        <span class="desc"><bdi dir="ltr">No objects</bdi></span>
+                        <span class="mn"><bdi dir="ltr">we said no, it was no</bdi></span>
+                    </div>
+                </div>
+
+                <p class="mxnote"><b><bdi dir="ltr">Type I Error</bdi></b> هي خلية الـ <bdi dir="ltr">FN</bdi>: فوّتنا حالة موجودة. و<b><bdi dir="ltr">Type II Error</bdi></b> هي خلية الـ <bdi dir="ltr">FP</bdi>: قلنا موجودة وهي مش موجودة. وده نفس ترتيب الأسهم على شريحة 27.</p>
+            </section>
+
+            <!-- 2. formulas -->
+            <section class="sec">
+                <p class="eyebrow">من شريحة 30 لـ 33</p>
+                <h2>القوانين اللي تتحفظ</h2>
+                <p class="secsub">كل مقياس، قانونه، وسطر واحد يفسّره. كلهم خارجين من نفس الأربع خلايا.</p>
+
+                <div class="frow">
+                    <div class="fx">
+                        <div class="fname"><bdi dir="ltr">Precision</bdi> <i><bdi dir="ltr">(Exactness)</bdi></i></div>
+                        <div class="fexpr"><span class="frac"><span class="n"><bdi dir="ltr">TP</bdi></span><span class="d"><bdi dir="ltr">(TP+FP)</bdi></span></span></div>
+                    </div>
+                    <p class="fgloss">من كل اللي قلنا عليهم موجب، كام واحد فعلاً موجب. <span class="fs">(شريحة 30)</span></p>
+                </div>
+
+                <div class="frow">
+                    <div class="fx">
+                        <div class="fname"><bdi dir="ltr">Recall</bdi> <i><bdi dir="ltr">(Completeness)</bdi></i></div>
+                        <div class="fexpr"><span class="frac"><span class="n"><bdi dir="ltr">TP</bdi></span><span class="d"><bdi dir="ltr">(TP+FN)</bdi></span></span></div>
+                    </div>
+                    <p class="fgloss">من كل الحالات الموجبة الحقيقية، كام واحد لقيناه. <span class="fs">(شريحة 30)</span></p>
+                </div>
+
+                <div class="frow">
+                    <div class="fx">
+                        <div class="fname"><bdi dir="ltr">Accuracy</bdi> <i><bdi dir="ltr">(recognition rate)</bdi></i></div>
+                        <div class="fexpr"><span class="frac"><span class="n"><bdi dir="ltr">TP + TN</bdi></span><span class="d"><bdi dir="ltr">All</bdi></span></span></div>
+                    </div>
+                    <p class="fgloss">نسبة الـ <bdi dir="ltr">tuples</bdi> اللي اتصنّفت صح على المجموع كله. <span class="fs">(شريحة 31)</span></p>
+                </div>
+
+                <div class="frow">
+                    <div class="fx">
+                        <div class="fname"><bdi dir="ltr">Error rate</bdi></div>
+                        <div class="fexpr"><span class="frac"><span class="n"><bdi dir="ltr">FP + FN</bdi></span><span class="d"><bdi dir="ltr">All</bdi></span></span></div>
+                    </div>
+                    <p class="fgloss">نسبة الغلط: واحد ناقص الـ <bdi dir="ltr">accuracy</bdi>. <span class="fs">(شريحة 31)</span></p>
+                </div>
+
+                <div class="frow f1">
+                    <div class="fx">
+                        <div class="fname"><bdi dir="ltr">F measure</bdi> <i><bdi dir="ltr">(F1 / F-score)</bdi></i></div>
+                        <div class="fexpr"><span class="frac"><span class="n"><bdi dir="ltr">2 × Recall × Precision</bdi></span><span class="d"><bdi dir="ltr">Recall + Precision</bdi></span></span></div>
+                    </div>
+                    <p class="fgloss">الـ <bdi dir="ltr">harmonic mean</bdi> بين الـ <bdi dir="ltr">precision</bdi> والـ <bdi dir="ltr">recall</bdi>، مش متوسط عادي، لو واحد فيهم صفر النتيجة صفر. <span class="fs">(شريحة 31)</span></p>
+                </div>
+
+                <div class="frow">
+                    <div class="fx">
+                        <div class="fname"><bdi dir="ltr">Sensitivity</bdi> <i><bdi dir="ltr">(True Positive rate)</bdi></i></div>
+                        <div class="fexpr"><span class="frac"><span class="n"><bdi dir="ltr">TP</bdi></span><span class="d"><bdi dir="ltr">P</bdi></span></span></div>
+                    </div>
+                    <p class="fgloss">من كل اللي عندهم المرض فعلاً، كام واحد اتصنّف صح. <span class="fs">(شريحة 32)</span></p>
+                </div>
+
+                <div class="frow">
+                    <div class="fx">
+                        <div class="fname"><bdi dir="ltr">Specificity</bdi> <i><bdi dir="ltr">(True Negative rate)</bdi></i></div>
+                        <div class="fexpr"><span class="frac"><span class="n"><bdi dir="ltr">TN</bdi></span><span class="d"><bdi dir="ltr">N</bdi></span></span></div>
+                    </div>
+                    <p class="fgloss">من كل اللي معندهمش المرض، كام واحد اتصنّف صح كسليم. <span class="fs">(شريحة 32)</span></p>
+                </div>
+
+                <p class="callout"><b><bdi dir="ltr">Accuracy paradox</bdi></b>: على شريحة 33 الـ <bdi dir="ltr">accuracy</bdi> بتطلع من <bdi dir="ltr">98%</bdi> لـ <bdi dir="ltr">98.5%</bdi> والموديل وقف يشتغل. عشان كده التقييم مايبقاش على الـ <bdi dir="ltr">accuracy</bdi> لوحدها، والـ <bdi dir="ltr">class imbalance</bdi> (زي الـ <bdi dir="ltr">fraud</bdi> أو الـ <bdi dir="ltr">HIV)</bdi> هو اللي بيخليها تضلّل.</p>
+            </section>
+
+            <!-- 3. the lecture's own questions -->
+                        <section class="sec" id="questions" dir="ltr">
+                <div class="qhead">
+                    <div>
+                        <p class="eyebrow">Test yourself</p>
+                        <h2>Lecture questions</h2>
+                    </div>
+                    <div class="sc"><b>1</b><i>/ 4</i></div>
+                </div>
+                <p class="secsub">Tap the answer you pick and it grades on the spot; every answer carries the slide it comes from.</p>
+                <div class="qprog"><i></i></div>
+
+                <div class="wblock">
+                    <p class="eyebrow">Written exam</p>
+                    <h3 class="sh3">Written-exam problems</h3>
+                    <p class="pnote">Four problems in the shape they come in the exam: they are not solved with one tap, they are solved step by step and the number has to come out of the arithmetic. Work them on paper first; the full solution sits under each problem. The multiple-choice questions that grade themselves are below them.</p>
+                </div>
+
+                <article class="prob">
+                    <div class="ptop"><span class="pn">Problem 1</span><span class="pmeta">Slide 27 · from the matrix to every metric</span></div>
+                    <p class="pstem">A model classifies credit-card transactions as fraud or normal. On a test set of 2,000 transactions it produced this matrix. Compute every metric on this page from the matrix, and put them all on one line at the end.</p>
+
+                    <div class="mx">
+                        <div></div>
+                        <div class="mxh">Predicted Positive</div>
+                        <div class="mxh">Predicted Negative</div>
+                        <div class="mxl">Actual<br>Positive</div>
+                        <div class="cell ok"><span class="abbr">TP</span><span class="num">120</span></div>
+                        <div class="cell bad"><span class="abbr">FN</span><span class="num">60</span></div>
+                        <div class="mxl">Actual<br>Negative</div>
+                        <div class="cell bad"><span class="abbr">FP</span><span class="num">30</span></div>
+                        <div class="cell ok"><span class="abbr">TN</span><span class="num">1790</span></div>
+                    </div>
+
+                    <div class="psol">
+                        <p class="psol-h">Step by step</p>
+                        <ol class="steps">
+                            <li>Start with the grand total.
+                                <span class="calc">All = TP + FP + FN + TN = 120 + 30 + 60 + 1790 = 2000</span></li>
+                            <li>Precision: of everyone we called fraud, how many really were fraud.
+                                <span class="calc">Precision = TP / (TP + FP) = 120 / (120 + 30) = 120 / 150 = 0.800</span></li>
+                            <li>Recall: of everyone who really was fraud, how many did we catch.
+                                <span class="calc">Recall = TP / (TP + FN) = 120 / (120 + 60) = 120 / 180 = 0.667</span></li>
+                            <li>Sensitivity is exactly recall here, because its denominator is P, which is the same as TP + FN.
+                                <span class="calc">P = 120 + 60 = 180 → Sensitivity = TP / P = 120 / 180 = 0.667</span></li>
+                            <li>Specificity: of everyone who is not fraud, how many were correctly called clean.
+                                <span class="calc">N = FP + TN = 30 + 1790 = 1820 → Specificity = TN / N = 1790 / 1820 = 0.984</span></li>
+                            <li>Accuracy: the correct calls over the total.
+                                <span class="calc">Accuracy = (TP + TN) / All = (120 + 1790) / 2000 = 1910 / 2000 = 0.955</span></li>
+                            <li>Error rate: the wrong calls over the total, or one minus accuracy.
+                                <span class="calc">Error rate = (FP + FN) / All = (30 + 60) / 2000 = 90 / 2000 = 0.045 = 1 − 0.955 ✓</span></li>
+                            <li>F measure: the harmonic mean of precision and recall.
+                                <span class="calc">F1 = 2 × 0.800 × 0.667 / (0.800 + 0.667) = 1.067 / 1.467 = 0.727</span></li>
+                        </ol>
+                        <p class="pans"><b>Answer:</b><span class="eqline">precision 0.800 · recall = sensitivity 0.667 · specificity 0.984 · accuracy 0.955 · error rate 0.045 · F1 0.727</span>Note that accuracy looks high at 95.5% while recall is middling: the 1,790 true negatives are carrying the number, not the positive cases.</p>
+                    </div>
+                </article>
+
+                <article class="prob">
+                    <div class="ptop"><span class="pn">Problem 2</span><span class="pmeta">Slides 30-32 · the reverse direction</span></div>
+                    <p class="pstem">The reverse of the problem above: here we have the metrics and not the counts. A model on the same data gives recall = 0.60, precision = 0.75 and specificity = 0.90, with P = 500 real positive cases. Rebuild the whole matrix, then compute accuracy and error rate.</p>
+
+                    <div class="givens">
+                        <span class="gv"><i>precision</i><b>0.75</b></span>
+                        <span class="gv"><i>recall</i><b>0.60</b></span>
+                        <span class="gv"><i>specificity</i><b>0.90</b></span>
+                        <span class="gv"><i>P</i><b>500</b></span>
+                    </div>
+
+                    <div class="mx">
+                        <div></div>
+                        <div class="mxh">Predicted Positive</div>
+                        <div class="mxh">Predicted Negative</div>
+                        <div class="mxl">Actual<br>Positive</div>
+                        <div class="cell ok"><span class="abbr">TP</span><span class="num unk">?</span></div>
+                        <div class="cell bad"><span class="abbr">FN</span><span class="num unk">?</span></div>
+                        <div class="mxl">Actual<br>Negative</div>
+                        <div class="cell bad"><span class="abbr">FP</span><span class="num unk">?</span></div>
+                        <div class="cell ok"><span class="abbr">TN</span><span class="num unk">?</span></div>
+                    </div>
+
+                    <div class="psol">
+                        <p class="psol-h">Step by step</p>
+                        <ol class="steps">
+                            <li>Get TP from recall, since recall = TP / P.
+                                <span class="calc">TP = recall × P = 0.60 × 500 = 300</span></li>
+                            <li>The rest of P is what we missed.
+                                <span class="calc">FN = P − TP = 500 − 300 = 200</span></li>
+                            <li>Get FP from precision.
+                                <span class="calc">0.75 = 300 / (300 + FP) → 300 + FP = 400 → FP = 100</span></li>
+                            <li>Specificity gives TN without knowing All, because N = FP + TN.
+                                <span class="calc">0.90 = TN / (100 + TN) → TN = 0.90 × (100 + TN) → 0.10 × TN = 90 → TN = 900</span></li>
+                            <li>Now everything is known, so fill the matrix.
+                                <span class="calc">N = FP + TN = 100 + 900 = 1000 · All = 300 + 100 + 200 + 900 = 1500</span></li>
+                            <li>Close with accuracy and error rate as a check that the arithmetic holds together.
+                                <span class="calc">Accuracy = (TP + TN) / All = (300 + 900) / 1500 = 1200 / 1500 = 0.800</span>
+                                <span class="calc">Error rate = (FP + FN) / All = (100 + 200) / 1500 = 300 / 1500 = 0.200 = 1 − 0.800 ✓</span></li>
+                        </ol>
+                        <p class="pans"><b>Answer:</b><span class="eqline">TP = 300 · FP = 100 · FN = 200 · TN = 900 · accuracy 0.800 · error rate 0.200</span>Specificity alone was enough to pull TN out without knowing All, and that is what separates the two problems.</p>
+                    </div>
+                </article>
+
+                <article class="prob">
+                    <div class="ptop"><span class="pn">Problem 3</span><span class="pmeta">Slides 32-33 · class imbalance</span></div>
+                    <p class="pstem">Imbalanced fraud data: of 1,000 transactions only 20 are fraud, that is 2%. A model decided to predict fraud in two cases only, and both were right. Below is a sample of the rows as the model saw them. Compute accuracy, precision, recall and F1, then compare against the accuracy of a trivial model that predicts "no fraud" everywhere.</p>
+
+                    <table class="rows">
+                        <thead><tr><th>#</th><th>Actual</th><th>Predicted</th><th>Outcome</th></tr></thead>
+                        <tbody>
+                            <tr class="tp"><td class="id">1</td><td class="lab">fraud</td><td class="lab">fraud</td><td>TP</td></tr>
+                            <tr class="fn"><td class="id">2</td><td class="lab">fraud</td><td class="lab">normal</td><td>FN</td></tr>
+                            <tr class="tn"><td class="id">3</td><td class="lab">normal</td><td class="lab">normal</td><td>TN</td></tr>
+                            <tr class="fn"><td class="id">4</td><td class="lab">fraud</td><td class="lab">normal</td><td>FN</td></tr>
+                            <tr class="tn"><td class="id">5</td><td class="lab">normal</td><td class="lab">normal</td><td>TN</td></tr>
+                            <tr class="tp"><td class="id">6</td><td class="lab">fraud</td><td class="lab">fraud</td><td>TP</td></tr>
+                            <tr class="tn"><td class="id">7</td><td class="lab">normal</td><td class="lab">normal</td><td>TN</td></tr>
+                            <tr class="tn"><td class="id">8</td><td class="lab">normal</td><td class="lab">normal</td><td>TN</td></tr>
+                            <tr class="tn"><td class="id">9</td><td class="lab">normal</td><td class="lab">normal</td><td>TN</td></tr>
+                            <tr class="tn"><td class="id">10</td><td class="lab">normal</td><td class="lab">normal</td><td>TN</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="rowsum">That is 10 rows out of 1,000. The remaining rows: 16 fraud all called normal, and 974 normal all classified correctly. So the totals:<span class="eqline">TP = 2 · FN = 18 · FP = 0 · TN = 980</span></p>
+
+                    <div class="psol">
+                        <p class="psol-h">Step by step</p>
+                        <ol class="steps">
+                            <li>First the positive rate, because it is the root of the problem.
+                                <span class="calc">Base rate = 20 / 1000 = 0.02 = 2%</span></li>
+                            <li>The trivial model that says negative everywhere:
+                                <span class="calc">TP = 0, FP = 0, FN = 20, TN = 980 → Accuracy = (0 + 980) / 1000 = 0.980</span></li>
+                            <li>And this is its recall, to see what it catches.
+                                <span class="calc">Recall = TP / (TP + FN) = 0 / (0 + 20) = 0.000</span></li>
+                            <li>The model that actually works: its accuracy is almost the same.
+                                <span class="calc">Accuracy = (2 + 980) / 1000 = 982 / 1000 = 0.982</span></li>
+                            <li>But its precision says something else.
+                                <span class="calc">Precision = TP / (TP + FP) = 2 / (2 + 0) = 1.000</span></li>
+                            <li>And recall tells the truth.
+                                <span class="calc">Recall = TP / (TP + FN) = 2 / (2 + 18) = 2 / 20 = 0.100</span></li>
+                            <li>F1 folds the two into one number.
+                                <span class="calc">F1 = 2 × 1.000 × 0.100 / (1.000 + 0.100) = 0.200 / 1.100 = 0.182</span></li>
+                            <li>And the gap between it and the trivial model on accuracy.
+                                <span class="calc">0.982 − 0.980 = 0.002</span></li>
+                        </ol>
+                        <p class="pans"><b>Answer:</b><span class="eqline">accuracy 0.982 · precision 1.000 · recall 0.100 · F1 0.182</span>Precision 1.000 means every positive prediction was right, but it only made two of them. Its gap from a model that does nothing is 0.002 in accuracy. When the class is 2%, accuracy measures the negatives, not the model: that is class imbalance (slide 32) and the accuracy paradox (slide 33). The verdict here rests on recall, and precision alone misleads the same way accuracy does.</p>
+                    </div>
+                </article>
+
+                <article class="prob">
+                    <div class="ptop"><span class="pn">Problem 4</span><span class="pmeta">Slide 33 · two models</span></div>
+                    <p class="pstem">Two models trained on the same test set: 1,000 cases, 100 of them positive. X is cautious and Y is bold, and both matrices are below (row = actual, column = predicted, as in the matrix above). Compute precision, recall, accuracy and F1 for both, then decide: which one do you pick, and why?</p>
+
+                    <div class="duo">
+                        <div class="one">
+                            <p class="cap">Model X · cautious</p>
+                            <div class="m4">
+                                <div class="cell ok"><span class="abbr">TP</span><span class="num">70</span></div>
+                                <div class="cell bad"><span class="abbr">FN</span><span class="num">30</span></div>
+                                <div class="cell bad"><span class="abbr">FP</span><span class="num">20</span></div>
+                                <div class="cell ok"><span class="abbr">TN</span><span class="num">880</span></div>
+                            </div>
+                            <p class="acc">Accuracy = <b>0.950</b></p>
+                        </div>
+                        <div class="one">
+                            <p class="cap">Model Y · bold</p>
+                            <div class="m4">
+                                <div class="cell ok"><span class="abbr">TP</span><span class="num">92</span></div>
+                                <div class="cell bad"><span class="abbr">FN</span><span class="num">8</span></div>
+                                <div class="cell bad"><span class="abbr">FP</span><span class="num">120</span></div>
+                                <div class="cell ok"><span class="abbr">TN</span><span class="num">780</span></div>
+                            </div>
+                            <p class="acc">Accuracy = <b>0.872</b></p>
+                        </div>
+                    </div>
+
+                    <div class="psol">
+                        <p class="psol-h">Step by step</p>
+                        <ol class="steps">
+                            <li>Model X · precision.
+                                <span class="calc">X: Precision = 70 / (70 + 20) = 70 / 90 = 0.778</span></li>
+                            <li>Model X · recall.
+                                <span class="calc">X: Recall = 70 / (70 + 30) = 70 / 100 = 0.700</span></li>
+                            <li>Model X · accuracy.
+                                <span class="calc">X: Accuracy = (70 + 880) / 1000 = 950 / 1000 = 0.950</span></li>
+                            <li>Model X · F1.
+                                <span class="calc">X: F1 = 2 × 0.778 × 0.700 / (0.778 + 0.700) = 1.089 / 1.478 = 0.737</span></li>
+                            <li>Model Y · precision.
+                                <span class="calc">Y: Precision = 92 / (92 + 120) = 92 / 212 = 0.434</span></li>
+                            <li>Model Y · recall.
+                                <span class="calc">Y: Recall = 92 / (92 + 8) = 92 / 100 = 0.920</span></li>
+                            <li>Model Y · accuracy.
+                                <span class="calc">Y: Accuracy = (92 + 780) / 1000 = 872 / 1000 = 0.872</span></li>
+                            <li>Model Y · F1.
+                                <span class="calc">Y: F1 = 2 × 0.434 × 0.920 / (0.434 + 0.920) = 0.799 / 1.354 = 0.590</span></li>
+                        </ol>
+
+                        <table class="cmp">
+                            <thead><tr><th>Metric</th><th>Model X</th><th>Model Y</th></tr></thead>
+                            <tbody>
+                                <tr><td>Precision</td><td class="win">0.778</td><td>0.434</td></tr>
+                                <tr><td>Recall</td><td>0.700</td><td class="win">0.920</td></tr>
+                                <tr><td>Accuracy</td><td class="win">0.950</td><td>0.872</td></tr>
+                                <tr><td>F1</td><td class="win">0.737</td><td>0.590</td></tr>
+                            </tbody>
+                        </table>
+
+                        <p class="pans"><b>Answer:</b> X wins on precision, accuracy and F1, and Y wins on recall only. There is no right choice without a cost. If an FN (a fraud that slipped through) costs far more than an FP (a false alarm and a review), take Y, because it catches 92 of 100 instead of 70, at the price of 100 extra false alarms. If an FP is expensive (you close a working customer's account), take X. F1 sides with X because it weighs precision and recall equally, and that is a choice, not a law.</p>
+                    </div>
+                </article>
+
+                <p class="eyebrow">Multiple choice and true / false</p>
+
+                <article class="q done">
+                    <div class="qtop">
+                        <span class="qn">1</span>
+                        <span class="qt">Multiple choice · MCQ</span>
+                        <span class="qtag ok">Correct ✓</span>
+                    </div>
+                    <p class="stem">In the confusion matrix, which cell does the lecture label as the Type I Error?</p>
+                    <div class="opts">
+                        <div class="opt ok"><span class="k">✓</span><span class="t">False Negative (FN): the case was positive and we predicted negative</span></div>
+                        <div class="opt"><span class="k">B</span><span class="t">False Positive (FP): the case was negative and we predicted positive</span></div>
+                        <div class="opt"><span class="k">C</span><span class="t">True Positive (TP): correctly predicted disease</span></div>
+                        <div class="opt"><span class="k">D</span><span class="t">True Negative (TN): correctly predicted no disease</span></div>
+                    </div>
+                    <div class="expl">
+                        <div class="chip">Slide 27</div>
+                        <p>The Type I Error on slide 27 points at the FN cell: the case the model called negative that really was positive. The Type II Error points at the FP cell: it called it positive when it was not there.</p>
+                    </div>
+                </article>
+
+                <article class="q done">
+                    <div class="qtop">
+                        <span class="qn">2</span>
+                        <span class="qt">True / False</span>
+                        <span class="qtag bad">Wrong ✗</span>
+                    </div>
+                    <p class="stem">A model can report a higher accuracy after it has stopped working properly.</p>
+                    <div class="opts">
+                        <div class="opt ok"><span class="k">✓</span><span class="t">True</span></div>
+                        <div class="opt bad"><span class="k">✗</span><span class="t">False</span></div>
+                    </div>
+                    <div class="expl">
+                        <div class="chip">Slide 33</div>
+                        <p>Answer: True. The slide shows accuracy climbing from 98% to 98.5% while the model stopped working, so evaluation cannot rest on accuracy alone.</p>
+                    </div>
+                </article>
+
+                <article class="q">
+                    <div class="qtop">
+                        <span class="qn">3</span>
+                        <span class="qt">Multiple choice · MCQ</span>
+                        <span class="qtag"></span>
+                    </div>
+                    <p class="stem">Which metric is defined as the harmonic mean of precision and recall?</p>
+                    <div class="opts">
+                        <div class="opt"><span class="k">A</span><span class="t">Accuracy</span></div>
+                        <div class="opt"><span class="k">B</span><span class="t">Error rate</span></div>
+                        <div class="opt"><span class="k">C</span><span class="t">F measure (F1)</span></div>
+                        <div class="opt"><span class="k">D</span><span class="t">Specificity</span></div>
+                    </div>
+                    <div class="expl">
+                        <div class="chip">Slide 31</div>
+                        <p>The slide defines the F measure as the harmonic mean of precision and recall.</p>
+                    </div>
+                </article>
+
+                <article class="q">
+                    <div class="qtop">
+                        <span class="qn">4</span>
+                        <span class="qt">True / False</span>
+                        <span class="qtag"></span>
+                    </div>
+                    <p class="stem">Specificity is the true positive recognition rate, written as TP / P.</p>
+                    <div class="opts">
+                        <div class="opt"><span class="k">A</span><span class="t">True</span></div>
+                        <div class="opt"><span class="k">B</span><span class="t">False</span></div>
+                    </div>
+                    <div class="expl">
+                        <div class="chip">Slide 32</div>
+                        <p>Answer: False. What is written TP / P is sensitivity (the true positive rate). Specificity is the true negative rate and is written TN / N.</p>
+                    </div>
+                </article>
+
+                <div class="res"><b>1 / 4</b><span>2 questions left</span></div>
+            </section>
+</div>
     <section id="revision"></section>
     <p class="foot" id="foot">شرح Instinct · آخر تحديث ٢٤/١٢/٢٠٢٦</p>
 </div>
@@ -357,5 +1243,26 @@ html.fs .player .topbtn { top: 14px; right: 14px; }
 <script src="player.js?v=77c406f6"></script>
 <script src="../../revision/banks/L7.js"></script>
 <script src="../../revision/revision.js"></script>
+<script>
+/* the score line under the written questions reports what is actually answered,
+   instead of the mockup's fixed numbers */
+(function () {
+    var sec = document.getElementById('questions');
+    if (!sec) return;
+    var qs = sec.querySelectorAll('.q');
+    var done = sec.querySelectorAll('.q.done');
+    var n = qs.length, d = done.length;
+    var sc = sec.querySelector('.sc');
+    if (sc) sc.innerHTML = '<b>' + d + '</b><i>/ ' + n + '</i>';
+    var bar = sec.querySelector('.qprog i');
+    if (bar) bar.style.width = (n ? Math.round(d / n * 100) : 0) + '%';
+    var res = sec.querySelector('.res');
+    if (res) {
+        var left = n - d;
+        res.innerHTML = '<b>' + d + ' / ' + n + '</b><span>' + left +
+            (left === 1 ? ' question left' : ' questions left') + '</span>';
+    }
+})();
+</script>
 </body>
 </html>

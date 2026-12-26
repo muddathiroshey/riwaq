@@ -284,7 +284,10 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
             cols.forEach(function (c, j) {
                 if (j > i) { html += '<td class="empty"></td>'; return; }
                 if (j === i) { html += '<td class="diag">—</td>'; return; }
-                html += '<td data-r="' + r + '" data-c="' + c + '">' + m.rows[r][j] + '</td>';
+                /* the lower half mirrors the upper one: the distance between this row's
+                   cluster and the column's cluster lives in the earlier row */
+                var v = m.rows[cols[j]][i];
+                html += '<td data-r="' + r + '" data-c="' + c + '">' + v + '</td>';
             });
             html += '</tr>';
         });

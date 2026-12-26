@@ -267,7 +267,12 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","No
      up, a guide rises from each node, a guide runs out to the axis and the value is
      marked there, then the merge is drawn and the guides go - about 0.8s in all. A
      press that lands mid-step is ignored, and من الأول stops the step it interrupts. */
-  var busy=false, gen=0;
+  var busy=false, gen=0, axisMarks=[];
+  function layoutMarks(){
+    var arr=axisMarks.slice().sort(function(a,b){return a.y-b.y;}), gap=13, prev=-1e9;
+    arr.forEach(function(m){ m.dy=(m.y-prev<gap)?prev+gap:m.y; prev=m.dy; });
+    arr.forEach(function(m){ m.node.setAttribute('y',(m.dy+4).toFixed(1)); });
+  }
   function raf(dur,fn,done){
     var g=gen,t0=null;
     function f(t){
@@ -310,8 +315,10 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","No
         g.appendChild(gh);
         var tick=el('line',{x1:X0-8,y1:y,x2:X0,y2:y,stroke:'#9a3f26','stroke-width':2.6,opacity:0});
         g.appendChild(tick);
-        var vt=el('text',{x:X0+7,y:y+4,'text-anchor':'start','font-size':11.5,'font-weight':'600',fill:'#9a3f26','stroke':'#ffffff','stroke-width':3.5,'paint-order':'stroke',opacity:0});
+        var vt=el('text',{x:X0+8,y:y+4,'text-anchor':'start','direction':'ltr','font-size':11.5,'font-weight':'600',fill:'#9a3f26','stroke':'#ffffff','stroke-width':3.5,'paint-order':'stroke',opacity:0});
         vt.textContent=m.h.toFixed(1); g.appendChild(vt);
+        axisMarks.push({y:y,node:vt});
+        layoutMarks();
         raf(140,function(p){
           gh.setAttribute('x2',(X0+(xm-X0)*p).toFixed(1));
         },function(){
@@ -355,13 +362,13 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","No
   placeholder();
   showB.addEventListener('click',function(){
     gen++; busy=false; nextB.disabled=false;
-    axes(); step=0; nextB.hidden=false; showB.hidden=true; resetB.hidden=false;
+    axisMarks=[]; axes(); step=0; nextB.hidden=false; showB.hidden=true; resetB.hidden=false;
     st.textContent='خطوة 0 من '+M.length+' — المحوران فقط';
   });
   nextB.addEventListener('click',merge);
   resetB.addEventListener('click',function(){
     gen++; busy=false; nextB.disabled=false;
-    axes(); step=0; nextB.hidden=true; showB.hidden=false; resetB.hidden=true; st.textContent='جاهز';
+    axisMarks=[]; axes(); step=0; nextB.hidden=true; showB.hidden=false; resetB.hidden=true; st.textContent='جاهز';
   });
 })();
 </script>

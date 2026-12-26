@@ -5,11 +5,15 @@
   'use strict';
   var B = window.REVISION_BANK;
   if (!B || !B.questions || !B.questions.length) return;
-  /* the bank's options were reshuffled, so a stored answer index no longer means what it did:
-     the key carries the bank revision and an old store is simply ignored, not misread */
-  var KEY = 'dm-rev-' + B.lec + '-v2';
+  /* the answers belong to this visit only: every load starts the questions clean, and any
+     store an earlier build left behind is cleared so a returning visitor never sees it */
   var state = {};
-  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
+  (function clearOld() {
+    try {
+      localStorage.removeItem('dm-rev-' + B.lec);
+      localStorage.removeItem('dm-rev-' + B.lec + '-v2');
+    } catch (e) {}
+  })();
   var LETTERS = ['A', 'B', 'C', 'D', 'E'];
 
   function el(tag, cls, txt) {
@@ -18,7 +22,7 @@
     if (txt != null) n.textContent = txt;
     return n;
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function save() { /* nothing is persisted any more: the state lives in memory for this visit */ }
 
   var wrap = el('div', 'rv-wrap');
   wrap.setAttribute('dir', 'rtl');

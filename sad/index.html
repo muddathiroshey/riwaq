@@ -1365,7 +1365,7 @@ body.body-home {
 <script src="../offline.js?v=9103c080"></script>
 <script>
 /* bumped on every publish: the deck URL changes with it */
-var DECK_STAMP = '6b0d9e41';
+var DECK_STAMP = 'a41f7c02';
 
 window.PAGE = {
     source: "Systems Analysis & Design",
@@ -1373,7 +1373,7 @@ window.PAGE = {
     soonText: "المحاضرة {n} · بتتبني من جديد",
     defaultChapter: 1,
     chapters: [
-        {"n": 1},
+        {"n": 1, "frame": "lectures/sa1ch1/_emb.html", "ar": 1.2938},
         {"n": 2},
         {"n": 3},
         {"n": 4},
@@ -1451,6 +1451,12 @@ window.PAGE = {
         var hit = page.chapters.some(function (c) { return c.n === last; });
         if (hit) current = last;
     })();
+    if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+        try {
+            navigator.serviceWorker.register('lectures/sw.js?v=' + DECK_STAMP, { scope: 'lectures/' })
+                .catch(function () {});
+        } catch (err) {}
+    }
     var tabWord = page.tabWord || 'الفصل';
     function tabName(n) {
         return tabWord + ' ' + n;

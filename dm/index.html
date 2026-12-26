@@ -1482,12 +1482,8 @@ window.PAGE = {
            the frame follows - it is the only one that can also go down. This is just the
            first guess for a deck that has not reported yet */
         var next;
-        if (frameSizer.reported) {
-            next = Math.ceil(need + chrome) + 1;
-            if (Math.abs(next - frame.clientHeight) < 1) return;
-            /* a deck that reports owns its height: do not fight it with a guess */
-            return;
-        }
+        /* a deck that reports owns its height: do not fight it with a guess */
+        if (frameSizer.reported) return;
         if (frameSizer.since && Date.now() - frameSizer.since > 4000) {
             /* nothing arrived from the deck: fall back to what the document says */
             var docEl = doc.documentElement;

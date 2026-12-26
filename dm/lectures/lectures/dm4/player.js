@@ -962,10 +962,15 @@
     if (!embedded) return;
     parent.postMessage({ dm: 'height', h: reportedHeight(), w: Math.round(window.innerWidth || 0) }, '*');
   }
-  window.addEventListener('resize', postHeight);
-  if (document.readyState === 'complete') postHeight();
-  else window.addEventListener('load', postHeight);
-  setTimeout(postHeight, 120);
+  function seedAvail() {
+    /* before the hub speaks, the frame's own viewport is the best estimate; it is only ever a
+       starting point, replaced the moment the hub publishes the real window space */
+    if (!availH) { availH = window.innerHeight || 0; rootEl.style.setProperty('--avail', availH + 'px'); }
+  }
+  window.addEventListener('resize', function () { seedAvail(); postHeight(); });
+  if (document.readyState === 'complete') { seedAvail(); postHeight(); }
+  else window.addEventListener('load', function () { seedAvail(); postHeight(); });
+  setTimeout(function () { seedAvail(); postHeight(); }, 120);
 
   window.addEventListener('message', function (e) {
     var d = e.data || {};

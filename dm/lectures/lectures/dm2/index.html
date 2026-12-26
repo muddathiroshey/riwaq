@@ -250,10 +250,13 @@ html.embedded .head, html.embedded .foot { display: none; }
    revision block together, and the page is the only thing that scrolls. */
 html.embedded, html.embedded body { height: auto; min-height: 0; }
 html.embedded body { padding: 0; }
-html.embedded .wrap { width: 100%; height: auto; display: block; }   /* the frame is used the way lecture 1 uses it */   /* width and margins stay the base rule's, including the phone breakpoint */
+html.embedded .wrap { width: 100%; height: auto; display: block; }   /* width and margins stay the base rule's, including the phone breakpoint */
 html.embedded .panel { display: block; }
 html.embedded .player { display: block; }
-html.embedded .stagewrap { height: min(64vh, 76vw); min-height: 0; }
+/* same rule as lectures 1 and 7 - min(64% of the window, 76% of the width) - except the 64%
+   is taken from the window space the hub publishes, not from this frame's own height, so the
+   number cannot depend on the frame the tab sizes from it. */
+html.embedded .stagewrap { height: min(calc(var(--avail, 100vh) * 0.64), 76vw); min-height: 0; }
 html.embedded .caption { display: block; }
 @media (max-width: 760px) {
     /* on a phone the slide keeps its own aspect instead of stretching to fill */
@@ -384,7 +387,7 @@ html.fs .panel > :not(.player) { display: none }
 </div>
 <audio id="aud" preload="auto"></audio>
 <script src="manifest.js?v=9f0b9a8c"></script>
-<script src="player.js?v=0203d460"></script>
+<script src="player.js?v=7c83362a"></script>
 <script src="../../revision/banks/L2.js?v=277fac83"></script>
 <script src="../../revision/revision.js?v=277fac83"></script>
 <link rel="stylesheet" href="../../quiz/quiz.css?v=b81ceaab">

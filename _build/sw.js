@@ -4,7 +4,7 @@
    - keeps a copy of the pages the reader has visited, and falls back to
      downloads.html when a page is opened offline and is not cached */
 var MEDIA = 'riwaq-media-v1';
-var SHELL = 'riwaq-shell-v1';
+var SHELL = 'riwaq-shell-v2';
 var FALLBACK = 'downloads.html';
 
 var PRECACHE = ['./downloads.html', './offline.js', './fonts/aref-ruqaa-400.woff2'];

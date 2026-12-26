@@ -57,17 +57,31 @@ self.addEventListener('fetch', function (e) {
     return;
   }
 
-  /* media and the offline download stay cache-first; other files revalidate in the background */
-  e.respondWith(caches.open(CURRENT).then(function (c) {
-    return c.match(req, { ignoreSearch: true }).then(function (hit) {
-      if (hit) {
-        if (!MEDIA.test(u.pathname)) {
-          fetch(req).then(function (res) { keep(c, req, res); }).catch(function () {});
-        }
-        return hit;
-      }
-      return fetch(req).then(function (res) { keep(c, req, res); return res; })
-        .catch(function () { return new Response('', { status: 504 }); });
-    });
+  /* media and the offline download stay cache-first: they are big and the same
+     name always means the same bytes. Everything else - the lecture document,
+     manifest.js, the revision banks, the css - is network first, because a
+     cache-first script is exactly what kept an old build alive on the phone
+     after a deploy, whatever version query the page asked for */
+  if (MEDIA.test(u.pathname)) {
+    e.respondWith(caches.open(CURRENT).then(function (c) {
+      return c.match(req, { ignoreSearch: true }).then(function (hit) {
+        if (hit) return hit;
+        return fetch(req).then(function (res) { keep(c, req, res); return res; })
+          .catch(function () { return new Response('', { status: 504 }); });
+      });
+    }));
+    return;
+  }
+
+  e.respondWith(fetch(req, { cache: 'no-store' }).then(function (res) {
+    if (res && res.ok && res.type === 'basic') {
+      var copy = res.clone();
+      caches.open(CURRENT).then(function (c) { keep(c, req, copy); });
+    }
+    return res;
+  }).catch(function () {
+    return caches.open(CURRENT).then(function (c) {
+      return c.match(req).then(function (hit) { return hit || c.match(req, { ignoreSearch: true }); });
+    }).then(function (hit) { return hit || new Response('', { status: 504 }); });
   }));
 });

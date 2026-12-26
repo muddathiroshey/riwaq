@@ -6,7 +6,7 @@
     'use strict';
 
     var MEDIA = 'riwaq-media-v1';
-    var SHELL = 'riwaq-shell-v1';
+    var SHELL = 'riwaq-shell-v2';
     var META_KEY = 'riwaqSaved';
     var MB = 1000 * 1000;
     var listeners = [];

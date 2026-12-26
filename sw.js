@@ -5,7 +5,7 @@
      the network is gone or a deploy is half-finished. A path that does not exist
      keeps the server's 404: no page is ever substituted for it */
 var MEDIA = 'riwaq-media-v1';
-var SHELL = 'riwaq-shell-v1';
+var SHELL = 'riwaq-shell-v2';
 var FALLBACK = 'downloads.html';
 
 var PRECACHE = ['./downloads.html', './offline.js', './fonts/aref-ruqaa-400.woff2'];

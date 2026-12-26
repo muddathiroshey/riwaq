@@ -1313,7 +1313,7 @@ body.body-home {
 <script src="../offline.js?v=9103c080"></script>
 <script>
 /* bumped on every publish: the deck URL changes with it */
-var DECK_STAMP = 'bd3bb25245';
+var DECK_STAMP = 'de26a1c4';
 
 window.PAGE = {
     source: "Data Mining",
@@ -1369,6 +1369,38 @@ window.PAGE = {
     var tabsEl = document.getElementById('tabs');
     var panelEl = document.getElementById('panel');
     var current = page.defaultChapter;
+
+    /* the tab he was on last. A refresh has to come back to the same lecture,
+       not lecture 1: the tab number is kept here, and the lecture page's own
+       resume record (dm-pos-N, which carries its ts) is the fallback, so a
+       direct link into a lecture also lands on its tab */
+    var LAST_KEY = 'riwaq-lecture';
+    function readLastLecture() {
+        var saved = 0;
+        try {
+            saved = parseInt(window.localStorage.getItem(LAST_KEY), 10) || 0;
+            if (!saved) {
+                var best = 0;
+                for (var i = 0; i < window.localStorage.length; i += 1) {
+                    var key = window.localStorage.key(i) || '';
+                    if (key.indexOf('dm-pos-') !== 0) continue;
+                    var rec = null;
+                    try { rec = JSON.parse(window.localStorage.getItem(key)); } catch (err) { rec = null; }
+                    var ts = rec && rec.ts ? Number(rec.ts) : 0;
+                    if (ts > best) { best = ts; saved = parseInt(key.slice(7), 10) || 0; }
+                }
+            }
+        } catch (err) { saved = 0; }
+        return saved || 0;
+    }
+    function saveLastLecture(n) {
+        try { window.localStorage.setItem(LAST_KEY, String(n)); } catch (err) {}
+    }
+    function chapterHasFrame(n) {
+        return page.chapters.some(function (c) { return c.n === n && c.frame; });
+    }
+    var lastLecture = readLastLecture();
+    if (lastLecture && chapterHasFrame(lastLecture)) current = lastLecture;
     var tabWord = page.tabWord || 'الفصل';
     function tabName(n) {
         return tabWord + ' ' + n;
@@ -1565,6 +1597,7 @@ window.PAGE = {
             button.setAttribute('aria-selected', String(chapter.n === current));
             button.addEventListener('click', function () {
                 current = chapter.n;
+                saveLastLecture(chapter.n);
                 renderTabs();
                 renderPanel();
             });
@@ -2186,7 +2219,7 @@ window.PAGE = {
 
     window.addEventListener('resize', sizeFrame);
 
-    current = page.defaultChapter;
+    /* current already holds the tab he left; the default only when nothing is saved */
     renderTabs();
     renderPanel();
 })();

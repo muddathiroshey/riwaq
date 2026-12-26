@@ -305,6 +305,15 @@ html.fs .panel { height: 100% }
 html.fs .player { height: 100% }
 html.fs .wrap > :not(.panel) { display: none }
 html.fs .panel > :not(.player) { display: none }
+/* the wash and the two cards are this page's own: in fullscreen the player is the only thing
+   that survives, so the wash becomes the column that carries it instead of being hidden with
+   the rest of the panel's children */
+html.fs .panel > .wash { display: flex; flex-direction: column; flex: 1 1 0; min-height: 0;
+    height: 100%; margin: 0; padding: 0; border-radius: 0; }
+html.fs .wash::before { display: none; }
+html.fs .wash > .caption, html.fs .wash > .links { display: none !important; }
+html.fs .wash > .player { flex: 1 1 0; min-height: 0; height: 100%; border-radius: 0; }
+html.fs .stagewrap { aspect-ratio: auto !important; }
   .offer { position: absolute; inset: 0; display: none; z-index: 9; flex-direction: column;
     align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 20px;
     background: rgba(255,255,255,.965); font-family: 'Carlito', 'Calibri', sans-serif; }

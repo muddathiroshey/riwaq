@@ -1520,7 +1520,12 @@ window.PAGE = {
     function postAvail(el) {
         var frame = el || (frameSizer && frameSizer.el);
         if (!frame || !frame.contentWindow) return;
-        var room = window.innerHeight - frame.getBoundingClientRect().top - 6;
+        /* the room the deck gets is the window under the tabs, minus whatever the hub paints
+           below the frame, so the page itself never has to scroll to show it */
+        var rect = frame.getBoundingClientRect();
+        var below = document.documentElement.scrollHeight - rect.bottom;
+        if (!(below > 0) || below > 200) below = 0;
+        var room = window.innerHeight - rect.top - 6 - below;
         try { frame.contentWindow.postMessage({ dm: 'avail', h: Math.max(320, Math.round(room)) }, '*'); } catch (err) {}
     }
 

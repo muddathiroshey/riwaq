@@ -6,7 +6,7 @@
 <title>شرح Data Mining — المحاضرة السابعة</title>
 <meta name="description" content="الفصل الأول: إدارة المعاملات والتحكم في التزامن · شرح تفاعلي">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="../../revision/revision.css?v=f6906fd469">
+<link rel="stylesheet" href="../../revision/revision.css?v=fb5173db23">
 <style>
 :root {
     --paper: #f4efe7;
@@ -1554,8 +1554,8 @@ html.fs .stagewrap { flex: 1 1 auto !important; height: auto !important; min-hei
 <audio id="aud" preload="auto"></audio>
 <script src="manifest.js?v=9e8bd51c1f"></script>
 <script src="player.js?v=d919926d"></script>
-<script src="../../revision/banks/L7.js?v=f6906fd469"></script>
-<script src="../../revision/revision.js?v=f6906fd469"></script>
+<script src="../../revision/banks/L7.js?v=fb5173db23"></script>
+<script src="../../revision/revision.js?v=fb5173db23"></script>
 <script>
 /* the worksheet asks for a number and checks it, one row at a time */
 (function () {
@@ -1759,20 +1759,21 @@ html.fs .stagewrap { flex: 1 1 auto !important; height: auto !important; min-hei
     });
 
     /* ---------- the 60 bank questions feed the section counter ---------- */
-    var scB = document.querySelector('#questions .sc b');
-    var rvList = document.querySelector('#revision .rv-list');
-    function countDone() {
-        if (!scB || !rvList) { return; }
-        var done = rvList.querySelectorAll('.rv-q.rv-done').length;
-        if (scB.textContent !== String(done)) { scB.textContent = String(done); }
-    }
-    if (rvList) {
+    function wireCounter() {
+        var scB = document.querySelector('#questions .sc b');
+        var rvList = document.querySelector('#revision .rv-list');
+        if (!scB || !rvList) { setTimeout(wireCounter, 300); return; }
+        function countDone() {
+            var done = rvList.querySelectorAll('.rv-q.rv-done').length;
+            if (scB.textContent !== String(done)) { scB.textContent = String(done); }
+        }
         if (window.MutationObserver) {
             new MutationObserver(countDone).observe(rvList, { subtree: true, attributes: true, attributeFilter: ['class'] });
         }
         setInterval(countDone, 600);
         countDone();
     }
+    wireCounter();
 })();
 </script>
 <script>

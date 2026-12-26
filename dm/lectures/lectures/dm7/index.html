@@ -6,7 +6,7 @@
 <title>شرح Data Mining — المحاضرة السابعة</title>
 <meta name="description" content="الفصل الأول: إدارة المعاملات والتحكم في التزامن · شرح تفاعلي">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="../../revision/revision.css?v=9e2293d97a">
+<link rel="stylesheet" href="../../revision/revision.css?v=ec5a0f19cc">
 <style>
 :root {
     --paper: #f4efe7;
@@ -791,8 +791,6 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
     aspect-ratio: var(--slide-ar, 1.2938); }
 /* the written blocks and the questions are ordinary page sections: no container boxes */
 #revision { padding: 0; }
-#revision .rv-wrap { background: transparent; padding: 0; margin: 12px 0 0; }
-#revision .rv-in { max-width: none; }
 /* ---------- the interactive questions, from the approved worksheet ---------- */
 #questions .sec { margin: 22px 0 0; }
 #questions .sec + .sec { border-top: 1px solid var(--hair); padding-top: 20px; }
@@ -936,6 +934,11 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
 #questions .wdecide .wfull { flex: 1 1 100%; }
 #questions .wdecide textarea { width: 100%; min-height: 52px; padding: 8px 9px; border: 1px solid var(--hair-strong); border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-size: 12.5px; line-height: 1.6; resize: vertical; }
 #questions .wdecide textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(154, 63, 38, 0.12); }
+/* the questions are ordinary page sections: nothing around them draws a box */
+#revision, #revision .rv-wrap, #revision .rv-in, #revision .rv-list {
+    background: transparent; box-shadow: none; border: 0; border-radius: 0; overflow: visible; }
+#revision .rv-wrap { padding: 0 6px; margin: 26px 0 0; }
+#revision .rv-in { max-width: none; }
 </style>
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
@@ -1607,8 +1610,8 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
 <audio id="aud" preload="auto"></audio>
 <script src="manifest.js?v=9e8bd51c1f"></script>
 <script src="player.js?v=77c406f6"></script>
-<script src="../../revision/banks/L7.js?v=9e2293d97a"></script>
-<script src="../../revision/revision.js?v=9e2293d97a"></script>
+<script src="../../revision/banks/L7.js?v=ec5a0f19cc"></script>
+<script src="../../revision/revision.js?v=ec5a0f19cc"></script>
 <script>
 /* the worksheet asks for a number and checks it, one row at a time */
 (function () {
@@ -1752,7 +1755,7 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
                 var v = parseNum(input.value);
                 var right = v !== null && judge(row, v);
                 row.setAttribute('data-state', right ? 'ok' : 'bad');
-                say(row, right ? 'ok' : 'bad', right ? '✓ correct' : '✗ wrong');
+                say(row, right ? 'ok' : 'bad', right ? '\u2713 correct' : '\u2717 wrong');
                 setReveal(row, true, false);
                 refresh();
             }

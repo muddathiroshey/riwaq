@@ -6,7 +6,7 @@
 <title>شرح Data Mining — المحاضرة الثالثة: Data Preprocessing I</title>
 <meta name="description" content="المحاضرة الثالثة: Data Preprocessing I · شرح تفاعلي">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="../../revision/revision.css?v=9e2293d97a">
+<link rel="stylesheet" href="../../revision/revision.css?v=ec5a0f19cc">
 <style>
 :root {
     --paper: #f4efe7;
@@ -319,9 +319,10 @@ html.embedded .stagewrap { flex: 0 0 auto; min-height: 0; width: 100%; height: a
     aspect-ratio: var(--slide-ar, 1.2938); }
 html.embedded .caption { display: block; }
 html.embedded #revision { flex: 0 0 auto; }
-/* the questions are an ordinary page section: no container box */
-#revision { padding: 0; }
-#revision .rv-wrap { background: transparent; padding: 0; margin: 12px 0 0; }
+/* the questions are ordinary page sections: nothing around them draws a box */
+#revision, #revision .rv-wrap, #revision .rv-in, #revision .rv-list {
+    background: transparent; box-shadow: none; border: 0; border-radius: 0; overflow: visible; }
+#revision .rv-wrap { padding: 0 6px; margin: 26px 0 0; }
 #revision .rv-in { max-width: none; }
 </style>
 </head>
@@ -380,8 +381,8 @@ html.embedded #revision { flex: 0 0 auto; }
 <audio id="aud" preload="auto"></audio>
 <script src="manifest.js?v=ef9d1a5996"></script>
 <script src="player.js?v=666c5a62"></script>
-<script src="../../revision/banks/L3.js?v=9e2293d97a"></script>
-<script src="../../revision/revision.js?v=9e2293d97a"></script>
+<script src="../../revision/banks/L3.js?v=ec5a0f19cc"></script>
+<script src="../../revision/revision.js?v=ec5a0f19cc"></script>
 <script>
 /* the hub sizes the frame to this document: report every real height change so
    the page is the only thing that ever scrolls */

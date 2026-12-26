@@ -26,8 +26,9 @@
   var head = el('div', 'rv-head');
   var hl = el('div');
   hl.appendChild(el('h2', null, 'أسئلة المراجعة'));
+  /* the count is the score's job; saying it twice on one screen reads as a mistake */
   hl.appendChild(el('p', 'rv-sub', 'محاضرة ' + B.lec + (B.title ? ' · ' + B.title : '') +
-    (B.hideCount ? '' : ' · ' + B.questions.length + ' سؤال') + ' · اختار الإجابة وهقولك صح ولا غلط'));
+    ' · اختار الإجابة وهقولك صح ولا غلط'));
   head.appendChild(hl);
   var sc = el('div', 'rv-score');
   sc.setAttribute('dir', 'ltr');

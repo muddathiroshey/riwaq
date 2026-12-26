@@ -1401,6 +1401,17 @@ window.PAGE = {
     }
     var lastLecture = readLastLecture();
     if (lastLecture && chapterHasFrame(lastLecture)) current = lastLecture;
+
+    /* the lecture pages are served by their own worker, one level down. Register
+       it here too, with the deploy stamp in the URL, so a new build reaches the
+       phone on the next visit to the hub instead of waiting for the HTTP cache
+       of the worker script to expire */
+    if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+        try {
+            navigator.serviceWorker.register('lectures/sw.js?v=' + DECK_STAMP, { scope: 'lectures/' })
+                .catch(function () {});
+        } catch (err) {}
+    }
     var tabWord = page.tabWord || 'الفصل';
     function tabName(n) {
         return tabWord + ' ' + n;

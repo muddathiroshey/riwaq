@@ -934,9 +934,16 @@
     var capEl = document.querySelector('.caption');
     var cap = (capEl && capEl.offsetHeight) ? capEl.offsetHeight : CAPTION_BAND;
     var avail = availH || (window.innerHeight || 0);
-    var byWidth = w / SLIDE_AR;
-    var byHeight = avail ? (avail - cap - CHROME) : byWidth;
-    return Math.round(Math.max(120, Math.min(byWidth, byHeight)));
+    /* exactly the geometry lectures 1 and 7 use: min(64vh, 76vw), and on a phone the
+       slide's own aspect at the width. avail is the hub's window space, never our layout. */
+    var stage;
+    if (w < 760) {
+      stage = (w - 26) / 1.3333;
+    } else {
+      var byHeight = avail ? avail * 0.64 : (window.innerHeight || 0) * 0.64;
+      stage = Math.min(byHeight, w * 0.76);
+    }
+    return Math.round(Math.max(120, stage));
   }
   function reportedHeight() {
     var capEl = document.querySelector('.caption');

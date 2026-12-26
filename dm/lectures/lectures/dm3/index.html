@@ -6,6 +6,7 @@
 <title>شرح Data Mining — المحاضرة الثالثة: Data Preprocessing I</title>
 <meta name="description" content="المحاضرة الثالثة: Data Preprocessing I · شرح تفاعلي">
 <link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="../../revision/revision.css?v=277fac83">
 <style>
 :root {
     --paper: #f4efe7;
@@ -243,12 +244,16 @@ html.embedded .head, html.embedded .foot { display: none; }
    fold. So in the tab the height comes from the design - the slide's own aspect at the frame's
    width - and never from the frame's height. The 100vh cap only ever shrinks it, so it cannot
    feed a growing loop. */
+/* The tab shows the same player, at the same size, as lectures 1 and 7 standalone: a centred
+   column of min(1080px, 100% - 24px) and a stage of min(64vh, 76vw). No fixed heights, no
+   flex chain and no scroller of its own - the body is as tall as the player, the quiz and the
+   revision block together, and the page is the only thing that scrolls. */
 html.embedded, html.embedded body { height: auto; min-height: 0; }
 html.embedded body { padding: 0; }
-html.embedded .wrap { width: 100%; height: auto; display: block; }
-html.embedded .panel { display: block; padding: 6px; border-radius: 12px; }
+html.embedded .wrap { height: auto; display: block; }   /* width and margins stay the base rule's, including the phone breakpoint */
+html.embedded .panel { display: block; }
 html.embedded .player { display: block; }
-html.embedded .stagewrap { height: min(calc((100vw - 12px) / var(--slide-ar, 1.2938)), calc(var(--avail, 100vh) - 62px)); min-height: 0; }
+html.embedded .stagewrap { height: min(64vh, 76vw); min-height: 0; }
 html.embedded .caption { display: block; }
 @media (max-width: 760px) {
     /* on a phone the slide keeps its own aspect instead of stretching to fill */
@@ -323,7 +328,6 @@ html.fs .panel > :not(.player) { display: none }
   .celllayer { z-index: 30; }
   .celltext { z-index: 30; }
 </style>
-<link rel="stylesheet" href="../../revision/revision.css?v=277fac83">
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
 <body>
@@ -375,12 +379,12 @@ html.fs .panel > :not(.player) { display: none }
             <p class="meta" id="capMeta"></p>
         </div>
     </main>
+    <section id="revision"></section>
     <p class="foot" id="foot">شرح Instinct · آخر تحديث ٢٦/١٢/٢٠٢٦</p>
 </div>
-    <section id="revision"></section>
 <audio id="aud" preload="auto"></audio>
 <script src="manifest.js?v=54263b3e"></script>
-<script src="player.js?v=3ad05938"></script>
+<script src="player.js?v=0203d460"></script>
 <script src="../../revision/banks/L3.js?v=277fac83"></script>
 <script src="../../revision/revision.js?v=277fac83"></script>
 <link rel="stylesheet" href="../../quiz/quiz.css?v=b81ceaab">

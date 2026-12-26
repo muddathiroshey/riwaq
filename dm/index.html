@@ -1333,7 +1333,7 @@ body.body-home {
 <script src="../offline.js?v=9103c080"></script>
 <script>
 /* bumped on every publish: the deck URL changes with it */
-var DECK_STAMP = 'e7b41d92';
+var DECK_STAMP = 'a19c4f70';
 
 window.PAGE = {
     source: "Data Mining",
@@ -1581,15 +1581,12 @@ window.PAGE = {
 
     /* The frame is as tall as its whole content: the player, then the quiz, then the
        revision block, all in one document, so the hub page is the only scroller.
-       The player keeps the size lectures 1 and 7 use: the slide at the frame's own width,
-       not a size fitted to the window. Lectures 1 and 7 set their stage from the width
-       alone (calc((100vw - 24px) / 1.2938)); the newer player asks the tab for the space it
-       has, so the tab answers with that same width-bound number and lets the slide win.
+       The player keeps the size lectures 1 and 7 use: min(64vh, 76vw), which is what the
+       lecture pages themselves draw. The newer player asks the tab for the window's height
+       and takes 64% of it, so the tab answers with the window height it actually has.
        Nothing here measures the frame's own height, so a taller frame cannot feed itself. */
-    function availSpaceFor(frame) {
-        var w = Math.max(0, (frame.clientWidth || 0) - 12);
-        var stage = Math.round(w / 1.2938);
-        return Math.max(360, stage + 200);
+    function availSpaceFor() {
+        return Math.max(360, Math.round(window.innerHeight || 0));
     }
 
     /* what the lecture has below the player: the quiz and the revision block sit after the

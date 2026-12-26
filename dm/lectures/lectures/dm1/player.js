@@ -25,8 +25,38 @@
   var si = 0, gi = 0, playing = false, crops = {}, debug = false, BR = null;
   var SPEED_MIN = 0.75, SPEED_MAX = 3, KEY_STEP = 0.1, UI_STEP = 0.25;
 
-  function slide() { return BR ? BR.slide : M.slides[si]; }
-  function seg() { return slide().segments[gi]; }
+  /* a clip can cover several slides: while it runs, dispSi is the slide on screen */
+  var dispSi = -1;
+  function slide() { return BR ? BR.slide : M.slides[dispSi >= 0 ? dispSi : si]; }
+  function seg() {
+    if (!BR && dispSi >= 0 && dispSi !== si) {
+      var a = M.slides[si] && M.slides[si].segments[gi];
+      if (a && a.span > 1) return a;
+    }
+    return slide().segments[gi];
+  }
+  /* the frame under a spanning clip follows that clip's own clock */
+  function spanSeg() { var g = seg(); return (g && g.span > 1) ? g : null; }
+  function syncSpan() {
+    var g = spanSeg();
+    if (!g) { dispSi = -1; return; }
+    var step = g.dur / g.span, k = 0;
+    if (aud && aud.getAttribute('src') === g.audio && isFinite(aud.currentTime)) {
+      k = Math.floor(aud.currentTime / step + 0.0001);
+    }
+    k = Math.max(0, Math.min(g.span - 1, k));
+    var want = si + k;
+    if (dispSi === want) return;
+    if (dispSi < 0 && want === si) { dispSi = want; return; }
+    var t = M.slides[want];
+    if (!t) return;
+    dispSi = want;
+    plate.src = t.plate;
+    elems.innerHTML = '';
+    crops = {}; cellLayer = null; cellKey = '';
+    applyState();
+    if (side) syncSide();
+  }
 
   /* clock: time passed in the whole lecture over the lecture's full time.
      each clip carries its start offset, so the reading is exact before any audio loads */
@@ -60,6 +90,7 @@
   }
   function updateClock() {
     if (!slide() || !seg()) return;
+    syncSpan();
     var g = seg(), t;
     if (BR) t = BR.clock || 0;
     else {
@@ -613,6 +644,8 @@
     }
     var off = branchFor(seg().id);
     if (off) { openOffer(off, gi); return; }
+    var sp = spanSeg();
+    if (sp) { dispSi = -1; loadSlide(si + sp.span, 0, true); return; }
     if (gi < slide().segments.length - 1) { go(gi + 1); playSeg(); }
     else if (si < M.slides.length - 1) { loadSlide(si + 1, 0, true); }
     else { setPlaying(false); }
@@ -631,6 +664,7 @@
   function loadSlide(index, segIndex, keepPlaying) {
     if (BR) { BR = null; document.body.classList.remove('inbranch'); }
     hideOffer();
+    dispSi = -1;
     si = Math.max(0, Math.min(M.slides.length - 1, index));
     gi = segIndex || 0;
     stopAudio();
@@ -652,6 +686,8 @@
       else exitBranch(playing);
       return;
     }
+    var sp = spanSeg();
+    if (sp) { dispSi = -1; loadSlide(si + sp.span, 0, playing); return; }
     if (gi < slide().segments.length - 1) { go(gi + 1); if (playing) playSeg(); else stopAudio(); }
     else if (si < M.slides.length - 1) loadSlide(si + 1, 0, playing);
   }
@@ -662,7 +698,11 @@
       return;
     }
     if (gi > 0) { go(gi - 1); if (playing) playSeg(); else stopAudio(); }
-    else if (si > 0) loadSlide(si - 1, M.slides[si - 1].segments.length - 1, playing);
+    else if (si > 0) {
+      var k = si - 1;
+      while (k > 0 && M.slides[k].hold) k--;
+      loadSlide(k, M.slides[k].segments.length - 1, playing);
+    }
   }
   function togglePlay() {
     if (playing) { setPlaying(false); aud.pause(); return; }

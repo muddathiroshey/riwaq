@@ -291,9 +291,22 @@
     var w = Math.min(W - x, p.w + (p.x - x) + 1), h = Math.min(H - y, p.h + (p.y - y) + 1);
     d.style.left = x + 'px'; d.style.top = y + 'px';
     d.style.width = w + 'px'; d.style.height = h + 'px';
-    d.style.backgroundImage = 'url("' + slide().image + '")';
-    d.style.backgroundSize = W + 'px ' + H + 'px';
-    d.style.backgroundPosition = (-x) + 'px ' + (-y) + 'px';
+    /* the revealed area is the slide image itself inside a clipping box, not a
+       background crop: an <img> is rasterised the same way as the plate, so the
+       two stay in register at any page zoom or scale */
+    d.style.overflow = 'hidden';
+    var im = document.createElement('img');
+    im.alt = '';
+    im.draggable = false;
+    im.src = slide().image;
+    im.style.position = 'absolute';
+    im.style.left = (-x) + 'px';
+    im.style.top = (-y) + 'px';
+    im.style.width = W + 'px';
+    im.style.height = H + 'px';
+    im.style.maxWidth = 'none';
+    im.style.display = 'block';
+    d.appendChild(im);
     return d;
   }
 
@@ -489,7 +502,7 @@
     for (var k = 0; k < hl.children.length; k++) {
       if (k < hr.length) { place(hl.children[k], hr[k]);
         var oc = cur.hlc || '', ow = cur.hlw || 0;
-        hl.children[k].style.outline = oc ? (ow || 3) + 'px solid ' + oc : '';
+        hl.children[k].style.outline = oc ? (ow || 3) + 'px solid ' + oc : 'none';
         hl.children[k].style.outlineOffset = cur.hlo ? cur.hlo : (oc ? '-' + (ow || 3) + 'px' : '-3px');
         hl.children[k].style.display = 'block'; }
       else { hl.children[k].style.display = 'none'; }
@@ -964,6 +977,11 @@
 
   fit();
   window.addEventListener('resize', function () { fit(); drawMark(); drawCellPanel(); });
+  /* a phone's viewport changes without a window resize: the address bar sliding away,
+     the page being zoomed, an embedded frame being resized. Refit on all of them. */
+  if (window.ResizeObserver) { try { new ResizeObserver(function () { fit(); }).observe(wrap); } catch (e) {} }
+  if (window.visualViewport) { window.visualViewport.addEventListener('resize', function () { fit(); }); }
+  window.addEventListener('orientationchange', function () { fit(); setTimeout(fit, 300); });
   window.addEventListener('load', fit);
   setSpeed(speed);
   if (!fromHash()) loadSlide(0, 0);

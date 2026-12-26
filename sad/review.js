@@ -1,5 +1,0 @@
-/* THE PUBLIC TREE'S LECTURE STATE - the one place to change it.
-   1 = under revision: the video area shows "قيد المراجعة" and no player is loaded.
-   0 = normal: the lecture plays exactly like his own copy.
-   Flip a number here, commit, push. Nothing else has to be rebuilt. */
-window.RIWAQ_REVIEW = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1 };

@@ -867,6 +867,47 @@ body.body-home {
    size but are not drawn, so their video, its time and the answers he has given are all
    still there when he comes back. A refresh builds them again, which is what starts a
    lecture over. */
+/* the under-revision placeholder, the same one the public Data Mining pages draw */
+.review-note {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    text-align: center;
+    padding: 64px 24px;
+    min-height: 320px;
+    background: linear-gradient(180deg, #fffdf8, #f7f2ea);
+    border: 1px dashed var(--hair-strong);
+    border-radius: 14px;
+}
+
+.review-note .rn-badge {
+    font-size: 13px;
+    color: var(--accent);
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    padding: 5px 14px;
+}
+
+.review-note .rn-lead {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.review-note .rn-sub {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-2);
+}
+
+@media (max-width: 600px) {
+    .review-note { padding: 44px 16px; min-height: 260px; }
+    .review-note .rn-lead { font-size: 17px; }
+}
+
 .framestack {
     position: relative;
 }
@@ -1332,12 +1373,12 @@ window.PAGE = {
     soonText: "المحاضرة {n} · بتتبني من جديد",
     defaultChapter: 1,
     chapters: [
-        {"n": 1, "frame": "dm1/index.html", "ar": 1.3333333},
-        {"n": 2, "frame": "dm2/index.html", "ar": 1.3333333},
-        {"n": 3, "frame": "dm3/index.html", "ar": 1.3333333},
-        {"n": 4, "frame": "dm4/index.html", "ar": 1.3333333},
-        {"n": 5, "frame": "dm5/index.html", "ar": 1.3333333},
-        {"n": 6, "frame": "dm6/index.html", "ar": 1.3333333}
+        {"n": 1},
+        {"n": 2},
+        {"n": 3},
+        {"n": 4},
+        {"n": 5},
+        {"n": 6}
     ]
 };
 </script>
@@ -1407,7 +1448,7 @@ window.PAGE = {
     (function () {
         var last = readLastLecture();
         if (!last) return;
-        var hit = page.chapters.some(function (c) { return c.n === last && c.frame; });
+        var hit = page.chapters.some(function (c) { return c.n === last; });
         if (hit) current = last;
     })();
     var tabWord = page.tabWord || 'الفصل';
@@ -1703,6 +1744,17 @@ window.PAGE = {
         } catch (err) {}
     }
 
+    /* the same placeholder the public Data Mining tab showed before its lecture was
+       uploaded: the badge, the two lines, nothing else. No player, no frame, no request. */
+    function noteBlock() {
+        var box = el('div', 'review-note');
+        box.setAttribute('role', 'status');
+        box.appendChild(el('span', 'rn-badge', 'قيد المراجعة'));
+        box.appendChild(el('p', 'rn-lead', 'شرح المحاضرة ده بيتظبط دلوقتي، والفيديو هينزل هنا أول ما يخلص.'));
+        box.appendChild(el('p', 'rn-sub', 'الأسئلة والمراجعة تحت شغالة زي ما هي.'));
+        return box;
+    }
+
     function renderPanel() {
         var chapter = page.chapters.filter(function (item) {
             return item.n === current;
@@ -1718,7 +1770,7 @@ window.PAGE = {
 
         if (!chapter) {
             showFrame(null);
-            miscEl.appendChild(el('p', 'empty', soonText('')));
+            miscEl.appendChild(noteBlock());
             return;
         }
 
@@ -1754,7 +1806,7 @@ window.PAGE = {
             built += 1;
         });
         if (!built) {
-            miscEl.appendChild(el('p', 'empty', chapter.soon || soonText(chapter.n)));
+            miscEl.appendChild(noteBlock());
         }
     }
 

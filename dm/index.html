@@ -1313,7 +1313,7 @@ body.body-home {
 <script src="../offline.js?v=9103c080"></script>
 <script>
 /* bumped on every publish: the deck URL changes with it */
-var DECK_STAMP = 'b8f2d064';
+var DECK_STAMP = 'd5c3e812';
 
 window.PAGE = {
     source: "Data Mining",
@@ -1562,7 +1562,8 @@ window.PAGE = {
         /* the space the player has, so it can fit itself and letterbox the slide
            instead of guessing from the frame it was given */
         try {
-            frame.contentWindow.postMessage({ dm: 'height-limit', h: next, w: frame.clientWidth }, '*');
+            frame.contentWindow.postMessage({ dm: 'avail', h: next, w: frame.clientWidth }, '*');
+            frame.contentWindow.postMessage({ dm: 'height-query' }, '*');
         } catch (err) {}
     }
 

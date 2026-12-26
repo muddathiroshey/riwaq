@@ -914,8 +914,56 @@
     setFs(on);
     if (embedded) parent.postMessage({ dm: 'fs-state', on: on }, '*');
   });
+  /* ---- height report ------------------------------------------------------
+     The tab sizes its frame from this document. Measuring the document is a trap: the
+     document is laid out inside the frame, so a measurement feeds the next frame size and
+     the frame doubles on every pass. So the height is COMPUTED from the design and the
+     width - the slide's aspect at the frame's width, plus the caption band - and posted as
+     a number. Nothing here reads the frame's height. */
+  var SLIDE_AR = 1.2938;              /* 1920 x 1484 stage */
+  var CAPTION_BAND = 48;              /* caption line plus its margins */
+  var CHROME = 14;                    /* panel padding and body margin */
+  /* The tab owns the space this lecture may use. It publishes it as { dm: 'avail', h: px };
+     it is the window's space, never anything measured from this document, so it cannot feed a
+     loop. Until it arrives we fall back to the frame's own viewport, which can only ever make
+     the answer smaller, never bigger. */
+  var availH = 0;
+  function stageHeight() {
+    var w = (wrap && wrap.clientWidth) || Math.max(0, (window.innerWidth || 0) - 12);
+    if (!w) return 0;
+    var capEl = document.querySelector('.caption');
+    var cap = (capEl && capEl.offsetHeight) ? capEl.offsetHeight : CAPTION_BAND;
+    var avail = availH || (window.innerHeight || 0);
+    var byWidth = w / SLIDE_AR;
+    var byHeight = avail ? (avail - cap - CHROME) : byWidth;
+    return Math.round(Math.max(120, Math.min(byWidth, byHeight)));
+  }
+  function reportedHeight() {
+    var capEl = document.querySelector('.caption');
+    var cap = (capEl && capEl.offsetHeight) ? capEl.offsetHeight : CAPTION_BAND;
+    var st = stageHeight();
+    if (!st) return 0;
+    return st + cap + CHROME;
+  }
+  function applyAvail(h) {
+    availH = Math.max(0, Math.round(h) || 0);
+    rootEl.style.setProperty('--avail', availH + 'px');
+    postHeight();
+    requestAnimationFrame(fit);
+  }
+  function postHeight() {
+    if (!embedded) return;
+    parent.postMessage({ dm: 'height', h: reportedHeight(), w: Math.round(window.innerWidth || 0) }, '*');
+  }
+  window.addEventListener('resize', postHeight);
+  if (document.readyState === 'complete') postHeight();
+  else window.addEventListener('load', postHeight);
+  setTimeout(postHeight, 120);
+
   window.addEventListener('message', function (e) {
     var d = e.data || {};
+    if (d.dm === 'height-query') { postHeight(); return; }
+    if (d.dm === 'avail') { applyAvail(d.h); return; }
     if (d.dm === 'fs-state') { fsAcked = true; setFs(!!d.on); }
     else if (d.dm === 'fs-exit' && (document.fullscreenElement || document.webkitFullscreenElement)) exitFs();
   });

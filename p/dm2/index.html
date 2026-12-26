@@ -9,6 +9,7 @@
 <base href="../../dm/lectures/lectures/dm2/">
 <meta name="description" content="المحاضرة الثانية: Getting to Know Your Data · شرح تفاعلي">
 <link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="../../revision/revision.css?v=717750ed">
 <style>
 :root {
     --paper: #f4efe7;
@@ -60,7 +61,7 @@ body { min-height: 100vh; padding: 12px 0 32px; }
 .cellpanel .src b { color: #d42a1e; font-size: 10px; }
 .cellpanel .ex { direction: ltr; text-align: left; font-family: 'Carlito', 'Calibri', sans-serif;
   font-size: 17px; line-height: 1.35; color: #111; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
-.crop { position: absolute; overflow: hidden; opacity: 0; transition: opacity .18s linear; pointer-events: none; }
+.crop { position: absolute; background-repeat: no-repeat; opacity: 0; transition: opacity .18s linear; pointer-events: none overflow: hidden;; }
 .crop img { display: block; max-width: none; }
 .crop.in { opacity: 1; }
 .ovl { position: absolute; z-index: 3; background: rgba(255,255,255,.95); border: 1px solid #d9d9d9;
@@ -240,23 +241,16 @@ body.debug .crop { outline: 1px dashed rgba(0, 150, 255, .7); }
 
 /* when this lecture is shown inside the tabbed page, the page owns the header */
 html.embedded .head, html.embedded .foot { display: none; }
-/* The tab sizes its frame from what it measures in here. If this layout also fills the frame
-   (height:100% plus flex:1 1 0 all the way down), the measurement depends on the frame and the
-   frame depends on the measurement: every pass grows the player and pushes the dock below the
-   fold. So in the tab the height comes from the design - the slide's own aspect at the frame's
-   width - and never from the frame's height. The 100vh cap only ever shrinks it, so it cannot
-   feed a growing loop. */
-/* The tab shows the same player, at the same size, as lectures 1 and 7 standalone: a centred
-   column of min(1080px, 100% - 24px) and a stage of min(64vh, 76vw). No fixed heights, no
-   flex chain and no scroller of its own - the body is as tall as the player, the quiz and the
-   revision block together, and the page is the only thing that scrolls. */
-html.embedded, html.embedded body { height: auto; min-height: 0; }
+html.embedded, html.embedded body { height: auto; min-height: 100%; }
 html.embedded body { padding: 0; }
-html.embedded .wrap { height: auto; display: block; }   /* width and margins stay the base rule's, including the phone breakpoint */
-html.embedded .panel { display: block; }
-html.embedded .player { display: block; }
-html.embedded .stagewrap { height: min(64vh, 76vw); min-height: 0; }
+/* one scroll only: nothing here is its own scroll container, the document scrolls */
+html.embedded .wrap { width: 100%; height: auto; display: block; overflow: visible; }
+html.embedded .panel { height: auto; display: block; padding: 6px; border-radius: 12px; }
+html.embedded .player { display: flex; flex-direction: column; }
+html.embedded .stagewrap { flex: 0 0 auto; min-height: 0;
+    height: calc((100vw - 24px) / var(--slide-ar, 1.2938)); }
 html.embedded .caption { display: block; }
+html.embedded #revision { flex: 0 0 auto; }
 @media (max-width: 760px) {
     /* on a phone the slide keeps its own aspect instead of stretching to fill */
     html.embedded .panel { flex: 0 0 auto; display: block; }
@@ -296,15 +290,6 @@ html.fs .stagewrap { flex: 1 1 0 !important; height: auto !important; min-height
     display: flex; align-items: center; justify-content: center; }
 html.fs .dock { position: absolute !important; inset-inline: 0; bottom: 0; border-radius: 0; }
 html.fs .player .topbtn { top: 14px; right: 14px; }
-/* the publisher's fullscreen fix: only the player survives, and it fills the screen */
-/* these three used to be 100vh each, which stacked to three viewport heights the moment
-   html.fs outlived the browser's fullscreen state (leaving fullscreen while the class was
-   still on). They inherit from html.fs body { height:100% }, so 100% is one viewport. */
-html.fs .wrap { height: 100% }
-html.fs .panel { height: 100% }
-html.fs .player { height: 100% }
-html.fs .wrap > :not(.panel) { display: none }
-html.fs .panel > :not(.player) { display: none }
   .offer { position: absolute; inset: 0; display: none; z-index: 9; flex-direction: column;
     align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 20px;
     background: rgba(255,255,255,.965); font-family: 'Carlito', 'Calibri', sans-serif; }
@@ -329,6 +314,39 @@ html.fs .panel > :not(.player) { display: none }
   body.inbranch #hl { z-index: 6; }
   .celllayer { z-index: 30; }
   .celltext { z-index: 30; }
+/* one scroller: the document scrolls, nothing inside it does */
+html.embedded, html.embedded body { height: auto; min-height: 100%; }
+html.embedded body { padding: 0; }
+html.embedded .head { display: none; }
+html.embedded .wrap { width: 100%; height: auto; display: block; overflow: visible; }
+html.embedded .panel { height: auto; display: block; padding: 6px; border-radius: 12px; }
+html.embedded .player { display: flex; flex-direction: column; }
+html.embedded .stagewrap { flex: 0 0 auto; min-height: 0; width: 100%; height: auto;
+    aspect-ratio: var(--slide-ar, 1.2938); }
+html.embedded .caption { display: block; }
+html.embedded #revision { flex: 0 0 auto; }
+/* the questions are ordinary page sections: nothing around them draws a box */
+html.embedded { scrollbar-gutter: auto; }
+#revision, #revision .rv-wrap, #revision .rv-in, #revision .rv-list {
+    background: transparent; box-shadow: none; border: 0; border-radius: 0; overflow: visible; }
+#revision .rv-wrap { padding: 0 6px; margin: 26px 0 0; }
+#revision .rv-in { max-width: none; }
+
+/* one surface edge to edge: the column is not a card (desktop only, mobile stays as it is) */
+@media (min-width: 601px) {
+    .panel { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
+}
+
+/* fullscreen: the stage takes its height from the viewport, so it works inside the hub frame too,
+   and nothing but the player is on screen while fs is on */
+html.fs .wrap { width: 100%; height: 100vh; height: 100dvh; display: block; }
+html.fs .panel { display: block; height: 100vh; height: 100dvh; padding: 0; border: 0;
+    border-radius: 0; box-shadow: none; background: #0a0908; }
+html.fs .wrap > :not(.panel) { display: none !important; }
+html.fs .panel > :not(.player) { display: none !important; }
+html.fs .player { display: flex; flex-direction: column; height: 100vh; height: 100dvh;
+    border-radius: 0; background: #0a0908; }
+html.fs .stagewrap { flex: 1 1 auto !important; height: auto !important; min-height: 0 !important; }
 </style>
 <style id="review-css">
 /* the public tree's under-revision state: the player is not there at all, a plain
@@ -411,12 +429,14 @@ html.review.embedded .panel { flex: 0 0 auto; display: block; }
             <p class="meta" id="capMeta"></p>
         </div>
     </main>
-    <p class="foot" id="foot">شرح Instinct · آخر تحديث ٢٦/١٢/٢٠٢٦</p>
+    <section id="revision"></section>
 </div>
 <audio id="aud" preload="auto"></audio>
-<script src="manifest.js?v=9f0b9a8c"></script>
+<script src="manifest.js?v=bfed832e03"></script>
 <script>/* under revision the player is never loaded, so nothing can pretend to play */
-if (!document.documentElement.classList.contains('review')) document.write('<script src="player.js?v=7c83362a"><\/script>');</script>
+if (!document.documentElement.classList.contains('review')) document.write('<script src="/riwaq/p/dm2/player.js?v=a2c7db1f"><\/script>');</script>
+<script src="../../revision/banks/L2.js?v=717750ed"></script>
+<script src="../../revision/revision.js?v=717750ed"></script>
 <script>
 /* the hub sizes the frame to this document: report every real height change so
    the page is the only thing that ever scrolls */

@@ -1313,7 +1313,7 @@ body.body-home {
 <script src="../offline.js?v=9103c080"></script>
 <script>
 /* bumped on every publish: the deck URL changes with it */
-var DECK_STAMP = '2a2f77ebdd';
+var DECK_STAMP = '2effc3b5fd';
 
 window.PAGE = {
     source: "Data Mining",
@@ -1441,8 +1441,27 @@ window.PAGE = {
        font landing); the frame follows it, so the hub page is the only scroller */
     window.addEventListener('message', function (e) {
         var d = e.data;
-        if (!d || d.type !== 'dm-height' || !frameSizer) return;
+        if (!d || !frameSizer) return;
         if (e.source !== frameSizer.el.contentWindow) return;
+        /* fullscreen: a deck inside the frame cannot fullscreen itself out of the frame,
+           so it asks the hub to promote the frame and reports the state back */
+        if (d.dm === 'fs-request') {
+            var fr = frameSizer.el;
+            var fn = fr.requestFullscreen || fr.webkitRequestFullscreen;
+            if (fn) {
+                var pr = fn.call(fr);
+                if (pr && pr.then) pr.then(function () {
+                    try { fr.contentWindow.postMessage({ dm: 'fs-state', on: true }, '*'); } catch (err) {}
+                }).catch(function () {});
+            }
+            return;
+        }
+        if (d.dm === 'fs-exit') {
+            if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+            return;
+        }
+        if (d.dm === 'fs-state') return;
+        if (d.type !== 'dm-height') return;
         var h = Math.ceil(d.h);
         frameSizer.reported = true;
         /* a 1px difference is exactly the one that draws a scrollbar inside the frame,
@@ -1497,6 +1516,28 @@ window.PAGE = {
             frameResize(frame);
         }
     }
+
+    /* the deck's own keys only fire while the frame has the focus; forward the fullscreen
+       key from the hub so F works as soon as the lecture is on screen */
+    document.addEventListener('keydown', function (e) {
+        var t = e.target;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT'
+            || t.isContentEditable || (t.getAttribute && t.getAttribute('role') === 'textbox'))) return;
+        if (!frameSizer || !frameSizer.el.contentWindow) return;
+        if (e.code !== 'KeyF' && e.key !== 'f' && e.key !== 'F') return;
+        e.preventDefault();
+        try {
+            frameSizer.el.contentWindow.document.dispatchEvent(new KeyboardEvent('keydown', {
+                key: 'f', code: 'KeyF', bubbles: true, cancelable: true
+            }));
+        } catch (err) {}
+    });
+
+    document.addEventListener('fullscreenchange', function () {
+        var on = !!document.fullscreenElement;
+        if (!frameSizer) return;
+        try { frameSizer.el.contentWindow.postMessage({ dm: 'fs-state', on: on }, '*'); } catch (err) {}
+    });
 
     var watchdogs = [];
     var activeSavers = [];

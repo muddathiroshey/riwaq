@@ -17,5 +17,5 @@ WHAT THIS PACKAGE IS
   narration     987.32 s (16:27), one clip per segment
   voice         synthetic voice, the sample he approved (Egyptian Arabic lecturer, English terms kept English)
   player.js     md5 9405416fc52287fb5eeefab25ac82de4
-  package id    87545d47a0
+  package id    24cb566060
   questions     none - this course ships no quiz, no bank and no score line

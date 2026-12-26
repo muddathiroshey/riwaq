@@ -298,7 +298,7 @@
     var im = document.createElement('img');
     im.alt = '';
     im.draggable = false;
-    im.src = g.image || slide().image;
+    im.src = slide().image;
     im.style.position = 'absolute';
     im.style.left = (-x) + 'px';
     im.style.top = (-y) + 'px';
@@ -467,7 +467,7 @@
         if (!crops[i]) {
           var areas = rr.concat(g.reveal || []);
           crops[i] = areas.map(function (r) {
-            var el = makeCrop({ rect: r, image: g.image });
+            var el = makeCrop({ rect: r });
             elems.appendChild(el);
             requestAnimationFrame(function () { el.classList.add('in'); });
             return el;
@@ -933,9 +933,9 @@
 
   document.addEventListener('keydown', function (e) {
     var t = e.target;
-    /* typing in a field is typing, not a shortcut: the builder's template guard */
-    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT'
-        || t.isContentEditable || (t.getAttribute && t.getAttribute('role') === 'textbox'))) return;
+    /* never steal a key from a field the viewer is typing in: answer boxes, inputs, anything editable */
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' ||
+              t.isContentEditable || (t.getAttribute && t.getAttribute('role') === 'textbox'))) return;
     if (offerOpen()) {
       var k = (e.key || '').toLowerCase();
       if (k === 'y' || e.key === 'Y') { e.preventDefault(); takeOffer(); return; }

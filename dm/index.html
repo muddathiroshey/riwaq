@@ -1507,9 +1507,23 @@ window.PAGE = {
             return;
         }
         if (d.dm === 'fs-state') return;
-        /* a height report from the lecture document is ignored on purpose: the player
-           fills whatever frame it is given, so its own height is not a fact about the
-           content, and believing it is what made the frame grow without bound */
+        /* the player may report the height it wants ({ dm: 'height', h, w }). It is
+           believed only up to the space the window actually has: the frame can never be
+           taller than the viewport minus the hub's chrome, so a report that depends on
+           the frame cannot grow it without bound */
+        if (d.dm === 'height') {
+            if (document.fullscreenElement) return;
+            if (frameSizer.settleUntil && Date.now() < frameSizer.settleUntil) return;
+            var want = Math.ceil(Number(d.h) || 0);
+            if (!want) return;
+            var limit = frameHeightFor(frameSizer.el);
+            var use = Math.min(want, limit);
+            if (use > 200 && Math.abs(use - frameSizer.el.clientHeight) >= 1) {
+                frameSizer.el.style.height = use + 'px';
+                frameResize(frameSizer.el);
+            }
+            return;
+        }
         return;
     });
 
@@ -1545,6 +1559,11 @@ window.PAGE = {
             frame.style.height = next + 'px';
             frameResize(frame);
         }
+        /* the space the player has, so it can fit itself and letterbox the slide
+           instead of guessing from the frame it was given */
+        try {
+            frame.contentWindow.postMessage({ dm: 'height-limit', h: next, w: frame.clientWidth }, '*');
+        } catch (err) {}
     }
 
     /* the deck's own keys only fire while the frame has the focus; forward the fullscreen

@@ -395,7 +395,10 @@ html.embedded .wash { margin: 0 4px; padding: 10px 8px; }
 /* the wash glow reaches 2px past its box, which is enough to give the frame a
    scrollbar of its own; inside the hub nothing here may scroll sideways */
 html.embedded .wash::before { inset: 0; }
-html.embedded, html.embedded body { overflow-x: hidden; }
+/* the glow is blurred, and a blur counts as scrollable overflow: with only x clipped the
+   document still reserved a scrollbar on the left. Both axes are clipped inside the hub,
+   where the frame height always follows this page, so nothing can ever be cut off. */
+html.embedded, html.embedded body { overflow: hidden; }
 </style>
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>

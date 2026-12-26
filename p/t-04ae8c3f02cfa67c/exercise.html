@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>تمرين · Dendrogram · Single Linkage</title>
+<meta name="theme-color" content="#f4efe7">
+<style>
+:root {
+    --paper: #f4efe7;
+    --card: #fffdf8;
+    --ink: #1c1917;
+    --ink-2: #6f675e;
+    --hair: #e6dccf;
+    --hair-strong: #d5c8b6;
+    --accent: #9a3f26;
+    --blue: #1f4e79;
+    --red: #c00000;
+    --ok: #2f6b4f;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Arabic", "Segoe UI", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%; }
+body { padding: 12px 0 96px; }
+.wrap { width: min(720px, 100%); margin: 0 auto; padding: 0 12px; }
+
+.head { padding: 6px 2px 12px; }
+.head .crumb { display: inline-block; color: var(--ink-2); text-decoration: none; font-size: 13px; margin-bottom: 6px; }
+.head h1 { margin: 0 0 4px; font-size: 22px; line-height: 1.3; }
+.head .sub { margin: 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+.card { background: var(--card); border: 1px solid var(--hair); border-radius: 16px;
+    padding: 14px; margin: 0 0 12px; box-shadow: 0 1px 2px rgba(28,25,23,.04); }
+.card h2 { margin: 0 0 8px; font-size: 15px; color: var(--accent); }
+.card p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.75; }
+.card p:last-child { margin-bottom: 0; }
+.hint { color: var(--ink-2); font-size: 13px; line-height: 1.7; }
+
+/* distance matrix */
+.mwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table.mx { border-collapse: collapse; margin: 4px auto 0; font-variant-numeric: tabular-nums; }
+table.mx th, table.mx td { width: 38px; height: 34px; text-align: center; font-size: 14px;
+    border: 1px solid var(--hair); color: var(--ink); }
+table.mx th { background: #f7f2e9; color: var(--ink-2); font-weight: 600; font-size: 13px; }
+table.mx td.empty { background: #fbf7f0; border-color: transparent; }
+table.mx td.diag { background: #f2ece1; color: var(--hair-strong); }
+table.mx td.min { background: #fbe9e2; border-color: var(--accent); color: var(--accent); font-weight: 700; }
+table.mx td.newv { color: var(--blue); }
+.mxnote { margin: 8px 0 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.7; }
+.mxnote b { color: var(--accent); }
+
+/* dendrogram */
+.dendwrap { background: #fffdf8; border: 1px solid var(--hair); border-radius: 14px; padding: 6px; }
+svg#dend { display: block; width: 100%; height: auto; }
+svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-serif; }
+.tick { fill: #8d8378; font-size: 3.4px; }
+.leaf { fill: #1c1917; font-size: 4.2px; font-weight: 700; }
+.axisline { stroke: #cdbfae; stroke-width: 0.35; }
+.grid { stroke: #efe6d9; stroke-width: 0.25; }
+.merge { fill: none; stroke: var(--blue); stroke-width: 0.7; stroke-linecap: round; stroke-linejoin: round; }
+.merge.fresh { stroke: var(--red); }
+.cutline { stroke: var(--accent); stroke-width: 0.6; stroke-dasharray: 1.6 1.4; opacity: 0; transition: opacity .45s ease; }
+.cutline.on { opacity: 1; }
+.cutlab { fill: var(--accent); font-size: 3.6px; font-weight: 700; opacity: 0; transition: opacity .45s ease; }
+.cutlab.on { opacity: 1; }
+.clusterbox { fill: rgba(154, 63, 38, .08); stroke: var(--accent); stroke-width: 0.35; opacity: 0; transition: opacity .45s ease; }
+.clusterbox.on { opacity: 1; }
+
+/* explanation */
+#explain { display: none; }
+#explain.on { display: block; }
+#explain h2 { display: flex; align-items: center; gap: 8px; }
+.badge { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px;
+    background: #fbe9e2; color: var(--accent); font-size: 12px; font-weight: 700; }
+.stepbody { font-size: 14.5px; line-height: 1.85; }
+.stepbody .num { color: var(--blue); font-weight: 700; }
+.stepbody .hl { color: var(--accent); font-weight: 700; }
+.formula { display: block; margin: 6px 0; padding: 8px 10px; background: #f7f2e9; border-radius: 10px;
+    font-size: 13.5px; direction: ltr; text-align: left; font-variant-numeric: tabular-nums; }
+
+/* controls */
+.bar { position: fixed; inset-inline: 0; bottom: 0; z-index: 5; background: rgba(244,239,231,.96);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-top: 1px solid var(--hair); padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
+.barin { width: min(720px, 100%); margin: 0 auto; display: flex; align-items: center; gap: 8px; }
+.btn { flex: 0 0 auto; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--hair-strong);
+    background: var(--card); color: var(--ink); font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; flex: 1 1 auto; }
+.btn.ghost { background: transparent; }
+.counter { flex: 0 0 auto; font-size: 13px; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 380px) {
+    .btn { padding: 0 10px; font-size: 13.5px; }
+    .counter { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <header class="head">
+        <a class="crumb" href="./index.html">→ رجوع للمحاضرة</a>
+        <h1>تمرين: ارسم الـ Dendrogram</h1>
+        <p class="sub">Agglomerative Hierarchical Clustering · Single Linkage (min)</p>
+    </header>
+
+    <section class="card">
+        <h2>السؤال</h2>
+        <p>عندنا خمس نقط: <b>A</b>, <b>B</b>, <b>C</b>, <b>D</b>, <b>E</b>. الجدول ده فيه المسافة بين كل نقطتين.
+        اعمل الـ <b>dendrogram</b> بالـ <b>agglomerative</b> وبالـ <b>single linkage</b> (يعني الـ <b>min</b> بين أي clusterين).</p>
+        <div class="mwrap">
+            <table class="mx" id="mx0">
+                <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+                <tbody>
+                    <tr><th>A</th><td class="diag">—</td><td>2</td><td>6</td><td>10</td><td>9</td></tr>
+                    <tr><th>B</th><td class="empty"></td><td class="diag">—</td><td>5</td><td>9</td><td>8</td></tr>
+                    <tr><th>C</th><td class="empty"></td><td class="empty"></td><td class="diag">—</td><td>4</td><td>7</td></tr>
+                    <tr><th>D</th><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="diag">—</td><td>3</td></tr>
+                    <tr><th>E</th><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="diag">—</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="hint">جرّب تحلها بنفسك الأول، وبعدين دوس «التالي» — كل دوسة بتوريك خطوة واحدة بالرسم والشرح.</p>
+    </section>
+
+    <section class="card">
+        <h2>الـ Dendrogram</h2>
+        <div class="dendwrap">
+            <svg id="dend" viewBox="0 0 120 92" role="img" aria-label="dendrogram">
+                <g id="axis"></g>
+                <g id="merges"></g>
+                <g id="cut"></g>
+                <g id="leaves"></g>
+            </svg>
+        </div>
+    </section>
+
+    <section class="card" id="explain">
+        <h2><span id="exTitle">الخطوة</span> <span class="badge" id="exBadge">1</span></h2>
+        <div class="stepbody" id="exBody"></div>
+        <div class="mwrap" id="mxnow" style="margin-top:10px"></div>
+    </section>
+</div>
+
+<div class="bar">
+    <div class="barin">
+        <button class="btn ghost" id="reset" type="button">إعادة</button>
+        <button class="btn" id="back" type="button" disabled>رجوع</button>
+        <button class="btn primary" id="next" type="button">التالي</button>
+        <span class="counter" id="counter">خطوة 0 من 4</span>
+    </div>
+</div>
+
+<script>
+(function () {
+    'use strict';
+
+    /* ---- geometry: leaves on x, heights on y ------------------------------- */
+    var X = { A: 24, B: 40, C: 56, D: 72, E: 88 };
+    var Y0 = 78, K = 14;                       /* height 0 sits at y=78, 14 units per unit */
+    function y(h) { return Y0 - h * K; }
+    var LEAVES = ['A', 'B', 'C', 'D', 'E'];
+
+    /* ---- the fixed solution ----------------------------------------------- */
+    var STEPS = [
+        { title: 'الخطوة 1', badge: '1',
+          pair: ['A', 'B'], h: 2,
+          html: '<p>أقرب مسافة في الجدول كلها هي بين <span class="hl">A</span> و <span class="hl">B</span> = <b>2</b>، ' +
+                'فأول دمج هو الاتنين دول، ونطلع <b>cluster</b> جديد اسمه <b>AB</b> عند <span class="num">height = 2</span>.</p>' +
+                '<p>بعد الدمج بنحسب المسافات الجديدة بالـ <b>min</b>:</p>' +
+                '<span class="formula">d(AB,C) = min(d(A,C), d(B,C)) = min(6,5) = 5<br>' +
+                'd(AB,D) = min(10,9) = 9<br>' +
+                'd(AB,E) = min(9,8) = 8</span>' +
+                '<p>يعني الـ clusters دلوقتي: <b>AB</b>, <b>C</b>, <b>D</b>, <b>E</b>.</p>' },
+        { title: 'الخطوة 2', badge: '2',
+          pair: ['D', 'E'], h: 3,
+          html: '<p>أقرب مسافة بعد الدمج الأول هي بين <span class="hl">D</span> و <span class="hl">E</span> = <b>3</b>، ' +
+                'فبندمجهم في <b>DE</b> عند <span class="num">height = 3</span>.</p>' +
+                '<p>الـ clusters بقت: <b>AB</b>, <b>C</b>, <b>DE</b>، والمسافات بينهم:</p>' +
+                '<span class="formula">d(AB,C) = 5<br>d(AB,DE) = min(d(A,D), d(A,E), d(B,D), d(B,E)) = min(10,9,9,8) = 8<br>' +
+                'd(C,DE) = min(d(C,D), d(C,E)) = min(4,7) = 4</span>' },
+        { title: 'الخطوة 3', badge: '3',
+          pair: ['C', 'DE'], h: 4,
+          html: '<p>أقل مسافة دلوقتي هي <b>d(C,DE) = min(4,7) = 4</b>، فـ <span class="hl">C</span> بتدخل مع ' +
+                '<span class="hl">DE</span> ونطلع <b>CDE</b> عند <span class="num">height = 4</span>.</p>' +
+                '<p>الـ clusters بقت: <b>AB</b> و <b>CDE</b>، وفاضل مسافة واحدة: <b>d(AB,CDE)</b>.</p>' },
+        { title: 'الخطوة 4', badge: '4',
+          pair: ['AB', 'CDE'], h: 5,
+          html: '<p>فاضل <b>AB</b> و <b>CDE</b>، والمسافة بينهم بالـ min:</p>' +
+                '<span class="formula">d(AB,CDE) = min(d(AB,C), d(AB,DE)) = min(5,8) = 5</span>' +
+                '<p>فبندمج الكل في <b>cluster</b> واحد عند <span class="num">height = 5</span>، والـ <b>dendrogram</b> كمل.</p>' }
+    ];
+
+    var CUT = {
+        title: 'القطع', badge: '✂',
+        html: '<p>لو قطعنا عند <span class="num">height = 4.5</span> (بين 4 و 5) بنطلع بـ <b>cluster</b> اتنين: ' +
+              '<span class="hl">{A, B}</span> و <span class="hl">{C, D, E}</span>.</p>' +
+              '<p>ارتفاع القطع هو اللي بيحدد الـ clusters اللي بتطلع بيها: كل ما تقطع تحت، الـ clusters بتزيد.</p>'
+    };
+
+    /* the distance matrix at each state: 0 = the question, 1..4 after each merge, 5 = the cut */
+    var MATRICES = [
+        { cols: ['A','B','C','D','E'], rows: { A: [null,2,6,10,9], B: [null,null,5,9,8], C: [null,null,null,4,7], D: [null,null,null,null,3], E: [null,null,null,null,null] }, min: null },
+        { cols: ['AB','C','D','E'], rows: { AB: [null,5,9,8], C: [null,null,4,7], D: [null,null,null,3], E: [null,null,null,null] }, min: ['D','E'], merged: 'D + E' },
+        { cols: ['AB','C','DE'], rows: { AB: [null,5,8], C: [null,null,4], DE: [null,null,null] }, min: ['C','DE'], merged: 'C + DE' },
+        { cols: ['AB','CDE'], rows: { AB: [null,5], CDE: [null,null] }, min: ['AB','CDE'], merged: 'AB + CDE' },
+        { cols: ['ABCDE'], rows: { ABCDE: [null] }, min: null, merged: 'كله في cluster واحد' },
+        { cols: ['AB','CDE'], rows: { AB: [null,5], CDE: [null,null] }, min: null, cut: true }
+    ];
+
+    var state = 0;
+    var svg = document.getElementById('dend');
+    var gAxis = document.getElementById('axis');
+    var gMerges = document.getElementById('merges');
+    var gCut = document.getElementById('cut');
+    var gLeaves = document.getElementById('leaves');
+
+    function el(name, attrs) {
+        var n = document.createElementNS('http://www.w3.org/2000/svg', name);
+        for (var k in attrs) if (Object.prototype.hasOwnProperty.call(attrs, k)) n.setAttribute(k, attrs[k]);
+        return n;
+    }
+
+    /* ---- the frame: axis 0..5, the baseline, the leaves -------------------- */
+    function drawFrame() {
+        gAxis.innerHTML = '';
+        gLeaves.innerHTML = '';
+        gAxis.appendChild(el('line', { x1: 14, y1: y(0), x2: 14, y2: y(5) - 4, 'class': 'axisline' }));
+        for (var h = 0; h <= 5; h++) {
+            gAxis.appendChild(el('line', { x1: 14, y1: y(h), x2: 112, y2: y(h), 'class': 'grid' }));
+            var t = el('text', { x: 11, y: y(h) + 1.2, 'class': 'tick', 'text-anchor': 'end' });
+            t.textContent = String(h);
+            gAxis.appendChild(t);
+        }
+        gAxis.appendChild(el('line', { x1: 14, y1: y(0), x2: 112, y2: y(0), 'class': 'axisline' }));
+        LEAVES.forEach(function (k) {
+            var t = el('text', { x: X[k], y: y(0) + 6.4, 'class': 'leaf', 'text-anchor': 'middle' });
+            t.textContent = k;
+            gLeaves.appendChild(t);
+        });
+    }
+
+    /* one merge: two verticals up from the children, a bar across the top */
+    function mergePath(xa, ya, xb, yb, h) {
+        return 'M' + xa + ' ' + ya + 'V' + y(h) + 'H' + xb + 'V' + yb;
+    }
+
+    var PATHS = [
+        { d: mergePath(X.A, y(0), X.B, y(0), 2) },              /* A + B at 2  */
+        { d: mergePath(X.D, y(0), X.E, y(0), 3) },              /* D + E at 3  */
+        { d: mergePath(X.C, y(0), 80, y(3), 4) },               /* C + DE at 4 */
+        { d: mergePath(32, y(2), 68, y(4), 5) }                 /* AB + CDE    */
+    ];
+
+    function drawMerges(upto, animateLast) {
+        gMerges.innerHTML = '';
+        for (var i = 0; i < upto; i++) {
+            var p = el('path', { d: PATHS[i].d, 'class': 'merge' });
+            gMerges.appendChild(p);
+            if (animateLast && i === upto - 1) {
+                var len = p.getTotalLength();
+                p.setAttribute('stroke-dasharray', len);
+                p.setAttribute('stroke-dashoffset', len);
+                p.setAttribute('class', 'merge fresh');
+                /* two frames so the browser has the start state before the transition */
+                requestAnimationFrame(function (path, L) {
+                    return function () {
+                        path.style.transition = 'stroke-dashoffset .7s ease-out';
+                        path.style.strokeDashoffset = '0';
+                        setTimeout(function () { path.setAttribute('class', 'merge'); }, 720);
+                    };
+                }(p, len));
+            }
+        }
+    }
+
+    function drawCut(on) {
+        gCut.innerHTML = '';
+        if (!on) return;
+        var line = el('line', { x1: 15, y1: y(4.5), x2: 111, y2: y(4.5), 'class': 'cutline' });
+        gCut.appendChild(line);
+        var l1 = el('text', { x: 30, y: y(4.5) - 1.6, 'class': 'cutlab', 'text-anchor': 'middle' });
+        l1.textContent = '{A, B}';
+        var l2 = el('text', { x: 82, y: y(4.5) - 1.6, 'class': 'cutlab', 'text-anchor': 'middle' });
+        l2.textContent = '{C, D, E}';
+        var lab = el('text', { x: 16, y: y(4.5) + 4.6, 'class': 'cutlab', 'text-anchor': 'start' });
+        lab.textContent = 'cut at 4.5';
+        gCut.appendChild(l1); gCut.appendChild(l2); gCut.appendChild(lab);
+        requestAnimationFrame(function () {
+            [line, l1, l2, lab].forEach(function (n) { n.classList.add('on'); });
+        });
+    }
+
+    /* ---- the matrix that belongs to the current state ---------------------- */
+    function renderMatrix(target, m) {
+        if (!m) { target.innerHTML = ''; return; }
+        var cols = m.cols;
+        var html = '<table class="mx"><thead><tr><th></th>';
+        cols.forEach(function (c) { html += '<th>' + c + '</th>'; });
+        html += '</tr></thead><tbody>';
+        cols.forEach(function (r) {
+            html += '<tr><th>' + r + '</th>';
+            cols.forEach(function (c, j) {
+                var i = cols.indexOf(r);
+                if (j > i) { html += '<td class="empty"></td>'; return; }
+                if (j === i) { html += '<td class="diag">—</td>'; return; }
+                var v = m.rows[r][j];
+                var isMin = m.min && ((m.min[0] === r && m.min[1] === c) || (m.min[0] === c && m.min[1] === r));
+                html += '<td class="' + (isMin ? 'min' : '') + '">' + v + '</td>';
+            });
+            html += '</tr>';
+        });
+        html += '</tbody></table>';
+        if (m.cut) html += '<p class="mxnote">القطع عند <b>4.5</b> بيدي <b>{A, B}</b> و <b>{C, D, E}</b>.</p>';
+        else if (m.min) html += '<p class="mxnote">أقل مسافة دلوقتي: <b>' + m.min[0] + ' – ' + m.min[1] + '</b></p>';
+        target.innerHTML = html;
+    }
+
+    function render(animate) {
+        drawMerges(Math.min(state, 4), !!animate);
+        drawCut(state === 5);
+
+        var ex = document.getElementById('explain');
+        var exTitle = document.getElementById('exTitle');
+        var exBadge = document.getElementById('exBadge');
+        var exBody = document.getElementById('exBody');
+        var mxnow = document.getElementById('mxnow');
+
+        if (state === 0) {
+            ex.classList.remove('on');
+            exBody.innerHTML = '';
+            mxnow.innerHTML = '';
+        } else {
+            ex.classList.add('on');
+            var step = state <= 4 ? STEPS[state - 1] : CUT;
+            exTitle.textContent = step.title;
+            exBadge.textContent = step.badge;
+            exBody.innerHTML = step.html;
+            renderMatrix(mxnow, MATRICES[state]);
+        }
+
+        document.getElementById('counter').textContent = state === 0 ? 'خطوة 0 من 4'
+            : (state <= 4 ? 'خطوة ' + state + ' من 4' : 'خطوة 4 من 4 · القطع');
+        document.getElementById('back').disabled = state === 0;
+        var next = document.getElementById('next');
+        next.disabled = state === 5;
+        next.textContent = state === 4 ? 'القطع' : 'التالي';
+    }
+
+    document.getElementById('next').addEventListener('click', function () {
+        if (state >= 5) return;
+        state += 1;
+        render(true);
+    });
+    document.getElementById('back').addEventListener('click', function () {
+        if (state <= 0) return;
+        state -= 1;
+        render(false);
+    });
+    document.getElementById('reset').addEventListener('click', function () {
+        state = 0;
+        render(false);
+    });
+
+    drawFrame();
+    render(false);
+})();
+</script>
+</body>
+</html>

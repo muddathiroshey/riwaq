@@ -375,18 +375,18 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
     }
     /* a new cluster is added in front of the kept rows, and its values are
        written in one at a time; the kept rows keep their own distances */
-    function front(m, col, extra) {
-        var o = { cols: [col].concat(m.cols), v: {} }, k;
+    function join(m, col, extra, atFront) {
+        var o = { cols: atFront ? [col].concat(m.cols) : m.cols.concat([col]), v: {} }, k;
         for (k in m.v) { o.v[k] = m.v[k]; }
         for (k in extra) { o.v[k] = extra[k]; }
         return o;
     }
     var M1K = sub(['C','D','E'], M0);
-    var M1A = front(M1K, 'AB', { 'C|AB': 5 });
+    var M1A = join(M1K, 'AB', { 'C|AB': 5 }, true);
     var M1B = plus(M1A, 'D', 'AB', 9);
     var M1C = plus(M1B, 'E', 'AB', 8);
     var M2K = sub(['AB','C'], M1C);
-    var M2A = front(M2K, 'DE', { 'DE|C': 4 });
+    var M2A = join(M2K, 'DE', { 'DE|C': 4 }, false);
     var M2B = plus(M2A, 'DE', 'AB', 8);
     var M3K = sub(['AB'], M2B);
     var M3A = { cols: ['AB','CDE'], v: { 'CDE|AB': 5 } };

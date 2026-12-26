@@ -1490,6 +1490,9 @@ window.PAGE = {
            so it asks the hub to promote the frame and reports the state back */
         if (d.dm === 'fs-request') {
             var fr = frameSizer.el;
+            /* the frame is about to fill the screen: keep the height it had, so leaving
+               fullscreen puts it back instead of leaving a viewport-tall frame behind */
+            frameSizer.preFs = { height: fr.style.height, minHeight: fr.style.minHeight };
             var fn = fr.requestFullscreen || fr.webkitRequestFullscreen;
             if (fn) {
                 var pr = fn.call(fr);
@@ -1505,6 +1508,8 @@ window.PAGE = {
         }
         if (d.dm === 'fs-state') return;
         if (d.type !== 'dm-height') return;
+        if (document.fullscreenElement) return;
+        if (frameSizer.settleUntil && Date.now() < frameSizer.settleUntil) return;
         var h = Math.ceil(d.h);
         frameSizer.reported = true;
         /* a 1px difference is exactly the one that draws a scrollbar inside the frame,
@@ -1580,6 +1585,19 @@ window.PAGE = {
         var on = !!document.fullscreenElement;
         if (!frameSizer) return;
         try { frameSizer.el.contentWindow.postMessage({ dm: 'fs-state', on: on }, '*'); } catch (err) {}
+        if (!on && frameSizer.preFs) {
+            /* back to exactly the height it had before fullscreen, and let the player settle
+               before any of its measurements are believed again */
+            frameSizer.el.style.height = frameSizer.preFs.height;
+            frameSizer.el.style.minHeight = frameSizer.preFs.minHeight;
+            frameSizer.settleUntil = Date.now() + 900;
+            frameSizer.preFs = null;
+            setTimeout(function () {
+                if (!frameSizer) return;
+                frameResize(frameSizer.el);
+                sizeFrame();
+            }, 950);
+        }
     });
 
     var watchdogs = [];

@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رسومات محاضرة 8 — التجميع</title>
+<meta name="description" content="رسومات محاضرة 8 (Clustering) من شرح Data Mining، مع ملصق لكل رسمة وتمرين dendrogram">
+<style>
+:root{--paper:#f4efe7;--card:#fffdf8;--ink:#1c1917;--ink-2:#6f675e;--hair:#e6dccf;--hair-strong:#d5c8b6;--accent:#9a3f26;--radius:18px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;-webkit-text-size-adjust:100%}
+body{padding:12px 0 32px}
+.wrap{max-width:780px;margin:0 auto;background:var(--card);padding:22px 0 30px;min-height:0}
+@media(min-width:780px){body{padding:28px 24px 48px}.wrap{border-radius:var(--radius);min-height:0}}
+.pad{padding:0 22px}
+.crumb{display:inline-flex;align-items:center;gap:6px;min-height:32px;margin-bottom:12px;font-size:13px;color:var(--ink-2);text-decoration:none}
+.crumb:hover{color:var(--accent)}
+h1{margin:0 0 7px;font-size:27px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.sub{margin:0 0 18px;font-size:13px;line-height:1.65;color:var(--ink-2)}
+h2{margin:0 0 8px;font-size:18px;line-height:1.4;font-weight:700}
+.section-label{margin:26px 0 10px;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink-2)}
+/* drive card */
+.drive{display:flex;align-items:center;gap:12px;margin:0 22px;padding:13px 14px;border:1px solid var(--hair);border-radius:14px;background:var(--card);text-decoration:none;color:inherit;transition:border-color .15s ease,background .15s ease}
+.drive:hover{border-color:var(--hair-strong);background:var(--paper)}
+.drive .ic{flex:none;width:38px;height:38px;border-radius:11px;background:var(--paper);border:1px solid var(--hair);display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.drive .tx{min-width:0;flex:1}
+.drive .t{font-size:14px;font-weight:600;margin:0 0 2px}
+.drive .s{font-size:12px;color:var(--ink-2);margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drive .go{flex:none;font-size:12px;color:var(--accent)}
+/* lecture head */
+.lec{margin:0 22px 12px;padding-top:14px;border-top:1px solid var(--hair)}
+.lec .n{font-size:16px;font-weight:700;margin:0 0 3px}
+.lec .m{font-size:12px;color:var(--ink-2);margin:0}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:14px;padding:0 22px}
+@media(max-width:430px){.grid{grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}.drive{margin:0 14px}.lec{margin:0 14px 12px}.pad{padding:0 14px}.section-label{padding:0 14px}}
+@media(max-width:340px){.grid{grid-template-columns:1fr}}
+.dc{display:flex;flex-direction:column;gap:7px;margin:0;padding:9px 9px 11px;border:1px solid var(--hair);border-radius:14px;background:var(--card);color:inherit;font:inherit;text-align:start;cursor:zoom-in;transition:border-color .15s ease,box-shadow .15s ease}
+.dc:hover{border-color:var(--hair-strong);box-shadow:0 2px 10px rgba(28,25,23,.06)}
+.dc .ph{display:block;aspect-ratio:4/3;background:#fff;border-radius:9px;overflow:hidden}
+.dc img{display:block;width:100%;height:100%;object-fit:contain}
+.dc .m{font-size:11px;color:var(--ink-2);line-height:1.4}
+.dc .t{font-size:13px;line-height:1.5;font-weight:500}
+.dc .e{font-size:11px;line-height:1.4;color:var(--ink-2);direction:ltr;text-align:right;opacity:.85}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px;background:rgba(16,15,14,.93)}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:76vh;object-fit:contain;background:#fff;border-radius:10px}
+.lb .cap{color:#f6f2eb;font-size:13px;line-height:1.6;text-align:center;max-width:640px}
+.lb .cap b{font-weight:600}
+.lb .x{position:absolute;top:12px;inset-inline-end:14px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(246,242,235,.4);background:rgba(255,255,255,.08);color:#f6f2eb;font-size:18px;line-height:1;cursor:pointer}
+/* practice */
+.q{margin:0 22px;padding:14px 14px 16px;border:1px solid var(--hair);border-radius:14px;background:var(--card)}
+.q .body{font-size:13.5px;line-height:1.75;color:var(--ink-2);margin:0 0 12px}
+.q .body b{color:var(--ink);font-weight:600}
+.q .body .k{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:var(--paper);border:1px solid var(--hair);border-radius:5px;padding:1px 5px;color:var(--ink)}
+.canvas{position:relative;border:1px solid var(--hair);border-radius:12px;background:#fff;padding:10px 8px 4px}
+.canvas svg{display:block;width:100%;height:auto}
+#next{position:absolute;top:8px;right:8px;padding:5px 13px;border:1px solid var(--hair-strong);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:12px;cursor:pointer;z-index:2}
+#next:hover{background:var(--paper)}
+#next[hidden]{display:none}
+.ctr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.ctr .st{font-size:12px;color:var(--ink-2)}
+.btns{display:flex;gap:8px}
+.btn{padding:9px 18px;border:1px solid var(--hair-strong);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.btn:hover{background:var(--paper)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.pri:hover{background:#2b2724}
+.btn[hidden]{display:none}
+svg text{font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif}
+.foot{margin:26px 22px 0;padding-top:14px;border-top:1px solid var(--hair);font-size:11.5px;line-height:1.7;color:var(--ink-2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="pad">
+    <h1>رسومات محاضرة 8 — التجميع</h1>
+    <p class="sub">محاضرة 8 (Clustering) · 27 سلايد · 14 رسمة، كل واحدة بملصقها ورقم سلايدها. اضغط أي رسمة تكبر.</p>
+  </div>
+
+  <a class="drive" href="https://drive.google.com/drive/folders/1ydmfu_ijhuqWghZ4XgH2JifT3x5vGrjS" target="_blank" rel="noopener">
+    <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h7A1.5 1.5 0 0 1 19 10v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 3 18z"/></svg></span>
+    <span class="tx">
+      <span class="t">تسجيل المحاضرة أونلاين</span>
+      <span class="s">مجلد Drive · جزئين: DM online lec part1 و part2</span>
+    </span>
+    <span class="go">افتح &#8592;</span>
+  </a>
+
+  <p class="section-label">الرسومات</p>
+  <div class="lec">
+    <p class="n">محاضرة 8 — التجميع (Clustering)</p>
+    <p class="m">14 رسمة · من سلايد 2 إلى سلايد 23</p>
+  </div>
+  <div class="grid">
+<button class="dc" data-src="img/l08-s02.png" data-alt="محاضرة 8 · سلايد 2 — ثلاثة عناقيد في مستوى ثنائي الأبعاد (3 clusters scatter)" data-cap="<b>محاضرة 8 · سلايد 2</b><br>ثلاثة عناقيد في مستوى ثنائي الأبعاد <span dir='ltr' style='color:#cfc7bb'>3 clusters scatter</span>">
+  <span class="ph"><img src="img/l08-s02.png" alt="محاضرة 8 · سلايد 2 — ثلاثة عناقيد في مستوى ثنائي الأبعاد (3 clusters scatter)" loading="lazy" width="843" height="525"></span>
+  <span class="m">محاضرة 8 · سلايد 2</span>
+  <span class="t">ثلاثة عناقيد في مستوى ثنائي الأبعاد</span>
+  <span class="e">3 clusters scatter</span>
+</button>
+<button class="dc" data-src="img/l08-s05.png" data-alt="محاضرة 8 · سلايد 5 — أشكال العناقيد: كروي، ممدود، كثافات مختلفة، متداخل (cluster shapes)" data-cap="<b>محاضرة 8 · سلايد 5</b><br>أشكال العناقيد: كروي، ممدود، كثافات مختلفة، متداخل <span dir='ltr' style='color:#cfc7bb'>cluster shapes</span>">
+  <span class="ph"><img src="img/l08-s05.png" alt="محاضرة 8 · سلايد 5 — أشكال العناقيد: كروي، ممدود، كثافات مختلفة، متداخل (cluster shapes)" loading="lazy" width="1734" height="706"></span>
+  <span class="m">محاضرة 8 · سلايد 5</span>
+  <span class="t">أشكال العناقيد: كروي، ممدود، كثافات مختلفة، متداخل</span>
+  <span class="e">cluster shapes</span>
+</button>
+<button class="dc" data-src="img/l08-s07.png" data-alt="محاضرة 8 · سلايد 7 — شجرة مناهج التجميع: partitioning / hierarchical / density / grid (clustering approaches)" data-cap="<b>محاضرة 8 · سلايد 7</b><br>شجرة مناهج التجميع: partitioning / hierarchical / density / grid <span dir='ltr' style='color:#cfc7bb'>clustering approaches</span>">
+  <span class="ph"><img src="img/l08-s07.png" alt="محاضرة 8 · سلايد 7 — شجرة مناهج التجميع: partitioning / hierarchical / density / grid (clustering approaches)" loading="lazy" width="1515" height="778"></span>
+  <span class="m">محاضرة 8 · سلايد 7</span>
+  <span class="t">شجرة مناهج التجميع: partitioning / hierarchical / density / grid</span>
+  <span class="e">clustering approaches</span>
+</button>
+<button class="dc" data-src="img/l08-s10.png" data-alt="محاضرة 8 · سلايد 10 — خطوات k-means الست على نفس النقاط من (a) إلى (f) (k-means iterations)" data-cap="<b>محاضرة 8 · سلايد 10</b><br>خطوات k-means الست على نفس النقاط من (a) إلى (f) <span dir='ltr' style='color:#cfc7bb'>k-means iterations</span>">
+  <span class="ph"><img src="img/l08-s10.png" alt="محاضرة 8 · سلايد 10 — خطوات k-means الست على نفس النقاط من (a) إلى (f) (k-means iterations)" loading="lazy" width="828" height="552"></span>
+  <span class="m">محاضرة 8 · سلايد 10</span>
+  <span class="t">خطوات k-means الست على نفس النقاط من (a) إلى (f)</span>
+  <span class="e">k-means iterations</span>
+</button>
+<button class="dc" data-src="img/l08-s11.png" data-alt="محاضرة 8 · سلايد 11 — دورة k-means في أربع خطوات: centroids ثم assign ثم update (k-means steps)" data-cap="<b>محاضرة 8 · سلايد 11</b><br>دورة k-means في أربع خطوات: centroids ثم assign ثم update <span dir='ltr' style='color:#cfc7bb'>k-means steps</span>">
+  <span class="ph"><img src="img/l08-s11.png" alt="محاضرة 8 · سلايد 11 — دورة k-means في أربع خطوات: centroids ثم assign ثم update (k-means steps)" loading="lazy" width="1529" height="832"></span>
+  <span class="m">محاضرة 8 · سلايد 11</span>
+  <span class="t">دورة k-means في أربع خطوات: centroids ثم assign ثم update</span>
+  <span class="e">k-means steps</span>
+</button>
+<button class="dc" data-src="img/l08-s13.png" data-alt="محاضرة 8 · سلايد 13 — نتيجتان مختلفتان لنفس البيانات مع nstart = 1 (WSS 58.7 مقابل 889.2) (two k-means outcomes)" data-cap="<b>محاضرة 8 · سلايد 13</b><br>نتيجتان مختلفتان لنفس البيانات مع nstart = 1 (WSS 58.7 مقابل 889.2) <span dir='ltr' style='color:#cfc7bb'>two k-means outcomes</span>">
+  <span class="ph"><img src="img/l08-s13.png" alt="محاضرة 8 · سلايد 13 — نتيجتان مختلفتان لنفس البيانات مع nstart = 1 (WSS 58.7 مقابل 889.2) (two k-means outcomes)" loading="lazy" width="987" height="724"></span>
+  <span class="m">محاضرة 8 · سلايد 13</span>
+  <span class="t">نتيجتان مختلفتان لنفس البيانات مع nstart = 1 (WSS 58.7 مقابل 889.2)</span>
+  <span class="e">two k-means outcomes</span>
+</button>
+<button class="dc" data-src="img/l08-s14.png" data-alt="محاضرة 8 · سلايد 14 — منحنى الكوع لاختيار K (elbow plot)" data-cap="<b>محاضرة 8 · سلايد 14</b><br>منحنى الكوع لاختيار K <span dir='ltr' style='color:#cfc7bb'>elbow plot</span>">
+  <span class="ph"><img src="img/l08-s14.png" alt="محاضرة 8 · سلايد 14 — منحنى الكوع لاختيار K (elbow plot)" loading="lazy" width="874" height="545"></span>
+  <span class="m">محاضرة 8 · سلايد 14</span>
+  <span class="t">منحنى الكوع لاختيار K</span>
+  <span class="e">elbow plot</span>
+</button>
+<button class="dc" data-src="img/l08-s17.png" data-alt="محاضرة 8 · سلايد 17 — centroid مقابل clustroid داخل العنقود (centroid vs clustroid)" data-cap="<b>محاضرة 8 · سلايد 17</b><br>centroid مقابل clustroid داخل العنقود <span dir='ltr' style='color:#cfc7bb'>centroid vs clustroid</span>">
+  <span class="ph"><img src="img/l08-s17.png" alt="محاضرة 8 · سلايد 17 — centroid مقابل clustroid داخل العنقود (centroid vs clustroid)" loading="lazy" width="1665" height="338"></span>
+  <span class="m">محاضرة 8 · سلايد 17</span>
+  <span class="t">centroid مقابل clustroid داخل العنقود</span>
+  <span class="e">centroid vs clustroid</span>
+</button>
+<button class="dc" data-src="img/l08-s19.png" data-alt="محاضرة 8 · سلايد 19 — من النقاط إلى الـ dendrogram (hierarchical clustering)" data-cap="<b>محاضرة 8 · سلايد 19</b><br>من النقاط إلى الـ dendrogram <span dir='ltr' style='color:#cfc7bb'>hierarchical clustering</span>">
+  <span class="ph"><img src="img/l08-s19.png" alt="محاضرة 8 · سلايد 19 — من النقاط إلى الـ dendrogram (hierarchical clustering)" loading="lazy" width="730" height="390"></span>
+  <span class="m">محاضرة 8 · سلايد 19</span>
+  <span class="t">من النقاط إلى الـ dendrogram</span>
+  <span class="e">hierarchical clustering</span>
+</button>
+<button class="dc" data-src="img/l08-s20.png" data-alt="محاضرة 8 · سلايد 20 — خطوات التجميع التراكمي من a إلى abcde (agglomerative steps)" data-cap="<b>محاضرة 8 · سلايد 20</b><br>خطوات التجميع التراكمي من a إلى abcde <span dir='ltr' style='color:#cfc7bb'>agglomerative steps</span>">
+  <span class="ph"><img src="img/l08-s20.png" alt="محاضرة 8 · سلايد 20 — خطوات التجميع التراكمي من a إلى abcde (agglomerative steps)" loading="lazy" width="1458" height="988"></span>
+  <span class="m">محاضرة 8 · سلايد 20</span>
+  <span class="t">خطوات التجميع التراكمي من a إلى abcde</span>
+  <span class="e">agglomerative steps</span>
+</button>
+<button class="dc" data-src="img/l08-s21.png" data-alt="محاضرة 8 · سلايد 21 — التجميع من الأسفل للأعلى على عشر نقاط (bottom-up agglomerative)" data-cap="<b>محاضرة 8 · سلايد 21</b><br>التجميع من الأسفل للأعلى على عشر نقاط <span dir='ltr' style='color:#cfc7bb'>bottom-up agglomerative</span>">
+  <span class="ph"><img src="img/l08-s21.png" alt="محاضرة 8 · سلايد 21 — التجميع من الأسفل للأعلى على عشر نقاط (bottom-up agglomerative)" loading="lazy" width="653" height="643"></span>
+  <span class="m">محاضرة 8 · سلايد 21</span>
+  <span class="t">التجميع من الأسفل للأعلى على عشر نقاط</span>
+  <span class="e">bottom-up agglomerative</span>
+</button>
+<button class="dc" data-src="img/l08-s22.png" data-alt="محاضرة 8 · سلايد 22 — دوال الربط الأربع: single / complete / average / centroid (linkage functions)" data-cap="<b>محاضرة 8 · سلايد 22</b><br>دوال الربط الأربع: single / complete / average / centroid <span dir='ltr' style='color:#cfc7bb'>linkage functions</span>">
+  <span class="ph"><img src="img/l08-s22.png" alt="محاضرة 8 · سلايد 22 — دوال الربط الأربع: single / complete / average / centroid (linkage functions)" loading="lazy" width="1153" height="778"></span>
+  <span class="m">محاضرة 8 · سلايد 22</span>
+  <span class="t">دوال الربط الأربع: single / complete / average / centroid</span>
+  <span class="e">linkage functions</span>
+</button>
+<button class="dc" data-src="img/l08-s23a.png" data-alt="محاضرة 8 · سلايد 23 — العناقيد على النقاط P1–P6 (clusters over points)" data-cap="<b>محاضرة 8 · سلايد 23</b><br>العناقيد على النقاط P1–P6 <span dir='ltr' style='color:#cfc7bb'>clusters over points</span>">
+  <span class="ph"><img src="img/l08-s23a.png" alt="محاضرة 8 · سلايد 23 — العناقيد على النقاط P1–P6 (clusters over points)" loading="lazy" width="591" height="494"></span>
+  <span class="m">محاضرة 8 · سلايد 23</span>
+  <span class="t">العناقيد على النقاط P1–P6</span>
+  <span class="e">clusters over points</span>
+</button>
+<button class="dc" data-src="img/l08-s23b.png" data-alt="محاضرة 8 · سلايد 23 — الـ dendrogram النهائي مع خطوط القطع (dendrogram with cut lines)" data-cap="<b>محاضرة 8 · سلايد 23</b><br>الـ dendrogram النهائي مع خطوط القطع <span dir='ltr' style='color:#cfc7bb'>dendrogram with cut lines</span>">
+  <span class="ph"><img src="img/l08-s23b.png" alt="محاضرة 8 · سلايد 23 — الـ dendrogram النهائي مع خطوط القطع (dendrogram with cut lines)" loading="lazy" width="665" height="507"></span>
+  <span class="m">محاضرة 8 · سلايد 23</span>
+  <span class="t">الـ dendrogram النهائي مع خطوط القطع</span>
+  <span class="e">dendrogram with cut lines</span>
+</button>
+  </div>
+
+  <p class="section-label">التمرين</p>
+  <div class="q">
+    <h2>ارسم الـ dendrogram</h2>
+    <p class="body">النقاط هي مثال المحاضرة نفسه: <b>P1 إلى P6</b> (سلايد 23). المحاضرة لا تعرض جدول مسافات، فالارتفاعات في الحل مأخوذة من الـ dendrogram المرسوم في نفس السلايد: الاندماج الأول عند <span class="k">5.7</span> ثم <span class="k">6.8</span> ثم <span class="k">9.0</span> ثم <span class="k">9.4</span>، والاندماج الأخير عند <span class="k">26.5</span>.</p>
+    <p class="body">اضغط <b>«اعرض الحل»</b> فيظهر المحوران فقط، وبعدها كل ضغطة على <b>«التالي»</b> تضيف اندماجًا واحدًا بارتفاعه.</p>
+    <div class="canvas" id="canvas">
+      <button id="next" hidden>التالي</button>
+      <svg id="dg" viewBox="0 0 700 400" role="img" aria-label="مساحة رسم الـ dendrogram"></svg>
+    </div>
+    <div class="ctr">
+      <span class="st" id="st">جاهز</span>
+      <span class="btns">
+        <button class="btn pri" id="show">اعرض الحل</button>
+        <button class="btn" id="reset" hidden>من الأول</button>
+      </span>
+    </div>
+  </div>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="عرض الرسمة">
+  <button class="x" id="lbx" aria-label="إغلاق">&#10005;</button>
+  <img id="lbi" alt="">
+  <p class="cap" id="lbc"></p>
+</div>
+
+<script>
+(function(){
+  var LB=document.getElementById('lb'),LBI=document.getElementById('lbi'),LBC=document.getElementById('lbc');
+  document.querySelectorAll('.dc').forEach(function(b){
+    b.addEventListener('click',function(){
+      LBI.src=b.dataset.src; LBI.alt=b.dataset.alt||''; LBC.innerHTML=b.dataset.cap;
+      LB.style.position = 'absolute';
+      LB.style.left = '0';
+      LB.style.right = '0';
+      try {
+        LB.style.top = ((window.parent.scrollY || 0) + 0) + 'px';
+        LB.style.height = (window.parent.innerHeight || window.innerHeight) + 'px';
+      } catch (e) {}
+      LB.classList.add('on');
+    });
+  });
+  function close(){LB.classList.remove('on');LBI.src='';}
+  document.getElementById('lbx').addEventListener('click',close);
+  LB.addEventListener('click',function(e){if(e.target===LB)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+
+  var SVG='http://www.w3.org/2000/svg';
+  var svg=document.getElementById('dg'), nextB=document.getElementById('next'),
+      showB=document.getElementById('show'), resetB=document.getElementById('reset'), st=document.getElementById('st');
+  var L=['P1','P2','P3','P4','P5','P6'];
+  var MAXH=26.5, X0=58, X1=678, Y0=48, Y1=352;
+  var M=[
+    {a:'P2',b:'P3',r:'P23',h:5.7},
+    {a:'P5',b:'P6',r:'P56',h:6.8},
+    {a:'P4',b:'P56',r:'P456',h:9.0},
+    {a:'P1',b:'P23',r:'P123',h:9.4},
+    {a:'P123',b:'P456',r:'ALL',h:26.5}
+  ];
+  var step=0, cl={};
+  function el(n,at){var e=document.createElementNS(SVG,n);for(var k in at)e.setAttribute(k,at[k]);return e;}
+  function xs(i){return X0+(i+0.5)*((X1-X0)/6);}
+  function ys(h){return Y1-(h/MAXH)*(Y1-Y0);}
+  function axes(){
+    svg.innerHTML='';
+    svg.appendChild(el('line',{x1:X0,y1:Y1,x2:X1,y2:Y1,stroke:'#1c1917','stroke-width':1.4}));
+    svg.appendChild(el('line',{x1:X0,y1:Y1,x2:X0,y2:Y0,stroke:'#1c1917','stroke-width':1.4}));
+    [0,5,10,15,20,25].forEach(function(v){
+      var y=ys(v);
+      svg.appendChild(el('line',{x1:X0-5,y1:y,x2:X0,y2:y,stroke:'#1c1917','stroke-width':1.2}));
+      var t=el('text',{x:X0-10,y:y+4,'text-anchor':'end','font-size':11.5,fill:'#6f675e'});
+      t.textContent=v; svg.appendChild(t);
+    });
+    L.forEach(function(p,i){
+      var t=el('text',{x:xs(i),y:Y1+20,'text-anchor':'middle','font-size':13,fill:'#1c1917'});
+      t.textContent=p; svg.appendChild(t);
+      cl[p]={x:xs(i),top:0};
+    });
+    var yl=el('text',{x:0,y:0,'text-anchor':'middle','font-size':12,fill:'#6f675e',transform:'translate(16,'+((Y0+Y1)/2)+') rotate(-90)'});
+    yl.textContent='المسافة الإقليدية (Euclidean distance)'; svg.appendChild(yl);
+    var xl=el('text',{x:(X0+X1)/2,y:Y1+38,'text-anchor':'middle','font-size':12,fill:'#6f675e'});
+    xl.textContent='النقاط (Points)'; svg.appendChild(xl);
+  }
+  function merge(){
+    if(step>=M.length)return;
+    var m=M[step], A=cl[m.a], B=cl[m.b], y=ys(m.h);
+    var g=el('g',{'class':'seg'});
+    [[A.x,A.top],[B.x,B.top]].forEach(function(p){
+      g.appendChild(el('line',{x1:p[0],y1:ys(p[1]),x2:p[0],y2:y,stroke:'#9a3f26','stroke-width':2.2}));
+    });
+    g.appendChild(el('line',{x1:A.x,y1:y,x2:B.x,y2:y,stroke:'#9a3f26','stroke-width':2.2}));
+    var t=el('text',{x:(A.x+B.x)/2,y:y-7,'text-anchor':'middle','font-size':11.5,fill:'#6f675e',stroke:'#ffffff','stroke-width':3.5,'paint-order':'stroke'});
+    t.textContent=m.h.toFixed(1); g.appendChild(t);
+    svg.appendChild(g);
+    cl[m.r]={x:(A.x+B.x)/2,top:m.h};
+    step++;
+    st.textContent = step<M.length ? 'خطوة '+step+' من '+M.length : 'تم — قارن رسمك بالـ dendrogram في سلايد 23';
+    if(step>=M.length){nextB.hidden=true;}
+  }
+  function placeholder(){
+    svg.innerHTML='';
+    var r=el('rect',{x:X0-14,y:Y0-14,width:X1-X0+28,height:Y1-Y0+28,rx:10,fill:'none',stroke:'#e6dccf','stroke-width':1.5,'stroke-dasharray':'6 6'});
+    svg.appendChild(r);
+    var t=el('text',{x:(X0+X1)/2,y:(Y0+Y1)/2,'text-anchor':'middle','font-size':14,fill:'#6f675e'});
+    t.textContent='المحوران يظهران هنا'; svg.appendChild(t);
+  }
+  placeholder();
+  showB.addEventListener('click',function(){
+    axes(); step=0; nextB.hidden=false; showB.hidden=true; resetB.hidden=false;
+    st.textContent='خطوة 0 من '+M.length+' — المحوران فقط';
+  });
+  nextB.addEventListener('click',merge);
+  resetB.addEventListener('click',function(){
+    axes(); step=0; nextB.hidden=true; showB.hidden=false; resetB.hidden=true; st.textContent='جاهز';
+  });
+})();
+</script>
+<script>
+/* the hub sizes the frame to this document: report every real height change so the page
+   is the only thing that ever scrolls */
+(function () {
+    if (window.self === window.top) return;
+    var last = 0;
+    function send() {
+        var el = document.querySelector('.wrap') || document.body;
+        var bottom = el.getBoundingClientRect().bottom + window.scrollY;
+        var de = document.documentElement, prevOv = de.style.overflowY;
+        de.style.overflowY = 'hidden';
+        var natural = de.scrollHeight;
+        de.style.overflowY = prevOv;
+        var h = Math.ceil(bottom + 32);
+        if (natural > window.innerHeight + 2) h = Math.max(h, natural);
+        if (Math.abs(h - last) > 1) {
+            last = h;
+            try { parent.postMessage({ type: 'dm-height', h: h }, '*'); } catch (e) {}
+        }
+    }
+    window.addEventListener('load', send);
+    window.addEventListener('resize', send);
+    if (window.ResizeObserver) { try {
+        var ro = new ResizeObserver(send);
+        ro.observe(document.body);
+        var wr = document.querySelector('.wrap');
+        if (wr) ro.observe(wr);
+    } catch (e) {} }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(send);
+    window.addEventListener('load', function () {
+        Array.prototype.forEach.call(document.images, function (im) {
+            if (!im.complete) im.addEventListener('load', send);
+        });
+    });
+    setInterval(send, 1200);
+})();
+</script>
+</body>
+</html>

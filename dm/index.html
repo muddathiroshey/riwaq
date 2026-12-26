@@ -1333,7 +1333,7 @@ body.body-home {
 <script src="../offline.js?v=9103c080"></script>
 <script>
 /* bumped on every publish: the deck URL changes with it */
-var DECK_STAMP = 'c4a71e6b';
+var DECK_STAMP = 'e7b41d92';
 
 window.PAGE = {
     source: "Data Mining",
@@ -1550,6 +1550,19 @@ window.PAGE = {
            believed only up to the space the window actually has: the frame can never be
            taller than the viewport minus the hub's chrome, so a report that depends on
            the frame cannot grow it without bound */
+        /* lectures 1 and 7 measure their own content and report it as { type: 'dm-height', h };
+           the frame takes that as it is, so there is one scroller there too */
+        if (d.type === 'dm-height') {
+            if (document.fullscreenElement) return;
+            if (frameSizer.settleUntil && Date.now() < frameSizer.settleUntil) return;
+            var whole = Math.ceil(Number(d.h) || 0);
+            if (!whole) return;
+            if (whole > 240 && Math.abs(whole - frameSizer.el.clientHeight) >= 2) {
+                frameSizer.el.style.height = whole + 'px';
+                frameResize(frameSizer.el);
+            }
+            return;
+        }
         /* the player reports its own height ({ dm: 'height', h, w }), computed from the
            width and the avail it was given, never from the frame. The frame then takes that
            plus whatever the lecture has below it, so the hub page scrolls as one document:
@@ -1567,16 +1580,16 @@ window.PAGE = {
     });
 
     /* The frame is as tall as its whole content: the player, then the quiz, then the
-       revision block, all in one document, so the hub page is the only scroller. The number
-       the player is given (avail) is the window's space, so the player still fits the
-       viewport and its dock is on screen the moment the tab opens. Nothing here measures
-       the frame's own height, so a taller frame cannot feed itself. */
+       revision block, all in one document, so the hub page is the only scroller.
+       The player keeps the size lectures 1 and 7 use: the slide at the frame's own width,
+       not a size fitted to the window. Lectures 1 and 7 set their stage from the width
+       alone (calc((100vw - 24px) / 1.2938)); the newer player asks the tab for the space it
+       has, so the tab answers with that same width-bound number and lets the slide win.
+       Nothing here measures the frame's own height, so a taller frame cannot feed itself. */
     function availSpaceFor(frame) {
-        var top = 0;
-        try { top = frame.getBoundingClientRect().top + window.scrollY; } catch (err) { top = 0; }
-        var foot = document.querySelector('.foot');
-        var footH = foot ? foot.getBoundingClientRect().height + 24 : 24;
-        return Math.max(360, Math.round(window.innerHeight - top - footH - 16));
+        var w = Math.max(0, (frame.clientWidth || 0) - 12);
+        var stage = Math.round(w / 1.2938);
+        return Math.max(360, stage + 200);
     }
 
     /* what the lecture has below the player: the quiz and the revision block sit after the

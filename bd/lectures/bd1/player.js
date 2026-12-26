@@ -40,13 +40,11 @@
   function syncSpan() {
     var g = spanSeg();
     if (!g) { dispSi = -1; return; }
-    /* a fixed step (sweepMs) sweeps a few slides quickly; hold lets the last step be the
-       slide AFTER the covered range, so a clip can land on the next slide and stay there */
-    var step = g.sweepMs ? (g.sweepMs / 1000) : (g.dur / g.span), k = 0;
+    var step = g.dur / g.span, k = 0;
     if (aud && aud.getAttribute('src') === g.audio && isFinite(aud.currentTime)) {
       k = Math.floor(aud.currentTime / step + 0.0001);
     }
-    k = Math.max(0, Math.min(g.hold ? g.span : g.span - 1, k));
+    k = Math.max(0, Math.min(g.span - 1, k));
     var want = si + k;
     if (dispSi === want) return;
     if (dispSi < 0 && want === si) { dispSi = want; return; }

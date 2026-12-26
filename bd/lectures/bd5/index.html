@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Data Technologies (IS 365) - Lecture 5</title>
+<meta name="description" content="Big Data Technologies (IS 365) - Lecture 5">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root {
+    --paper: #f4efe7;
+    --card: #fffdf8;
+    --ink: #1c1917;
+    --ink-2: #6f675e;
+    --hair: #e6dccf;
+    --hair-strong: #d5c8b6;
+    --accent: #9a3f26;
+    --player: #100f0e;
+    --player-ink: #f6f2eb;
+    --player-dim: rgba(246, 242, 235, 0.55);
+    --radius: 18px;
+}
+* { box-sizing: border-box; }
+html, body {
+    margin: 0; padding: 0; background: var(--paper); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Arabic", "Segoe UI", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+}
+body { min-height: 100vh; padding: 12px 0 32px; }
+.wrap { width: min(1080px, calc(100% - 24px)); margin: 0 auto; }
+.head { padding: 4px 4px 10px; }
+.crumb { color: var(--ink-2); text-decoration: none; font-size: 14px; }
+.crumb:hover { color: var(--accent); }
+.head h1 { margin: 4px 0 2px; font-size: 24px; letter-spacing: 0; }
+.head .sub { margin: 0; color: var(--ink-2); font-size: 14px; }
+.panel {
+    background: var(--card); border: 1px solid var(--hair); border-radius: var(--radius);
+    padding: 10px; box-shadow: 0 10px 30px rgba(28, 25, 23, .06);
+}
+.player { position: relative; background: var(--player); border-radius: 14px; overflow: hidden; }
+.stagewrap { touch-action: manipulation; position: relative; height: min(64vh, 76vw); background: var(--player); overflow: hidden; }
+#stage { position: absolute; top: 0; left: 0; width: 1920px; height: 1484px; transform-origin: top left; background: #fff; }
+#plate { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; }
+#elems, #hl, #dbg { position: absolute; inset: 0; }
+#elems { pointer-events: none; }
+.celllayer { position: absolute; inset: 0; pointer-events: none; }
+.celltext { position: absolute; display: flex; align-items: center; overflow: hidden; white-space: nowrap;
+  direction: ltr; unicode-bidi: isolate; text-align: left; justify-content: flex-start;
+  font-family: 'Carlito', 'Calibri', sans-serif; font-size: 34px; color: #444; }
+.celltext.last { color: #111; font-weight: 700; }
+.marklayer { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
+.tri { position: absolute; width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent;
+  border-bottom: 10px solid #d42a1e; transform: translate(-50%, 0); }
+.cellpanel { position: absolute; left: 8px; right: 8px; top: 6px; z-index: 5; display: none;
+  background: rgba(255,255,255,.97); border: 1px solid #d9d9d9; border-radius: 10px; padding: 7px 10px 8px; }
+.cellpanel .src { direction: rtl; text-align: right; font-size: 11.5px; line-height: 1.5; color: #8a6a3f; }
+.cellpanel .src b { color: #d42a1e; font-size: 10px; }
+.cellpanel .ex { direction: ltr; text-align: left; font-family: 'Carlito', 'Calibri', sans-serif;
+  font-size: 17px; line-height: 1.35; color: #111; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
+.crop { position: absolute; overflow: hidden; opacity: 0; transition: opacity .18s linear; pointer-events: none; }
+.crop img { display: block; max-width: none; }
+.crop.in { opacity: 1; }
+.ovl { position: absolute; z-index: 3; background: rgba(255,255,255,.95); border: 1px solid #d9d9d9;
+  border-radius: 10px; padding: 14px 16px; direction: ltr; text-align: left; color: #111;
+  font-size: 24px; line-height: 1.5; box-shadow: 0 2px 10px rgba(0,0,0,.07); pointer-events: none; }
+.ovl .ln { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ovl .note { direction: rtl; text-align: right; margin-top: 10px; font-size: 17px; line-height: 1.45; color: #8a6a3f; }
+.ovlpanel { position: absolute; left: 8px; right: 8px; top: 6px; z-index: 4; display: none;
+  max-height: 45%; overflow: hidden;
+  background: #fff; border: 1px solid #c9c9c9; border-radius: 10px; padding: 8px 10px;
+  direction: ltr; text-align: left; color: #111; font-size: 12px; line-height: 1.3;
+  box-shadow: 0 4px 16px rgba(0,0,0,.18); pointer-events: none; }
+.ovlpanel .ln { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ovlpanel .note { direction: rtl; text-align: right; white-space: normal; margin-top: 4px; font-size: 10px; line-height: 1.35; color: #8a6a3f; }
+#tint { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
+#tint i { position: absolute; display: none; background: rgba(207,58,44,.13); border-radius: 6px; }
+#mk { position: absolute; inset: 0; pointer-events: none; z-index: 8; }
+#mk i { position: absolute; display: none; width: 0; height: 0; border-left: 9px solid transparent;
+    border-right: 9px solid transparent; border-top: 12px solid #cf3a2c; }
+#hl { pointer-events: none; display: none; }
+#hl.on { display: block; }
+#hl .box { position: absolute;
+    box-shadow: 0 0 0 4000px rgba(250, 252, 255, .28); transition: left .16s ease, top .16s ease, width .16s ease, height .16s ease; }
+#hl .box.noveil { box-shadow: none; }
+#dbg { display: none; pointer-events: none; }
+.bigplay { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    z-index: 5; width: 62px; height: 62px; border-radius: 50%; border: 0;
+    background: rgba(10, 9, 8, .62); color: #fff; font-size: 24px; line-height: 1;
+    display: flex; align-items: center; justify-content: center; padding: 0 0 0 4px;
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    box-shadow: 0 6px 22px rgba(0, 0, 0, .28); cursor: pointer; }
+.bigplay:hover { background: rgba(10, 9, 8, .78); }
+.player.playing .bigplay { display: none; }
+.bigplay[hidden] { display: none; }
+body.debug #dbg { display: block; }
+body.debug .crop { outline: 1px dashed rgba(0, 150, 255, .7); }
+#dbg .rect { position: absolute; border: 2px solid rgba(220, 30, 120, .55); background: rgba(220, 30, 120, .06); }
+#dbg .rect span { position: absolute; top: 0; right: 0; transform: translateY(-100%);
+    background: rgba(220, 30, 120, .9); color: #fff; font-size: 11px; line-height: 1.4; padding: 0 4px; direction: ltr; white-space: nowrap; }
+#dbg .rect.cur { border-color: #0a7; background: rgba(0, 170, 120, .12); }
+.player .topbtn { position: absolute; top: 10px; right: 10px; z-index: 6; width: 40px; height: 38px;
+    background: rgba(10, 9, 8, .56); color: var(--player-ink); border: 1px solid rgba(246, 242, 235, .22);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 2px 10px rgba(0, 0, 0, .18); }
+.player .topbtn:hover { background: rgba(10, 9, 8, .72); }
+.player.sideopen .topbtn { opacity: 0; pointer-events: none; }
+.dock {
+    position: absolute; inset-inline: 0; bottom: 0; z-index: 3; direction: ltr;
+    padding: 62px 12px 10px;
+    background: linear-gradient(to top, rgba(10, 9, 8, .52), rgba(10, 9, 8, .17) 55%, rgba(10, 9, 8, 0));
+    transition: opacity .32s ease;
+}
+.player.idle .dock { opacity: 0; pointer-events: none; }
+.dock .row { gap: 8px; }
+.sep { width: 1px; height: 22px; background: rgba(246, 242, 235, .22); margin: 0 2px; flex: none; }
+#play { width: 44px; height: 38px; background: rgba(246, 242, 235, .12); }
+#play:hover { background: rgba(246, 242, 235, .2); }
+.side {
+    position: absolute; top: 0; bottom: 0; right: 0; z-index: 7; width: 128px;
+    display: flex; flex-direction: column; direction: rtl;
+    background: rgba(255, 253, 248, .62); color: var(--ink);
+    -webkit-backdrop-filter: blur(22px) saturate(1.1); backdrop-filter: blur(22px) saturate(1.1);
+    border-left: 1px solid var(--hair-strong);
+    box-shadow: -14px 0 34px rgba(0, 0, 0, .22);
+    transform: translateX(100%); transition: transform .26s ease;
+}
+.side.open { transform: none; }
+.sidehead { display: flex; align-items: center; justify-content: flex-end;
+    padding: 10px 14px; font-size: 13px; color: var(--ink-2);
+    border-bottom: 1px solid var(--hair); }
+.sidehead b { color: var(--ink); font-weight: 600; font-size: 14px; }
+#sideClose { background: rgba(28, 25, 23, .06); color: var(--ink); }
+#sideClose:hover { background: rgba(28, 25, 23, .12); }
+.sidelist { overflow-y: auto; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px;
+    scrollbar-width: none; -ms-overflow-style: none; scroll-behavior: auto; }
+/* while opening: laid out but not painted, so the scroll position can be set unseen */
+.side.preopen { visibility: hidden; transform: none; transition: none; }
+.sidelist::-webkit-scrollbar { width: 0; height: 0; }
+.sbar { position: absolute; top: 46px; bottom: 10px; right: 5px; width: 4px; border-radius: 2px;
+    background: rgba(28, 25, 23, .10); opacity: 0; transition: opacity .2s ease; z-index: 2; }
+.side.open .sbar { opacity: 1; }
+.sbar i { position: absolute; left: 0; width: 100%; border-radius: 2px;
+    background: rgba(28, 25, 23, .32); transition: background .15s ease; }
+.sbar:hover i, .sbar.drag i { background: rgba(28, 25, 23, .5); }
+.sec { padding: 10px 8px 4px; font-size: 11px; color: var(--ink-2); }
+.sideitem { display: flex; gap: 8px; align-items: center; justify-content: space-between;
+    direction: ltr; width: 100%; text-align: left;
+    background: transparent; border: 1px solid transparent; border-radius: 10px;
+    padding: 5px 4px; color: var(--ink); font: inherit; cursor: pointer; }
+.sideitem:hover { background: rgba(28, 25, 23, .06); }
+.sideitem.cur { border-color: transparent; background: transparent; box-shadow: none; }
+.sideitem.cur img { box-shadow: 0 0 0 3px #fff, 0 2px 9px rgba(28, 25, 23, .18); }
+.sideitem img { width: 66px; height: 51px; object-fit: cover; border-radius: 5px; background: #fff;
+    border: 1px solid var(--hair); flex: none; }
+/* every slide except the one being played is quieter, thumbnail and label alike */
+.sideitem img { opacity: .42; filter: saturate(.3); transition: opacity .16s ease, filter .16s ease; }
+.sideitem .num, .sideitem .ttl { opacity: .55; transition: opacity .16s ease; }
+.sideitem:hover img { opacity: .75; }
+.sideitem.cur img { opacity: 1; filter: none; }
+.sideitem.cur .num, .sideitem.cur .ttl { opacity: 1; }
+.sideitem .txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sideitem .num { font-size: 13px; color: var(--ink-2); direction: ltr; font-variant-numeric: tabular-nums; min-width: 14px; text-align: right; flex: none; }
+.sideitem .num.tag { direction: rtl; color: var(--accent); font-size: 12px; font-weight: 700; }
+.sideitem.cur .num { color: var(--ink); font-weight: 600; }
+.sideitem .ttl { unicode-bidi: plaintext; font-size: 12px; line-height: 1.35; overflow: hidden; display: -webkit-box;
+    -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.seekrow { display: flex; align-items: center; gap: 10px; margin: 10px 2px 0; }
+.bar { flex: 1 1 auto; height: 4px; border-radius: 2px; background: rgba(246, 242, 235, .22); overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s linear; }
+.count { color: var(--player-dim); font-size: 12px; direction: ltr; font-variant-numeric: tabular-nums;
+    min-width: 124px; text-align: right; white-space: nowrap; letter-spacing: .01em; }
+.row { display: flex; align-items: center; gap: 6px; }
+.cbtn { border: 0; background: rgba(246, 242, 235, .08); color: var(--player-ink); border-radius: 10px;
+    width: 38px; height: 34px; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.cbtn:hover { background: rgba(246, 242, 235, .16); }
+.cbtn svg { display: block; }
+.cbtn:disabled { opacity: .35; cursor: default; }
+.cbtn.wide { width: auto; padding: 0 10px; font-size: 13px; }
+.spacer { flex: 1 1 auto; }
+.speedlabel { color: var(--player-dim); font-size: 12px; }
+.speedbox { display: flex; align-items: center; gap: 4px; background: rgba(246, 242, 235, .08); border-radius: 10px; padding: 2px; }
+.sbtn { width: 28px; height: 30px; background: transparent; }
+.speedval { min-width: 42px; text-align: center; color: var(--player-ink); font-size: 13px; direction: ltr; font-variant-numeric: tabular-nums; }
+.caption { padding: 8px 6px 2px; }
+.caption .cap { margin: 0; font-size: 15px; line-height: 1.75; color: var(--ink); }
+.caption .cap b { color: var(--accent); font-weight: 600; }
+.caption .meta { margin: 4px 0 0; font-size: 12px; color: var(--ink-2); direction: ltr; text-align: right; }
+.foot { margin: 14px 4px 0; color: var(--ink-2); font-size: 13px; }
+.foot a { color: var(--ink-2); }
+.soon { padding: 40px 10px; text-align: center; color: var(--ink-2); }
+@media (max-width: 600px) {
+    body { padding: 8px 0 16px; }
+    .wrap { width: calc(100% - 14px); }
+    .head { padding: 2px 2px 8px; }
+    .head h1 { font-size: 20px; }
+    .head .sub { font-size: 13px; }
+    .panel { padding: 6px; border-radius: 14px; }
+    .stagewrap { height: calc((100vw - 26px) / var(--slide-ar, 1.2938)); }
+    .dock { padding: 34px 8px 5px; }
+    .dock .row { gap: 6px; }
+    .cbtn { width: 36px; height: 36px; border-radius: 10px; }
+    #play { width: 42px; height: 36px; }
+    .speedbox { padding: 2px; gap: 0; }
+    .sbtn { width: 28px; height: 30px; }
+    .speedval { min-width: 28px; font-size: 12px; }
+    .seekrow { margin: 4px 2px 0; gap: 8px; }
+    .count { font-size: 11.5px; min-width: 108px; }
+    .caption { padding: 9px 4px 0; }
+    .caption .cap { font-size: 14px; line-height: 1.7; }
+    .side { width: 122px; }
+    .side::before { content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: 100vw;
+        background: rgba(10, 9, 8, .34); opacity: 0; transition: opacity .26s ease; pointer-events: none; }
+    .side.open::before { opacity: 1; }
+    .sideitem { padding: 5px 4px; }
+    .sideitem img { width: 60px; height: 46px; }
+    .sideitem .ttl { font-size: 12.5px; }
+    #sideClose { width: 40px; height: 40px; }
+    .player .topbtn { width: 38px; height: 36px; top: 8px; right: 8px; }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+    body { padding: 4px 0 4px; }
+    .head, .caption, .foot { display: none; }
+    .wrap { width: calc(100% - 16px); }
+    .panel { padding: 5px; border-radius: 12px; }
+    .stagewrap { height: calc(100vh - 26px); min-height: 150px; }
+    .dock { padding: 40px 8px 5px; }
+    .dock .row { gap: 6px; }
+    .cbtn { width: 38px; height: 34px; }
+    #play { width: 44px; height: 34px; }
+    .seekrow { margin: 5px 2px 0; }
+    .side { width: 122px; }
+    .player .topbtn { width: 36px; height: 34px; top: 6px; right: 6px; }
+    .side::before { content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: 100vw;
+        background: rgba(10, 9, 8, .34); opacity: 0; transition: opacity .26s ease; pointer-events: none; }
+    .side.open::before { opacity: 1; }
+}
+
+
+/* when this lecture is shown inside the tabbed page, the page owns the header */
+html.embedded .head, html.embedded .foot { display: none; }
+/* The tab sizes its frame from what it measures in here. If this layout also fills the frame
+   (height:100% plus flex:1 1 0 all the way down), the measurement depends on the frame and the
+   frame depends on the measurement: every pass grows the player and pushes the dock below the
+   fold. So in the tab the height comes from the design - the slide's own aspect at the frame's
+   width - and never from the frame's height. The 100vh cap only ever shrinks it, so it cannot
+   feed a growing loop. */
+/* The tab shows the same player, at the same size, as lectures 1 and 7 standalone: a centred
+   column of min(1080px, 100% - 24px) and a stage of min(64vh, 76vw). No fixed heights, no
+   flex chain and no scroller of its own - the body is as tall as the player, the quiz and the
+   revision block together, and the page is the only thing that scrolls. */
+html.embedded, html.embedded body { height: auto; min-height: 0; }
+html.embedded body { padding: 0; }
+html.embedded .wrap { width: 100%; height: auto; display: block; }   /* full width in the hub: no gutter, so the player is 758 in a 780 frame, the same as a Data Mining tab */
+html.embedded .panel { display: block; }
+html.embedded .player { display: block; }
+/* same rule as lectures 1 and 7 - min(64% of the window, 76% of the width) - except the 64%
+   is taken from the window space the hub publishes, not from this frame's own height, so the
+   number cannot depend on the frame the tab sizes from it. */
+html.embedded .stagewrap { height: min(calc(var(--avail, 100vh) * 0.64), 76vw); min-height: 0; }
+html.embedded .caption { display: block; }
+@media (max-width: 760px) {
+    /* on a phone the slide keeps its own aspect instead of stretching to fill */
+    html.embedded .panel { flex: 0 0 auto; display: block; }
+    html.embedded .player { display: block; }
+    html.embedded .stagewrap { height: calc((100vw - 24px) / var(--slide-ar, 1.2938)); }
+    html.embedded .caption { display: block; }
+}
+@media (max-width: 760px) {
+    .player, html.embedded .player { display: flex; flex-direction: column; }
+    .stagewrap, html.embedded .stagewrap { flex: 0 0 auto; min-height: 0;
+        height: calc((100vw - 24px) / var(--slide-ar, 1.2938)); }
+    /* one dock everywhere: the same translucent overlay, only the sizing changes */
+    .dock { padding: 30px 8px 6px; }
+    .dock .row { gap: 7px; }
+    .cbtn { width: 44px; height: 44px; border-radius: 12px; }
+    #play { width: 52px; height: 44px; }
+    .sbtn { width: 34px; height: 38px; }
+    .seekrow { margin: 5px 2px 0; }
+    .bigplay { width: 58px; height: 58px; font-size: 22px; }
+}
+
+/* ---- fullscreen -------------------------------------------------------------
+   The request goes to the element that really fills the screen: the hub's frame when the
+   lecture is embedded (an iframe cannot fill the screen from inside itself), the document
+   itself when the lecture is opened on its own. Either way the layout hangs off html.fs,
+   because when the frame is the fullscreen element nothing inside this document matches
+   :fullscreen. The stage keeps its fixed pixel size and fit() scales it to the viewport. */
+html.fs, html.fs body { height: 100%; overflow: hidden; }
+html.fs body { padding: 0; }
+html.fs .wrap { width: 100%; height: 100%; display: flex; flex-direction: column; }
+html.fs .head, html.fs .foot, html.fs .caption { display: none !important; }
+html.fs .panel { flex: 1 1 0; display: flex; flex-direction: column; min-height: 0;
+    padding: 0; border: 0; border-radius: 0; box-shadow: none; background: #0a0908; }
+html.fs .player { flex: 1 1 0; display: flex; flex-direction: column; min-height: 0;
+    border-radius: 0; background: #0a0908; }
+html.fs .stagewrap { flex: 1 1 0 !important; height: auto !important; min-height: 0 !important;
+    display: flex; align-items: center; justify-content: center; }
+html.fs .dock { position: absolute !important; inset-inline: 0; bottom: 0; border-radius: 0; }
+html.fs .player .topbtn { top: 14px; right: 14px; }
+/* the publisher's fullscreen fix: only the player survives, and it fills the screen */
+/* these three used to be 100vh each, which stacked to three viewport heights the moment
+   html.fs outlived the browser's fullscreen state (leaving fullscreen while the class was
+   still on). They inherit from html.fs body { height:100% }, so 100% is one viewport. */
+html.fs .wrap { height: 100% }
+html.fs .panel { height: 100% }
+html.fs .player { height: 100% }
+html.fs .wrap > :not(.panel) { display: none }
+html.fs .panel > :not(.player) { display: none }
+  .offer { position: absolute; inset: 0; display: none; z-index: 9; flex-direction: column;
+    align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 20px;
+    background: rgba(255,255,255,.965); font-family: 'Carlito', 'Calibri', sans-serif; }
+  .offer .ot { font-size: 25px; color: #2f2a6b; font-weight: 700; }
+  .offer .oq { font-size: 24px; color: #333; }
+  .offer .olen { font-size: 18px; color: #777; }
+  .offer .orow { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
+  .offer .ob { font: inherit; font-size: 23px; padding: 14px 24px; border-radius: 12px; cursor: pointer;
+    border: 2px solid #2f2a6b; background: #fff; color: #2f2a6b; }
+  .offer .ob.yes { background: #2f2a6b; color: #fff; }
+  .exbtn, .backbtn { position: absolute; top: 12px; left: 12px; z-index: 7; display: none;
+    font: inherit; font-size: 15px; padding: 8px 13px; border-radius: 10px; cursor: pointer;
+    border: 1px solid #2f2a6b; background: rgba(255,255,255,.94); color: #2f2a6b; }
+  .backbtn { background: #2f2a6b; color: #fff; border-color: #2f2a6b; }
+  @media (max-width: 760px) {
+    .offer .ot { font-size: 19px; } .offer .oq { font-size: 18px; } .offer .olen { font-size: 15px; }
+    .offer .ob { font-size: 18px; padding: 16px 20px; }
+    .exbtn, .backbtn { font-size: 13px; padding: 9px 11px; }
+  }
+  body.inbranch #elems { z-index: 5; }
+  body.inbranch #mk { z-index: 8; }
+  body.inbranch #hl { z-index: 6; }
+  .celllayer { z-index: 30; }
+  .celltext { z-index: 30; }
+</style>
+</head>
+<script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
+<body>
+<div class="wrap">
+    <header class="head">
+        <a class="crumb" href="../../index.html">→ كل الشروح</a>
+        <h1>شرح Big Data Technologies</h1>
+        <p class="sub" id="sub">Big Data Technologies (IS 365) - Lecture 5</p>
+    </header>
+    <main class="panel" id="panel">
+        <div class="player">
+                    <button class="cbtn topbtn" id="slides" title="كل الشرائح (M)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M9 4.5v15"/><path d="M12.5 9h5M12.5 12.5h5M12.5 16h3"/></svg></button>
+            <div class="stagewrap" id="stagewrap">
+                <div id="stage">
+                    <img id="plate" alt="">
+                    <div id="elems"></div>
+                    <div id="hl"><div class="box"></div></div>
+                    <div id="tint"></div>
+                    <div id="mk"></div>
+                    <div id="dbg"></div>
+                </div>
+            </div>
+            <div class="dock">
+                <div class="row">
+                    <button class="cbtn" id="play" title="تشغيل / إيقاف (مسافة)">▶</button>
+                    <span class="sep"></span>
+                    <button class="cbtn" id="prev" title="المقطع السابق (←)"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M18.5 4.5v15L8 12z" fill="currentColor"/><rect x="4.6" y="4.5" width="2.4" height="15" rx="1" fill="currentColor"/></svg></button>
+                    <button class="cbtn" id="next" title="المقطع التالي (→)"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M5.5 4.5v15L16 12z" fill="currentColor"/><rect x="17" y="4.5" width="2.4" height="15" rx="1" fill="currentColor"/></svg></button>
+                    <span class="spacer"></span>
+                    <div class="speedbox">
+                        <button class="cbtn sbtn" id="slower" title="أبطأ (S)">−</button>
+                        <span class="speedval" id="speedVal" dir="ltr">1×</span>
+                        <button class="cbtn sbtn" id="faster" title="أسرع (D)">+</button>
+                    </div>
+                    <button class="cbtn" id="full" title="شاشة كاملة (F)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+                </div>
+                <div class="seekrow">
+                    <div class="bar"><i id="barFill"></i></div>
+                    <span class="count" id="count">0:00 / 0:00</span>
+                </div>
+            </div>
+            <aside class="side" id="side" aria-hidden="true">
+                <div class="sidehead"><button class="cbtn" id="sideClose" title="إغلاق">×</button></div>
+                <div class="sidelist" id="sidelist"></div>
+                <div class="sbar" id="sbar"><i id="sthumb"></i></div>
+            </aside>
+        </div>
+        <div class="caption">
+            <p class="meta" id="capMeta"></p>
+        </div>
+    </main>
+    <p class="foot" id="foot">شرح Instinct · آخر تحديث ٢٦/١٢/٢٠٢٦</p>
+</div>
+<audio id="aud" preload="auto"></audio>
+<script src="manifest.js?v=d5781e1a"></script>
+<script src="player.js?v=8ce7bac5"></script>
+</body>
+</html>

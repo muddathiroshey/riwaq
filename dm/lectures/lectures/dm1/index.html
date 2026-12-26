@@ -327,6 +327,10 @@ html.fs .player .topbtn { top: 14px; right: 14px; }
    and the stage the deck draws always agree, at every breakpoint */
 html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
     aspect-ratio: var(--slide-ar, 1.2938); }
+/* the questions are an ordinary page section: no container box */
+#revision { padding: 0; }
+#revision .rv-wrap { background: transparent; padding: 0; margin: 12px 0 0; }
+#revision .rv-in { max-width: none; }
 </style>
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
@@ -386,5 +390,24 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
 <script src="player.js?v=666c5a62"></script>
 <script src="../../revision/banks/L1.js"></script>
 <script src="../../revision/revision.js"></script>
+<script>
+/* the hub sizes the frame to this document: report every real height change so
+   the page is the only thing that ever scrolls */
+(function () {
+    if (window.self === window.top) return;
+    var last = 0;
+    function send() {
+        var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+        if (Math.abs(h - last) > 1) {
+            last = h;
+            try { parent.postMessage({ type: 'dm-height', h: h }, '*'); } catch (e) {}
+        }
+    }
+    window.addEventListener('load', send);
+    window.addEventListener('resize', send);
+    if (window.ResizeObserver) { try { new ResizeObserver(send).observe(document.body); } catch (e) {} }
+    setInterval(send, 1200);
+})();
+</script>
 </body>
 </html>

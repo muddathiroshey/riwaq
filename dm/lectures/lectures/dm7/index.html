@@ -6,7 +6,7 @@
 <title>شرح Data Mining — المحاضرة السابعة</title>
 <meta name="description" content="الفصل الأول: إدارة المعاملات والتحكم في التزامن · شرح تفاعلي">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="../../revision/revision.css?v=3ed0acedae">
+<link rel="stylesheet" href="../../revision/revision.css?v=9e2293d97a">
 <style>
 :root {
     --paper: #f4efe7;
@@ -1607,8 +1607,8 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
 <audio id="aud" preload="auto"></audio>
 <script src="manifest.js?v=9e8bd51c1f"></script>
 <script src="player.js?v=77c406f6"></script>
-<script src="../../revision/banks/L7.js?v=3ed0acedae"></script>
-<script src="../../revision/revision.js?v=3ed0acedae"></script>
+<script src="../../revision/banks/L7.js?v=9e2293d97a"></script>
+<script src="../../revision/revision.js?v=9e2293d97a"></script>
 <script>
 /* the worksheet asks for a number and checks it, one row at a time */
 (function () {
@@ -1752,7 +1752,7 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
                 var v = parseNum(input.value);
                 var right = v !== null && judge(row, v);
                 row.setAttribute('data-state', right ? 'ok' : 'bad');
-                say(row, right ? 'ok' : 'bad', right ? 'correct' : 'wrong');
+                say(row, right ? 'ok' : 'bad', right ? '✓ correct' : '✗ wrong');
                 setReveal(row, true, false);
                 refresh();
             }

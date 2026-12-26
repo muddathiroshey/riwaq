@@ -1431,6 +1431,19 @@ window.PAGE = {
         } catch (err) {}
     }
 
+    /* a deck reports its own height when its content grows (an answer opening, a
+       font landing); the frame follows it, so the hub page is the only scroller */
+    window.addEventListener('message', function (e) {
+        var d = e.data;
+        if (!d || d.type !== 'dm-height' || !frameSizer) return;
+        if (e.source !== frameSizer.el.contentWindow) return;
+        var h = Math.round(d.h);
+        if (h > 200 && Math.abs(h - frameSizer.el.clientHeight) > 1) {
+            frameSizer.el.style.height = h + 'px';
+            frameResize(frameSizer.el);
+        }
+    });
+
     function sizeFrame() {
         if (!frameSizer) return;
         var frame = frameSizer.el;

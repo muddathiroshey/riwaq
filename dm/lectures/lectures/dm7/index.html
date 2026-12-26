@@ -789,6 +789,10 @@ html.fs .player .topbtn { top: 14px; right: 14px; }
    and the stage the deck draws always agree, at every breakpoint */
 html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
     aspect-ratio: var(--slide-ar, 1.2938); }
+/* the written blocks and the questions are ordinary page sections: no container boxes */
+#revision { padding: 0; }
+#revision .rv-wrap { background: transparent; padding: 0; margin: 12px 0 0; }
+#revision .rv-in { max-width: none; }
 </style>
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
@@ -841,8 +845,6 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
             <p class="meta" id="capMeta"></p>
         </div>
     </main>
-    <div class="secs" id="written">
-        <div class="secs">
 
             <!-- 1. the four cells -->
             <section class="sec">
@@ -1241,7 +1243,6 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
 
                 <div class="res"><b>1 / 4</b><span>2 questions left</span></div>
             </section>
-</div>
     <section id="revision"></section>
 </div>
 <audio id="aud" preload="auto"></audio>
@@ -1268,6 +1269,25 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
         res.innerHTML = '<b>' + d + ' / ' + n + '</b><span>' + left +
             (left === 1 ? ' question left' : ' questions left') + '</span>';
     }
+})();
+</script>
+<script>
+/* the hub sizes the frame to this document: report every real height change so
+   the page is the only thing that ever scrolls */
+(function () {
+    if (window.self === window.top) return;
+    var last = 0;
+    function send() {
+        var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+        if (Math.abs(h - last) > 1) {
+            last = h;
+            try { parent.postMessage({ type: 'dm-height', h: h }, '*'); } catch (e) {}
+        }
+    }
+    window.addEventListener('load', send);
+    window.addEventListener('resize', send);
+    if (window.ResizeObserver) { try { new ResizeObserver(send).observe(document.body); } catch (e) {} }
+    setInterval(send, 1200);
 })();
 </script>
 </body>

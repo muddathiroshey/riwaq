@@ -1441,8 +1441,27 @@ window.PAGE = {
        font landing); the frame follows it, so the hub page is the only scroller */
     window.addEventListener('message', function (e) {
         var d = e.data;
-        if (!d || d.type !== 'dm-height' || !frameSizer) return;
+        if (!d || !frameSizer) return;
         if (e.source !== frameSizer.el.contentWindow) return;
+        /* fullscreen: a deck inside the frame cannot fullscreen itself out of the frame,
+           so it asks the hub to promote the frame and reports the state back */
+        if (d.dm === 'fs-request') {
+            var fr = frameSizer.el;
+            var fn = fr.requestFullscreen || fr.webkitRequestFullscreen;
+            if (fn) {
+                var pr = fn.call(fr);
+                if (pr && pr.then) pr.then(function () {
+                    try { fr.contentWindow.postMessage({ dm: 'fs-state', on: true }, '*'); } catch (err) {}
+                }).catch(function () {});
+            }
+            return;
+        }
+        if (d.dm === 'fs-exit') {
+            if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+            return;
+        }
+        if (d.dm === 'fs-state') return;
+        if (d.type !== 'dm-height') return;
         var h = Math.ceil(d.h);
         frameSizer.reported = true;
         /* a 1px difference is exactly the one that draws a scrollbar inside the frame,
@@ -1497,6 +1516,12 @@ window.PAGE = {
             frameResize(frame);
         }
     }
+
+    document.addEventListener('fullscreenchange', function () {
+        var on = !!document.fullscreenElement;
+        if (!frameSizer) return;
+        try { frameSizer.el.contentWindow.postMessage({ dm: 'fs-state', on: on }, '*'); } catch (err) {}
+    });
 
     var watchdogs = [];
     var activeSavers = [];

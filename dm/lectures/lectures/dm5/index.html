@@ -6,7 +6,6 @@
 <title>شرح Data Mining — المحاضرة الخامسة: Data Preprocessing III</title>
 <meta name="description" content="المحاضرة الخامسة: Data Preprocessing III · شرح تفاعلي">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="../../revision/revision.css?v=277fac83">
 <style>
 :root {
     --paper: #f4efe7;
@@ -38,10 +37,7 @@ body { min-height: 100vh; padding: 12px 0 32px; }
     background: var(--card); border: 1px solid var(--hair); border-radius: var(--radius);
     padding: 10px; box-shadow: 0 10px 30px rgba(28, 25, 23, .06);
 }
-.player { position: relative; background: var(--player); border-radius: 14px;
-    /* clip, not hidden: a hidden box is still a scroll container, and the slides
-       drawer opening used to scroll the whole player sideways and stay there */
-    overflow: clip; }
+.player { position: relative; background: var(--player); border-radius: 14px; overflow: hidden; }
 .stagewrap { touch-action: manipulation; position: relative; height: min(64vh, 76vw); background: var(--player); overflow: hidden; }
 #stage { position: absolute; top: 0; left: 0; width: 1920px; height: 1484px; transform-origin: top left; background: #fff; }
 #plate { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; }
@@ -61,7 +57,7 @@ body { min-height: 100vh; padding: 12px 0 32px; }
 .cellpanel .src b { color: #d42a1e; font-size: 10px; }
 .cellpanel .ex { direction: ltr; text-align: left; font-family: 'Carlito', 'Calibri', sans-serif;
   font-size: 17px; line-height: 1.35; color: #111; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
-.crop { position: absolute; background-repeat: no-repeat; opacity: 0; transition: opacity .18s linear; pointer-events: none overflow: hidden;; }
+.crop { position: absolute; overflow: hidden; opacity: 0; transition: opacity .18s linear; pointer-events: none; }
 .crop img { display: block; max-width: none; }
 .crop.in { opacity: 1; }
 .ovl { position: absolute; z-index: 3; background: rgba(255,255,255,.95); border: 1px solid #d9d9d9;
@@ -241,16 +237,13 @@ body.debug .crop { outline: 1px dashed rgba(0, 150, 255, .7); }
 
 /* when this lecture is shown inside the tabbed page, the page owns the header */
 html.embedded .head, html.embedded .foot { display: none; }
-html.embedded, html.embedded body { height: auto; min-height: 100%; }
+html.embedded, html.embedded body { height: 100%; }
 html.embedded body { padding: 0; }
-/* one scroll only: nothing here is its own scroll container, the document scrolls */
-html.embedded .wrap { width: 100%; height: auto; display: block; overflow: visible; }
-html.embedded .panel { height: auto; display: block; padding: 6px; border-radius: 12px; }
-html.embedded .player { display: flex; flex-direction: column; }
-html.embedded .stagewrap { flex: 0 0 auto; min-height: 0;
-    height: calc((100vw - 24px) / var(--slide-ar, 1.2938)); }
-html.embedded .caption { display: block; }
-html.embedded #revision { flex: 0 0 auto; }
+html.embedded .wrap { width: 100%; height: 100%; display: flex; flex-direction: column; }
+html.embedded .panel { flex: 1 1 0; display: flex; flex-direction: column; min-height: 0; padding: 6px; border-radius: 12px; }
+html.embedded .player { flex: 1 1 0; display: flex; flex-direction: column; min-height: 0; }
+html.embedded .stagewrap { flex: 1 1 0; height: auto; min-height: 0; }
+html.embedded .caption { flex: 0 0 auto; }
 @media (max-width: 760px) {
     /* on a phone the slide keeps its own aspect instead of stretching to fill */
     html.embedded .panel { flex: 0 0 auto; display: block; }
@@ -290,6 +283,12 @@ html.fs .stagewrap { flex: 1 1 0 !important; height: auto !important; min-height
     display: flex; align-items: center; justify-content: center; }
 html.fs .dock { position: absolute !important; inset-inline: 0; bottom: 0; border-radius: 0; }
 html.fs .player .topbtn { top: 14px; right: 14px; }
+/* the publisher's fullscreen fix: only the player survives, and it fills the screen */
+html.fs .wrap { height: 100vh; height: 100dvh }
+html.fs .panel { height: 100vh; height: 100dvh }
+html.fs .player { height: 100vh; height: 100dvh }
+html.fs .wrap > :not(.panel) { display: none }
+html.fs .panel > :not(.player) { display: none }
   .offer { position: absolute; inset: 0; display: none; z-index: 9; flex-direction: column;
     align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 20px;
     background: rgba(255,255,255,.965); font-family: 'Carlito', 'Calibri', sans-serif; }
@@ -314,39 +313,6 @@ html.fs .player .topbtn { top: 14px; right: 14px; }
   body.inbranch #hl { z-index: 6; }
   .celllayer { z-index: 30; }
   .celltext { z-index: 30; }
-/* one scroller: the document scrolls, nothing inside it does */
-html.embedded, html.embedded body { height: auto; min-height: 100%; }
-html.embedded body { padding: 0; }
-html.embedded .head { display: none; }
-html.embedded .wrap { width: 100%; height: auto; display: block; overflow: visible; }
-html.embedded .panel { height: auto; display: block; padding: 6px; border-radius: 12px; }
-html.embedded .player { display: flex; flex-direction: column; }
-html.embedded .stagewrap { flex: 0 0 auto; min-height: 0; width: 100%; height: auto;
-    aspect-ratio: var(--slide-ar, 1.2938); }
-html.embedded .caption { display: block; }
-html.embedded #revision { flex: 0 0 auto; }
-/* the questions are ordinary page sections: nothing around them draws a box */
-html.embedded { scrollbar-gutter: auto; }
-#revision, #revision .rv-wrap, #revision .rv-in, #revision .rv-list {
-    background: transparent; box-shadow: none; border: 0; border-radius: 0; overflow: visible; }
-#revision .rv-wrap { padding: 0 6px; margin: 26px 0 0; }
-#revision .rv-in { max-width: none; }
-
-/* one surface edge to edge: the column is not a card (desktop only, mobile stays as it is) */
-@media (min-width: 601px) {
-    .panel { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
-}
-
-/* fullscreen: the stage takes its height from the viewport, so it works inside the hub frame too,
-   and nothing but the player is on screen while fs is on */
-html.fs .wrap { width: 100%; height: 100vh; height: 100dvh; display: block; }
-html.fs .panel { display: block; height: 100vh; height: 100dvh; padding: 0; border: 0;
-    border-radius: 0; box-shadow: none; background: #0a0908; }
-html.fs .wrap > :not(.panel) { display: none !important; }
-html.fs .panel > :not(.player) { display: none !important; }
-html.fs .player { display: flex; flex-direction: column; height: 100vh; height: 100dvh;
-    border-radius: 0; background: #0a0908; }
-html.fs .stagewrap { flex: 1 1 auto !important; height: auto !important; min-height: 0 !important; }
 
 /* the quiet line that says the page came back to where he stopped */
 .resume-note { margin: 8px 2px 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-2, #6f675e);
@@ -405,65 +371,10 @@ html.fs .stagewrap { flex: 1 1 auto !important; height: auto !important; min-hei
             <p class="meta" id="capMeta"></p>
         </div>
     </main>
-    <section id="revision"></section>
+    <p class="foot" id="foot">شرح Instinct · آخر تحديث ٢٦/١٢/٢٠٢٦</p>
 </div>
 <audio id="aud" preload="auto"></audio>
-<script src="manifest.js?v=452f752853"></script>
-<script src="player.js?v=a2c7db1f"></script>
-<script src="../../revision/banks/L5.js?v=277fac83"></script>
-<script src="../../revision/revision.js?v=277fac83"></script>
-<script>
-/* the hub sizes the frame to this document: report every real height change so
-   the page is the only thing that ever scrolls */
-(function () {
-    if (window.self === window.top) return;
-    var last = 0;
-    function send() {
-        /* the content's own bottom, not scrollHeight: the body has min-height 100% of
-           the frame, so scrollHeight can only grow and a closed row would never shrink it */
-        var el = document.querySelector('.wrap') || document.body;
-        var rev = document.getElementById('revision');
-        var bottom = el.getBoundingClientRect().bottom + window.scrollY;
-        /* the revision list is the last thing on the page: its bottom is the real
-           content bottom even when the body is stretched to the frame */
-        if (rev) bottom = Math.max(bottom, rev.getBoundingClientRect().bottom + window.scrollY);
-        /* measure with the frame's own scrollbar out of the way: a scrollbar narrows the
-           deck, rewraps the text, and then the height we read is the height of a deck that
-           is already short - which is how a frame ends up permanently a few pixels small */
-        var de = document.documentElement, prevOv = de.style.overflowY;
-        de.style.overflowY = 'hidden';
-        var natural = de.scrollHeight;
-        de.style.overflowY = prevOv;
-        /* scrollHeight can never be smaller than the frame the deck sits in, so it only
-           says something when it is bigger: that is content the frame is cutting off.
-           Otherwise the content bottom above is the honest number, and it can shrink */
-        var h = Math.ceil(bottom);
-        if (natural > window.innerHeight + 2) h = Math.max(h, natural);
-        if (h < 200) h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
-        if (Math.abs(h - last) > 1) {
-            last = h;
-            try { parent.postMessage({ type: 'dm-height', h: h }, '*'); } catch (e) {}
-        }
-    }
-    window.addEventListener('load', send);
-    window.addEventListener('resize', send);
-    if (window.ResizeObserver) { try {
-        var ro = new ResizeObserver(send);
-        ro.observe(document.body);
-        var rv = document.getElementById('revision');
-        if (rv) ro.observe(rv);
-        var pn = document.getElementById('panel');
-        if (pn) ro.observe(pn);
-    } catch (e) {} }
-    /* a font or an image landing changes the height without a resize */
-    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(send); }
-    window.addEventListener('load', function () {
-        Array.prototype.forEach.call(document.images, function (im) {
-            if (!im.complete) im.addEventListener('load', send);
-        });
-    });
-    setInterval(send, 1200);
-})();
-</script>
+<script src="manifest.js?v=12c37197"></script>
+<script src="player.js?v=0dbeca22"></script>
 </body>
 </html>

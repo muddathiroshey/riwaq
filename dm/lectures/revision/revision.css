@@ -18,7 +18,9 @@
 .rv-bar { height: 6px; background: var(--rv-hair); border-radius: 99px; overflow: hidden; margin: 14px 0 26px; }
 .rv-bar i { display: block; height: 100%; width: 0; background: var(--rv-accent); transition: width .25s ease; }
 .rv-q { background: var(--rv-card); border: 1px solid var(--rv-hair); border-radius: 16px; padding: 18px 20px; margin: 0 0 14px; }
-.rv-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.rv-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+  /* the tag rides along the top of the card, so a tap low on a phone still shows the grade */
+  position: sticky; top: 0; z-index: 3; background: var(--rv-card); }
 .rv-n { font-size: 13px; color: var(--rv-ink2); font-variant-numeric: tabular-nums; }
 .rv-tag { margin-inline-start: auto; font-size: 12px; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--rv-hair); color: var(--rv-ink2); }
 .rv-tag.rv-ok { color: var(--rv-ok); background: var(--rv-okbg); border-color: var(--rv-okln); }
@@ -60,3 +62,8 @@
 .rv-head .rv-sub { margin: 7px 0 0; }
 .rv-score { margin: 10px 0 0; text-align: right; }
 .rv-bar { margin: 13px 2px 26px; }
+
+/* the grade in words, right under the options where he just tapped */
+.rv-verdict { margin: 0 0 8px; font-size: 15px; line-height: 1.65; font-weight: 700; }
+.rv-verdict.rv-v-ok { color: var(--rv-ok); }
+.rv-verdict.rv-v-bad { color: var(--rv-bad); }

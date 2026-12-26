@@ -78,6 +78,8 @@
     });
     c.appendChild(opts);
     var ex = el('div', 'rv-expl');
+    var verdict = el('p', 'rv-verdict');
+    ex.appendChild(verdict);
     ex.appendChild(el('div', 'rv-chip', 'شريحة ' + q.slide));
     var p = el('p', null, q.why);
     p.setAttribute('dir', 'rtl');
@@ -99,6 +101,14 @@
       if (i === q.answer) { b.classList.add('rv-ok'); b.querySelector('.rv-k').textContent = '✓'; }
       else if (i === chosen) { b.classList.add('rv-bad'); b.querySelector('.rv-k').textContent = '✗'; }
     });
+    var v = c.querySelector('.rv-verdict');
+    if (v) {
+      v.className = 'rv-verdict ' + (right ? 'rv-v-ok' : 'rv-v-bad');
+      v.textContent = right
+        ? 'إجابتك صح ✓'
+        : 'إجابتك غلط ✗ — الصح ' + (LETTERS[q.answer] || '') + ': ' + (q.options[q.answer] || '');
+      v.setAttribute('dir', 'rtl');
+    }
   }
 
   function score() {

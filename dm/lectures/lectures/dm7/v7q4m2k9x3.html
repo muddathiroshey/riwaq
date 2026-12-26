@@ -7,7 +7,7 @@
 <title>شرح Data Mining — المحاضرة السابعة</title>
 <meta name="description" content="المحاضرة السابعة من شرح Data Mining: التصنيف والتعلم المُوجَّه، الجزء الثاني — KNN وSVM ومصفوفة الالتباس ومقاييس التقييم.">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="../../revision/revision.css?v=d2a593ef39">
+<link rel="stylesheet" href="../../revision/revision.css?v=717750ed">
 <style>
 :root {
     --paper: #f4efe7;
@@ -910,6 +910,8 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
 #questions .wchk { border-color: var(--ink); background: var(--ink); color: #fff; }
 #questions .wsol { border-color: #e2cdbe; background: #fdf4ef; color: var(--accent); }
 #questions .wmsg { flex: 1 1 100%; margin: 0; font-size: 11.5px; line-height: 1.65; color: var(--ink-2); display: none; }
+#questions .wmsg.on { display: block; }
+#questions .wmsg.note { color: var(--ink-2); font-weight: 600; }
 #questions .wmsg.ok { color: var(--ok); font-weight: 700; }
 #questions .wmsg.bad { color: var(--bad); font-weight: 700; }
 #questions .wdecide .wmsg { display: block; }
@@ -922,6 +924,7 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
 #questions .wsc-top b { font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums; }
 #questions .wsc-top i { font-style: normal; }
 #questions .wsc-top .wnote { margin-inline-start: auto; }
+#questions .wshown { color: var(--ink-2); }
 #questions .wsc-ans { margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed var(--hair-strong); }
 #questions .wsc-ans[hidden] { display: none; }
 #questions .wsc-ans .pans { margin: 0; padding: 0; border: 0; background: transparent; }
@@ -1156,7 +1159,7 @@ html.fs .stagewrap { flex: 1 1 auto !important; height: auto !important; min-hei
                 <div class="wblock">
                     <p class="eyebrow">Written exam</p>
                     <h3 class="sh3">Written-exam problems</h3>
-                    <p class="pnote">Four problems in the shape they come in the exam: they are not solved with one tap, they are solved step by step and the number has to come out of the arithmetic. Work each requirement on paper, then type it into its own field: Check grades that one line, and Solve opens its steps if you are stuck. The multiple-choice questions that grade themselves are below them.</p>
+                    <p class="pnote">Four problems in the shape they come in the exam: they are not solved with one tap, they are solved step by step and the number has to come out of the arithmetic. Work each requirement on paper, then type it into its own field: Check grades that one line, and Show answer opens its steps if you are stuck, without grading. The multiple-choice questions that grade themselves are below them.</p>
                 </div>
 
                 <article class="prob">
@@ -1176,57 +1179,57 @@ html.fs .stagewrap { flex: 1 1 auto !important; height: auto !important; min-hei
                     </div>
 
                                         <div class="ws" data-prob="1">
-                        <div class="ws-h"><p class="psol-h">Your work</p><p class="ws-note">One line per requirement. Check grades that line only; Solve opens the steps for that line only.</p></div>
+                        <div class="ws-h"><p class="psol-h">Your work</p><p class="ws-note">One line per requirement. Check grades that line only; Show answer opens the steps for that line only and does not grade.</p></div>
                     <div class="wrow" data-val="0.8" data-disp="0.800" data-tol="0.005" data-kind="metric" data-rev="s1_2">
                         <label class="wlab" for="w1_1">Precision</label>
                         <div class="win"><input id="w1_1" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Precision"></div>
-                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Show answer</button></div>
                         <p class="wmsg" aria-live="polite"></p>
                         <div class="wrev" hidden></div>
                     </div>
                     <div class="wrow" data-val="0.6666666667" data-disp="0.667" data-tol="0.005" data-kind="metric" data-rev="s1_3">
                         <label class="wlab" for="w1_2">Recall</label>
                         <div class="win"><input id="w1_2" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Recall"></div>
-                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Show answer</button></div>
                         <p class="wmsg" aria-live="polite"></p>
                         <div class="wrev" hidden></div>
                     </div>
                     <div class="wrow" data-val="0.6666666667" data-disp="0.667" data-tol="0.005" data-kind="metric" data-rev="s1_4">
                         <label class="wlab" for="w1_3">Sensitivity</label>
                         <div class="win"><input id="w1_3" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Sensitivity"></div>
-                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Show answer</button></div>
                         <p class="wmsg" aria-live="polite"></p>
                         <div class="wrev" hidden></div>
                     </div>
                     <div class="wrow" data-val="0.9835164835" data-disp="0.984" data-tol="0.005" data-kind="metric" data-rev="s1_5">
                         <label class="wlab" for="w1_4">Specificity</label>
                         <div class="win"><input id="w1_4" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Specificity"></div>
-                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Show answer</button></div>
                         <p class="wmsg" aria-live="polite"></p>
                         <div class="wrev" hidden></div>
                     </div>
                     <div class="wrow" data-val="0.955" data-disp="0.955" data-tol="0.005" data-kind="metric" data-rev="s1_1 s1_6">
                         <label class="wlab" for="w1_5">Accuracy</label>
                         <div class="win"><input id="w1_5" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Accuracy"></div>
-                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Show answer</button></div>
                         <p class="wmsg" aria-live="polite"></p>
                         <div class="wrev" hidden></div>
                     </div>
                     <div class="wrow" data-val="0.045" data-disp="0.045" data-tol="0.005" data-kind="metric" data-rev="s1_7">
                         <label class="wlab" for="w1_6">Error rate</label>
                         <div class="win"><input id="w1_6" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Error rate"></div>
-                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Show answer</button></div>
                         <p class="wmsg" aria-live="polite"></p>
                         <div class="wrev" hidden></div>
                     </div>
                     <div class="wrow" data-val="0.7272727273" data-disp="0.727" data-tol="0.005" data-kind="metric" data-rev="s1_8">
                         <label class="wlab" for="w1_7">F measure (F1)</label>
                         <div class="win"><input id="w1_7" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="F measure (F1)"></div>
-                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Show answer</button></div>
                         <p class="wmsg" aria-live="polite"></p>
                         <div class="wrev" hidden></div>
                     </div>
-                        <div class="wscore"><div class="wsc-top"><b>0</b> <i>/ 7</i><span class="wnote">attempted 0 of 7</span></div><div class="wsc-ans" data-pans="pans1" hidden></div></div>
+                        <div class="wscore"><div class="wsc-top"><b>0</b> <i>/ 7</i><span class="wnote">attempted 0 of 7</span><span class="wshown"></span></div><div class="wsc-ans" data-pans="pans1" hidden></div></div>
                         <button type="button" class="pfull-btn" data-prob="1" aria-expanded="false">Show the full solution</button>
                     </div>
                     <div class="psol" id="psol1" hidden>
@@ -1277,50 +1280,50 @@ html.fs .stagewrap { flex: 1 1 auto !important; height: auto !important; min-hei
                     </div>
 
                                         <div class="ws" data-prob="2">
-                        <div class="ws-h"><p class="psol-h">Your work</p><p class="ws-note">One line per requirement. Check grades that line only; Solve opens the steps for that line only.</p></div>
+                        <div class="ws-h"><p class="psol-h">Your work</p><p class="ws-note">One line per requirement. Check grades that line only; Show answer opens the steps for that line only and does not grade.</p></div>
                     <div class="wrow" data-val="300" data-disp="300" data-tol="0" data-kind="count" data-rev="s2_1">
                         <label class="wlab" for="w2_1">TP</label>
                         <div class="win"><input id="w2_1" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="TP"></div>
-                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Show answer</button></div>
                         <p class="wmsg" aria-live="polite"></p>
                         <div class="wrev" hidden></div>
                     </div>
                     <div class="wrow" data-val="200" data-disp="200" data-tol="0" data-kind="count" data-rev="s2_2">
                         <label class="wlab" for="w2_2">FN</label>
                         <div class="win"><input id="w2_2" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="FN"></div>
-                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Show answer</button></div>
                         <p class="wmsg" aria-live="polite"></p>
                         <div class="wrev" hidden></div>
                     </div>
                     <div class="wrow" data-val="100" data-disp="100" data-tol="0" data-kind="count" data-rev="s2_3">
                         <label class="wlab" for="w2_3">FP</label>
                         <div class="win"><input id="w2_3" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="FP"></div>
-                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Show answer</button></div>
                         <p class="wmsg" aria-live="polite"></p>
                         <div class="wrev" hidden></div>
                     </div>
                     <div class="wrow" data-val="900" data-disp="900" data-tol="0" data-kind="count" data-rev="s2_4">
                         <label class="wlab" for="w2_4">TN</label>
                         <div class="win"><input id="w2_4" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="TN"></div>
-                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Show answer</button></div>
                         <p class="wmsg" aria-live="polite"></p>
                         <div class="wrev" hidden></div>
                     </div>
                     <div class="wrow" data-val="0.8" data-disp="0.800" data-tol="0.005" data-kind="metric" data-rev="s2_6">
                         <label class="wlab" for="w2_5">Accuracy</label>
                         <div class="win"><input id="w2_5" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Accuracy"></div>
-                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Show answer</button></div>
                         <p class="wmsg" aria-live="polite"></p>
                         <div class="wrev" hidden></div>
                     </div>
                     <div class="wrow" data-val="0.2" data-disp="0.200" data-tol="0.005" data-kind="metric" data-rev="s2_6">
                         <label class="wlab" for="w2_6">Error rate</label>
                         <div class="win"><input id="w2_6" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Error rate"></div>
-                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Show answer</button></div>
                         <p class="wmsg" aria-live="polite"></p>
                         <div class="wrev" hidden></div>
                     </div>
-                        <div class="wscore"><div class="wsc-top"><b>0</b> <i>/ 6</i><span class="wnote">attempted 0 of 6</span></div><div class="wsc-ans" data-pans="pans2" hidden></div></div>
+                        <div class="wscore"><div class="wsc-top"><b>0</b> <i>/ 6</i><span class="wnote">attempted 0 of 6</span><span class="wshown"></span></div><div class="wsc-ans" data-pans="pans2" hidden></div></div>
                         <button type="button" class="pfull-btn" data-prob="2" aria-expanded="false">Show the full solution</button>
                     </div>
                     <div class="psol" id="psol2" hidden>
@@ -1366,50 +1369,50 @@ html.fs .stagewrap { flex: 1 1 auto !important; height: auto !important; min-hei
                     <p class="rowsum">That is 10 rows out of 1,000. The remaining rows: 16 fraud all called normal, and 974 normal all classified correctly. So the totals:<span class="eqline">TP = 2 · FN = 18 · FP = 0 · TN = 980</span></p>
 
                                         <div class="ws" data-prob="3">
-                        <div class="ws-h"><p class="psol-h">Your work</p><p class="ws-note">One line per requirement. Check grades that line only; Solve opens the steps for that line only.</p></div>
+                        <div class="ws-h"><p class="psol-h">Your work</p><p class="ws-note">One line per requirement. Check grades that line only; Show answer opens the steps for that line only and does not grade.</p></div>
                     <div class="wrow" data-val="0.982" data-disp="0.982" data-tol="0.005" data-kind="metric" data-rev="s3_4">
                         <label class="wlab" for="w3_1">Accuracy</label>
                         <div class="win"><input id="w3_1" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Accuracy"></div>
-                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Show answer</button></div>
                         <p class="wmsg" aria-live="polite"></p>
                         <div class="wrev" hidden></div>
                     </div>
                     <div class="wrow" data-val="1" data-disp="1.000" data-tol="0.005" data-kind="metric" data-rev="s3_5">
                         <label class="wlab" for="w3_2">Precision</label>
                         <div class="win"><input id="w3_2" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Precision"></div>
-                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Show answer</button></div>
                         <p class="wmsg" aria-live="polite"></p>
                         <div class="wrev" hidden></div>
                     </div>
                     <div class="wrow" data-val="0.1" data-disp="0.100" data-tol="0.005" data-kind="metric" data-rev="s3_6">
                         <label class="wlab" for="w3_3">Recall</label>
                         <div class="win"><input id="w3_3" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Recall"></div>
-                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Show answer</button></div>
                         <p class="wmsg" aria-live="polite"></p>
                         <div class="wrev" hidden></div>
                     </div>
                     <div class="wrow" data-val="0.1818181818" data-disp="0.182" data-tol="0.005" data-kind="metric" data-rev="s3_7">
                         <label class="wlab" for="w3_4">F measure (F1)</label>
                         <div class="win"><input id="w3_4" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="F measure (F1)"></div>
-                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Show answer</button></div>
                         <p class="wmsg" aria-live="polite"></p>
                         <div class="wrev" hidden></div>
                     </div>
                     <div class="wrow" data-val="0.98" data-disp="0.980" data-tol="0.005" data-kind="metric" data-rev="s3_1 s3_2">
                         <label class="wlab" for="w3_5">Trivial model, accuracy</label>
                         <div class="win"><input id="w3_5" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Trivial model, accuracy"></div>
-                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Show answer</button></div>
                         <p class="wmsg" aria-live="polite"></p>
                         <div class="wrev" hidden></div>
                     </div>
                     <div class="wrow" data-val="0.002" data-disp="0.002" data-tol="0.0005" data-kind="metric" data-rev="s3_8">
                         <label class="wlab" for="w3_6">Gap in accuracy</label>
                         <div class="win"><input id="w3_6" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Gap in accuracy"></div>
-                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Show answer</button></div>
                         <p class="wmsg" aria-live="polite"></p>
                         <div class="wrev" hidden></div>
                     </div>
-                        <div class="wscore"><div class="wsc-top"><b>0</b> <i>/ 6</i><span class="wnote">attempted 0 of 6</span></div><div class="wsc-ans" data-pans="pans3" hidden></div></div>
+                        <div class="wscore"><div class="wsc-top"><b>0</b> <i>/ 6</i><span class="wnote">attempted 0 of 6</span><span class="wshown"></span></div><div class="wsc-ans" data-pans="pans3" hidden></div></div>
                         <button type="button" class="pfull-btn" data-prob="3" aria-expanded="false">Show the full solution</button>
                     </div>
                     <div class="psol" id="psol3" hidden>
@@ -1464,60 +1467,60 @@ html.fs .stagewrap { flex: 1 1 auto !important; height: auto !important; min-hei
                     </div>
 
                                         <div class="ws" data-prob="4">
-                        <div class="ws-h"><p class="psol-h">Your work</p><p class="ws-note">One line per requirement. Check grades that line only; Solve opens the steps for that line only.</p></div>
+                        <div class="ws-h"><p class="psol-h">Your work</p><p class="ws-note">One line per requirement. Check grades that line only; Show answer opens the steps for that line only and does not grade.</p></div>
                     <div class="wrow" data-val="0.7777777778" data-disp="0.778" data-tol="0.005" data-kind="metric" data-rev="s4_1">
                         <label class="wlab" for="w4_1">Model X · precision</label>
                         <div class="win"><input id="w4_1" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Model X · precision"></div>
-                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Show answer</button></div>
                         <p class="wmsg" aria-live="polite"></p>
                         <div class="wrev" hidden></div>
                     </div>
                     <div class="wrow" data-val="0.7" data-disp="0.700" data-tol="0.005" data-kind="metric" data-rev="s4_2">
                         <label class="wlab" for="w4_2">Model X · recall</label>
                         <div class="win"><input id="w4_2" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Model X · recall"></div>
-                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Show answer</button></div>
                         <p class="wmsg" aria-live="polite"></p>
                         <div class="wrev" hidden></div>
                     </div>
                     <div class="wrow" data-val="0.95" data-disp="0.950" data-tol="0.005" data-kind="metric" data-rev="s4_3">
                         <label class="wlab" for="w4_3">Model X · accuracy</label>
                         <div class="win"><input id="w4_3" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Model X · accuracy"></div>
-                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Show answer</button></div>
                         <p class="wmsg" aria-live="polite"></p>
                         <div class="wrev" hidden></div>
                     </div>
                     <div class="wrow" data-val="0.7368421053" data-disp="0.737" data-tol="0.005" data-kind="metric" data-rev="s4_4">
                         <label class="wlab" for="w4_4">Model X · F1</label>
                         <div class="win"><input id="w4_4" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Model X · F1"></div>
-                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Show answer</button></div>
                         <p class="wmsg" aria-live="polite"></p>
                         <div class="wrev" hidden></div>
                     </div>
                     <div class="wrow" data-val="0.4339622642" data-disp="0.434" data-tol="0.005" data-kind="metric" data-rev="s4_5">
                         <label class="wlab" for="w4_5">Model Y · precision</label>
                         <div class="win"><input id="w4_5" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Model Y · precision"></div>
-                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Show answer</button></div>
                         <p class="wmsg" aria-live="polite"></p>
                         <div class="wrev" hidden></div>
                     </div>
                     <div class="wrow" data-val="0.92" data-disp="0.920" data-tol="0.005" data-kind="metric" data-rev="s4_6">
                         <label class="wlab" for="w4_6">Model Y · recall</label>
                         <div class="win"><input id="w4_6" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Model Y · recall"></div>
-                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Show answer</button></div>
                         <p class="wmsg" aria-live="polite"></p>
                         <div class="wrev" hidden></div>
                     </div>
                     <div class="wrow" data-val="0.872" data-disp="0.872" data-tol="0.005" data-kind="metric" data-rev="s4_7">
                         <label class="wlab" for="w4_7">Model Y · accuracy</label>
                         <div class="win"><input id="w4_7" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Model Y · accuracy"></div>
-                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Show answer</button></div>
                         <p class="wmsg" aria-live="polite"></p>
                         <div class="wrev" hidden></div>
                     </div>
                     <div class="wrow" data-val="0.5897435897" data-disp="0.590" data-tol="0.005" data-kind="metric" data-rev="s4_8">
                         <label class="wlab" for="w4_8">Model Y · F1</label>
                         <div class="win"><input id="w4_8" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Model Y · F1"></div>
-                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Show answer</button></div>
                         <p class="wmsg" aria-live="polite"></p>
                         <div class="wrev" hidden></div>
                     </div>
@@ -1528,7 +1531,7 @@ html.fs .stagewrap { flex: 1 1 auto !important; height: auto !important; min-hei
                         <p class="wmsg">Not graded, this one is a judgement call. The discussion opens on the button.</p>
                         <div class="wrev" hidden></div>
                     </div>
-                        <div class="wscore"><div class="wsc-top"><b>0</b> <i>/ 8</i><span class="wnote">attempted 0 of 8</span></div><div class="wsc-ans" hidden></div></div>
+                        <div class="wscore"><div class="wsc-top"><b>0</b> <i>/ 8</i><span class="wnote">attempted 0 of 8</span><span class="wshown"></span></div><div class="wsc-ans" hidden></div></div>
                         <button type="button" class="pfull-btn" data-prob="4" aria-expanded="false">Show the full solution</button>
                     </div>
                     <div class="psol" id="psol4" hidden>
@@ -1572,8 +1575,8 @@ html.fs .stagewrap { flex: 1 1 auto !important; height: auto !important; min-hei
 <audio id="aud" preload="auto"></audio>
 <script src="manifest.js?v=9e8bd51c1f"></script>
 <script src="player.js?v=d919926d"></script>
-<script src="../../revision/banks/L7.js?v=d2a593ef39"></script>
-<script src="../../revision/revision.js?v=d2a593ef39"></script>
+<script src="../../revision/banks/L7.js?v=717750ed"></script>
+<script src="../../revision/revision.js?v=717750ed"></script>
 <script>
 /* the worksheet asks for a number and checks it, one row at a time */
 (function () {
@@ -1673,7 +1676,7 @@ html.fs .stagewrap { flex: 1 1 auto !important; height: auto !important; min-hei
         box.hidden = !on;
         if (on && byUser && row.getAttribute('data-state') !== 'ok') { row.setAttribute('data-revealed', '1'); }
         if (btn) {
-            btn.textContent = on ? 'Hide' : (open ? 'Show the discussion' : 'Solve');
+            btn.textContent = on ? 'Hide' : (open ? 'Show the discussion' : 'Show answer');
             btn.setAttribute('aria-expanded', on ? 'true' : 'false');
         }
     }
@@ -1691,21 +1694,18 @@ html.fs .stagewrap { flex: 1 1 auto !important; height: auto !important; min-hei
             var ok = 0, att = 0, rev = 0, i, r;
             for (i = 0; i < graded.length; i++) {
                 r = graded[i];
-                if (r.getAttribute('data-state') || r.getAttribute('data-revealed') === '1') { att++; }
+                if (r.getAttribute('data-state')) { att++; }
                 if (r.getAttribute('data-state') === 'ok') { ok++; }
                 if (r.getAttribute('data-revealed') === '1') { rev++; }
             }
             score.querySelector('.wsc-top b').textContent = ok;
             var note = score.querySelector('.wnote');
-            if (att < graded.length) {
-                note.textContent = 'attempted ' + att + ' of ' + graded.length;
-                score.classList.remove('done');
-            } else {
-                note.textContent = rev
-                    ? 'all attempted · ' + rev + ' solved for you'
-                    : 'all attempted';
-                score.classList.add('done');
-            }
+            note.textContent = att < graded.length
+                ? 'attempted ' + att + ' of ' + graded.length
+                : 'all attempted';
+            score.classList.toggle('done', att >= graded.length);
+            var shown = score.querySelector('.wshown');
+            if (shown) { shown.textContent = rev ? rev + ' shown' : ''; }
         }
 
         rows.forEach(function (row) {
@@ -1738,7 +1738,12 @@ html.fs .stagewrap { flex: 1 1 auto !important; height: auto !important; min-hei
             }
             if (sol) {
                 sol.addEventListener('click', function () {
-                    setReveal(row, row.querySelector('.wrev').hidden, true);
+                    var opening = row.querySelector('.wrev').hidden;
+                    setReveal(row, opening, true);
+                    if (!row.getAttribute('data-state')) {
+                        if (opening) { say(row, 'note', 'shown, not graded'); }
+                        else { var m = row.querySelector('.wmsg'); m.className = 'wmsg'; m.textContent = ''; }
+                    }
                     refresh();
                 });
             }

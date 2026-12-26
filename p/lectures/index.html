@@ -167,6 +167,17 @@ function sizeFrame(f) {
    to fullscreen its own frame. While the frame is the fullscreen element its inline height
    is dropped so the UA can size it to the viewport, and the player is told to switch its
    layout (html.fs) because nothing inside the frame matches :fullscreen in that state. */
+/* the lecture page reports its own height (deck + dock + the whole revision list),
+   so the frame is as tall as its content and nothing inside it needs a scrollbar */
+window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.type !== 'dm-height') return;
+    var f = e.source && e.source.frameElement;
+    if (!f || f.tagName !== 'IFRAME') return;
+    var h = Math.ceil(d.h);
+    if (h > 200 && Math.abs((h + 1) - f.clientHeight) >= 1) f.style.height = (h + 1) + 'px';
+});
+
 window.addEventListener('message', function (e) {
     var d = e.data || {};
     var f = e.source && e.source.frameElement;

@@ -1242,6 +1242,11 @@ body.body-home {
     unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC;
 }
 
+
+/* one surface edge to edge on desktop: the column is not a card (mobile keeps its sheet) */
+@media (min-width: 780px) {
+    .wrap { background: transparent; border-radius: 0; box-shadow: none; }
+}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="رواق">

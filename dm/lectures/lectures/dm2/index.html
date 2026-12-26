@@ -291,11 +291,9 @@ html.fs .stagewrap { flex: 1 1 0 !important; height: auto !important; min-height
 html.fs .dock { position: absolute !important; inset-inline: 0; bottom: 0; border-radius: 0; }
 html.fs .player .topbtn { top: 14px; right: 14px; }
 /* the publisher's fullscreen fix: only the player survives, and it fills the screen */
-/* each selector scoped to html.fs: a bare .player here sized the deck to the viewport
-   at all times, which inside the hub frame fed the height report and ran the frame away */
-html.fs .wrap { height: 100vh; height: 100dvh; }
-html.fs .panel { height: 100vh; height: 100dvh; }
-html.fs .player { height: 100vh; height: 100dvh; }
+html.fs .wrap { height: 100vh; height: 100dvh }
+html.fs .panel { height: 100vh; height: 100dvh }
+html.fs .player { height: 100vh; height: 100dvh }
 html.fs .wrap > :not(.panel) { display: none }
 html.fs .panel > :not(.player) { display: none }
   .offer { position: absolute; inset: 0; display: none; z-index: 9; flex-direction: column;
@@ -379,11 +377,11 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
         </div>
     </main>
     <section id="revision"></section>
-    <p class="foot" id="foot">شرح Instinct · آخر تحديث ٢٥/١٢/٢٠٢٦</p>
+    <p class="foot" id="foot">شرح Instinct · آخر تحديث ٢٦/١٢/٢٠٢٦</p>
 </div>
 <audio id="aud" preload="auto"></audio>
-<script src="manifest.js?v=047f65c4"></script>
-<script src="player.js?v=effc8a68"></script>
+<script src="manifest.js?v=9f0b9a8c"></script>
+<script src="player.js?v=a85b8335"></script>
 <script src="../../revision/banks/L2.js?v=717750ed"></script>
 <script src="../../revision/revision.js?v=717750ed"></script>
 <script>

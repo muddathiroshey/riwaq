@@ -298,7 +298,7 @@
     var im = document.createElement('img');
     im.alt = '';
     im.draggable = false;
-    im.src = g.image || slide().image;
+    im.src = slide().image;
     im.style.position = 'absolute';
     im.style.left = (-x) + 'px';
     im.style.top = (-y) + 'px';
@@ -467,7 +467,7 @@
         if (!crops[i]) {
           var areas = rr.concat(g.reveal || []);
           crops[i] = areas.map(function (r) {
-            var el = makeCrop({ rect: r, image: g.image });
+            var el = makeCrop({ rect: r });
             elems.appendChild(el);
             requestAnimationFrame(function () { el.classList.add('in'); });
             return el;

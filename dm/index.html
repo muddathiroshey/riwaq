@@ -1521,7 +1521,8 @@ window.PAGE = {
        key from the hub so F works as soon as the lecture is on screen */
     document.addEventListener('keydown', function (e) {
         var t = e.target;
-        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT'
+            || t.isContentEditable || (t.getAttribute && t.getAttribute('role') === 'textbox'))) return;
         if (!frameSizer || !frameSizer.el.contentWindow) return;
         if (e.code !== 'KeyF' && e.key !== 'f' && e.key !== 'F') return;
         e.preventDefault();

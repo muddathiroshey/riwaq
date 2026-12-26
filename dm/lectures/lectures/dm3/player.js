@@ -922,7 +922,9 @@
 
   document.addEventListener('keydown', function (e) {
     var t = e.target;
-    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) return;
+    /* typing in a field is typing, not a shortcut: the builder's template guard */
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT'
+        || t.isContentEditable || (t.getAttribute && t.getAttribute('role') === 'textbox'))) return;
     if (offerOpen()) {
       var k = (e.key || '').toLowerCase();
       if (k === 'y' || e.key === 'Y') { e.preventDefault(); takeOffer(); return; }

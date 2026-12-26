@@ -1512,16 +1512,24 @@ window.PAGE = {
         if (chapter.frame) {
             var holder = el('div', 'frame');
             var frame = document.createElement('iframe');
-            frame.src = chapter.frame;
             frame.title = chapter.label || tabName(chapter.n);
             if (chapter.id) frame.setAttribute('data-id', chapter.id);
             frame.setAttribute('allow', 'autoplay; fullscreen');
-            holder.appendChild(frame);
-            panelEl.appendChild(holder);
             if (chapter.ar) {
                 frameSizer = { el: frame, ar: chapter.ar };
                 /* the deck lays out late and its own box only settles once the
-                   fonts and the first slide are in: measure a few times, not once */
+                   fonts and the first slide are in: measure on its load and a
+                   few times after, not once */
+                frame.addEventListener('load', function () {
+                    sizeFrame();
+                    setTimeout(sizeFrame, 400);
+                    setTimeout(sizeFrame, 1200);
+                });
+            }
+            frame.src = chapter.frame;
+            holder.appendChild(frame);
+            panelEl.appendChild(holder);
+            if (chapter.ar) {
                 [0, 250, 700, 1500, 2500, 4000].forEach(function (delay) {
                     setTimeout(sizeFrame, delay);
                 });

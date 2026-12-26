@@ -793,6 +793,151 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
 #revision { padding: 0; }
 #revision .rv-wrap { background: transparent; padding: 0; margin: 12px 0 0; }
 #revision .rv-in { max-width: none; }
+/* ---------- the interactive questions, from the approved worksheet ---------- */
+#questions .sec { margin: 22px 0 0; }
+#questions .sec + .sec { border-top: 1px solid var(--hair); padding-top: 20px; }
+#questions .eyebrow { display: inline-block; margin: 0 0 8px; padding: 2px 9px; border: 1px solid #ead7c9; border-radius: 999px; background: #f7ece5; color: var(--accent); font-size: 11px; font-weight: 700; }
+#questions .sec h2 { margin: 0 0 6px; font-size: 20px; line-height: 1.35; letter-spacing: -0.01em; }
+#questions .secsub { margin: 0 0 14px; font-size: 12.5px; line-height: 1.75; color: var(--ink-2); }
+#questions .mx { direction: ltr; display: grid; grid-template-columns: 52px 1fr 1fr; gap: 6px; align-items: stretch; }
+#questions .mxh { font-size: 10.5px; line-height: 1.35; color: var(--ink-2); text-align: center; padding: 0 2px 2px; font-weight: 600; }
+#questions .mxl { display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 10.5px; line-height: 1.3; color: var(--ink-2); text-align: center; font-weight: 600; }
+#questions .cell { border: 1.6px solid var(--hair-strong); border-radius: 12px; background: #fff; padding: 9px 7px 8px; text-align: center; }
+#questions .cell.ok { border-color: var(--ok); }
+#questions .cell.bad { border-color: var(--bad); }
+#questions .cell .abbr { display: inline-block; padding: 1px 7px; border: 1px solid var(--hair); border-radius: 999px; background: var(--paper); color: var(--ink-2); font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; }
+#questions .cell.ok .abbr { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok); }
+#questions .cell.bad .abbr { background: var(--bad-bg); border-color: var(--bad-line); color: var(--bad); }
+#questions .cell b { display: block; margin: 6px 0 1px; font-size: 12.5px; line-height: 1.3; }
+#questions .qhead { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+#questions .qhead h2 { margin: 0; }
+#questions .sc { flex: 0 0 auto; display: flex; align-items: baseline; gap: 5px; margin-top: 2px; padding: 6px 12px; border: 1px solid var(--hair); border-radius: 999px; background: var(--card); direction: ltr; }
+#questions .sc b { font-size: 17px; font-variant-numeric: tabular-nums; }
+#questions .sc i { font-style: normal; font-size: 12px; color: var(--ink-2); }
+#questions .qprog { height: 3px; margin: 12px 0 14px; border-radius: 999px; background: var(--hair); overflow: hidden; }
+#questions .qprog i { display: block; height: 100%; width: 50%; background: var(--accent); }
+#questions .q { margin: 0 0 10px; padding: 14px 14px 12px; border: 1px solid var(--hair); border-radius: var(--radius); background: var(--card); box-shadow: 0 6px 18px rgba(28, 25, 23, 0.05); }
+#questions .qtop { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+#questions .qn { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 13px; font-variant-numeric: tabular-nums; }
+#questions .qt { font-size: 11.5px; color: var(--ink-2); }
+#questions .qtag { margin-inline-start: auto; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; display: none; }
+#questions .qtag.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-line); }
+#questions .qtag.bad { background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad-line); }
+#questions .stem { margin: 0 0 10px; font-size: 16px; line-height: 1.45; direction: ltr; text-align: left; }
+#questions .opts { display: flex; flex-direction: column; gap: 8px; }
+#questions .opt { display: flex; align-items: flex-start; gap: 10px; width: 100%; min-height: 52px; padding: 12px 13px; border: 1px solid var(--hair-strong); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-size: 15px; line-height: 1.4; text-align: left; direction: ltr; }
+#questions .opt .k { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: 1px solid var(--hair-strong); border-radius: 7px; background: var(--paper); color: var(--ink-2); font-size: 12px; font-weight: 700; }
+#questions .opt .t { flex: 1 1 auto; direction: ltr; unicode-bidi: isolate; }
+#questions .opt.ok { background: var(--ok-bg); border-color: var(--ok); }
+#questions .opt.ok .k { background: var(--ok); border-color: var(--ok); color: #fff; }
+#questions .opt.bad { background: var(--bad-bg); border-color: var(--bad); }
+#questions .opt.bad .k { background: var(--bad); border-color: var(--bad); color: #fff; }
+#questions .expl { display: none; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--hair-strong); }
+#questions .expl .chip { display: inline-block; margin-bottom: 6px; padding: 2px 9px; border: 1px solid #ead7c9; border-radius: 999px; background: #f7ece5; color: var(--accent); font-size: 11.5px; font-weight: 700; }
+#questions .expl p { margin: 0; font-size: 14px; line-height: 1.7; color: #2b2622; }
+#questions .res { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0 2px; padding: 12px 14px; border: 1px solid var(--hair); border-radius: 14px; background: var(--card); font-size: 14px; }
+#questions .res b { font-size: 17px; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+#questions .wblock { margin: 0 0 2px; }
+#questions .sh3 { margin: 0 0 6px; font-size: 15.5px; font-weight: 700; line-height: 1.45; letter-spacing: -0.01em; }
+#questions .pnote { margin: 0 0 14px; font-size: 12px; line-height: 1.8; color: var(--ink-2); }
+#questions .prob { margin: 0 0 12px; padding: 14px 13px 13px; border: 1px solid var(--hair); border-radius: var(--radius); background: var(--card); box-shadow: 0 6px 18px rgba(28, 25, 23, 0.05); }
+#questions .ptop { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+#questions .pn { display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+#questions .pmeta { margin-inline-start: auto; font-size: 10.5px; line-height: 1.4; color: var(--ink-2); text-align: left; }
+#questions .pstem { margin: 0 0 12px; font-size: 13.5px; line-height: 1.9; }
+#questions .cell .num { display: block; margin-top: 4px; font-size: 19px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+#questions .cell .num.unk { color: var(--ink-2); font-size: 22px; }
+#questions .givens { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin: 0 0 12px; }
+#questions .gv { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; padding: 4px 9px; font-size: 11px; border: 1px solid var(--hair); border-radius: 999px; background: #fbf7f0; font-size: 11.5px; }
+#questions .gv i { font-style: normal; color: var(--ink-2); }
+#questions .gv b { font-variant-numeric: tabular-nums; direction: ltr; }
+#questions .rows { width: 100%; border-collapse: collapse; margin: 0 0 8px; font-size: 11.5px; direction: ltr; }
+#questions .rows th { padding: 4px; border: 1px solid var(--hair); background: #fbf7f0; color: var(--ink-2); font-size: 10px; font-weight: 600; text-align: center; }
+#questions .rows td { padding: 4px; border: 1px solid var(--hair); text-align: center; font-variant-numeric: tabular-nums; }
+#questions .rows td.id { color: var(--ink-2); font-size: 10.5px; }
+#questions .rows .lab { font-weight: 600; }
+#questions .rows tr.tp td, #questions .rows tr.tn td { background: var(--ok-bg); }
+#questions .rows tr.fn td { background: var(--bad-bg); }
+#questions .rows tr.tp .lab, #questions .rows tr.tn .lab { color: var(--ok); }
+#questions .rows tr.fn .lab { color: var(--bad); }
+#questions .rowsum { margin: 0 0 12px; padding: 7px 10px; border: 1px dashed var(--hair-strong); border-radius: 10px; font-size: 11.5px; line-height: 1.8; color: var(--ink-2); }
+#questions .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 12px; }
+#questions .duo .one { padding: 8px 7px 7px; border: 1px solid var(--hair); border-radius: 13px; background: #fff; }
+#questions .duo .cap { margin: 0 0 7px; font-size: 11px; font-weight: 700; text-align: center; }
+#questions .duo .acc { margin: 7px 0 0; font-size: 10.5px; line-height: 1.5; color: var(--ink-2); text-align: center; }
+#questions .duo .acc b { color: var(--ink); font-variant-numeric: tabular-nums; direction: ltr; }
+#questions .m4 { direction: ltr; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+#questions .duo .cell { padding: 7px 4px 6px; border-radius: 10px; }
+#questions .duo .cell .abbr { padding: 0 5px; font-size: 9px; }
+#questions .duo .cell .num { margin-top: 3px; font-size: 15px; }
+#questions .cmp { width: 100%; border-collapse: collapse; margin: 12px 0 0; border: 1px solid var(--hair); border-radius: 11px; overflow: hidden; font-size: 12px; }
+#questions .cmp th, #questions .cmp td { padding: 7px 8px; border-bottom: 1px solid var(--hair); text-align: center; font-variant-numeric: tabular-nums; }
+#questions .cmp th { background: #fbf7f0; color: var(--ink-2); font-size: 10.5px; font-weight: 600; }
+#questions .cmp th:first-child, #questions .cmp td:first-child { text-align: right; font-variant-numeric: normal; }
+#questions .cmp tr:last-child td { border-bottom: 0; }
+#questions .cmp .win { color: var(--ok); font-weight: 700; }
+#questions .psol { margin-top: 13px; padding-top: 11px; border-top: 1px dashed var(--hair-strong); }
+#questions .psol-h { margin: 0 0 10px; font-size: 11px; font-weight: 700; color: var(--accent); }
+#questions .steps { margin: 0; padding: 0; list-style: none; counter-reset: st; }
+#questions .steps li { position: relative; margin: 0 0 10px; padding-inline-start: 25px; font-size: 12.5px; line-height: 1.8; }
+#questions .steps li::before { counter-increment: st; content: counter(st); position: absolute; inset-inline-start: 0; top: 2px; display: flex; align-items: center; justify-content: center; width: 17px; height: 17px; border: 1px solid var(--hair-strong); border-radius: 50%; background: var(--paper); color: var(--ink-2); font-size: 10px; font-weight: 700; }
+#questions .calc { display: block; margin-top: 5px; padding: 5px 8px; border: 1px solid var(--hair); border-radius: 8px; background: #fbf7f0; direction: ltr; text-align: left; font-family: Georgia, "DejaVu Serif", serif; font-size: 11.5px; line-height: 1.6; color: var(--ink); }
+#questions .pans { margin: 11px 0 0; padding: 10px 11px; border: 1px solid var(--ok-line); border-radius: 11px; background: var(--ok-bg); font-size: 12.5px; line-height: 1.9; color: #17452a; }
+#questions .pans b { color: var(--ok); }
+#questions .eqline { display: block; margin: 7px 0 1px; direction: ltr; text-align: left; font-family: Georgia, "DejaVu Serif", "Times New Roman", serif; font-size: 12.5px; line-height: 1.75; font-variant-numeric: tabular-nums; color: #17452a; }
+#questions .rowsum .eqline { margin: 6px 0 0; font-size: 12px; color: var(--ink); }
+#questions .secsub, #questions .pnote, #questions .pstem, #questions .expl p, #questions .pans, #questions .rowsum { text-align: left; }
+#questions .cmp th:first-child, #questions .cmp td:first-child { text-align: left; }
+#questions .pmeta { text-align: right; }
+@media (max-width: 359px) {
+#questions .prob { padding: 12px 10px; }
+#questions .cell .num { font-size: 17px; }
+#questions .duo .cell .num { font-size: 13.5px; }
+#questions .calc { font-size: 10.5px; }
+#questions .steps li { font-size: 12px; padding-inline-start: 22px; }
+}
+#questions .ws { margin-top: 13px; padding-top: 11px; border-top: 1px dashed var(--hair-strong); }
+#questions .ws-h { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; margin: 0 0 8px; }
+#questions .ws-h .psol-h { margin: 0; }
+#questions .ws-note { margin: 0; font-size: 11px; line-height: 1.6; color: var(--ink-2); }
+#questions .wrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 7px; padding: 7px 0 6px; border-top: 1px solid var(--hair); }
+#questions .wrow:first-of-type { border-top: 0; }
+#questions .wlab { flex: 1 1 96px; min-width: 92px; font-size: 12.5px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+#questions .win { flex: 0 0 auto; display: flex; align-items: center; gap: 5px; }
+#questions .wfld { width: 84px; padding: 6px 8px; border: 1px solid var(--hair-strong); border-radius: 9px; background: #fff; color: var(--ink); font: inherit; font-size: 12.5px; line-height: 1.2; direction: ltr; text-align: left; font-variant-numeric: tabular-nums; }
+#questions .wfld::placeholder { color: #bfb3a5; }
+#questions .wfld:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(154, 63, 38, 0.12); }
+#questions .wfld.ok { border-color: var(--ok); background: var(--ok-bg); }
+#questions .wfld.bad { border-color: var(--bad); background: var(--bad-bg); }
+#questions .wbtns { flex: 0 0 auto; display: flex; gap: 5px; }
+#questions .wbtn { padding: 6px 9px; border: 1px solid var(--hair-strong); border-radius: 9px; background: var(--paper); color: var(--ink); font: inherit; font-size: 11.5px; font-weight: 700; line-height: 1.1; cursor: pointer; }
+#questions .wbtn:active { transform: translateY(1px); }
+#questions .wchk { border-color: var(--ink); background: var(--ink); color: #fff; }
+#questions .wsol { border-color: #e2cdbe; background: #fdf4ef; color: var(--accent); }
+#questions .wmsg { flex: 1 1 100%; margin: 0; font-size: 11.5px; line-height: 1.65; color: var(--ink-2); display: none; }
+#questions .wmsg.ok { color: var(--ok); font-weight: 700; }
+#questions .wmsg.bad { color: var(--bad); font-weight: 700; }
+#questions .wdecide .wmsg { display: block; }
+#questions .wrev { flex: 1 1 100%; margin: 3px 0 1px; padding: 8px 9px 2px; border: 1px solid var(--hair); border-radius: 10px; background: #fbf7f0; }
+#questions .wrev[hidden] { display: none; }
+#questions .wrev .steps li { font-size: 12px; line-height: 1.75; margin-bottom: 8px; }
+#questions .wrev .pans { margin: 0 0 8px; }
+#questions .wscore { margin: 10px 0 0; padding: 8px 11px; border: 1px solid var(--hair); border-radius: 11px; background: var(--paper); font-size: 12px; color: var(--ink-2); }
+#questions .wsc-top { display: flex; align-items: baseline; gap: 6px; }
+#questions .wsc-top b { font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums; }
+#questions .wsc-top i { font-style: normal; }
+#questions .wsc-top .wnote { margin-inline-start: auto; }
+#questions .wsc-ans { margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed var(--hair-strong); }
+#questions .wsc-ans[hidden] { display: none; }
+#questions .wsc-ans .pans { margin: 0; padding: 0; border: 0; background: transparent; }
+#questions .wsc-ans .pans b { color: var(--ok); }
+#questions .pfull-btn { display: inline-block; margin: 11px 0 0; padding: 6px 11px; border: 1px dashed var(--hair-strong); border-radius: 9px; background: transparent; color: var(--accent); font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+#questions .pfull-btn:active { transform: translateY(1px); }
+#questions .psol[hidden] { display: none; }
+#questions .duo .acc b.unk { color: var(--ink-2); }
+#questions .wdecide .wfull { flex: 1 1 100%; }
+#questions .wdecide textarea { width: 100%; min-height: 52px; padding: 8px 9px; border: 1px solid var(--hair-strong); border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-size: 12.5px; line-height: 1.6; resize: vertical; }
+#questions .wdecide textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(154, 63, 38, 0.12); }
 </style>
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
@@ -965,15 +1110,15 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
                         <p class="eyebrow">Test yourself</p>
                         <h2>Lecture questions</h2>
                     </div>
-                    <div class="sc"><b>1</b><i>/ 4</i></div>
+                    <div class="sc"><b>0</b><i>/ 4</i></div>
                 </div>
                 <p class="secsub">Tap the answer you pick and it grades on the spot; every answer carries the slide it comes from.</p>
-                <div class="qprog"><i></i></div>
+                <div class="qprog"><i style="width:0"></i></div>
 
                 <div class="wblock">
                     <p class="eyebrow">Written exam</p>
                     <h3 class="sh3">Written-exam problems</h3>
-                    <p class="pnote">Four problems in the shape they come in the exam: they are not solved with one tap, they are solved step by step and the number has to come out of the arithmetic. Work them on paper first; the full solution sits under each problem. The multiple-choice questions that grade themselves are below them.</p>
+                    <p class="pnote">Four problems in the shape they come in the exam: they are not solved with one tap, they are solved step by step and the number has to come out of the arithmetic. Work each requirement on paper, then type it into its own field: Check grades that one line, and Solve opens its steps if you are stuck. The multiple-choice questions that grade themselves are below them.</p>
                 </div>
 
                 <article class="prob">
@@ -992,27 +1137,81 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
                         <div class="cell ok"><span class="abbr">TN</span><span class="num">1790</span></div>
                     </div>
 
-                    <div class="psol">
+                                        <div class="ws" data-prob="1">
+                        <div class="ws-h"><p class="psol-h">Your work</p><p class="ws-note">One line per requirement. Check grades that line only; Solve opens the steps for that line only.</p></div>
+                    <div class="wrow" data-val="0.8" data-disp="0.800" data-tol="0.005" data-kind="metric" data-rev="s1_2">
+                        <label class="wlab" for="w1_1">Precision</label>
+                        <div class="win"><input id="w1_1" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Precision"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.6666666667" data-disp="0.667" data-tol="0.005" data-kind="metric" data-rev="s1_3">
+                        <label class="wlab" for="w1_2">Recall</label>
+                        <div class="win"><input id="w1_2" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Recall"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.6666666667" data-disp="0.667" data-tol="0.005" data-kind="metric" data-rev="s1_4">
+                        <label class="wlab" for="w1_3">Sensitivity</label>
+                        <div class="win"><input id="w1_3" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Sensitivity"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.9835164835" data-disp="0.984" data-tol="0.005" data-kind="metric" data-rev="s1_5">
+                        <label class="wlab" for="w1_4">Specificity</label>
+                        <div class="win"><input id="w1_4" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Specificity"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.955" data-disp="0.955" data-tol="0.005" data-kind="metric" data-rev="s1_1 s1_6">
+                        <label class="wlab" for="w1_5">Accuracy</label>
+                        <div class="win"><input id="w1_5" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Accuracy"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.045" data-disp="0.045" data-tol="0.005" data-kind="metric" data-rev="s1_7">
+                        <label class="wlab" for="w1_6">Error rate</label>
+                        <div class="win"><input id="w1_6" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Error rate"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.7272727273" data-disp="0.727" data-tol="0.005" data-kind="metric" data-rev="s1_8">
+                        <label class="wlab" for="w1_7">F measure (F1)</label>
+                        <div class="win"><input id="w1_7" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="F measure (F1)"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                        <div class="wscore"><div class="wsc-top"><b>0</b> <i>/ 7</i><span class="wnote">attempted 0 of 7</span></div><div class="wsc-ans" data-pans="pans1" hidden></div></div>
+                        <button type="button" class="pfull-btn" data-prob="1" aria-expanded="false">Show the full solution</button>
+                    </div>
+                    <div class="psol" id="psol1" hidden>
                         <p class="psol-h">Step by step</p>
                         <ol class="steps">
-                            <li>Start with the grand total.
+                            <li id="s1_1">Start with the grand total.
                                 <span class="calc">All = TP + FP + FN + TN = 120 + 30 + 60 + 1790 = 2000</span></li>
-                            <li>Precision: of everyone we called fraud, how many really were fraud.
+                            <li id="s1_2">Precision: of everyone we called fraud, how many really were fraud.
                                 <span class="calc">Precision = TP / (TP + FP) = 120 / (120 + 30) = 120 / 150 = 0.800</span></li>
-                            <li>Recall: of everyone who really was fraud, how many did we catch.
+                            <li id="s1_3">Recall: of everyone who really was fraud, how many did we catch.
                                 <span class="calc">Recall = TP / (TP + FN) = 120 / (120 + 60) = 120 / 180 = 0.667</span></li>
-                            <li>Sensitivity is exactly recall here, because its denominator is P, which is the same as TP + FN.
+                            <li id="s1_4">Sensitivity is exactly recall here, because its denominator is P, which is the same as TP + FN.
                                 <span class="calc">P = 120 + 60 = 180 → Sensitivity = TP / P = 120 / 180 = 0.667</span></li>
-                            <li>Specificity: of everyone who is not fraud, how many were correctly called clean.
+                            <li id="s1_5">Specificity: of everyone who is not fraud, how many were correctly called clean.
                                 <span class="calc">N = FP + TN = 30 + 1790 = 1820 → Specificity = TN / N = 1790 / 1820 = 0.984</span></li>
-                            <li>Accuracy: the correct calls over the total.
+                            <li id="s1_6">Accuracy: the correct calls over the total.
                                 <span class="calc">Accuracy = (TP + TN) / All = (120 + 1790) / 2000 = 1910 / 2000 = 0.955</span></li>
-                            <li>Error rate: the wrong calls over the total, or one minus accuracy.
+                            <li id="s1_7">Error rate: the wrong calls over the total, or one minus accuracy.
                                 <span class="calc">Error rate = (FP + FN) / All = (30 + 60) / 2000 = 90 / 2000 = 0.045 = 1 − 0.955 ✓</span></li>
-                            <li>F measure: the harmonic mean of precision and recall.
+                            <li id="s1_8">F measure: the harmonic mean of precision and recall.
                                 <span class="calc">F1 = 2 × 0.800 × 0.667 / (0.800 + 0.667) = 1.067 / 1.467 = 0.727</span></li>
                         </ol>
-                        <p class="pans"><b>Answer:</b><span class="eqline">precision 0.800 · recall = sensitivity 0.667 · specificity 0.984 · accuracy 0.955 · error rate 0.045 · F1 0.727</span>Note that accuracy looks high at 95.5% while recall is middling: the 1,790 true negatives are carrying the number, not the positive cases.</p>
+                        <p class="pans" id="pans1"><b>Answer:</b><span class="eqline">precision 0.800 · recall = sensitivity 0.667 · specificity 0.984 · accuracy 0.955 · error rate 0.045 · F1 0.727</span>Note that accuracy looks high at 95.5% while recall is middling: the 1,790 true negatives are carrying the number, not the positive cases.</p>
                     </div>
                 </article>
 
@@ -1039,24 +1238,71 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
                         <div class="cell ok"><span class="abbr">TN</span><span class="num unk">?</span></div>
                     </div>
 
-                    <div class="psol">
+                                        <div class="ws" data-prob="2">
+                        <div class="ws-h"><p class="psol-h">Your work</p><p class="ws-note">One line per requirement. Check grades that line only; Solve opens the steps for that line only.</p></div>
+                    <div class="wrow" data-val="300" data-disp="300" data-tol="0" data-kind="count" data-rev="s2_1">
+                        <label class="wlab" for="w2_1">TP</label>
+                        <div class="win"><input id="w2_1" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="TP"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="200" data-disp="200" data-tol="0" data-kind="count" data-rev="s2_2">
+                        <label class="wlab" for="w2_2">FN</label>
+                        <div class="win"><input id="w2_2" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="FN"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="100" data-disp="100" data-tol="0" data-kind="count" data-rev="s2_3">
+                        <label class="wlab" for="w2_3">FP</label>
+                        <div class="win"><input id="w2_3" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="FP"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="900" data-disp="900" data-tol="0" data-kind="count" data-rev="s2_4">
+                        <label class="wlab" for="w2_4">TN</label>
+                        <div class="win"><input id="w2_4" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="TN"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.8" data-disp="0.800" data-tol="0.005" data-kind="metric" data-rev="s2_6">
+                        <label class="wlab" for="w2_5">Accuracy</label>
+                        <div class="win"><input id="w2_5" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Accuracy"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.2" data-disp="0.200" data-tol="0.005" data-kind="metric" data-rev="s2_6">
+                        <label class="wlab" for="w2_6">Error rate</label>
+                        <div class="win"><input id="w2_6" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Error rate"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                        <div class="wscore"><div class="wsc-top"><b>0</b> <i>/ 6</i><span class="wnote">attempted 0 of 6</span></div><div class="wsc-ans" data-pans="pans2" hidden></div></div>
+                        <button type="button" class="pfull-btn" data-prob="2" aria-expanded="false">Show the full solution</button>
+                    </div>
+                    <div class="psol" id="psol2" hidden>
                         <p class="psol-h">Step by step</p>
                         <ol class="steps">
-                            <li>Get TP from recall, since recall = TP / P.
+                            <li id="s2_1">Get TP from recall, since recall = TP / P.
                                 <span class="calc">TP = recall × P = 0.60 × 500 = 300</span></li>
-                            <li>The rest of P is what we missed.
+                            <li id="s2_2">The rest of P is what we missed.
                                 <span class="calc">FN = P − TP = 500 − 300 = 200</span></li>
-                            <li>Get FP from precision.
+                            <li id="s2_3">Get FP from precision.
                                 <span class="calc">0.75 = 300 / (300 + FP) → 300 + FP = 400 → FP = 100</span></li>
-                            <li>Specificity gives TN without knowing All, because N = FP + TN.
+                            <li id="s2_4">Specificity gives TN without knowing All, because N = FP + TN.
                                 <span class="calc">0.90 = TN / (100 + TN) → TN = 0.90 × (100 + TN) → 0.10 × TN = 90 → TN = 900</span></li>
-                            <li>Now everything is known, so fill the matrix.
+                            <li id="s2_5">Now everything is known, so fill the matrix.
                                 <span class="calc">N = FP + TN = 100 + 900 = 1000 · All = 300 + 100 + 200 + 900 = 1500</span></li>
-                            <li>Close with accuracy and error rate as a check that the arithmetic holds together.
+                            <li id="s2_6">Close with accuracy and error rate as a check that the arithmetic holds together.
                                 <span class="calc">Accuracy = (TP + TN) / All = (300 + 900) / 1500 = 1200 / 1500 = 0.800</span>
                                 <span class="calc">Error rate = (FP + FN) / All = (100 + 200) / 1500 = 300 / 1500 = 0.200 = 1 − 0.800 ✓</span></li>
                         </ol>
-                        <p class="pans"><b>Answer:</b><span class="eqline">TP = 300 · FP = 100 · FN = 200 · TN = 900 · accuracy 0.800 · error rate 0.200</span>Specificity alone was enough to pull TN out without knowing All, and that is what separates the two problems.</p>
+                        <p class="pans" id="pans2"><b>Answer:</b><span class="eqline">TP = 300 · FP = 100 · FN = 200 · TN = 900 · accuracy 0.800 · error rate 0.200</span>Specificity alone was enough to pull TN out without knowing All, and that is what separates the two problems.</p>
                     </div>
                 </article>
 
@@ -1081,27 +1327,74 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
                     </table>
                     <p class="rowsum">That is 10 rows out of 1,000. The remaining rows: 16 fraud all called normal, and 974 normal all classified correctly. So the totals:<span class="eqline">TP = 2 · FN = 18 · FP = 0 · TN = 980</span></p>
 
-                    <div class="psol">
+                                        <div class="ws" data-prob="3">
+                        <div class="ws-h"><p class="psol-h">Your work</p><p class="ws-note">One line per requirement. Check grades that line only; Solve opens the steps for that line only.</p></div>
+                    <div class="wrow" data-val="0.982" data-disp="0.982" data-tol="0.005" data-kind="metric" data-rev="s3_4">
+                        <label class="wlab" for="w3_1">Accuracy</label>
+                        <div class="win"><input id="w3_1" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Accuracy"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="1" data-disp="1.000" data-tol="0.005" data-kind="metric" data-rev="s3_5">
+                        <label class="wlab" for="w3_2">Precision</label>
+                        <div class="win"><input id="w3_2" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Precision"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.1" data-disp="0.100" data-tol="0.005" data-kind="metric" data-rev="s3_6">
+                        <label class="wlab" for="w3_3">Recall</label>
+                        <div class="win"><input id="w3_3" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Recall"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.1818181818" data-disp="0.182" data-tol="0.005" data-kind="metric" data-rev="s3_7">
+                        <label class="wlab" for="w3_4">F measure (F1)</label>
+                        <div class="win"><input id="w3_4" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="F measure (F1)"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.98" data-disp="0.980" data-tol="0.005" data-kind="metric" data-rev="s3_1 s3_2">
+                        <label class="wlab" for="w3_5">Trivial model, accuracy</label>
+                        <div class="win"><input id="w3_5" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Trivial model, accuracy"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.002" data-disp="0.002" data-tol="0.0005" data-kind="metric" data-rev="s3_8">
+                        <label class="wlab" for="w3_6">Gap in accuracy</label>
+                        <div class="win"><input id="w3_6" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Gap in accuracy"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                        <div class="wscore"><div class="wsc-top"><b>0</b> <i>/ 6</i><span class="wnote">attempted 0 of 6</span></div><div class="wsc-ans" data-pans="pans3" hidden></div></div>
+                        <button type="button" class="pfull-btn" data-prob="3" aria-expanded="false">Show the full solution</button>
+                    </div>
+                    <div class="psol" id="psol3" hidden>
                         <p class="psol-h">Step by step</p>
                         <ol class="steps">
-                            <li>First the positive rate, because it is the root of the problem.
+                            <li id="s3_1">First the positive rate, because it is the root of the problem.
                                 <span class="calc">Base rate = 20 / 1000 = 0.02 = 2%</span></li>
-                            <li>The trivial model that says negative everywhere:
+                            <li id="s3_2">The trivial model that says negative everywhere:
                                 <span class="calc">TP = 0, FP = 0, FN = 20, TN = 980 → Accuracy = (0 + 980) / 1000 = 0.980</span></li>
-                            <li>And this is its recall, to see what it catches.
+                            <li id="s3_3">And this is its recall, to see what it catches.
                                 <span class="calc">Recall = TP / (TP + FN) = 0 / (0 + 20) = 0.000</span></li>
-                            <li>The model that actually works: its accuracy is almost the same.
+                            <li id="s3_4">The model that actually works: its accuracy is almost the same.
                                 <span class="calc">Accuracy = (2 + 980) / 1000 = 982 / 1000 = 0.982</span></li>
-                            <li>But its precision says something else.
+                            <li id="s3_5">But its precision says something else.
                                 <span class="calc">Precision = TP / (TP + FP) = 2 / (2 + 0) = 1.000</span></li>
-                            <li>And recall tells the truth.
+                            <li id="s3_6">And recall tells the truth.
                                 <span class="calc">Recall = TP / (TP + FN) = 2 / (2 + 18) = 2 / 20 = 0.100</span></li>
-                            <li>F1 folds the two into one number.
+                            <li id="s3_7">F1 folds the two into one number.
                                 <span class="calc">F1 = 2 × 1.000 × 0.100 / (1.000 + 0.100) = 0.200 / 1.100 = 0.182</span></li>
-                            <li>And the gap between it and the trivial model on accuracy.
+                            <li id="s3_8">And the gap between it and the trivial model on accuracy.
                                 <span class="calc">0.982 − 0.980 = 0.002</span></li>
                         </ol>
-                        <p class="pans"><b>Answer:</b><span class="eqline">accuracy 0.982 · precision 1.000 · recall 0.100 · F1 0.182</span>Precision 1.000 means every positive prediction was right, but it only made two of them. Its gap from a model that does nothing is 0.002 in accuracy. When the class is 2%, accuracy measures the negatives, not the model: that is class imbalance (slide 32) and the accuracy paradox (slide 33). The verdict here rests on recall, and precision alone misleads the same way accuracy does.</p>
+                        <p class="pans" id="pans3"><b>Answer:</b><span class="eqline">accuracy 0.982 · precision 1.000 · recall 0.100 · F1 0.182</span>Precision 1.000 means every positive prediction was right, but it only made two of them. Its gap from a model that does nothing is 0.002 in accuracy. When the class is 2%, accuracy measures the negatives, not the model: that is class imbalance (slide 32) and the accuracy paradox (slide 33). The verdict here rests on recall, and precision alone misleads the same way accuracy does.</p>
                     </div>
                 </article>
 
@@ -1118,7 +1411,7 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
                                 <div class="cell bad"><span class="abbr">FP</span><span class="num">20</span></div>
                                 <div class="cell ok"><span class="abbr">TN</span><span class="num">880</span></div>
                             </div>
-                            <p class="acc">Accuracy = <b>0.950</b></p>
+                            <p class="acc">Accuracy = <b class="unk">?</b></p>
                         </div>
                         <div class="one">
                             <p class="cap">Model Y · bold</p>
@@ -1128,28 +1421,96 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
                                 <div class="cell bad"><span class="abbr">FP</span><span class="num">120</span></div>
                                 <div class="cell ok"><span class="abbr">TN</span><span class="num">780</span></div>
                             </div>
-                            <p class="acc">Accuracy = <b>0.872</b></p>
+                            <p class="acc">Accuracy = <b class="unk">?</b></p>
                         </div>
                     </div>
 
-                    <div class="psol">
+                                        <div class="ws" data-prob="4">
+                        <div class="ws-h"><p class="psol-h">Your work</p><p class="ws-note">One line per requirement. Check grades that line only; Solve opens the steps for that line only.</p></div>
+                    <div class="wrow" data-val="0.7777777778" data-disp="0.778" data-tol="0.005" data-kind="metric" data-rev="s4_1">
+                        <label class="wlab" for="w4_1">Model X · precision</label>
+                        <div class="win"><input id="w4_1" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Model X · precision"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.7" data-disp="0.700" data-tol="0.005" data-kind="metric" data-rev="s4_2">
+                        <label class="wlab" for="w4_2">Model X · recall</label>
+                        <div class="win"><input id="w4_2" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Model X · recall"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.95" data-disp="0.950" data-tol="0.005" data-kind="metric" data-rev="s4_3">
+                        <label class="wlab" for="w4_3">Model X · accuracy</label>
+                        <div class="win"><input id="w4_3" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Model X · accuracy"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.7368421053" data-disp="0.737" data-tol="0.005" data-kind="metric" data-rev="s4_4">
+                        <label class="wlab" for="w4_4">Model X · F1</label>
+                        <div class="win"><input id="w4_4" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Model X · F1"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.4339622642" data-disp="0.434" data-tol="0.005" data-kind="metric" data-rev="s4_5">
+                        <label class="wlab" for="w4_5">Model Y · precision</label>
+                        <div class="win"><input id="w4_5" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Model Y · precision"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.92" data-disp="0.920" data-tol="0.005" data-kind="metric" data-rev="s4_6">
+                        <label class="wlab" for="w4_6">Model Y · recall</label>
+                        <div class="win"><input id="w4_6" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Model Y · recall"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.872" data-disp="0.872" data-tol="0.005" data-kind="metric" data-rev="s4_7">
+                        <label class="wlab" for="w4_7">Model Y · accuracy</label>
+                        <div class="win"><input id="w4_7" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Model Y · accuracy"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.5897435897" data-disp="0.590" data-tol="0.005" data-kind="metric" data-rev="s4_8">
+                        <label class="wlab" for="w4_8">Model Y · F1</label>
+                        <div class="win"><input id="w4_8" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Model Y · F1"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow wdecide" data-kind="open" data-rev="pans4">
+                        <label class="wlab" for="w4_9">Your call: which model, and why</label>
+                        <div class="wfull"><textarea id="w4_9" rows="2" placeholder="Write your answer, then open the discussion."></textarea></div>
+                        <div class="wbtns"><button type="button" class="wbtn wsol" aria-expanded="false">Show the discussion</button></div>
+                        <p class="wmsg">Not graded, this one is a judgement call. The discussion opens on the button.</p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                        <div class="wscore"><div class="wsc-top"><b>0</b> <i>/ 8</i><span class="wnote">attempted 0 of 8</span></div><div class="wsc-ans" hidden></div></div>
+                        <button type="button" class="pfull-btn" data-prob="4" aria-expanded="false">Show the full solution</button>
+                    </div>
+                    <div class="psol" id="psol4" hidden>
                         <p class="psol-h">Step by step</p>
                         <ol class="steps">
-                            <li>Model X · precision.
+                            <li id="s4_1">Model X · precision.
                                 <span class="calc">X: Precision = 70 / (70 + 20) = 70 / 90 = 0.778</span></li>
-                            <li>Model X · recall.
+                            <li id="s4_2">Model X · recall.
                                 <span class="calc">X: Recall = 70 / (70 + 30) = 70 / 100 = 0.700</span></li>
-                            <li>Model X · accuracy.
+                            <li id="s4_3">Model X · accuracy.
                                 <span class="calc">X: Accuracy = (70 + 880) / 1000 = 950 / 1000 = 0.950</span></li>
-                            <li>Model X · F1.
+                            <li id="s4_4">Model X · F1.
                                 <span class="calc">X: F1 = 2 × 0.778 × 0.700 / (0.778 + 0.700) = 1.089 / 1.478 = 0.737</span></li>
-                            <li>Model Y · precision.
+                            <li id="s4_5">Model Y · precision.
                                 <span class="calc">Y: Precision = 92 / (92 + 120) = 92 / 212 = 0.434</span></li>
-                            <li>Model Y · recall.
+                            <li id="s4_6">Model Y · recall.
                                 <span class="calc">Y: Recall = 92 / (92 + 8) = 92 / 100 = 0.920</span></li>
-                            <li>Model Y · accuracy.
+                            <li id="s4_7">Model Y · accuracy.
                                 <span class="calc">Y: Accuracy = (92 + 780) / 1000 = 872 / 1000 = 0.872</span></li>
-                            <li>Model Y · F1.
+                            <li id="s4_8">Model Y · F1.
                                 <span class="calc">Y: F1 = 2 × 0.434 × 0.920 / (0.434 + 0.920) = 0.799 / 1.354 = 0.590</span></li>
                         </ol>
 
@@ -1163,24 +1524,24 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
                             </tbody>
                         </table>
 
-                        <p class="pans"><b>Answer:</b> X wins on precision, accuracy and F1, and Y wins on recall only. There is no right choice without a cost. If an FN (a fraud that slipped through) costs far more than an FP (a false alarm and a review), take Y, because it catches 92 of 100 instead of 70, at the price of 100 extra false alarms. If an FP is expensive (you close a working customer's account), take X. F1 sides with X because it weighs precision and recall equally, and that is a choice, not a law.</p>
+                        <p class="pans" id="pans4"><b>Answer:</b> X wins on precision, accuracy and F1, and Y wins on recall only. There is no right choice without a cost. If an FN (a fraud that slipped through) costs far more than an FP (a false alarm and a review), take Y, because it catches 92 of 100 instead of 70, at the price of 100 extra false alarms. If an FP is expensive (you close a working customer's account), take X. F1 sides with X because it weighs precision and recall equally, and that is a choice, not a law.</p>
                     </div>
                 </article>
 
                 <p class="eyebrow">Multiple choice and true / false</p>
 
-                <article class="q done">
+                <article class="q">
                     <div class="qtop">
                         <span class="qn">1</span>
                         <span class="qt">Multiple choice · MCQ</span>
-                        <span class="qtag ok">Correct ✓</span>
+                        <span class="qtag"></span>
                     </div>
                     <p class="stem">In the confusion matrix, which cell does the lecture label as the Type I Error?</p>
                     <div class="opts">
-                        <div class="opt ok"><span class="k">✓</span><span class="t">False Negative (FN): the case was positive and we predicted negative</span></div>
-                        <div class="opt"><span class="k">B</span><span class="t">False Positive (FP): the case was negative and we predicted positive</span></div>
-                        <div class="opt"><span class="k">C</span><span class="t">True Positive (TP): correctly predicted disease</span></div>
-                        <div class="opt"><span class="k">D</span><span class="t">True Negative (TN): correctly predicted no disease</span></div>
+                        <div class="opt" role="button" tabindex="0" data-ok="1"><span class="k">A</span><span class="t">False Negative (FN): the case was positive and we predicted negative</span></div>
+                        <div class="opt" role="button" tabindex="0"><span class="k">B</span><span class="t">False Positive (FP): the case was negative and we predicted positive</span></div>
+                        <div class="opt" role="button" tabindex="0"><span class="k">C</span><span class="t">True Positive (TP): correctly predicted disease</span></div>
+                        <div class="opt" role="button" tabindex="0"><span class="k">D</span><span class="t">True Negative (TN): correctly predicted no disease</span></div>
                     </div>
                     <div class="expl">
                         <div class="chip">Slide 27</div>
@@ -1188,16 +1549,16 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
                     </div>
                 </article>
 
-                <article class="q done">
+                <article class="q">
                     <div class="qtop">
                         <span class="qn">2</span>
                         <span class="qt">True / False</span>
-                        <span class="qtag bad">Wrong ✗</span>
+                        <span class="qtag"></span>
                     </div>
                     <p class="stem">A model can report a higher accuracy after it has stopped working properly.</p>
                     <div class="opts">
-                        <div class="opt ok"><span class="k">✓</span><span class="t">True</span></div>
-                        <div class="opt bad"><span class="k">✗</span><span class="t">False</span></div>
+                        <div class="opt" role="button" tabindex="0" data-ok="1"><span class="k">A</span><span class="t">True</span></div>
+                        <div class="opt" role="button" tabindex="0"><span class="k">B</span><span class="t">False</span></div>
                     </div>
                     <div class="expl">
                         <div class="chip">Slide 33</div>
@@ -1213,10 +1574,10 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
                     </div>
                     <p class="stem">Which metric is defined as the harmonic mean of precision and recall?</p>
                     <div class="opts">
-                        <div class="opt"><span class="k">A</span><span class="t">Accuracy</span></div>
-                        <div class="opt"><span class="k">B</span><span class="t">Error rate</span></div>
-                        <div class="opt"><span class="k">C</span><span class="t">F measure (F1)</span></div>
-                        <div class="opt"><span class="k">D</span><span class="t">Specificity</span></div>
+                        <div class="opt" role="button" tabindex="0"><span class="k">A</span><span class="t">Accuracy</span></div>
+                        <div class="opt" role="button" tabindex="0"><span class="k">B</span><span class="t">Error rate</span></div>
+                        <div class="opt" role="button" tabindex="0" data-ok="1"><span class="k">C</span><span class="t">F measure (F1)</span></div>
+                        <div class="opt" role="button" tabindex="0"><span class="k">D</span><span class="t">Specificity</span></div>
                     </div>
                     <div class="expl">
                         <div class="chip">Slide 31</div>
@@ -1232,8 +1593,8 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
                     </div>
                     <p class="stem">Specificity is the true positive recognition rate, written as TP / P.</p>
                     <div class="opts">
-                        <div class="opt"><span class="k">A</span><span class="t">True</span></div>
-                        <div class="opt"><span class="k">B</span><span class="t">False</span></div>
+                        <div class="opt" role="button" tabindex="0"><span class="k">A</span><span class="t">True</span></div>
+                        <div class="opt" role="button" tabindex="0" data-ok="1"><span class="k">B</span><span class="t">False</span></div>
                     </div>
                     <div class="expl">
                         <div class="chip">Slide 32</div>
@@ -1241,7 +1602,7 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
                     </div>
                 </article>
 
-                <div class="res"><b>1 / 4</b><span>2 questions left</span></div>
+                <div class="res"><b>0 / 4</b> <span>4 questions left</span></div>
             </section>
     <section id="revision"></section>
 </div>
@@ -1251,24 +1612,299 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
 <script src="../../revision/banks/L7.js"></script>
 <script src="../../revision/revision.js"></script>
 <script>
-/* the score line under the written questions reports what is actually answered,
-   instead of the mockup's fixed numbers */
+/* the worksheet asks for a number and checks it, one row at a time */
 (function () {
-    var sec = document.getElementById('questions');
-    if (!sec) return;
-    var qs = sec.querySelectorAll('.q');
-    var done = sec.querySelectorAll('.q.done');
-    var n = qs.length, d = done.length;
-    var sc = sec.querySelector('.sc');
-    if (sc) sc.innerHTML = '<b>' + d + '</b><i>/ ' + n + '</i>';
-    var bar = sec.querySelector('.qprog i');
-    if (bar) bar.style.width = (n ? Math.round(d / n * 100) : 0) + '%';
-    var res = sec.querySelector('.res');
-    if (res) {
-        var left = n - d;
-        res.innerHTML = '<b>' + d + ' / ' + n + '</b><span>' + left +
-            (left === 1 ? ' question left' : ' questions left') + '</span>';
+    'use strict';
+
+    /* ---------- numbers ---------- */
+    var AR = '٠١٢٣٤٥٦٧٨٩', FA = '۰۱۲۳۴۵۶۷۸۹';
+
+    function norm(s) {
+        s = String(s == null ? '' : s);
+        var out = '', i, ch, a, f;
+        for (i = 0; i < s.length; i++) {
+            ch = s.charAt(i);
+            a = AR.indexOf(ch);
+            f = FA.indexOf(ch);
+            if (a > -1) { out += a; }
+            else if (f > -1) { out += f; }
+            else { out += ch; }
+        }
+        out = out
+            .replace(/[\u00a0\u200e\u200f]/g, '')
+            .replace(/\s+/g, '')
+            .replace(/^=+/, '')
+            .replace(/[٬\u066c]/g, ',')
+            .replace(/٫/g, '.');
+        if (out.indexOf(',') > -1) {
+            if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(out)) {
+                out = out.replace(/,/g, '');
+            } else if (out.indexOf('.') === -1) {
+                out = out.replace(/,/g, '.');
+            } else {
+                out = out.replace(/,/g, '');
+            }
+        }
+        return out;
     }
+
+    function parseNum(raw) {
+        var s = norm(raw), m, q, a, b;
+        if (!s) { return null; }
+        m = /^([-+]?\d*\.?\d+)\/([-+]?\d*\.?\d+)$/.exec(s);
+        if (m) {
+            a = parseFloat(m[1]);
+            b = parseFloat(m[2]);
+            if (!b) { return null; }
+            return a / b;
+        }
+        if (s.charAt(s.length - 1) === '%') {
+            q = s.slice(0, -1);
+            if (!/^[-+]?\d*\.?\d+$/.test(q)) { return null; }
+            return parseFloat(q) / 100;
+        }
+        if (/^[-+]?\d*\.?\d+$/.test(s)) { return parseFloat(s); }
+        return null;
+    }
+
+    var FORM = {
+        metric: 'Accepted: a decimal, a percentage or a fraction. Any of them is fine.',
+        count: 'Accepted: a whole number.'
+    };
+
+    function judge(row, v) {
+        var exact = parseFloat(row.getAttribute('data-val'));
+        var tol = parseFloat(row.getAttribute('data-tol') || '0.005');
+        var kind = row.getAttribute('data-kind') || 'metric';
+        var disp = parseFloat(row.getAttribute('data-disp'));
+        var d = Math.abs(v - exact);
+        if (kind === 'count') {
+            if (d < 1e-9) { return 'ok'; }
+            return d <= 1 ? 'close' : 'bad';
+        }
+        if (d <= tol + 1e-12) { return 'ok'; }
+        if (!isNaN(disp) && Math.abs(v - disp) <= 1e-9) { return 'ok'; }
+        if (d <= 0.02) { return 'close'; }
+        return 'bad';
+    }
+
+    function say(row, cls, text) {
+        var m = row.querySelector('.wmsg');
+        if (!m) { return; }
+        m.className = 'wmsg on ' + cls;
+        m.textContent = text;
+    }
+
+    /* ---------- per-requirement reveal ---------- */
+    function setReveal(row, on, byUser) {
+        var box = row.querySelector('.wrev');
+        var btn = row.querySelector('.wsol');
+        var open = row.getAttribute('data-kind') === 'open';
+        if (!box) { return; }
+        if (on && !box.getAttribute('data-built')) {
+            var ids = (row.getAttribute('data-rev') || '').split(/\s+/).filter(Boolean);
+            var ol = document.createElement('ol');
+            ol.className = 'steps bare';
+            var i, src, clone;
+            for (i = 0; i < ids.length; i++) {
+                src = document.getElementById(ids[i]);
+                if (!src) { continue; }
+                clone = src.cloneNode(true);
+                clone.removeAttribute('id');
+                ol.appendChild(clone);
+            }
+            box.appendChild(ol);
+            box.setAttribute('data-built', '1');
+        }
+        box.hidden = !on;
+        if (on && byUser && row.getAttribute('data-state') !== 'ok') { row.setAttribute('data-revealed', '1'); }
+        if (btn) {
+            btn.textContent = on ? 'Hide' : (open ? 'Show the discussion' : 'Solve');
+            btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+        }
+    }
+
+    /* ---------- worksheet wiring ---------- */
+    var refreshers = [];
+    function refreshAll() { refreshers.forEach(function (f) { f(); }); }
+
+    document.querySelectorAll('.ws').forEach(function (ws) {
+        var rows = Array.prototype.slice.call(ws.querySelectorAll('.wrow'));
+        var graded = rows.filter(function (r) { return r.getAttribute('data-kind') !== 'open'; });
+        var score = ws.querySelector('.wscore');
+
+        function refresh() {
+            var ok = 0, att = 0, rev = 0, i, r;
+            for (i = 0; i < graded.length; i++) {
+                r = graded[i];
+                if (r.getAttribute('data-state') || r.getAttribute('data-revealed') === '1') { att++; }
+                if (r.getAttribute('data-state') === 'ok') { ok++; }
+                if (r.getAttribute('data-revealed') === '1') { rev++; }
+            }
+            score.querySelector('.wsc-top b').textContent = ok;
+            var note = score.querySelector('.wnote');
+            if (att < graded.length) {
+                note.textContent = 'attempted ' + att + ' of ' + graded.length;
+                score.classList.remove('done');
+            } else {
+                note.textContent = rev
+                    ? 'all attempted · ' + rev + ' solved for you'
+                    : 'all attempted';
+                score.classList.add('done');
+            }
+        }
+
+        rows.forEach(function (row) {
+            var input = row.querySelector('.wfld');
+            var chk = row.querySelector('.wchk');
+            var sol = row.querySelector('.wsol');
+
+            function check() {
+                var v = parseNum(input.value);
+                if (!norm(input.value)) {
+                    say(row, 'mid', 'Write your answer in the field first.');
+                    input.focus();
+                    return;
+                }
+                if (v === null) {
+                    say(row, 'mid', 'I cannot read that as a number. A decimal, a percentage and a fraction all work: 0.8, 80%, 4/5.');
+                    input.focus();
+                    return;
+                }
+                var kind = row.getAttribute('data-kind') || 'metric';
+                var res = judge(row, v);
+                input.classList.remove('ok', 'bad', 'mid');
+                if (res === 'ok') {
+                    input.classList.add('ok');
+                    row.setAttribute('data-state', 'ok');
+                    say(row, 'ok', 'Correct ✓');
+                    setReveal(row, true, false);
+                } else if (res === 'close') {
+                    input.classList.add('mid');
+                    row.setAttribute('data-state', 'bad');
+                    say(row, 'mid', kind === 'count'
+                        ? 'Close, but not the expected count. Recheck the matrix arithmetic.'
+                        : 'Close, but not the expected value: you are within a couple of hundredths. Recheck the arithmetic.');
+                } else {
+                    input.classList.add('bad');
+                    row.setAttribute('data-state', 'bad');
+                    say(row, 'bad', 'Not right. ' + (FORM[kind] || FORM.metric) + ' The steps for this line are open below.');
+                    setReveal(row, true, false);
+                }
+                refresh();
+            }
+
+            if (chk) { chk.addEventListener('click', check); }
+            if (input) {
+                input.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter') { e.preventDefault(); check(); }
+                });
+                input.addEventListener('input', function () {
+                    input.classList.remove('ok', 'bad', 'mid');
+                    if (row.getAttribute('data-state')) {
+                        row.removeAttribute('data-state');
+                        refresh();
+                    }
+                });
+            }
+            if (sol) {
+                sol.addEventListener('click', function () {
+                    setReveal(row, row.querySelector('.wrev').hidden, true);
+                    refresh();
+                });
+            }
+        });
+
+        refreshers.push(refresh);
+        refresh();
+    });
+
+    /* ---------- full solution: opens every row's own steps in place ---------- */
+    document.querySelectorAll('.pfull-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var ws = document.querySelector('.ws[data-prob="' + btn.getAttribute('data-prob') + '"]');
+            if (!ws) { return; }
+            var open = btn.getAttribute('aria-expanded') !== 'true';
+            ws.querySelectorAll('.wrow').forEach(function (row) { setReveal(row, open, true); });
+
+            var ans = ws.querySelector('.wsc-ans');
+            if (ans && ans.getAttribute('data-pans')) {
+                if (open && !ans.getAttribute('data-built')) {
+                    var src = document.getElementById(ans.getAttribute('data-pans'));
+                    if (src) {
+                        var clone = src.cloneNode(true);
+                        clone.removeAttribute('id');
+                        ans.appendChild(clone);
+                        ans.setAttribute('data-built', '1');
+                    }
+                }
+                ans.hidden = !open;
+            }
+
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            btn.textContent = open ? 'Hide the full solution' : 'Show the full solution';
+            refreshAll();
+        });
+    });
+
+    /* ---------- multiple choice ---------- */
+    var qs = Array.prototype.slice.call(document.querySelectorAll('#questions .q'));
+    var scB = document.querySelector('#questions .sc b');
+    var prog = document.querySelector('#questions .qprog i');
+    var resB = document.querySelector('#questions .res b');
+    var resS = document.querySelector('#questions .res span');
+    var resBox = document.querySelector('#questions .res');
+
+    function tally() {
+        var done = 0, right = 0, i;
+        for (i = 0; i < qs.length; i++) {
+            if (qs[i].classList.contains('done')) {
+                done++;
+                if (qs[i].getAttribute('data-correct') === '1') { right++; }
+            }
+        }
+        if (scB) { scB.textContent = right; }
+        if (resB) { resB.textContent = right + ' / ' + qs.length; }
+        if (resS) {
+            var left = qs.length - done;
+            resS.textContent = left === 0 ? 'all answered' : (left === 1 ? '1 question left' : left + ' questions left');
+        }
+        if (prog) { prog.style.width = (qs.length ? (done / qs.length) * 100 : 0) + '%'; }
+        if (resBox) { resBox.classList.toggle('done', done === qs.length); }
+    }
+
+    qs.forEach(function (q) {
+        var opts = Array.prototype.slice.call(q.querySelectorAll('.opt'));
+        var tag = q.querySelector('.qtag');
+
+        function pick(o) {
+            if (q.classList.contains('done')) { return; }
+            q.classList.add('done');
+            var hit = null, i;
+            for (i = 0; i < opts.length; i++) {
+                if (opts[i].getAttribute('data-ok') === '1') { hit = opts[i]; }
+            }
+            if (o.getAttribute('data-ok') === '1') {
+                o.classList.add('ok');
+                q.setAttribute('data-correct', '1');
+                if (tag) { tag.className = 'qtag ok'; tag.textContent = 'Correct ✓'; }
+            } else {
+                o.classList.add('bad');
+                if (hit) { hit.classList.add('ok'); }
+                if (tag) { tag.className = 'qtag bad'; tag.textContent = 'Wrong ✗'; }
+            }
+            tally();
+        }
+
+        opts.forEach(function (o) {
+            o.addEventListener('click', function () { pick(o); });
+            o.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(o); }
+            });
+        });
+    });
+
+    tally();
 })();
 </script>
 <script>

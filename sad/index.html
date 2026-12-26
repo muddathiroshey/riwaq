@@ -1564,6 +1564,14 @@ window.PAGE = {
         if (!frameSizer) return;
         var frame = frameSizer.el;
         if (!frame.isConnected || !frame.clientWidth) return;
+        /* the lecture fits its player to the window the hub actually has, not to the frame it
+           was handed: without this it takes 64% of its own frame, reports a document that
+           much taller, the frame grows, and the two feed each other. The Data Mining hub has
+           sent this from the start; this hub was copied before it did. */
+        try {
+            frame.contentWindow.postMessage({ dm: 'avail', h: Math.max(360, Math.round(window.innerHeight || 0)), w: frame.clientWidth }, '*');
+            frame.contentWindow.postMessage({ dm: 'height-query' }, '*');
+        } catch (err) {}
         var wrap = null;
         try {
             var doc = frame.contentDocument;

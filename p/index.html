@@ -1515,6 +1515,14 @@ window.PAGE = {
         }
     });
 
+    /* the deck cannot know how tall the window is from inside its frame, and a height it
+       guessed from the frame is the frame's own size coming back in */
+    function postAvail(el) {
+        var frame = el || (frameSizer && frameSizer.el);
+        if (!frame || !frame.contentWindow) return;
+        try { frame.contentWindow.postMessage({ dm: 'avail', h: window.innerHeight }, '*'); } catch (err) {}
+    }
+
     function sizeFrame() {
         if (!frameSizer) return;
         var frame = frameSizer.el;
@@ -1643,6 +1651,7 @@ window.PAGE = {
             /* the deck lays out late and its own box only settles once the fonts and the
                first slide are in: measure on its load and a few times after, not once */
             frame.addEventListener('load', function () {
+            postAvail(entry.el);
                 if (frameCache[chapter.n] !== entry) return;
                 sizeFrame();
                 setTimeout(sizeFrame, 400);
@@ -2292,7 +2301,7 @@ window.PAGE = {
         }));
     }
 
-    window.addEventListener('resize', sizeFrame);
+    window.addEventListener('resize', function () { sizeFrame(); postAvail(); });
 
     /* current was already set from riwaq-lecture at boot, so the tab he was on is the one
        that paints: no flash of tab 1 and then a jump */

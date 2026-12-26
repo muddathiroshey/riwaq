@@ -383,6 +383,10 @@ html.embedded .wrap {
 html.embedded .panel { padding: 6px 0 0; }
 html.embedded .wash { margin: 0 4px; padding: 10px 8px; }
 html.embedded .wash::before { inset: 0; }
+/* the frame is as tall as this page, so the stage must not be as tall as its width alone:
+   it takes the same share of the window the lecture tabs take (64%), which leaves the
+   caption and the two cards inside one screen instead of pushing the page into a scrollbar */
+html.embedded .stagewrap { aspect-ratio: auto; height: min(calc(var(--avail, 100vh) * 0.64), 76vw); }
 </style>
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
@@ -447,6 +451,13 @@ html.embedded .wash::before { inset: 0; }
             try { parent.postMessage({ type: 'dm-height', h: h }, '*'); } catch (e) {}
         }
     }
+    window.addEventListener('message', function (e) {
+        var d = e.data;
+        if (d && d.dm === 'avail' && d.h > 0) {
+            document.documentElement.style.setProperty('--avail', d.h + 'px');
+            send();
+        }
+    });
     window.addEventListener('load', send);
     window.addEventListener('resize', send);
     if (window.ResizeObserver) { try { new ResizeObserver(send).observe(document.body); } catch (e) {} }

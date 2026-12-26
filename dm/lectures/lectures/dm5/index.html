@@ -6,7 +6,7 @@
 <title>شرح Data Mining — المحاضرة الخامسة: Data Preprocessing III</title>
 <meta name="description" content="المحاضرة الخامسة: Data Preprocessing III · شرح تفاعلي">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="../../revision/revision.css?v=d990b2da5c">
+<link rel="stylesheet" href="../../revision/revision.css?v=c2a13fd4c5">
 <style>
 :root {
     --paper: #f4efe7;
@@ -325,6 +325,11 @@ html.embedded { scrollbar-gutter: auto; }
     background: transparent; box-shadow: none; border: 0; border-radius: 0; overflow: visible; }
 #revision .rv-wrap { padding: 0 6px; margin: 26px 0 0; }
 #revision .rv-in { max-width: none; }
+
+/* one surface edge to edge: the column is not a card (desktop only, mobile stays as it is) */
+@media (min-width: 601px) {
+    .panel { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
+}
 </style>
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
@@ -382,8 +387,8 @@ html.embedded { scrollbar-gutter: auto; }
 <audio id="aud" preload="auto"></audio>
 <script src="manifest.js?v=452f752853"></script>
 <script src="player.js?v=666c5a62"></script>
-<script src="../../revision/banks/L5.js?v=d990b2da5c"></script>
-<script src="../../revision/revision.js?v=d990b2da5c"></script>
+<script src="../../revision/banks/L5.js?v=c2a13fd4c5"></script>
+<script src="../../revision/revision.js?v=c2a13fd4c5"></script>
 <script>
 /* the hub sizes the frame to this document: report every real height change so
    the page is the only thing that ever scrolls */

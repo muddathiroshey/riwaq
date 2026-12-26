@@ -374,11 +374,19 @@ html.review.embedded .panel { flex: 0 0 auto; display: block; }
 .lcard svg { display: block; height: 30px; width: auto; flex: none; }
 .lc-t { font-size: 14px; font-weight: 600; line-height: 1.5; text-align: center; color: var(--ink); }
 .lc-t.en { font-size: 12.5px; line-height: 1.55; direction: ltr; unicode-bidi: isolate; }
-html.embedded .links { margin: 10px 0 0; }
-html.embedded .lcard { min-height: 96px; padding: 12px 10px; gap: 8px; }
-html.embedded .lcard svg { height: 26px; }
-html.embedded .lc-t { font-size: 13px; }
-html.embedded .lc-t.en { font-size: 11.5px; }
+/* inside the tab the frame is exactly as tall as this page, and the tab's own footer
+   sits under it: the caption and the cards are tightened so the player keeps the slide's
+   full 16:9 size and the page still ends inside the window */
+html.embedded .caption { padding: 5px 6px 0; }
+html.embedded .caption .meta { margin: 2px 0 0; font-size: 11.5px; }
+html.embedded .links { margin: 6px 0 0; }
+html.embedded .lcard { min-height: 80px; padding: 9px 10px; gap: 6px; }
+html.embedded .lcard svg { height: 22px; }
+html.embedded .lc-t { font-size: 12.5px; line-height: 1.4; }
+html.embedded .lc-t.en { font-size: 11px; line-height: 1.4; }
+/* a window too short for the full slide still gets no scrollbar: the stage gives up the
+   extra height and the deck letterboxes a little rather than the page growing a scrollbar */
+html.embedded .stagewrap { max-height: calc(var(--avail, 100vh) - 127px); }
 html.fs .links { display: none !important; }
 @media (max-width: 460px) {
     .links { gap: 10px; }

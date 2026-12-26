@@ -255,10 +255,16 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
         gCut.innerHTML = '';
         var line = el('line', { x1: 15, y1: y(4.5), x2: 111, y2: y(4.5), 'class': 'cutline' });
         gCut.appendChild(line);
-        var lab = el('text', { x: 16, y: y(4.5) - 1.4, 'class': 'cutlab', 'text-anchor': 'start' });
+        var lab = el('text', { x: 16, y: y(4.5) + 4.4, 'class': 'cutlab', 'text-anchor': 'start' });
         lab.textContent = 'cut = 4.5';
+        var c1 = el('text', { x: 30, y: y(4.5) - 1.4, 'class': 'cutlab', 'text-anchor': 'middle' });
+        c1.textContent = '{A, B}';
+        var c2 = el('text', { x: 84, y: y(4.5) - 1.4, 'class': 'cutlab', 'text-anchor': 'middle' });
+        c2.textContent = '{C, D, E}';
         gCut.appendChild(lab);
-        return { line: line, lab: lab };
+        gCut.appendChild(c1);
+        gCut.appendChild(c2);
+        return { line: line, lab: lab, c1: c1, c2: c2 };
     }
 
     /* ---------- the matrices -------------------------------------------- */
@@ -414,6 +420,8 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
                     var c = drawCut();
                     requestAnimationFrame(function () { c.line.classList.add('on'); });
                     later(function () { c.lab.classList.add('on'); }, 450);
+                    later(function () { c.c1.classList.add('on'); }, 900);
+                    later(function () { c.c2.classList.add('on'); }, 1400);
                     return;
                 }
                 if (b.swap !== undefined) {

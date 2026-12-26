@@ -235,15 +235,27 @@ body.debug .crop { outline: 1px dashed rgba(0, 150, 255, .7); }
 }
 
 
+/* one scrollbar for the whole page: themed, thin, no white gutter, and it does not
+   shift the layout when it appears */
+html { scrollbar-gutter: stable; }
+* { scrollbar-width: thin; scrollbar-color: var(--hair-strong) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--hair-strong); border: 2px solid transparent;
+    border-radius: 9px; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-2); background-clip: content-box; }
+::-webkit-scrollbar-corner { background: transparent; }
+
 /* when this lecture is shown inside the tabbed page, the page owns the header */
 html.embedded .head, html.embedded .foot { display: none; }
 html.embedded, html.embedded body { height: 100%; }
 html.embedded body { padding: 0; }
-html.embedded .wrap { width: 100%; height: 100%; display: flex; flex-direction: column; }
-html.embedded .panel { flex: 1 1 0; display: flex; flex-direction: column; min-height: 0; padding: 6px; border-radius: 12px; }
+html.embedded .wrap { width: 100%; height: 100%; display: flex; flex-direction: column; overflow-y: auto; }
+html.embedded .panel { flex: 0 0 auto; height: 100%; display: flex; flex-direction: column; min-height: 0; padding: 6px; border-radius: 12px; }
 html.embedded .player { flex: 1 1 0; display: flex; flex-direction: column; min-height: 0; }
 html.embedded .stagewrap { flex: 1 1 0; height: auto; min-height: 0; }
 html.embedded .caption { flex: 0 0 auto; }
+html.embedded #revision { flex: 0 0 auto; }
 @media (max-width: 760px) {
     /* on a phone the slide keeps its own aspect instead of stretching to fill */
     html.embedded .panel { flex: 0 0 auto; display: block; }

@@ -6,6 +6,17 @@
 <title>شرح Data Mining</title>
 <meta name="description" content="Data Mining · 8 محاضرات">
 <style>
+/* one scrollbar for the whole page: themed, thin, no white gutter, and it does not
+   shift the layout when it appears */
+html { scrollbar-gutter: stable; }
+* { scrollbar-width: thin; scrollbar-color: var(--hair-strong) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--hair-strong); border: 2px solid transparent;
+    border-radius: 9px; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-2); background-clip: content-box; }
+::-webkit-scrollbar-corner { background: transparent; }
+
 :root {
     --paper: #f4efe7;
     --card: #fffdf8;

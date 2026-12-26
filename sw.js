@@ -25,7 +25,7 @@ self.addEventListener('activate', function (event) {
     event.waitUntil(
         caches.keys().then(function (names) {
             return Promise.all(names.map(function (name) {
-                if (name !== MEDIA && name !== SHELL) return caches.delete(name);
+                if (name !== MEDIA && name !== SHELL && name.indexOf('dm-offline-') !== 0) return caches.delete(name);
                 return null;
             }));
         }).then(function () {
@@ -112,7 +112,7 @@ function pageResponse(request) {
             return hit || offlinePage();
         });
     }
-    return fetch(request).then(function (response) {
+    return fetch(request, { cache: 'no-store' }).then(function (response) {
         if (response && response.ok && response.type === 'basic') {
             var copy = response.clone();
             caches.open(SHELL).then(function (cache) {

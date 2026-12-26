@@ -1314,6 +1314,9 @@ window.PAGE = {
     soonText: "المحاضرة {n} · بتتبني من جديد",
     defaultChapter: 1,
     chapters: [
+    /* bumped on every publish: the deck URL changes with it */
+    var DECK_STAMP = 'e1416b1c67';
+
         {"n": 1, "frame": "lectures/lectures/dm1/index.html", "ar": 1.3333333},
         {"n": 2, "frame": "lectures/lectures/dm2/index.html", "ar": 1.3333333},
         {"n": 3, "frame": "lectures/lectures/dm3/index.html", "ar": 1.7777778},
@@ -1552,7 +1555,7 @@ window.PAGE = {
                     setTimeout(sizeFrame, 1200);
                 });
             }
-            frame.src = chapter.frame;
+            frame.src = chapter.frame + (chapter.frame.indexOf('?') < 0 ? '?' : '&') + 'v=' + DECK_STAMP;
             holder.appendChild(frame);
             panelEl.appendChild(holder);
             if (chapter.ar) {

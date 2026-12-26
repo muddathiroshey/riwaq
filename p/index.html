@@ -863,6 +863,27 @@ body.body-home {
     margin: 0;
 }
 
+/* one live frame per lecture tab: the tab he is on is laid out, the others keep their
+   size but are not drawn, so their video, its time and the answers he has given are all
+   still there when he comes back. A refresh builds them again, which is what starts a
+   lecture over. */
+.framestack {
+    position: relative;
+}
+
+.framestack .frame {
+    margin: 0;
+}
+
+.framestack .frame.away {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
 .frame iframe {
     display: block;
     width: 100%;
@@ -891,15 +912,6 @@ body.body-home {
     }
 }
 
-/* Footer */
-
-.foot {
-    margin: 24px 22px 0;
-    padding-top: 16px;
-    border-top: 1px solid var(--hair);
-    font-size: 12px;
-    color: var(--ink-2);
-}
 
 .foot a {
     color: var(--accent);
@@ -1308,7 +1320,6 @@ body.body-home {
     </header>
     <nav class="tabs" id="tabs" role="tablist" aria-label="المحاضرات"></nav>
     <main class="panel" id="panel"></main>
-    <p class="foot">آخر تحديث 26/12/2026 · المحاضرات التفاعلية بتتفتح جوه الصفحة · <a href="../downloads.html">المحتوى الذي تم تنزيله</a></p>
 </div>
 <script src="../offline.js?v=9103c080"></script>
 <script>
@@ -1368,7 +1379,38 @@ window.PAGE = {
     var page = window.PAGE;
     var tabsEl = document.getElementById('tabs');
     var panelEl = document.getElementById('panel');
+    /* the lecture frames live here for the session; everything else is rebuilt per tab */
+    var stackEl = el('div', 'framestack');
+    panelEl.appendChild(stackEl);
+    var miscEl = el('div', 'misc');
+    panelEl.appendChild(miscEl);
+
+    /* A refresh starts a lecture from the beginning. The lecture pages keep their own
+       answers on the device, so those are cleared here before any frame is built. The tab
+       he was on is the one thing a refresh keeps, and it lives in riwaq-lecture. */
+    try {
+        var stale = [];
+        for (var si = 0; si < window.localStorage.length; si += 1) {
+            var sk = window.localStorage.key(si) || '';
+            if (sk.indexOf('dm7c.') === 0 || sk.indexOf('dm-rev-') === 0 || sk.indexOf('dm-pos-') === 0) stale.push(sk);
+        }
+        stale.forEach(function (k) { window.localStorage.removeItem(k); });
+    } catch (err) {}
+
+    var LAST_KEY = 'riwaq-lecture';
+    function readLastLecture() {
+        try { return parseInt(window.localStorage.getItem(LAST_KEY), 10) || 0; } catch (err) { return 0; }
+    }
+    function saveLastLecture(n) {
+        try { window.localStorage.setItem(LAST_KEY, String(n)); } catch (err) {}
+    }
     var current = page.defaultChapter;
+    (function () {
+        var last = readLastLecture();
+        if (!last) return;
+        var hit = page.chapters.some(function (c) { return c.n === last && c.frame; });
+        if (hit) current = last;
+    })();
     var tabWord = page.tabWord || 'الفصل';
     function tabName(n) {
         return tabWord + ' ' + n;
@@ -1564,9 +1606,13 @@ window.PAGE = {
             button.setAttribute('role', 'tab');
             button.setAttribute('aria-selected', String(chapter.n === current));
             button.addEventListener('click', function () {
+                if (chapter.n === current) return;
+                captureFrame(frameSizer);
                 current = chapter.n;
+                saveLastLecture(chapter.n);
                 renderTabs();
                 renderPanel();
+                resumeFrame(frameSizer);
             });
             tabsEl.appendChild(button);
             if (chapter.n === current) selected = button;
@@ -1576,11 +1622,93 @@ window.PAGE = {
         }
     }
 
+    /* one live frame per lecture tab, kept for the session: switching away only hides it,
+       so its video, its time and the answers he has given are still there when he comes
+       back. A refresh builds them again from nothing. */
+    var frameCache = {};
+
+    function frameEntry(chapter) {
+        var entry = frameCache[chapter.n];
+        if (entry) return entry;
+        var holder = el('div', 'frame');
+        var frame = document.createElement('iframe');
+        frame.title = chapter.label || tabName(chapter.n);
+        if (chapter.id) frame.setAttribute('data-id', chapter.id);
+        frame.setAttribute('allow', 'autoplay; fullscreen');
+        entry = { el: frame, holder: holder, ar: chapter.ar, since: Date.now(), reported: false, audio: null };
+        holder.appendChild(frame);
+        stackEl.appendChild(holder);
+        if (chapter.ar) {
+            /* the deck lays out late and its own box only settles once the fonts and the
+               first slide are in: measure on its load and a few times after, not once */
+            frame.addEventListener('load', function () {
+                if (frameCache[chapter.n] !== entry) return;
+                sizeFrame();
+                setTimeout(sizeFrame, 400);
+                setTimeout(sizeFrame, 1200);
+                try {
+                    var fd = frame.contentDocument;
+                    if (fd && fd.fonts && fd.fonts.ready) fd.fonts.ready.then(function () {
+                        if (frameSizer === entry) sizeFrame();
+                    });
+                    if (fd) Array.prototype.forEach.call(fd.images, function (im) {
+                        if (!im.complete) im.addEventListener('load', function () {
+                            if (frameSizer === entry) sizeFrame();
+                        });
+                    });
+                } catch (err) {}
+            });
+        }
+        frame.src = chapter.frame + (chapter.frame.indexOf('?') < 0 ? '?' : '&') + 'v=' + DECK_STAMP;
+        frameCache[chapter.n] = entry;
+        return entry;
+    }
+
+    function showFrame(n) {
+        Object.keys(frameCache).forEach(function (key) {
+            frameCache[key].holder.classList.toggle('away', Number(key) !== n);
+        });
+        stackEl.style.display = (n === null) ? 'none' : '';
+    }
+
+    /* the lecture being left: remember where its audio was and stop it, so two lectures
+       never play at once. The document itself is untouched. */
+    function captureFrame(entry) {
+        if (!entry) return;
+        try {
+            var doc = entry.el.contentDocument;
+            if (!doc) return;
+            var aud = doc.getElementById('aud');
+            if (!aud) return;
+            entry.audio = { playing: !aud.paused && !aud.ended, t: aud.currentTime || 0 };
+            if (!aud.paused) aud.pause();
+        } catch (err) {}
+    }
+
+    function resumeFrame(entry) {
+        if (!entry || !entry.audio) return;
+        var st = entry.audio;
+        entry.audio = null;
+        try {
+            var doc = entry.el.contentDocument;
+            if (!doc) return;
+            var aud = doc.getElementById('aud');
+            if (!aud) return;
+            if (st.t > 0.05 && Math.abs((aud.currentTime || 0) - st.t) > 0.35) {
+                try { aud.currentTime = st.t; } catch (err) {}
+            }
+            if (st.playing) {
+                var p = aud.play();
+                if (p && p.catch) p.catch(function () {});
+            }
+        } catch (err) {}
+    }
+
     function renderPanel() {
         var chapter = page.chapters.filter(function (item) {
             return item.n === current;
         })[0];
-        panelEl.innerHTML = '';
+        miscEl.innerHTML = '';
         frameSizer = null;
         document.onkeydown = null;
         watchdogs.forEach(function (id) {
@@ -1590,38 +1718,16 @@ window.PAGE = {
         activeSavers = [];
 
         if (!chapter) {
-            panelEl.appendChild(el('p', 'empty', soonText('')));
+            showFrame(null);
+            miscEl.appendChild(el('p', 'empty', soonText('')));
             return;
         }
 
         if (chapter.frame) {
-            var holder = el('div', 'frame');
-            var frame = document.createElement('iframe');
-            frame.title = chapter.label || tabName(chapter.n);
-            if (chapter.id) frame.setAttribute('data-id', chapter.id);
-            frame.setAttribute('allow', 'autoplay; fullscreen');
-            if (chapter.ar) {
-                frameSizer = { el: frame, ar: chapter.ar, since: Date.now(), reported: false };
-                /* the deck lays out late and its own box only settles once the
-                   fonts and the first slide are in: measure on its load and a
-                   few times after, not once */
-                frame.addEventListener('load', function () {
-                    sizeFrame();
-                    setTimeout(sizeFrame, 400);
-                    setTimeout(sizeFrame, 1200);
-                    /* fonts and pictures change the deck's height after load */
-                    try {
-                        var fd = frame.contentDocument;
-                        if (fd && fd.fonts && fd.fonts.ready) fd.fonts.ready.then(function () { sizeFrame(); });
-                        if (fd) Array.prototype.forEach.call(fd.images, function (im) {
-                            if (!im.complete) im.addEventListener('load', function () { sizeFrame(); });
-                        });
-                    } catch (err) {}
-                });
-            }
-            frame.src = chapter.frame + (chapter.frame.indexOf('?') < 0 ? '?' : '&') + 'v=' + DECK_STAMP;
-            holder.appendChild(frame);
-            panelEl.appendChild(holder);
+            var entry = frameEntry(chapter);
+            showFrame(chapter.n);
+            frameSizer = entry;
+            sizeFrame();
             if (chapter.ar) {
                 [0, 250, 700, 1500, 2500, 4000].forEach(function (delay) {
                     setTimeout(sizeFrame, delay);
@@ -1630,17 +1736,18 @@ window.PAGE = {
             return;
         }
 
+        showFrame(null);
         var blocks = (chapter.slots && chapter.slots.length) ? chapter.slots : [chapter];
-        var host = panelEl;
+        var host = miscEl;
         var built = 0;
         if (blocks.length > 1) {
             host = el('div', 'videostack');
-            panelEl.appendChild(host);
+            miscEl.appendChild(host);
         }
         blocks.forEach(function (block) {
             if (!block || !block.src) return;
             var target = host;
-            if (host !== panelEl) {
+            if (host !== miscEl) {
                 target = el('div', 'vslot');
                 host.appendChild(target);
             }
@@ -1648,7 +1755,7 @@ window.PAGE = {
             built += 1;
         });
         if (!built) {
-            panelEl.appendChild(el('p', 'empty', chapter.soon || soonText(chapter.n)));
+            miscEl.appendChild(el('p', 'empty', chapter.soon || soonText(chapter.n)));
         }
     }
 

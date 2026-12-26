@@ -370,6 +370,15 @@ html.embedded .wash::before { inset: 0; }
 /* the stage is exactly the slide's own ratio, so the plate fills it edge to edge and there
    is never a black band inside the frame, whatever the window is */
 .stagewrap, html.embedded .stagewrap { height: auto; aspect-ratio: var(--slide-ar, 1.7777778); }
+/* two cards side by side on a phone too: the grid must not fall back to one column */
+@media (max-width: 460px) {
+    .links { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .lcard { min-height: 96px; padding: 12px 9px; gap: 8px; }
+    .lcard svg { height: 26px; }
+    .lc-t { font-size: 12.5px; }
+    .lc-t.en { font-size: 11.5px; }
+}
+
 
 </style>
 </head>

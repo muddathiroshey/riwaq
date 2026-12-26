@@ -6,7 +6,7 @@
 <title>شرح Data Mining — المحاضرة الثالثة: Data Preprocessing I</title>
 <meta name="description" content="المحاضرة الثالثة: Data Preprocessing I · شرح تفاعلي">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="../../revision/revision.css?v=d62f0c8e37">
+<link rel="stylesheet" href="../../revision/revision.css?v=4d682673f0">
 <style>
 :root {
     --paper: #f4efe7;
@@ -330,6 +330,16 @@ html.embedded { scrollbar-gutter: auto; }
 @media (min-width: 601px) {
     .panel { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
 }
+
+/* fullscreen: the stage takes its height from the viewport, so it works inside the hub frame too,
+   and nothing but the player is on screen while fs is on */
+html.fs .wrap { width: 100%; height: 100vh; height: 100dvh; display: block; }
+html.fs .panel { display: block; height: 100vh; height: 100dvh; padding: 0; border: 0;
+    border-radius: 0; box-shadow: none; background: #0a0908; }
+html.fs .panel > :not(.player) { display: none !important; }
+html.fs .player { display: flex; flex-direction: column; height: 100vh; height: 100dvh;
+    border-radius: 0; background: #0a0908; }
+html.fs .stagewrap { flex: 1 1 auto !important; height: auto !important; min-height: 0 !important; }
 </style>
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
@@ -387,8 +397,8 @@ html.embedded { scrollbar-gutter: auto; }
 <audio id="aud" preload="auto"></audio>
 <script src="manifest.js?v=ef9d1a5996"></script>
 <script src="player.js?v=666c5a62"></script>
-<script src="../../revision/banks/L3.js?v=d62f0c8e37"></script>
-<script src="../../revision/revision.js?v=d62f0c8e37"></script>
+<script src="../../revision/banks/L3.js?v=4d682673f0"></script>
+<script src="../../revision/revision.js?v=4d682673f0"></script>
 <script>
 /* the hub sizes the frame to this document: report every real height change so
    the page is the only thing that ever scrolls */

@@ -996,6 +996,7 @@
   if (window.visualViewport) { window.visualViewport.addEventListener('resize', function () { fit(); }); }
   window.addEventListener('orientationchange', function () { fit(); setTimeout(fit, 300); });
   window.addEventListener('load', fit);
+
   /* ---- resume: the page comes back where he stopped, and never plays on its own ----
      one small record per lecture, written on a segment change and on pause only */
   var RES_KEY = 'dm-pos-' + ((location.pathname.match(/dm(\d+)\//) || [0, 'x'])[1]);
@@ -1058,8 +1059,6 @@
 
   setSpeed(speed);
   if (!fromHash()) { if (!restorePos()) loadSlide(0, 0); }
-
-
   syncSide();
 })();
 

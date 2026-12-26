@@ -1914,7 +1914,11 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
     if (window.self === window.top) return;
     var last = 0;
     function send() {
-        var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+        /* the content's own bottom, not scrollHeight: the body has min-height 100% of
+           the frame, so scrollHeight can only grow and a closed row would never shrink it */
+        var el = document.querySelector('.wrap') || document.body;
+        var h = Math.ceil(el.getBoundingClientRect().bottom + window.scrollY);
+        if (h < 200) h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
         if (Math.abs(h - last) > 1) {
             last = h;
             try { parent.postMessage({ type: 'dm-height', h: h }, '*'); } catch (e) {}

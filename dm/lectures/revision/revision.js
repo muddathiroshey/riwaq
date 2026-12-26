@@ -27,7 +27,7 @@
   var hl = el('div');
   hl.appendChild(el('h2', null, 'أسئلة المراجعة'));
   hl.appendChild(el('p', 'rv-sub', 'محاضرة ' + B.lec + (B.title ? ' · ' + B.title : '') +
-    ' · ' + B.questions.length + ' سؤال · اختار الإجابة وهقولك صح ولا غلط'));
+    (B.hideCount ? '' : ' · ' + B.questions.length + ' سؤال') + ' · اختار الإجابة وهقولك صح ولا غلط'));
   head.appendChild(hl);
   var sc = el('div', 'rv-score');
   sc.setAttribute('dir', 'ltr');

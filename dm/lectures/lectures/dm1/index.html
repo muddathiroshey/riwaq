@@ -329,8 +329,14 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
     aspect-ratio: var(--slide-ar, 1.2938); }
 /* the questions are an ordinary page section: no container box */
 #revision { padding: 0; }
-#revision .rv-wrap { background: transparent; padding: 0; margin: 12px 0 0; }
+#revision .rv-wrap { background: transparent; padding: 0; margin: 26px 0 0; }
 #revision .rv-in { max-width: none; }
+/* the header is one right-aligned block: heading, meta, then the score in the same flow */
+#revision .rv-head { display: block; text-align: right; }
+#revision .rv-sub { margin: 7px 0 0; }
+#revision .rv-score { margin: 10px 0 0; text-align: right; }
+/* the progress track keeps an inset, so it reads as a track and not a divider */
+#revision .rv-bar { margin: 13px 2px 26px; }
 </style>
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
@@ -397,7 +403,11 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
     if (window.self === window.top) return;
     var last = 0;
     function send() {
-        var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+        /* the content's own bottom, not scrollHeight: the body has min-height 100% of
+           the frame, so scrollHeight can only grow and a closed row would never shrink it */
+        var el = document.querySelector('.wrap') || document.body;
+        var h = Math.ceil(el.getBoundingClientRect().bottom + window.scrollY);
+        if (h < 200) h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
         if (Math.abs(h - last) > 1) {
             last = h;
             try { parent.postMessage({ type: 'dm-height', h: h }, '*'); } catch (e) {}

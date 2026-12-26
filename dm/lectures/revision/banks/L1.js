@@ -1,6 +1,7 @@
 window.REVISION_BANK = {
  "lec": 1,
  "title": "Introduction",
+ "hideCount": true,
  "questions": [
   {
    "id": "L1-01",

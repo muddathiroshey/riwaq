@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="robots" content="noindex, nofollow">
 <title>Data Mining - Lecture 8</title>
 <meta name="description" content="Data Mining - Lecture 8">
 <link rel="stylesheet" href="fonts.css">
@@ -307,15 +306,6 @@ html.fs .panel { height: 100% }
 html.fs .player { height: 100% }
 html.fs .wrap > :not(.panel) { display: none }
 html.fs .panel > :not(.player) { display: none }
-/* the wash and the two cards are this page's own: in fullscreen the player is the only thing
-   that survives, so the wash becomes the column that carries it instead of being hidden with
-   the rest of the panel's children */
-html.fs .panel > .wash { display: flex; flex-direction: column; flex: 1 1 0; min-height: 0;
-    height: 100%; margin: 0; padding: 0; border-radius: 0; }
-html.fs .wash::before { display: none; }
-html.fs .wash > .caption, html.fs .wash > .links { display: none !important; }
-html.fs .wash > .player { flex: 1 1 0; min-height: 0; height: 100%; border-radius: 0; }
-html.fs .stagewrap { aspect-ratio: auto !important; }
   .offer { position: absolute; inset: 0; display: none; z-index: 9; flex-direction: column;
     align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 20px;
     background: rgba(255,255,255,.965); font-family: 'Carlito', 'Calibri', sans-serif; }
@@ -341,67 +331,35 @@ html.fs .stagewrap { aspect-ratio: auto !important; }
   .celllayer { z-index: 30; }
   .celltext { z-index: 30; }
 
-/* the soft wash behind the player and the two cards, as he approved it */
+/* the soft wash behind the player and the two cards */
 .wash { position: relative; margin: 0 8px; padding: 14px 12px; border-radius: 28px; }
 .wash::before {
     content: "";
-    position: absolute;
-    inset: -2px;
-    z-index: 0;
-    border-radius: 28px;
+    position: absolute; inset: -2px; z-index: 0; border-radius: 28px;
     background:
         radial-gradient(58% 70% at 10% 4%, rgba(163, 66, 38, 0.30), rgba(163, 66, 38, 0) 74%),
         radial-gradient(54% 62% at 92% 18%, rgba(214, 168, 96, 0.34), rgba(214, 168, 96, 0) 72%),
         radial-gradient(64% 58% at 40% 104%, rgba(104, 126, 114, 0.24), rgba(104, 126, 114, 0) 74%),
         radial-gradient(46% 56% at 78% 88%, rgba(126, 108, 152, 0.20), rgba(126, 108, 152, 0) 76%);
-    filter: blur(20px) saturate(1.05);
-    pointer-events: none;
+    filter: blur(20px) saturate(1.05); pointer-events: none;
 }
 .wash > * { position: relative; z-index: 1; }
-
-.links {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
-    gap: 12px;
-    margin: 12px 0 0;
-}
-.lcard {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    height: 100%;
-    min-height: 106px;
-    padding: 16px 14px;
-    border: 1px solid var(--hair);
-    border-radius: 16px;
-    background: var(--card);
-    box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
-    color: var(--ink);
-    text-decoration: none;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
-}
+.links { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 12px; margin: 12px 0 0; }
+.lcard { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    height: 100%; min-height: 106px; padding: 16px 14px; border: 1px solid var(--hair); border-radius: 16px;
+    background: var(--card); box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04); color: var(--ink); text-decoration: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease; }
 .lcard:active { transform: scale(0.99); }
-@media (hover: hover) {
-    .lcard:hover { border-color: var(--hair-strong); box-shadow: 0 8px 20px rgba(28, 25, 23, 0.09); }
-}
+@media (hover: hover) { .lcard:hover { border-color: var(--hair-strong); box-shadow: 0 8px 20px rgba(28, 25, 23, 0.09); } }
 .lcard svg { display: block; height: 30px; width: auto; flex: none; }
 .lc-t { font-size: 14px; font-weight: 600; line-height: 1.5; text-align: center; color: var(--ink); }
 .lc-t.en { font-size: 12.5px; line-height: 1.55; direction: ltr; unicode-bidi: isolate; }
-
-/* in the hub frame the stage takes its height from the slide's own aspect, not from the
-   frame's height - a height taken from the frame is the frame's own size coming back in */
-html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto; aspect-ratio: var(--slide-ar, 1.7777778); }
-html.embedded .wash { margin: 0 4px; padding: 10px 8px; }
-/* the wash glow reaches 2px past its box, which is enough to give the frame a
-   scrollbar of its own; inside the hub nothing here may scroll sideways */
-html.embedded .wash::before { inset: 0; }
-/* the glow is blurred, and a blur counts as scrollable overflow: with only x clipped the
-   document still reserved a scrollbar on the left. Both axes are clipped inside the hub,
-   where the frame height always follows this page, so nothing can ever be cut off. */
+html.fs .panel > .wash { display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; height: 100%; margin: 0; padding: 0; border-radius: 0; }
+html.fs .wash::before { display: none; }
+html.fs .wash > .caption, html.fs .wash > .links { display: none !important; }
+html.fs .wash > .player { flex: 1 1 0; min-height: 0; height: 100%; border-radius: 0; }
 html.embedded, html.embedded body { overflow: hidden; }
-
+html.embedded .wash::before { inset: 0; }
 /* the eight pills, exactly as the approved view has them */
 .tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 6px; padding: 0 18px 6px; }
 .tab { position: relative; min-width: 0; min-height: 38px; padding: 0 2px; border: 1px solid var(--hair);
@@ -486,7 +444,7 @@ html.embedded, html.embedded body { overflow: hidden; }
     <p class="foot" id="foot">شرح Instinct · آخر تحديث ٢٦/١٢/٢٠٢٦</p>
 </div>
 <audio id="aud" preload="auto"></audio>
-<script src="manifest.js?v=0f9f16c9"></script>
+<script src="manifest.js?v=f1672ef5"></script>
 <script src="player.js?v=8ce7bac5"></script>
 <script>
 (function () {

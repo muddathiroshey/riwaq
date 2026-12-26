@@ -367,6 +367,10 @@ html.embedded .wash::before { inset: 0; }
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: default; }
 .tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 @media (max-width: 359px) { .tabs { gap: 4px; padding: 0 14px 6px; } .tab { font-size: 11.5px; } }
+/* the stage is exactly the slide's own ratio, so the plate fills it edge to edge and there
+   is never a black band inside the frame, whatever the window is */
+.stagewrap, html.embedded .stagewrap { height: auto; aspect-ratio: var(--slide-ar, 1.7777778); }
+
 </style>
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>

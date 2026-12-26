@@ -1,0 +1,56 @@
+/* revision section for the dm lecture pages - self-contained, .rv-* only */
+.rv-wrap {
+  --rv-paper: #f4efe7; --rv-card: #fffdf8; --rv-ink: #1c1917; --rv-ink2: #6f675e;
+  --rv-hair: #e6dccf; --rv-accent: #9a3f26; --rv-ok: #1f7a3f; --rv-okbg: #e8f4ec;
+  --rv-okln: #a9d3b8; --rv-bad: #b3261e; --rv-badbg: #fbeae8; --rv-badln: #e6b3ae;
+  direction: rtl; text-align: right;
+  background: var(--rv-paper); color: var(--rv-ink);
+  font-family: 'Noto Sans Arabic', 'Noto Sans', system-ui, sans-serif;
+  padding: 40px 20px 80px; margin-top: 40px;
+}
+.rv-wrap * { box-sizing: border-box; }
+.rv-in { max-width: 860px; margin: 0 auto; }
+.rv-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+.rv-head h2 { margin: 0; font-size: 26px; line-height: 1.3; }
+.rv-head .rv-sub { margin: 4px 0 0; color: var(--rv-ink2); font-size: 14px; }
+.rv-score { font-variant-numeric: tabular-nums; font-size: 15px; color: var(--rv-ink2); white-space: nowrap; }
+.rv-score b { font-size: 22px; color: var(--rv-ink); }
+.rv-bar { height: 6px; background: var(--rv-hair); border-radius: 99px; overflow: hidden; margin: 14px 0 26px; }
+.rv-bar i { display: block; height: 100%; width: 0; background: var(--rv-accent); transition: width .25s ease; }
+.rv-q { background: var(--rv-card); border: 1px solid var(--rv-hair); border-radius: 16px; padding: 18px 20px; margin: 0 0 14px; }
+.rv-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.rv-n { font-size: 13px; color: var(--rv-ink2); font-variant-numeric: tabular-nums; }
+.rv-tag { margin-inline-start: auto; font-size: 12px; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--rv-hair); color: var(--rv-ink2); }
+.rv-tag.rv-ok { color: var(--rv-ok); background: var(--rv-okbg); border-color: var(--rv-okln); }
+.rv-tag.rv-bad { color: var(--rv-bad); background: var(--rv-badbg); border-color: var(--rv-badln); }
+.rv-stem { direction: ltr; text-align: left; font-size: 16px; line-height: 1.55; margin: 0 0 14px; }
+.rv-opts { display: grid; gap: 8px; }
+.rv-opt { display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left; direction: ltr;
+  background: #fff; border: 1px solid var(--rv-hair); border-radius: 12px; padding: 10px 12px;
+  font: inherit; font-size: 15px; color: var(--rv-ink); cursor: pointer; transition: border-color .15s, background .15s; }
+.rv-opt:hover:not(:disabled) { border-color: var(--rv-accent); }
+.rv-opt:disabled { cursor: default; }
+.rv-opt .rv-k { flex: 0 0 22px; height: 22px; border-radius: 50%; border: 1px solid var(--rv-hair);
+  display: grid; place-items: center; font-size: 12px; color: var(--rv-ink2); }
+.rv-opt .rv-t { flex: 1; }
+.rv-opt.rv-ok { background: var(--rv-okbg); border-color: var(--rv-okln); }
+.rv-opt.rv-ok .rv-k { border-color: var(--rv-okln); color: var(--rv-ok); }
+.rv-opt.rv-bad { background: var(--rv-badbg); border-color: var(--rv-badln); }
+.rv-opt.rv-bad .rv-k { border-color: var(--rv-badln); color: var(--rv-bad); }
+.rv-expl { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--rv-hair); }
+.rv-q.rv-done .rv-expl { display: block; }
+.rv-chip { display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: 99px;
+  background: var(--rv-paper); border: 1px solid var(--rv-hair); color: var(--rv-ink2); margin-bottom: 8px; }
+.rv-expl p { margin: 0; font-size: 15px; line-height: 1.7; }
+.rv-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--rv-hair); }
+.rv-foot .rv-total { font-size: 16px; }
+.rv-foot .rv-total b { font-size: 20px; }
+.rv-again { font: inherit; font-size: 14px; padding: 8px 16px; border-radius: 99px; cursor: pointer;
+  background: #fff; border: 1px solid var(--rv-hair); color: var(--rv-ink); }
+.rv-again:hover { border-color: var(--rv-accent); color: var(--rv-accent); }
+@media (max-width: 620px) {
+  .rv-wrap { padding: 26px 14px 60px; }
+  .rv-head h2 { font-size: 21px; }
+  .rv-stem { font-size: 15px; }
+}

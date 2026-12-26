@@ -384,9 +384,8 @@ html.embedded .lcard { min-height: 80px; padding: 9px 10px; gap: 6px; }
 html.embedded .lcard svg { height: 22px; }
 html.embedded .lc-t { font-size: 12.5px; line-height: 1.4; }
 html.embedded .lc-t.en { font-size: 11px; line-height: 1.4; }
-/* a window too short for the full slide still gets no scrollbar: the stage gives up the
-   extra height and the deck letterboxes a little rather than the page growing a scrollbar */
-html.embedded .stagewrap { max-height: calc(var(--avail, 100vh) - 127px); }
+/* the stage is always the slide's own 16:9 box: a shorter window scrolls the page the
+   small amount the cards need, rather than shrinking the stage and leaving side bars */
 html.fs .links { display: none !important; }
 @media (max-width: 460px) {
     .links { gap: 10px; }

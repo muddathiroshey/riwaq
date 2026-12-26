@@ -36,6 +36,10 @@ body { padding: 12px 0 100px; }
 .card p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.75; }
 .card p:last-child { margin-bottom: 0; }
 .hint { color: var(--ink-2); font-size: 13px; line-height: 1.7; }
+.qen { direction: ltr; text-align: left; }
+.qen p { margin: 0 0 10px; }
+.qen ol { margin: 0 0 12px; padding-inline-start: 20px; }
+.qen ol li { margin: 0 0 6px; font-size: 14.5px; line-height: 1.7; }
 
 /* distance matrix */
 .mwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -118,20 +122,27 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
     </header>
 
     <section class="card">
-        <h2>السؤال</h2>
-        <p>عندنا خمس نقط: <b>A</b>, <b>B</b>, <b>C</b>, <b>D</b>, <b>E</b>. الجدول ده فيه المسافة بين كل نقطتين.
-        اعمل الـ <b>dendrogram</b> بالـ <b>agglomerative</b> وبالـ <b>single linkage</b> (يعني الـ <b>min</b> بين أي clusterين).</p>
-        <div class="mwrap">
-            <table class="mx" id="mx0">
-                <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
-                <tbody>
-                    <tr><th>A</th><td class="diag">—</td><td>2</td><td>6</td><td>10</td><td>9</td></tr>
-                    <tr><th>B</th><td class="empty"></td><td class="diag">—</td><td>5</td><td>9</td><td>8</td></tr>
-                    <tr><th>C</th><td class="empty"></td><td class="empty"></td><td class="diag">—</td><td>4</td><td>7</td></tr>
-                    <tr><th>D</th><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="diag">—</td><td>3</td></tr>
-                    <tr><th>E</th><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="diag">—</td></tr>
-                </tbody>
-            </table>
+        <h2>Question</h2>
+        <div class="qen">
+            <p>You are given five data points (<b>A</b>, <b>B</b>, <b>C</b>, <b>D</b>, <b>E</b>) with the following pairwise Euclidean distance matrix:</p>
+            <div class="mwrap">
+                <table class="mx" id="mx0">
+                    <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+                    <tbody>
+                        <tr><th>A</th><td class="diag">0</td><td>2</td><td>6</td><td>10</td><td>9</td></tr>
+                        <tr><th>B</th><td>2</td><td class="diag">0</td><td>5</td><td>9</td><td>8</td></tr>
+                        <tr><th>C</th><td>6</td><td>5</td><td class="diag">0</td><td>4</td><td>5</td></tr>
+                        <tr><th>D</th><td>10</td><td>9</td><td>4</td><td class="diag">0</td><td>3</td></tr>
+                        <tr><th>E</th><td>9</td><td>8</td><td>5</td><td>3</td><td class="diag">0</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Using <b>agglomerative</b> (bottom-up) hierarchical clustering with <b>single linkage</b> (minimum distance between clusters):</p>
+            <ol>
+                <li>Show the updated distance matrix after each merge step, clearly stating which two clusters are merged and at what distance (height).</li>
+                <li>Draw the resulting dendrogram, clearly labeling the data points (A&ndash;E) on the horizontal axis and the merge distance (height) values on the vertical axis.</li>
+                <li>Draw a horizontal cut line on your dendrogram to obtain <b>k = 2</b> clusters, and list the points belonging to each cluster.</li>
+            </ol>
         </div>
         <p class="hint">جرّب تحلها بنفسك الأول، وبعدين دوس «التالي» — كل خطوة بتتشرح لوحدها على الرسم.</p>
     </section>
@@ -269,8 +280,8 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
 
     /* ---------- the matrices -------------------------------------------- */
     var MATRICES = [
-        { cols: ['A','B','C','D','E'], rows: { A: [null,2,6,10,9], B: [null,null,5,9,8], C: [null,null,null,4,7], D: [null,null,null,null,3], E: [null,null,null,null,null] } },
-        { cols: ['AB','C','D','E'], rows: { AB: [null,5,9,8], C: [null,null,4,7], D: [null,null,null,3], E: [null,null,null,null] } },
+        { cols: ['A','B','C','D','E'], rows: { A: [null,2,6,10,9], B: [null,null,5,9,8], C: [null,null,null,4,5], D: [null,null,null,null,3], E: [null,null,null,null,null] } },
+        { cols: ['AB','C','D','E'], rows: { AB: [null,5,9,8], C: [null,null,4,5], D: [null,null,null,3], E: [null,null,null,null] } },
         { cols: ['AB','C','DE'], rows: { AB: [null,5,8], C: [null,null,4], DE: [null,null,null] } },
         { cols: ['AB','CDE'], rows: { AB: [null,5], CDE: [null,null] } },
         { cols: ['ABCDE'], rows: { ABCDE: [null] } }
@@ -329,13 +340,13 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
             { chip: { a: 'A', b: 'B', v: 2 }, mark: ['A','B','use'] },
             { chip: { a: 'D', b: 'E', v: 3 }, mark: ['D','E','use2'] },
             { html: '<span class="why">2 أصغر من 3، يبقى A و B هما الأقرب.</span>', settle: [['A','B','min'], ['D','E','dim']] },
-            { html: 'أقل مسافة = 2، يبقى أول دمج هو <b>A + B</b>.' },
+            { html: 'أقل مسافة = 2، يبقى <b>الدمج: A + B عند ارتفاع 2</b>.' },
             { merge: 1 },
             { html: 'الـ cluster الجديد اسمه <b>AB</b>، وارتفاعه <b>2</b>.' },
             { calc: 'd(AB,C) = min(d(A,C), d(B,C)) = min(6, 5) = <b>5</b>', mark: [['A','C','use'], ['B','C','use2']] },
             { calc: 'd(AB,D) = min(10, 9) = <b>9</b>', mark: [['A','D','use'], ['B','D','use2']] },
             { calc: 'd(AB,E) = min(9, 8) = <b>8</b>', mark: [['A','E','use'], ['B','E','use2']] },
-            { swap: 1, note: 'الجدول بقى فيه <b>AB</b> بدل <b>A</b> و <b>B</b>.' }
+            { swap: 1, note: 'الجدول بعد الدمج فيه <b>AB</b> بدل <b>A</b> و <b>B</b>.' }
           ] },
         { title: 'الخطوة 2', badge: '2', from: 1, to: 2,
           beats: [
@@ -343,11 +354,11 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
             { chip: { a: 'D', b: 'E', v: 3 }, mark: ['D','E','use'] },
             { chip: { a: 'C', b: 'D', v: 4 }, mark: ['C','D','use2'] },
             { html: '<span class="why">3 أصغر من 4، يبقى D و E هما الأقرب.</span>', settle: [['D','E','min'], ['C','D','dim']] },
-            { html: 'بندمجهم في <b>DE</b> عند ارتفاع <b>3</b>.' },
+            { html: '<b>الدمج: D + E عند ارتفاع 3</b>.' },
             { merge: 2 },
-            { calc: 'd(C,DE) = min(d(C,D), d(C,E)) = min(4, 7) = <b>4</b>', mark: [['C','D','use'], ['C','E','use2']] },
+            { calc: 'd(C,DE) = min(d(C,D), d(C,E)) = min(4, 5) = <b>4</b>', mark: [['C','D','use'], ['C','E','use2']] },
             { calc: 'd(AB,DE) = min(10, 9, 9, 8) = <b>8</b>', mark: [['AB','D','use'], ['AB','E','use2']] },
-            { swap: 2, note: 'الجدول بقى فيه <b>DE</b> بدل <b>D</b> و <b>E</b>.' }
+            { swap: 2, note: 'الجدول بعد الدمج فيه <b>DE</b> بدل <b>D</b> و <b>E</b>.' }
           ] },
         { title: 'الخطوة 3', badge: '3', from: 2, to: 3,
           beats: [
@@ -355,17 +366,17 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
             { chip: { a: 'C', b: 'DE', v: 4 }, mark: ['C','DE','use'] },
             { chip: { a: 'AB', b: 'C', v: 5 }, mark: ['AB','C','use2'] },
             { html: '<span class="why">4 أصغر من 5، يبقى C أقرب لـ DE.</span>', settle: [['C','DE','min'], ['AB','C','dim']] },
-            { html: 'بندمج <b>C</b> مع <b>DE</b> عند ارتفاع <b>4</b>.' },
+            { html: '<b>الدمج: C + DE عند ارتفاع 4</b>.' },
             { merge: 3 },
             { html: 'الـ cluster الجديد اسمه <b>CDE</b>.' },
             { calc: 'd(AB,CDE) = min(d(AB,C), d(AB,DE)) = min(5, 8) = <b>5</b>', mark: [['AB','C','use'], ['AB','DE','use2']] },
-            { swap: 3, note: 'فاضل <b>AB</b> و <b>CDE</b> بس.' }
+            { swap: 3, note: 'الجدول بعد الدمج فاضل فيه <b>AB</b> و <b>CDE</b> بس.' }
           ] },
         { title: 'الخطوة 4', badge: '4', from: 3, to: 4,
           beats: [
             { html: 'فاضل <b>AB</b> و <b>CDE</b>، ومسافة واحدة بينهم.' },
             { chip: { a: 'AB', b: 'CDE', v: 5 }, mark: ['AB','CDE','use'] },
-            { html: 'دي آخر مسافة، يبقى الدمج الأخير عند ارتفاع <b>5</b>.' },
+            { html: 'دي آخر مسافة، يبقى <b>الدمج الأخير: AB + CDE عند ارتفاع 5</b>.' },
             { merge: 4 },
             { html: 'الـ <b>dendrogram</b> كمل، ومحور الارتفاع من <b>0</b> لـ <b>5</b>.' },
             { swap: 4, note: 'كله بقى cluster واحد عند <b>5</b>.' }
@@ -373,7 +384,7 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
         { title: 'القطع', badge: '✂', from: 4, to: 4,
           mxkeep: 'الجدول الأخير قبل الدمج: مسافة واحدة بين <b>AB</b> و <b>CDE</b> = <b>5</b>.',
           beats: [
-            { html: 'بنسأل: لو قطعنا عند ارتفاع معين، هنطلع بكام cluster؟' },
+            { html: '<span class="why">المطلوب التالت:</span> لو قطعنا عند ارتفاع معين، هنطلع بكام cluster؟' },
             { cut: true },
             { html: 'القطع عند <b>4.5</b> بيعدّي من فوق الدمج بتاع 4.' },
             { html: 'تحت الخط: <b>{A, B}</b> و <b>{C, D, E}</b>.' },

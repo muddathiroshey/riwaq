@@ -329,6 +329,10 @@ html.fs .panel > :not(.player) { display: none }
   body.inbranch #hl { z-index: 6; }
   .celllayer { z-index: 30; }
   .celltext { z-index: 30; }
+/* the tab shows the deck at its own shape: the stage is the slide's aspect at the
+   frame's width, so the slide fills the frame edge to edge and no black band can
+   appear inside it at any width */
+html.embedded .stagewrap { height: auto; aspect-ratio: var(--slide-ar, 1.3333); }
 </style>
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
@@ -384,7 +388,7 @@ html.fs .panel > :not(.player) { display: none }
     <p class="foot" id="foot">شرح Instinct · آخر تحديث ٢٦/١٢/٢٠٢٦</p>
 </div>
 <audio id="aud" preload="auto"></audio>
-<script src="manifest.js?v=3c786c63"></script>
-<script src="player.js?v=9405416f"></script>
+<script src="manifest.js?v=5a077918"></script>
+<script src="player.js?v=8ce7bac5"></script>
 </body>
 </html>

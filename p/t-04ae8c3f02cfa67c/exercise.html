@@ -44,9 +44,9 @@ body { padding: 12px 0 100px; }
 /* distance matrix */
 .mwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 table.mx { border-collapse: collapse; margin: 4px auto 0; font-variant-numeric: tabular-nums; }
-table.mx th, table.mx td { width: 38px; height: 32px; text-align: center; font-size: 14px;
+table.mx th, table.mx td { width: var(--cw, 38px); height: var(--ch, 32px); text-align: center; font-size: var(--cf, 14px);
     border: 1px solid var(--hair); color: var(--ink); transition: background .25s ease, color .25s ease, border-color .25s ease; }
-table.mx th { background: #f7f2e9; color: var(--ink-2); font-weight: 600; font-size: 13px; }
+table.mx th { background: #f7f2e9; color: var(--ink-2); font-weight: 600; font-size: calc(var(--cf, 14px) - 1px); }
 table.mx td.empty { background: #fbf7f0; border-color: transparent; }
 table.mx td.diag { background: #f2ece1; color: var(--hair-strong); }
 table.mx td.use { background: #fbe9e2; border-color: var(--accent); color: var(--accent); font-weight: 700; }
@@ -56,7 +56,8 @@ table.mx td.dim { opacity: .45; }
 
 /* dendrogram */
 .stage { position: relative; width: 100%; aspect-ratio: 120 / 101; background: #fffdf8;
-    border: 1px solid var(--hair); border-radius: 14px; padding: 6px; overflow: hidden; }
+    border: 1px solid var(--hair); border-radius: 14px; padding: 6px; overflow: hidden;
+    transition: height var(--morph, .32s) ease; }
 .layer { position: absolute; inset: 6px; display: flex; align-items: center; justify-content: center;
     transition: opacity var(--morph, .32s) ease, transform var(--morph, .32s) ease, filter var(--morph, .32s) ease; }
 .layer.chart { opacity: 1; transform: none; filter: none; }
@@ -102,6 +103,16 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
 .calc b { color: var(--accent); }
 .why { color: var(--blue); font-weight: 600; }
 .mxnote { margin: 8px 0 0; font-size: 12.5px; color: var(--ink-2); }
+
+/* on a wide screen the same words sit in a 700px column: give them a little
+   more size and weight so the card does not read washed out */
+@media (min-width: 900px) {
+    .beat { font-size: 15.5px; }
+    .chip { font-size: 15px; padding: 8px 13px; }
+    .chip .who { font-size: 14px; }
+    .calc { font-size: 14.5px; padding: 9px 12px; }
+    .mxnote { font-size: 13.5px; color: #514a42; }
+}
 .mxnote:empty { display: none; }
 
 /* the bouncing pointer: one at a time, on whatever the sentence is about */
@@ -321,6 +332,39 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
 
     var stepMx = document.getElementById('stepmx');
     var mxnote = document.getElementById('mxnote');
+    var mxCols = 0, mxH = 0;
+
+    /* the matrix fills the surface: cells scale with the surface width, up to a
+       size that still reads as a real table on a desktop screen */
+    function fitMatrix() {
+        if (!mxCols || !stage.clientWidth) { return; }
+        var inner = stage.clientWidth - 12;
+        var cw = Math.floor(inner / (mxCols + 1));
+        if (cw > 96) { cw = 96; }
+        if (cw < 30) { cw = 30; }
+        var ch = Math.round(cw * 0.84);
+        var cf = Math.max(13, Math.min(22, Math.round(cw * 0.34)));
+        var t = stepMx.querySelector('table.mx');
+        if (t) {
+            t.style.setProperty('--cw', cw + 'px');
+            t.style.setProperty('--ch', ch + 'px');
+            t.style.setProperty('--cf', cf + 'px');
+        }
+        mxH = ((t ? t.offsetHeight : 0) + 4) + 12 + 10;
+        layoutStage();
+    }
+
+    /* the surface takes the shape of what is on it: the chart keeps its aspect,
+       the matrix gets a box the size of the table, and the change rides the same
+       morph window as the cross-fade */
+    function layoutStage() {
+        var w = stage.getBoundingClientRect().width;
+        if (!w) { return; }
+        var h = stage.classList.contains('show-mx')
+            ? (mxH || Math.round(w * 101 / 120))
+            : Math.round(w * 101 / 120);
+        stage.style.height = h + 'px';
+    }
 
     function renderMatrix(idx) {
         var m = MATRICES[idx];
@@ -344,6 +388,8 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
             html += '</tr>';
         });
         stepMx.innerHTML = html + '</tbody></table>';
+        mxCols = cols.length;
+        fitMatrix();
     }
 
     function cell(a, b) {
@@ -510,6 +556,7 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
     function setView(v, ms) {
         stage.style.setProperty('--morph', (ms / 1000) + 's');
         stage.classList.toggle('show-mx', v === 'mx');
+        layoutStage();
     }
 
     function clearTimers() {
@@ -559,6 +606,24 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
         curAt = at;
     }
 
+    /* every point records where its arrow landed, so the mapping from a sentence
+       to a cell can be read back instead of guessed */
+    function logArrow(step, i, b) {
+        var n = b.at ? targetEl(b.at) : null;
+        var rec = { step: step.badge, point: i + 1, say: b.say, at: b.at ? b.at.join(':') : null, found: !!n };
+        if (n) {
+            rec.id = n.id || null;
+            if (b.at[0] === 'cell') {
+                rec.cell = (n.getAttribute('data-r') || '') + '-' + (n.getAttribute('data-c') || '');
+                rec.value = (n.textContent || '').trim();
+            } else {
+                rec.text = (n.textContent || '').trim().slice(0, 18);
+            }
+        }
+        (window.__arrowLog = window.__arrowLog || []).push(rec);
+        return rec;
+    }
+
     /* ---------- one beat, in the order the voice says it ------------------- */
     function applyBeat(step, i) {
         var b = step.beats[i];
@@ -567,18 +632,16 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
             var g = gaps[i] || 1.2;
             setView(v, 1000 * Math.max(0.18, Math.min(0.55, g * 0.45)));
         }
-        if (b.at) { placeArrow(b.at); } else { hideArrow(); }
-        if (b.merge) { drawMerges(b.merge, true); return; }
-        if (b.cut) {
+        if (b.merge) { drawMerges(b.merge, true); }
+        else if (b.cut) {
             var c = drawCut();
             requestAnimationFrame(function () { c.line.classList.add('on'); });
             later(function () { c.lab.classList.add('on'); }, 450);
             later(function () { c.c1.classList.add('on'); }, 900);
             later(function () { c.c2.classList.add('on'); }, 1400);
-            return;
         }
-        if (b.swap !== undefined) { renderMatrix(b.swap); mxnote.innerHTML = b.note || ''; return; }
-        if (b.chip) {
+        else if (b.swap !== undefined) { renderMatrix(b.swap); mxnote.innerHTML = b.note || ''; }
+        else if (b.chip) {
             var d = addBeat('');
             d.classList.add('pair');
             var c2 = document.createElement('span');
@@ -586,18 +649,21 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
             c2.innerHTML = '<span class="who">d(' + b.chip.a + ',' + b.chip.b + ')</span> = <b>' + b.chip.v + '</b>';
             d.appendChild(c2);
             if (b.mark) { mark(b.mark[0], b.mark[1], b.mark[2]); }
-            return;
         }
-        if (b.calc) {
+        else if (b.calc) {
             if (b.mark) { b.mark.forEach(function (m) { mark(m[0], m[1], m[2]); }); }
             addBeat('<div class="calc">' + b.calc + '</div>');
-            return;
         }
-        addBeat(b.html);
-        if (b.settle) {
-            unmarkAll();
-            b.settle.forEach(function (m) { mark(m[0], m[1], m[2]); });
+        else {
+            addBeat(b.html);
+            if (b.settle) {
+                unmarkAll();
+                b.settle.forEach(function (m) { mark(m[0], m[1], m[2]); });
+            }
         }
+        /* the pointer lands after whatever it points at exists on screen */
+        if (b.at) { placeArrow(b.at); } else { hideArrow(); }
+        logArrow(step, i, b);
     }
 
     /* one bad point must never freeze the rest of the explanation */
@@ -675,7 +741,7 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
         nar.addEventListener('pause', setButtons);
     }
 
-    window.addEventListener('resize', function () { if (curAt) { placeArrow(curAt); } });
+    window.addEventListener('resize', function () { fitMatrix(); if (curAt) { placeArrow(curAt); } });
 
     /* ---------- steps ------------------------------------------------------ */
     function runStep(k, animate) {

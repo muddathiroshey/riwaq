@@ -12,7 +12,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 body{padding:12px 0 32px}
 .wrap{max-width:780px;margin:0 auto;background:var(--card);padding:22px 0 30px;min-height:0}
 @media(min-width:780px){body{padding:28px 24px 48px}.wrap{border-radius:var(--radius);min-height:0}}
-.pad{padding:0 22px}
+.pad{padding:0 11px}
 .crumb{display:inline-flex;align-items:center;gap:6px;min-height:32px;margin-bottom:12px;font-size:13px;color:var(--ink-2);text-decoration:none}
 .crumb:hover{color:var(--accent)}
 h1{margin:0 0 7px;font-size:27px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
@@ -20,7 +20,7 @@ h1{margin:0 0 7px;font-size:27px;line-height:1.3;font-weight:700;letter-spacing:
 h2{margin:0 0 8px;font-size:18px;line-height:1.4;font-weight:700}
 .section-label{margin:26px 0 10px;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink-2)}
 /* drive card */
-.drive{display:flex;align-items:center;gap:12px;margin:0 22px;padding:13px 14px;border:1px solid var(--hair);border-radius:14px;background:var(--card);text-decoration:none;color:inherit;transition:border-color .15s ease,background .15s ease}
+.drive{display:flex;align-items:center;gap:12px;margin:0 11px;padding:13px 14px;border:1px solid var(--hair);border-radius:14px;background:var(--card);text-decoration:none;color:inherit;transition:border-color .15s ease,background .15s ease}
 .drive:hover{border-color:var(--hair-strong);background:var(--paper)}
 .drive .ic{flex:none;width:38px;height:38px;border-radius:11px;background:var(--paper);border:1px solid var(--hair);display:flex;align-items:center;justify-content:center;color:var(--accent)}
 .drive .tx{min-width:0;flex:1}
@@ -29,16 +29,16 @@ h2{margin:0 0 8px;font-size:18px;line-height:1.4;font-weight:700}
 .drive .go{flex:none;font-size:12px;color:var(--accent)}
 /* the Drive card: the player box's own treatment and size, so it reads as the video
    area of this chapter, with the mark and "click here" inside it */
-.drivecard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;margin:0 auto;height:min(64vh,76vw);min-height:240px;box-sizing:border-box;background:var(--player);border-radius:16px;text-decoration:none}
+.drivecard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;margin:0 11px;width:auto;max-width:100%;min-height:240px;box-sizing:border-box;background:var(--player);border-radius:16px;text-decoration:none}
 .drivecard .drivemark{display:block}
 .drivecard .cl{font-size:15px;color:var(--player-ink);letter-spacing:.2px}
 .drivecard:hover .cl{color:#fff}
 /* lecture head */
-.lec{margin:0 22px 12px;padding-top:14px;border-top:1px solid var(--hair)}
+.lec{margin:0 11px 12px;padding-top:14px;border-top:1px solid var(--hair)}
 .lec .n{font-size:16px;font-weight:700;margin:0 0 3px}
 .lec .m{font-size:12px;color:var(--ink-2);margin:0}
 /* grid */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:14px;padding:0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:14px;padding:0 11px}
 @media(max-width:430px){.grid{grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}.drive{margin:0 14px}.lec{margin:0 14px 12px}.pad{padding:0 14px}.section-label{padding:0 14px}}
 @media(max-width:340px){.grid{grid-template-columns:1fr}}
 .dc{display:flex;flex-direction:column;gap:7px;margin:0;padding:9px 9px 11px;border:1px solid var(--hair);border-radius:14px;background:var(--card);color:inherit;font:inherit;text-align:start;cursor:zoom-in;transition:border-color .15s ease,box-shadow .15s ease}
@@ -56,7 +56,7 @@ h2{margin:0 0 8px;font-size:18px;line-height:1.4;font-weight:700}
 .lb .cap b{font-weight:600}
 .lb .x{position:absolute;top:12px;inset-inline-end:14px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(246,242,235,.4);background:rgba(255,255,255,.08);color:#f6f2eb;font-size:18px;line-height:1;cursor:pointer}
 /* practice */
-.q{margin:0 22px;padding:14px 14px 16px;border:1px solid var(--hair);border-radius:14px;background:var(--card)}
+.q{margin:0 11px;padding:14px 14px 16px;border:1px solid var(--hair);border-radius:14px;background:var(--card)}
 .q .body{font-size:13.5px;line-height:1.75;color:var(--ink-2);margin:0 0 12px}
 .q .body b{color:var(--ink);font-weight:600}
 .q .body .k{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:var(--paper);border:1px solid var(--hair);border-radius:5px;padding:1px 5px;color:var(--ink)}
@@ -75,7 +75,7 @@ h2{margin:0 0 8px;font-size:18px;line-height:1.4;font-weight:700}
 .btn.pri:hover{background:#2b2724}
 .btn[hidden]{display:none}
 svg text{font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif}
-.foot{margin:26px 22px 0;padding-top:14px;border-top:1px solid var(--hair);font-size:11.5px;line-height:1.7;color:var(--ink-2)}
+.foot{margin:26px 11px 0;padding-top:14px;border-top:1px solid var(--hair);font-size:11.5px;line-height:1.7;color:var(--ink-2)}
 </style>
 </head>
 <body>
@@ -420,34 +420,22 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","No
 (function () {
     var card = document.querySelector('.drivecard');
     if (!card) return;
-    var lastH = 0, lastW = 0;
+    var lastH = 0;
     function size() {
+        /* the width is the column's, set by CSS: this block is a block in the page's
+           column like every other one, standalone or inside the hub frame. Only the
+           height needs measuring, and it is the player box's rule: 64% of the window
+           that scrolls, or 76% of the column's own width, whichever is smaller. The
+           window that scrolls is the parent's when this page sits in a frame. */
         var vh = window.innerHeight;
         try {
             if (window.parent && window.parent !== window) vh = window.parent.innerHeight || vh;
         } catch (e) {}
-        /* the width has to come from the document's content box, not the window: the
-           window still counts a scrollbar the document does not have, and a card sized
-           from it is 15px too wide, which is itself the overflow that puts the scrollbar
-           there. Sized from the content box the card cannot overflow, so the scrollbars
-           never appear and the two measurements agree. */
-        var cw = document.documentElement.clientWidth;
-        var h = Math.max(240, Math.round(Math.min(vh * 0.64, cw * 0.76)));
-        var w = Math.max(240, Math.round(cw - 22));
-        if (h === lastH && w === lastW) return;
-        lastH = h; lastW = w;
+        var col = card.parentElement.clientWidth;
+        var h = Math.max(240, Math.round(Math.min(vh * 0.64, col * 0.76)));
+        if (h === lastH) return;
+        lastH = h;
         card.style.height = h + 'px';
-        card.style.width = w + 'px';
-        /* the player box on the other tabs reaches 11px from the frame's edge; this
-           page's wrapper is inset further, so the card steps out of it by exactly the
-           difference and no more - it never crosses the frame's own edge */
-        var wrapEl = card.parentElement, cs = getComputedStyle(wrapEl);
-        var inner = wrapEl.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-        var over = Math.round((w - inner) / 2);
-        card.style.marginLeft = (over > 0 ? -over : 0) + 'px';
-        card.style.marginRight = (over > 0 ? -over : 0) + 'px';
-        /* the card just changed the height of the page: tell the hub, once, when the
-           layout has settled */
         setTimeout(function () {
             try { window.dispatchEvent(new Event('resize')); } catch (e) {}
         }, 80);
@@ -455,12 +443,7 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","No
     size();
     window.addEventListener('resize', size);
     window.addEventListener('load', size);
-    /* the first pass runs while the page may still be showing a scrollbar of its own,
-       and a scrollbar narrows the content box: measure again whenever the document's
-       own width changes, and twice more once the images have landed */
-    try {
-        new ResizeObserver(size).observe(document.documentElement);
-    } catch (e) {}
+    try { new ResizeObserver(size).observe(card.parentElement); } catch (e) {}
     setTimeout(size, 300);
     setTimeout(size, 1200);
     setTimeout(size, 2500);

@@ -108,6 +108,6 @@
     });
 
     var rev = document.getElementById('revision');
-    if (rev && rev.parentNode) rev.parentNode.insertBefore(sec, rev.nextSibling);
+    if (rev && rev.parentNode) rev.parentNode.insertBefore(sec, rev);
     else (document.querySelector('.wrap') || document.body).appendChild(sec);
 })();

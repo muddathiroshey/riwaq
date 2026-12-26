@@ -5,7 +5,9 @@
   'use strict';
   var B = window.REVISION_BANK;
   if (!B || !B.questions || !B.questions.length) return;
-  var KEY = 'dm-rev-' + B.lec;
+  /* the bank's options were reshuffled, so a stored answer index no longer means what it did:
+     the key carries the bank revision and an old store is simply ignored, not misread */
+  var KEY = 'dm-rev-' + B.lec + '-v2';
   var state = {};
   try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
   var LETTERS = ['A', 'B', 'C', 'D', 'E'];

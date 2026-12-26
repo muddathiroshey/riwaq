@@ -10,8 +10,8 @@ window.REVISION_BANK = {
    "stem": "Data mining is defined in the lecture as the extraction of ______ patterns or knowledge from huge amounts of data.",
    "options": [
     "interesting, non-trivial, implicit, previously unknown and potentially useful",
-    "simple and explicit patterns a search query already returns",
     "patterns that are already known and only need to be stored",
+    "simple and explicit patterns a search query already returns",
     "deductive rules copied from an expert system"
    ],
    "answer": 0,
@@ -23,12 +23,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Which of these is given in the lecture as an alternative name for data mining?",
    "options": [
-    "Knowledge Discovery in Databases (KDD)",
-    "Data Warehousing",
     "Database Normalization",
+    "Data Warehousing",
+    "Knowledge Discovery in Databases (KDD)",
     "Data Compression"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الشريحة بتسميها Knowledge Discovery (mining) in Databases، وده الاسم البديل الأشهر للـ data mining."
   },
   {
@@ -37,12 +37,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "According to the lecture, description methods are used to:",
    "options": [
-    "find human-interpretable patterns that describe the data",
     "predict a continuous target value",
+    "compress the data into a smaller store",
     "detect fraudulent credit card transactions",
-    "compress the data into a smaller store"
+    "find human-interpretable patterns that describe the data"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الوصف = patterns الإنسان يقدر يفهمها وتوصف البيانات، مقابل الـ prediction اللي بيتنبأ بقيم مجهولة."
   },
   {
@@ -52,9 +52,9 @@ window.REVISION_BANK = {
    "stem": "Prediction methods, as defined on the tasks slide, do what?",
    "options": [
     "use some variables to predict unknown or future values of other variables",
-    "describe the data in a form a human can read",
+    "remove noise from the dataset",
     "group objects without using class labels",
-    "remove noise from the dataset"
+    "describe the data in a form a human can read"
    ],
    "answer": 0,
    "why": "نص الشريحة: الـ prediction methods بتستخدم متغيّرات تتنبأ بقيم مجهولة أو مستقبلية لمتغيّرات تانية."
@@ -65,12 +65,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Classification is also called label prediction, and it is:",
    "options": [
-    "supervised learning",
     "unsupervised learning",
+    "supervised learning",
     "association rule mining",
     "deviation detection"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الشريحة بتقول classification and label prediction = supervised learning، لأن الموديل بيتبني على training examples متسمّية."
   },
   {
@@ -79,12 +79,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "A classification model is built to:",
    "options": [
-    "describe and distinguish classes or concepts for future prediction",
-    "sort records alphabetically",
     "find items that are bought together",
-    "reduce the number of attributes"
+    "reduce the number of attributes",
+    "describe and distinguish classes or concepts for future prediction",
+    "sort records alphabetically"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "بناء model من training examples بغرض وصف الفئات وتمييزها عشان يتنبأ بيها بعدين."
   },
   {
@@ -95,8 +95,8 @@ window.REVISION_BANK = {
    "options": [
     "predicting next month's sales figure for a new product",
     "classifying credit card transactions as legitimate or fraudulent",
-    "classifying land covers from satellite data",
-    "categorizing news stories as finance, weather, entertainment or sports"
+    "categorizing news stories as finance, weather, entertainment or sports",
+    "classifying land covers from satellite data"
    ],
    "answer": 0,
    "why": "توقع رقم مبيعات قيمة continuous ده regression، مش classification. التلاتة التانية مذكورة حرفيًا كأمثلة classification."
@@ -107,12 +107,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Regression predicts:",
    "options": [
-    "a value of a continuous valued variable from other variables",
     "a class label from a fixed set of classes",
-    "groups of similar objects",
-    "frequent itemsets in a transaction database"
+    "frequent itemsets in a transaction database",
+    "a value of a continuous valued variable from other variables",
+    "groups of similar objects"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الـ regression بتتوقع قيمة متغيّر continuous على أساس متغيّرات تانية، بافتراض موديل خطي أو غير خطي للعلاقة."
   },
   {
@@ -122,9 +122,9 @@ window.REVISION_BANK = {
    "stem": "Clustering works on which principle?",
    "options": [
     "maximizing intra-class similarity and minimizing inter-class similarity",
-    "minimizing intra-class similarity and maximizing inter-class similarity",
+    "ranking objects by one numeric attribute",
     "maximizing both intra-class and inter-class similarity",
-    "ranking objects by one numeric attribute"
+    "minimizing intra-class similarity and maximizing inter-class similarity"
    ],
    "answer": 0,
    "why": "القاعدة: قرّب اللي جوه المجموعة من بعض، وبعّد المجموعات عن بعض — intra-class similarity أكبر ما يمكن و inter-class أقل ما يمكن."
@@ -135,12 +135,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Clustering is unsupervised learning because:",
    "options": [
+    "the attributes are categorical",
     "the class label is unknown",
     "the dataset is too small",
-    "it always uses a decision tree",
-    "the attributes are categorical"
+    "it always uses a decision tree"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الشريحة بتكتبها صريحة: unsupervised learning (i.e., class label is unknown) — مفيش labels نتعلم منها."
   },
   {
@@ -149,12 +149,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Market segmentation as an application of cluster analysis aims to:",
    "options": [
-    "subdivide a market into distinct subsets of customers that can each be reached with a distinct marketing mix",
     "predict the price of a house",
-    "find items frequently bought together",
-    "detect fraudulent transactions"
+    "subdivide a market into distinct subsets of customers that can each be reached with a distinct marketing mix",
+    "detect fraudulent transactions",
+    "find items frequently bought together"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الهدف المذكور: تقسيم السوق لمجموعات عملاء، كل مجموعة ممكن تتباع لها بحملة مختلفة."
   },
   {
@@ -177,12 +177,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "In the rule Tea → Sugar [0.5%, 75%], the two numbers in brackets are:",
    "options": [
-    "support then confidence",
-    "confidence then support",
     "accuracy then error",
-    "lift then support"
+    "lift then support",
+    "support then confidence",
+    "confidence then support"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الترتيب على الشريحة [support, confidence]، فالـ 0.5% support والـ 75% confidence."
   },
   {
@@ -191,12 +191,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "The lecture warns that association does not imply:",
    "options": [
-    "causality",
+    "support",
     "frequency",
     "correlation",
-    "support"
+    "causality"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الشريحة بتفرّق بين association و correlation و causality: وجود ارتباط قوي مش معناه إن حاجة بتسبب التانية."
   },
   {
@@ -205,12 +205,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Market-basket analysis uses association rules for:",
    "options": [
-    "sales promotion, shelf management and inventory management",
-    "fraud detection in banks",
     "image compression",
-    "credit scoring"
+    "credit scoring",
+    "sales promotion, shelf management and inventory management",
+    "fraud detection in banks"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "التطبيق المذكور: الترويج وترتيب الرفوف وإدارة المخزون، لأن القواعد بتقول إيه اللي بيتشترى مع بعض."
   },
   {
@@ -219,12 +219,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Deviation detection is also known as:",
    "options": [
-    "outlier analysis",
-    "cluster analysis",
+    "association analysis",
     "regression",
-    "association analysis"
+    "cluster analysis",
+    "outlier analysis"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الشريحة بتسميها outlier analysis، ومن تطبيقاتها كشف الغش في الكروت واختراق الشبكات."
   },
   {
@@ -233,12 +233,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "An outlier is defined on the slide as:",
    "options": [
-    "a data object that does not comply with the general behavior of the data",
     "a record with a missing value",
-    "a record with a duplicated key",
-    "a record with a categorical attribute"
+    "a data object that does not comply with the general behavior of the data",
+    "a record with a categorical attribute",
+    "a record with a duplicated key"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الـ outlier كائن مش متوافق مع السلوك العام للبيانات، والتحليل بيحاول يلاقي الانحرافات المعتبرة عن الطبيعي."
   },
   {
@@ -247,12 +247,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "On the question of noise versus exception, the lecture says:",
    "options": [
-    "one person's garbage could be another person's treasure",
-    "noise is always an error and must be deleted",
+    "outliers never carry information",
     "every outlier is a measurement error",
-    "outliers never carry information"
+    "one person's garbage could be another person's treasure",
+    "noise is always an error and must be deleted"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الشريحة بتحط السؤال noise or exception؟ والرد إن اللي ممكن يبان زبالة لحاجة ممكن يكون كنز لحاجة تانية، فمش كل انحراف خطأ."
   },
   {
@@ -261,12 +261,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Data mining is described as a confluence of which disciplines?",
    "options": [
-    "statistics, machine learning, pattern recognition, database technology, visualization, algorithm and high-performance computing",
-    "only statistics and database technology",
     "only machine learning and visualization",
-    "only algorithm design and high-performance computing"
+    "only statistics and database technology",
+    "only algorithm design and high-performance computing",
+    "statistics, machine learning, pattern recognition, database technology, visualization, algorithm and high-performance computing"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "شريحة الـ confluence بتجمع: statistics، machine learning، pattern recognition، database technology، visualization، algorithm، high-performance computing."
   },
   {
@@ -275,12 +275,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Which of these is listed as a major issue in data mining?",
    "options": [
+    "the programming language used",
     "efficiency and scalability of data mining algorithms",
     "the colour scheme of the dashboard",
-    "the name of the algorithm's author",
-    "the programming language used"
+    "the name of the algorithm's author"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "من القضايا الكبرى: الكفاءة وقابلية التوسع، وتنوع أنواع البيانات، والبيانات الشبكية والديناميكية، وكلها مذكورة على الشريحة."
   },
   {
@@ -289,12 +289,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "On diversity of data types, the issue raised in the lecture is:",
    "options": [
-    "handling complex types of data and mining dynamic, networked and global repositories",
     "choosing between two database vendors",
-    "writing portable SQL",
-    "reducing the number of columns in a table"
+    "reducing the number of columns in a table",
+    "handling complex types of data and mining dynamic, networked and global repositories",
+    "writing portable SQL"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الشريحة بتعتبر تنوع أنواع البيانات وعمليات التعدين على بيانات شبكية وديناميكية من القضايا الكبرى."
   },
   {
@@ -303,12 +303,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Why does data mining matter? The lecture points first to:",
    "options": [
-    "the explosive growth of data, from terabytes to petabytes",
     "the falling price of printers",
     "the shortage of programming languages",
-    "the invention of the spreadsheet"
+    "the invention of the spreadsheet",
+    "the explosive growth of data, from terabytes to petabytes"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الشريحة بتبدأ من النمو الهائل في البيانات: من terabytes لـ petabytes، ومعاه أدوات جمع آلية وقواعد بيانات وويب."
   },
   {
@@ -318,9 +318,9 @@ window.REVISION_BANK = {
    "stem": "Which are named as major sources of abundant data?",
    "options": [
     "business, science and society",
-    "only scientific databases",
     "only social media",
-    "only government archives"
+    "only government archives",
+    "only scientific databases"
    ],
    "answer": 0,
    "why": "المصادر على الشريحة: business (ويب وتجارة إلكترونية ومعاملات وأسهم)، science (استشعار عن بعد وغيره)، والمجتمع."
@@ -331,12 +331,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "The 'new mantra' quoted on the large-scale data slide is:",
    "options": [
-    "gather whatever data you can whenever and wherever possible",
+    "only collect data you already understand",
     "store as little as possible",
-    "delete data as soon as it is collected",
-    "only collect data you already understand"
+    "gather whatever data you can whenever and wherever possible",
+    "delete data as soon as it is collected"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الشريحة بتنقل الشعار: اجمع أي بيانات تقدر، وقت ما تقدر، ومكان ما تقدر — وده اللي فجّر حجم البيانات."
   },
   {
@@ -345,12 +345,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Which of these is listed as a database-oriented data set that can be mined?",
    "options": [
-    "relational database, data warehouse and transactional database",
-    "sensor streams only",
     "bio-sequences only",
-    "web pages only"
+    "relational database, data warehouse and transactional database",
+    "web pages only",
+    "sensor streams only"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الشريحة بتقسم البيانات لـ database-oriented (relational، warehouse، transactional) و advanced (streams، time-series، sequences، structures، text، web)."
   },
   {
@@ -359,12 +359,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Time-series, temporal and sequence data, including bio-sequences, belong to which group on the data slide?",
    "options": [
-    "advanced data sets and advanced applications",
-    "relational databases",
     "data warehouses",
-    "transactional databases"
+    "transactional databases",
+    "relational databases",
+    "advanced data sets and advanced applications"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "التقسيمة على الشريحة: الأنواع المتقدمة بتشمل streams و sensor، و time-series و temporal و sequence زي bio-sequences."
   },
   {
@@ -373,12 +373,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "In the predictive modelling example about credit worthiness, the model is used to:",
    "options": [
-    "predict a class label for a new applicant from attributes such as years employed and level of education",
-    "compute the average income of all applicants",
+    "find items bought with a loan",
     "cluster applicants into groups",
-    "find items bought with a loan"
+    "compute the average income of all applicants",
+    "predict a class label for a new applicant from attributes such as years employed and level of education"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "المثال بيبني موديل من صفوف فيها years employed و level of education ويستخدمه يتوقع credit worthiness لعميل جديد — ده تصنيف."
   },
   {
@@ -387,12 +387,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "In the data table used for the tasks slide (Tid, Refund, Marital Status, Taxable Income, Cheat), what does the Cheat column represent?",
    "options": [
-    "the class label the model is trained to predict",
+    "the table's primary key",
     "an identifier of the record",
     "a redundant copy of Tid",
-    "the table's primary key"
+    "the class label the model is trained to predict"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الـ Cheat هو الـ class label: الجدول فيه صفات (Refund، Marital Status، Taxable Income) والعمود الأخير هو اللي بنتعلم نتوقعه."
   },
   {
@@ -401,12 +401,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Document clustering, as an application of cluster analysis, groups documents by:",
    "options": [
+    "the author's name",
     "a similarity measure built on the frequencies of important terms in them",
     "their file size",
-    "their creation date only",
-    "the author's name"
+    "their creation date only"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الطريقة على الشريحة: تحديد المصطلحات المتكررة في كل مستند، وبناء مقياس تشابه على تكرارها، والتجميع على أساسه."
   },
   {
@@ -415,12 +415,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Telecommunication alarm diagnosis uses association rules to:",
    "options": [
-    "find combinations of alarms that occur together frequently in the same time period",
-    "compress alarm logs",
     "rank alarms by severity",
-    "delete duplicate alarms"
+    "delete duplicate alarms",
+    "find combinations of alarms that occur together frequently in the same time period",
+    "compress alarm logs"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "التطبيق المذكور: قواعد الـ association بتلاقي أطقم الإنذارات اللي بتحصل مع بعض في نفس الفترة، وده بيساعد في التشخيص."
   },
   {
@@ -430,9 +430,9 @@ window.REVISION_BANK = {
    "stem": "Where does the lecture point you for references?",
    "options": [
     "DBLP, CiteSeer and Google, plus SIGKDD conferences and journals",
-    "only the course textbook",
     "only Wikipedia",
-    "only the instructor's slides"
+    "only the instructor's slides",
+    "only the course textbook"
    ],
    "answer": 0,
    "why": "الشريحة بتوجّه لـ DBLP و CiteSeer و Google، ومؤتمرات SIGKDD و ICDM وغيرها، ومجلات زي Data Mining and Knowledge Discovery."
@@ -443,12 +443,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Outlier analysis is described as detecting:",
    "options": [
-    "significant deviations from normal behaviour",
-    "the most frequent pattern in the data",
     "the strongest association rule",
-    "the best split in a decision tree"
+    "the best split in a decision tree",
+    "significant deviations from normal behaviour",
+    "the most frequent pattern in the data"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "التحليل ده هدفه يلاقي الانحرافات المعتبرة عن السلوك الطبيعي، وده اللي بيفرق بينه وبين تحليل الأنماط المتكررة."
   },
   {
@@ -457,12 +457,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Classification models are built from:",
    "options": [
-    "training examples whose class labels are known",
     "unlabelled records only",
+    "training examples whose class labels are known",
     "association rules",
     "outliers"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الشريحة بتقول إن الموديل بيتبني على training examples، وده اللي بيخليها supervised — عندنا الإجابة الصح في التدريب."
   },
   {
@@ -485,12 +485,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "The two task families on the tasks slide are:",
    "options": [
-    "prediction methods and description methods",
-    "classification and regression",
+    "supervised and unsupervised",
     "clustering and association",
-    "supervised and unsupervised"
+    "classification and regression",
+    "prediction methods and description methods"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "التقسيمة الأساسية على الشريحة: prediction methods و description methods، والاتنين بيتفرّعوا بعد كده لكل التقنيات."
   },
   {
@@ -499,12 +499,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Which pairing of task and learning type is correct in the lecture?",
    "options": [
-    "clustering - unsupervised, classification - supervised",
-    "clustering - supervised, classification - unsupervised",
+    "both unsupervised",
     "both supervised",
-    "both unsupervised"
+    "clustering - supervised, classification - unsupervised",
+    "clustering - unsupervised, classification - supervised"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الـ classification supervised لأن عندنا labels، والـ clustering unsupervised لأن الـ class label مجهول."
   },
   {
@@ -527,12 +527,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "The regression slide notes that regression has been studied extensively in:",
    "options": [
+    "networking",
     "statistics and neural networks",
     "databases and compilers",
-    "operating systems",
-    "networking"
+    "operating systems"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الشريحة بتقول إنها مدروسة بشكل موسّع في الإحصاء والشبكات العصبية، وده اللي بيخليها أداة ناضجة."
   },
   {
@@ -541,12 +541,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Besides efficiency and scalability, the major issues slide includes:",
    "options": [
+    "the choice of font",
     "diversity of data types and mining dynamic, networked and global repositories",
     "the cost of the projector",
-    "the choice of font",
     "the room number of the lecture"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "القضايا المذكورة: الكفاءة وقابلية التوسع، تنوع أنواع البيانات، وقواعد البيانات الديناميكية والشبكية والعالمية."
   },
   {
@@ -557,8 +557,8 @@ window.REVISION_BANK = {
    "options": [
     "point to further reading beyond the course textbook",
     "replace the course textbook",
-    "list the exam questions",
-    "list the lecture schedule"
+    "list the lecture schedule",
+    "list the exam questions"
    ],
    "answer": 0,
    "why": "الشريحة دي قراءات إضافية مقترحة، مش بديل للكتاب الأساسي ولا جدول امتحانات."

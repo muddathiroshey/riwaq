@@ -8,12 +8,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "The curse of dimensionality says that as dimensionality increases:",
    "options": [
-    "data becomes increasingly sparse, so density and distance between points become less meaningful",
+    "the target becomes known",
     "data becomes denser and easier to cluster",
-    "the number of rows grows",
-    "the target becomes known"
+    "data becomes increasingly sparse, so density and distance between points become less meaningful",
+    "the number of rows grows"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الشريحة بتقول إن الأبعاد لما تزيد البيانات بتبقى متفرقة، والكثافة والمسافات اللي التجميع والـ outlier analysis بيعتمدوا عليها بتفقد معناها."
   },
   {
@@ -23,9 +23,9 @@ window.REVISION_BANK = {
    "stem": "Feature extraction is:",
    "options": [
     "transforming raw data into a new set of features, often reducing dimensionality while preserving essential information",
-    "deleting rows with missing values",
+    "normalizing numeric columns",
     "encoding categorical columns",
-    "normalizing numeric columns"
+    "deleting rows with missing values"
    ],
    "answer": 0,
    "why": "التعريف على الشريحة: تحويل البيانات الخام لمجموعة خصائص جديدة، غالبًا بأبعاد أقل، مع الحفاظ على المعلومة الأساسية."
@@ -36,12 +36,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "PCA transforms high-dimensional data into lower dimensions while:",
    "options": [
+    "keeping every original feature",
     "retaining as much information as possible",
     "losing all variance",
-    "keeping every original feature",
     "labelling the classes"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "هدف PCA إننا نقلل الأبعاد ونحافظ على أكبر قدر من المعلومة، والمعلومة هنا بتتقاس بالتباين."
   },
   {
@@ -51,9 +51,9 @@ window.REVISION_BANK = {
    "stem": "The height example is there to show that:",
    "options": [
     "variance is information, because a feature with wide spread distinguishes the people",
+    "people cannot be compared",
     "height is not a feature",
-    "all features are equal",
-    "people cannot be compared"
+    "all features are equal"
    ],
    "answer": 0,
    "why": "الشريحة بتسميها Variance is information: الخصيصة اللي فيها اختلاف كبير بتفرّق بين الحالات، واللي تباينها صغير مش بتضيف."
@@ -65,9 +65,9 @@ window.REVISION_BANK = {
    "stem": "In the height and weight round, adding weight does not help much because:",
    "options": [
     "the weight differences are very small, so the variance is small",
-    "weight is categorical",
+    "height was removed",
     "weight is always missing",
-    "height was removed"
+    "weight is categorical"
    ],
    "answer": 0,
    "why": "الشريحة بتقول إن فروق الوزن صغيرة جدًا، يعني variance صغير، فالخصيصة دي مش هتضيف قدرة على التمييز."
@@ -79,9 +79,9 @@ window.REVISION_BANK = {
    "stem": "Principal components are:",
    "options": [
     "new variables built as linear combinations or mixtures of the original variables",
-    "the original variables reordered",
+    "random samples",
     "the class labels",
-    "random samples"
+    "the original variables reordered"
    ],
    "answer": 0,
    "why": "الشريحة بتعرّفها كمتغيّرات جديدة ناتجة من خلط خطي للمتغيّرات الأصلية، والخصائص الجديدة دي غير مرتبطة ببعض."
@@ -92,12 +92,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "The new variables produced by PCA are:",
    "options": [
-    "uncorrelated, and they hold most of the information in the data",
+    "the target variable",
     "fully correlated with each other",
-    "the original variables duplicated",
-    "the target variable"
+    "uncorrelated, and they hold most of the information in the data",
+    "the original variables duplicated"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "عدم الارتباط ده هو اللي بيخلي المكونات تحمل معلومة غير مكررة، فبنقدر نستخدم عدد أقل منهم."
   },
   {
@@ -107,9 +107,9 @@ window.REVISION_BANK = {
    "stem": "PCA is described as an effective dimension reduction technique when:",
    "options": [
     "predictors are linearly correlated",
+    "there are no rows",
     "predictors are categorical",
-    "the data has no variance",
-    "there are no rows"
+    "the data has no variance"
    ],
    "answer": 0,
    "why": "الشريحة بتقول إنها فعّالة لما الخصائص مرتبطة خطيًا، لأن ساعتها ممكن نلخصها في مكونات أقل."
@@ -120,12 +120,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "ICA differs from PCA in that ICA aims to:",
    "options": [
-    "maximize the statistical independence of the components",
-    "maximize the correlation between components",
     "keep all original features",
-    "label the classes"
+    "label the classes",
+    "maximize the statistical independence of the components",
+    "maximize the correlation between components"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الاتنين بيعملوا خلط خطي، لكن ICA هدفها الاستقلال الإحصائي، بينما PCA هدفها التباين وعدم الارتباط."
   },
   {
@@ -134,12 +134,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "LDA projects data onto axes that:",
    "options": [
-    "maximize the separation between classes",
+    "remove the labels",
     "maximize the total variance only",
     "minimize the number of rows",
-    "remove the labels"
+    "maximize the separation between classes"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "LDA supervised: بتدور على اتجاهات تفرّق الفئات، بزيادة التباين بين الفئات وتقليل التباين جواها."
   },
   {
@@ -148,12 +148,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "LDA maximizes the between-class variance while:",
    "options": [
-    "minimizing the within-class variance",
     "minimizing the between-class variance",
+    "minimizing the within-class variance",
     "ignoring the classes",
     "keeping the raw features"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "ده معيار LDA على الشريحة، وده اللي بيفرّقها عن PCA اللي مش بتشوف الفئات أصلًا."
   },
   {
@@ -162,12 +162,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Besides extraction, another way to reduce dimensionality is to remove:",
    "options": [
-    "redundant attributes that duplicate information held in other attributes",
     "all numeric attributes",
+    "the class labels",
     "the target variable",
-    "the class labels"
+    "redundant attributes that duplicate information held in other attributes"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الشريحة بتقول إن إزالة الخصائص المكررة طريقة تانية، زي سعر الشراء والضريبة لما بيحملوا نفس المعلومة."
   },
   {
@@ -176,12 +176,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Feature selection is needed because some transformations, like basis expansions:",
    "options": [
-    "generate more predictors than the original data",
     "delete rows",
     "remove the target",
-    "encode categories"
+    "encode categories",
+    "generate more predictors than the original data"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الشريحة بتفرّق بين طرق بتقلل الأبعاد وطرق زي basis expansion بتولّد خصائص أكتر، وبعدها لازم نختار منها."
   },
   {
@@ -190,12 +190,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "The three feature selection methodologies named are:",
    "options": [
-    "intrinsic, filter and wrapper methods",
     "numeric, nominal and ordinal",
     "cleaning, integration and reduction",
+    "intrinsic, filter and wrapper methods",
     "PCA, ICA and LDA"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "التقسيمة على الشريحة: intrinsic (ضمنية)، filter (فلترة)، wrapper (بتلف حوالين الموديل)، وكل واحدة ليها أدواتها."
   },
   {
@@ -204,12 +204,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Which of these is given as an example of a filter method?",
    "options": [
-    "correlation and mutual information",
-    "Lasso",
+    "RFE",
     "decision trees",
-    "RFE"
+    "correlation and mutual information",
+    "Lasso"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الفلترة بتشتغل على الخصائص نفسها قبل الموديل، زي الارتباط والمعلومات المتبادلة، وده اللي بيميزها."
   },
   {
@@ -218,12 +218,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Which of these is given as an example of a wrapper method?",
    "options": [
-    "RFE and forward selection",
+    "mutual information",
     "Lasso",
     "correlation",
-    "mutual information"
+    "RFE and forward selection"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الـ wrapper بيلف حوالين موديل معين ويستخدم أداءه كمعيار، زي RFE والاختيار الأمامي."
   },
   {
@@ -233,9 +233,9 @@ window.REVISION_BANK = {
    "stem": "Intrinsic methods are described as:",
    "options": [
     "the most seamless and important of the three classes for reducing features",
-    "the slowest of the three",
+    "a kind of normalization",
     "only usable on text",
-    "a kind of normalization"
+    "the slowest of the three"
    ],
    "answer": 0,
    "why": "الشريحة بتقول إن الطرق الضمنية هي الأكثر سلاسة وأهمية، لأن الموديل نفسه بيختار الخصائص أثناء التدريب."
@@ -246,12 +246,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Tree- and rule-based models reduce features by:",
    "options": [
-    "splitting the data on predictors that create more homogeneous partitions",
+    "normalizing the data",
     "removing all numeric columns",
-    "ranking rows",
-    "normalizing the data"
+    "splitting the data on predictors that create more homogeneous partitions",
+    "ranking rows"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الشجرة بتختار الخصيصة اللي بتعمل تقسيم أنضف، فالخصائص اللي مش بتظهر في الشجرة بتتشال ضمنيًا."
   },
   {
@@ -260,12 +260,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Lasso regression is a linear regression that uses:",
    "options": [
+    "a decision tree",
     "L1 regularization, which helps in both feature selection and regularization",
-    "L2 regularization only",
     "no regularization",
-    "a decision tree"
+    "L2 regularization only"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الشريحة بتقول إن Lasso بيستخدم L1، وده اللي بيخلي بعض المعاملات تبقى صفر، فبيشتغل كاختيار خصائص."
   },
   {
@@ -274,12 +274,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "As lambda increases in Lasso:",
    "options": [
-    "coefficients shrink towards zero, and some become exactly zero, removing those features",
-    "coefficients grow",
     "the number of rows grows",
-    "the target changes"
+    "the target changes",
+    "coefficients grow",
+    "coefficients shrink towards zero, and some become exactly zero, removing those features"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الشريحة بتشرح أثر lambda: صغير بيخلي كل المعاملات غير صفرية، وكبير بيخلي بعضها صفر تمامًا، فبتتشال الخصيصة."
   },
   {
@@ -288,12 +288,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Filter methods work by:",
    "options": [
-    "doing an initial supervised analysis of the predictors and passing only the important ones to the model",
-    "wrapping a model and using its performance",
     "removing rows with missing values",
-    "normalizing the predictors"
+    "doing an initial supervised analysis of the predictors and passing only the important ones to the model",
+    "normalizing the predictors",
+    "wrapping a model and using its performance"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الفلترة بتحلل الخصائص لوحدها الأول، وبعدها بتدّي الموديل الخصائص المهمة بس، فبتوفّر وقت التدريب."
   },
   {
@@ -302,12 +302,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "A wrapper method is different because it:",
    "options": [
+    "only works on text",
     "wraps itself around a specific model and uses the model's performance to pick the best subset",
     "looks at every feature in isolation",
-    "never uses a model",
-    "only works on text"
+    "never uses a model"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الشريحة بتقول إن الـ wrapper مش بيبص للخصائص لوحدها، لكن بيقيس أداء الموديل نفسه على كل مجموعة مرشحة."
   },
   {
@@ -316,12 +316,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Stepwise forward selection starts with:",
    "options": [
-    "an empty set of attributes",
+    "only the target",
     "the full set of attributes",
-    "a random subset",
-    "only the target"
+    "an empty set of attributes",
+    "a random subset"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الاختيار الأمامي بيبدأ من لا شيء، وبيضيف أفضل خصيصة في كل خطوة، لحد ما يتحقق الشرط."
   },
   {
@@ -330,12 +330,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Stepwise backward elimination starts with:",
    "options": [
-    "the full set of attributes and removes the worst one at each step",
     "an empty set and adds features",
+    "the full set of attributes and removes the worst one at each step",
     "a random half",
     "the target only"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "العكس هنا: بيبدأ بالمجموعة الكاملة، وبيشيل أسوأ خصيصة في كل خطوة."
   },
   {
@@ -344,12 +344,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Combining forward selection and backward elimination means that at each step the procedure:",
    "options": [
-    "selects the best attribute and removes the worst one",
-    "removes all attributes",
+    "stops immediately",
     "adds every attribute",
-    "stops immediately"
+    "removes all attributes",
+    "selects the best attribute and removes the worst one"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الشريحة بتقول إن الطريقتين ممكن يتجمعوا: في كل خطوة بنختار الأحسن ونشيل الأسوأ، وده بيوازن بين الإضافة والإزالة."
   },
   {
@@ -358,12 +358,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Hybrid feature selection methods:",
    "options": [
-    "combine the strengths of filter and wrapper approaches, usually in a two-step process",
     "use only filter methods",
-    "use only wrapper methods",
-    "ignore the model"
+    "combine the strengths of filter and wrapper approaches, usually in a two-step process",
+    "ignore the model",
+    "use only wrapper methods"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الهدف من الـ hybrid إنه يوازن بين سرعة الفلترة ودقة الـ wrapper، فبيشتغل على مرحلتين."
   },
   {
@@ -372,12 +372,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Which of these techniques is listed under feature extraction?",
    "options": [
-    "Principal Component Analysis",
     "One hot encoding",
-    "Min-max normalization",
-    "Binning"
+    "Principal Component Analysis",
+    "Binning",
+    "Min-max normalization"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الشريحة بتحط PCA و ICA و LDA تحت الـ feature extraction، لأنها بتحوّل البيانات لمجموعة خصائص جديدة أقل."
   },
   {
@@ -386,12 +386,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Why is sparsity a problem when dimensionality grows?",
    "options": [
-    "because density and distance become less meaningful, and clustering and outlier analysis depend on them",
     "because the rows disappear",
     "because the target becomes unknown",
-    "because the columns become categorical"
+    "because the columns become categorical",
+    "because density and distance become less meaningful, and clustering and outlier analysis depend on them"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "لما كل نقطة تبقى بعيدة عن التانية، مفهوم القرب نفسه بيفقد معناه، والطرق اللي بتعتمد على المسافة بتضعف."
   },
   {
@@ -400,12 +400,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "In the height guessing example, the people can be told apart because:",
    "options": [
-    "their heights differ enough that the feature carries information",
+    "the feature is categorical",
     "their names are known",
     "they are in a fixed order",
-    "the feature is categorical"
+    "their heights differ enough that the feature carries information"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الفرق الكبير في الطول هو اللي بيخلي الخصيصة مفيدة، وده معنى إن التباين نفسه معلومة."
   },
   {
@@ -414,12 +414,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "The question raised about two features with the same variance is:",
    "options": [
-    "whether dimensionality can still be reduced",
-    "whether the data has rows",
     "whether the target is known",
-    "whether the features are categorical"
+    "whether the data has rows",
+    "whether the features are categorical",
+    "whether dimensionality can still be reduced"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الشريحة بتسأل السؤال ده عشان توضح إن التقليل مش بس على أساس التباين، لكن كمان على أساس الارتباط بين الخصائص."
   },
   {
@@ -429,9 +429,9 @@ window.REVISION_BANK = {
    "stem": "The example of redundant attributes on the slide is:",
    "options": [
     "the purchase price of a product and the tax paid on it",
+    "two unrelated products",
     "the customer name and the order date",
-    "the row id and the column name",
-    "two unrelated products"
+    "the row id and the column name"
    ],
    "answer": 0,
    "why": "الضريبة بتشتق من السعر، فمعلومتها مكررة جزئيًا، وإزالة واحدة منهم بتقلل الأبعاد من غير ما نخسر معلومة."
@@ -442,12 +442,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "The lecture contrasts feature extraction with transformations that:",
    "options": [
-    "generate more predictors than the original data",
     "delete the target",
-    "remove all categorical columns",
-    "normalize the data"
+    "normalize the data",
+    "generate more predictors than the original data",
+    "remove all categorical columns"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الـ basis expansion مثلًا بتولّد خصائص أكتر، وساعتها محتاجين feature selection نختار منها."
   },
   {
@@ -456,12 +456,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Lasso is short for:",
    "options": [
+    "Least Average Squared Selection Output",
     "Least Absolute Shrinkage and Selection Operator",
     "Linear Absolute Sum Selection Operation",
-    "Least Average Squared Selection Output",
     "Linear Shrinkage and Sorting Operator"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الشريحة بتفك الاختصار كده، وده بيفسّر الجزء بتاع selection اللي في الاسم."
   },
   {
@@ -471,9 +471,9 @@ window.REVISION_BANK = {
    "stem": "With a small lambda in Lasso:",
    "options": [
     "all features retain nonzero coefficients",
-    "all coefficients become zero",
     "the model becomes a tree",
-    "the target is removed"
+    "the target is removed",
+    "all coefficients become zero"
    ],
    "answer": 0,
    "why": "الشريحة بتقول: lambda صغير = كل الخصائص باقية بمعاملات غير صفرية، والعقوبة بتزيد مع زيادة lambda."
@@ -484,12 +484,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Which is another example of a filter method named on the slide?",
    "options": [
-    "mutual information",
-    "forward selection",
+    "Lasso",
     "RFE",
-    "Lasso"
+    "forward selection",
+    "mutual information"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الفلترة بتشمل الارتباط والمعلومات المتبادلة، والاتنين بيقيسوا علاقة كل خصيصة بالهدف قبل الموديل."
   },
   {
@@ -499,9 +499,9 @@ window.REVISION_BANK = {
    "stem": "The cost of a wrapper method is that it:",
    "options": [
     "must train the model many times, once for each candidate subset",
-    "cannot use numeric data",
+    "removes the target",
     "needs no data",
-    "removes the target"
+    "cannot use numeric data"
    ],
    "answer": 0,
    "why": "لأنه بيعتمد على أداء الموديل، فكل مجموعة مرشحة معناها تدريب جديد، وده اللي بيخليه أغلى من الفلترة."
@@ -512,12 +512,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "In forward selection, at each subsequent step the procedure picks:",
    "options": [
-    "the best of the remaining features to add to the set",
-    "the worst feature to remove",
     "a random feature",
-    "all remaining features"
+    "the best of the remaining features to add to the set",
+    "all remaining features",
+    "the worst feature to remove"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "كل خطوة بتضيف أحسن خصيصة من الباقي، والمجموعة بتكبر لحد ما الأداء ما يتحسنش."
   },
   {
@@ -540,12 +540,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Linear regression differs from multiple regression in that linear regression has:",
    "options": [
-    "only one independent variable",
+    "no residuals",
     "no dependent variable",
-    "no intercept",
-    "no residuals"
+    "only one independent variable",
+    "no intercept"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الشريحة بتفرّق بينهم: واحدة بمتغيّر مستقل واحد وخط مستقيم، والتانية بعدة متغيّرات مستقلة."
   },
   {
@@ -554,12 +554,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Why are intrinsic methods called seamless?",
    "options": [
-    "because the model does the selection itself while it trains, with no extra step",
     "because they need a separate model",
     "because they only work on text",
+    "because the model does the selection itself while it trains, with no extra step",
     "because they remove the target"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الشجرة أو الـ Lasso بيختاروا الخصائص أثناء التدريب، فمفيش مرحلة اختيار منفصلة زي الفلترة أو الـ wrapper."
   },
   {

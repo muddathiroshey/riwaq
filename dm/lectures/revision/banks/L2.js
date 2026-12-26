@@ -10,8 +10,8 @@ window.REVISION_BANK = {
    "options": [
     "an entity",
     "an attribute",
-    "a distance",
-    "a class label"
+    "a class label",
+    "a distance"
    ],
    "answer": 0,
    "why": "الشريحة بتقول إن الـ dataset مكوّنة من data objects، والـ data object بيمثل entity: عميل، سلعة، مريض، طالب."
@@ -22,12 +22,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "An attribute is defined on the slide as:",
    "options": [
+    "the class label of the record",
     "a data field representing a characteristic or feature of a data object",
-    "the number of records in a table",
     "the distance between two objects",
-    "the class label of the record"
+    "the number of records in a table"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الـ attribute (أو dimension/feature/variable) حقل بيمثل خاصية من خصائص الكائن، زي customer_ID أو name أو address."
   },
   {
@@ -36,12 +36,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Attributes are divided first into:",
    "options": [
-    "qualitative and quantitative",
-    "nominal and ordinal",
     "discrete and continuous",
-    "symmetric and asymmetric"
+    "symmetric and asymmetric",
+    "qualitative and quantitative",
+    "nominal and ordinal"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "التقسيمة الأولى على الشريحة: qualitative و quantitative، وبعدها كل واحد بيتفرّع لأنواعه."
   },
   {
@@ -50,12 +50,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "A nominal attribute is:",
    "options": [
-    "categories, states or names of things, with no meaningful order",
-    "a numeric attribute with a true zero",
     "an attribute measured on equal-sized units",
-    "an attribute with only two states"
+    "an attribute with only two states",
+    "a numeric attribute with a true zero",
+    "categories, states or names of things, with no meaningful order"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الـ nominal فئات أو أسماء حاجات زي hair_color أو marital status، ومفيش ترتيب معنوي بين قيمها."
   },
   {
@@ -64,12 +64,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "A binary attribute is:",
    "options": [
+    "a continuous attribute",
     "a nominal attribute with only two states, 0 and 1",
-    "any attribute with two numeric values",
     "an ordinal attribute with two ranks",
-    "a continuous attribute"
+    "any attribute with two numeric values"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الشريحة بتعرّفها كـ nominal attribute بحالتين بس، صفر وواحد، زي smoked أو لا."
   },
   {
@@ -78,12 +78,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "An interval-scaled attribute is measured on a scale of equal-sized units and:",
    "options": [
-    "has order but no true zero-point",
-    "has a true zero-point",
     "has no order",
-    "has only two states"
+    "has only two states",
+    "has a true zero-point",
+    "has order but no true zero-point"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الـ interval زي درجة الحرارة بالسيليزيوس أو التواريخ: الترتيب موجود لكن مفيش صفر حقيقي."
   },
   {
@@ -92,12 +92,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Which attribute type has a true zero-point, so ratios make sense?",
    "options": [
-    "ratio-scaled",
-    "interval-scaled",
+    "binary",
     "nominal",
-    "binary"
+    "ratio-scaled",
+    "interval-scaled"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الـ ratio-scaled هو الوحيد اللي فيه صفر حقيقي، وده اللي بيسمح نقول إن حاجة ضعف التانية."
   },
   {
@@ -106,12 +106,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "A discrete attribute:",
    "options": [
-    "has a finite or countably infinite set of values",
     "can take any value in a continuous range",
+    "is always nominal",
     "is always numeric",
-    "is always nominal"
+    "has a finite or countably infinite set of values"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الـ discrete قيمه محدودة أو قابلة للعد، زي zip codes أو profession، وممكن يتحوّل لعدد صحيح."
   },
   {
@@ -120,12 +120,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Basic statistical descriptions are used to:",
    "options": [
-    "identify properties of the data and highlight which values should be treated as noise or outliers",
     "encrypt the dataset",
+    "identify properties of the data and highlight which values should be treated as noise or outliers",
     "join two tables",
     "normalize the schema"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الشريحة بتقول إنها بتحدد خصائص البيانات وبتبرز القيم اللي لازم تتعامل كضوضاء أو outliers."
   },
   {
@@ -135,9 +135,9 @@ window.REVISION_BANK = {
    "stem": "The mean is described on the slide as:",
    "options": [
     "an algebraic measure",
-    "a graphic display",
     "a distance metric",
-    "a class label"
+    "a class label",
+    "a graphic display"
    ],
    "answer": 0,
    "why": "الـ mean مقياس جبري بيتحسب بجمع القيم والقسمة على العدد، وده اللي بيخليه يتأثر بالقيم الشاذة."
@@ -148,12 +148,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "A trimmed mean is obtained by:",
    "options": [
+    "sorting the values only",
     "chopping extreme values before averaging",
-    "multiplying each value by a weight",
     "taking the most frequent value",
-    "sorting the values only"
+    "multiplying each value by a weight"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الـ trimmed mean بيقص القيم المتطرفة من الطرفين قبل الحساب، عشان يقلل تأثيرها على المتوسط."
   },
   {
@@ -163,9 +163,9 @@ window.REVISION_BANK = {
    "stem": "The median is:",
    "options": [
     "the middle value of an ordered set",
-    "the most frequent value",
+    "the difference between the quartiles",
     "the sum divided by n",
-    "the difference between the quartiles"
+    "the most frequent value"
    ],
    "answer": 0,
    "why": "الـ median هي القيمة اللي في النص بعد الترتيب، والـ mode هو الأكثر تكرارًا، وكل واحدة ليها استخدامها."
@@ -176,12 +176,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "In a positively skewed distribution:",
    "options": [
-    "the mean is pulled towards the long right tail",
+    "the distribution is symmetric",
     "the mean equals the median",
-    "the mode is the largest of the three",
-    "the distribution is symmetric"
+    "the mean is pulled towards the long right tail",
+    "the mode is the largest of the three"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الشريحة بتقارن symmetric و positively skewed و negatively skewed: في الموجب المتوسط بيتسحب ناحية الذيل الطويل."
   },
   {
@@ -190,12 +190,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "The inter-quartile range is:",
    "options": [
+    "median - Q1",
     "IQR = Q3 - Q1",
-    "Q1 + Q3",
     "max - min",
-    "median - Q1"
+    "Q1 + Q3"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الشريحة بتعرّفها: Q3 ناقص Q1، وهي بتقيس تشتت النص الأوسط من البيانات."
   },
   {
@@ -205,9 +205,9 @@ window.REVISION_BANK = {
    "stem": "The five-number summary consists of:",
    "options": [
     "min, Q1, median, Q3, max",
-    "mean, median, mode, range, variance",
     "min, mean, max, IQR, mode",
-    "Q1, Q2, Q3, IQR, outliers"
+    "Q1, Q2, Q3, IQR, outliers",
+    "mean, median, mode, range, variance"
    ],
    "answer": 0,
    "why": "الملخص الخماسي: الأصغر، الربيع الأول، الوسيط، الربيع التالت، الأكبر — وده أساس الـ boxplot."
@@ -218,12 +218,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "In a boxplot, the height of the box is:",
    "options": [
-    "the IQR",
-    "the range",
     "the median",
-    "the standard deviation"
+    "the range",
+    "the standard deviation",
+    "the IQR"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الشريحة بتقول إن طرفي الصندوق عند الربيع الأول والتالت، فطول الصندوق هو الـ IQR."
   },
   {
@@ -232,12 +232,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "A quantile plot pairs each value with:",
    "options": [
-    "the fraction of data that is less than or equal to it",
     "its frequency",
-    "its distance to the mean",
-    "its class label"
+    "the fraction of data that is less than or equal to it",
+    "its class label",
+    "its distance to the mean"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الشريحة بتوصف الـ quantile plot: كل قيمة xi بتتقارن بـ fi اللي بتقول نسبة البيانات اللي أصغر منها أو تساويها."
   },
   {
@@ -246,12 +246,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Similarity is a numerical measure of how alike two objects are, and:",
    "options": [
-    "it is higher when objects are more alike, often in [0,1]",
     "it is higher when objects are more different",
-    "it is always negative",
-    "it ignores the attributes"
+    "it is higher when objects are more alike, often in [0,1]",
+    "it ignores the attributes",
+    "it is always negative"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الشريحة: الـ similarity بتزيد لما الكائنين يتشابهوا، وغالبًا في المدى من صفر لواحد."
   },
   {
@@ -260,12 +260,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "A data matrix stores:",
    "options": [
-    "the data objects, n objects with p dimensions",
     "only the distances between objects",
-    "the class labels of the objects",
-    "the attribute types"
+    "the attribute types",
+    "the data objects, n objects with p dimensions",
+    "the class labels of the objects"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الـ data matrix بتحفظ البيانات نفسها: n كائن و p بُعد، والـ dissimilarity matrix بتحفظ المسافات بينهم."
   },
   {
@@ -274,12 +274,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Simple matching for nominal attributes computes dissimilarity as:",
    "options": [
-    "the number of mismatches divided by the total number of attributes",
-    "the sum of the matching values",
     "the maximum difference between the states",
-    "the cosine between two vectors"
+    "the cosine between two vectors",
+    "the sum of the matching values",
+    "the number of mismatches divided by the total number of attributes"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الطريقة الأولى على الشريحة: d = (p - m) / p، يعني عدد الاختلافات على إجمالي عدد الخصائص."
   },
   {
@@ -288,12 +288,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "In the contingency table for binary data, the letter q stands for:",
    "options": [
-    "the number of attributes that equal 1 for both objects",
     "the number of attributes that differ",
     "the total number of attributes",
+    "the number of attributes that equal 1 for both objects",
     "the number of attributes that are zero for both"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الشريحة بتعرّف q كعدد الخصائص اللي بتساوي 1 للكائنين مع بعض، وده اللي بيدخل في حساب التشابه."
   },
   {
@@ -304,8 +304,8 @@ window.REVISION_BANK = {
    "options": [
     "asymmetric binary dissimilarity",
     "symmetric binary dissimilarity",
-    "Euclidean distance",
-    "cosine similarity"
+    "cosine similarity",
+    "Euclidean distance"
    ],
    "answer": 0,
    "why": "في الـ asymmetric بنتجاهل الحالات اللي الاتنين فيها صفر، لأن غياب الصفة عند الاتنين مش دليل تشابه."
@@ -316,12 +316,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "The Jaccard coefficient is:",
    "options": [
-    "a similarity measure for asymmetric binary variables",
     "a distance for numeric variables",
+    "a similarity measure for asymmetric binary variables",
     "a measure of central tendency",
     "a type of boxplot"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الـ Jaccard بيتحسب على الأساس اللي بيتجاهل الـ negative matches، فهو مقياس تشابه للمتغيّرات الثنائية غير المتماثلة."
   },
   {
@@ -330,12 +330,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "In the disease example, Gender is treated as:",
    "options": [
-    "a symmetric attribute",
-    "an asymmetric attribute",
     "a numeric attribute",
-    "the class label"
+    "the class label",
+    "an asymmetric attribute",
+    "a symmetric attribute"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الشريحة بتقول Gender متماثل، فالـ male/female عندهم نفس الوزن، بينما الأعراض بتتعامل asymmetric."
   },
   {
@@ -345,9 +345,9 @@ window.REVISION_BANK = {
    "stem": "From the computed distances in the disease example, Jack and Mary are:",
    "options": [
     "the most likely to have a similar disease",
-    "the least similar pair",
+    "not comparable",
     "identical",
-    "not comparable"
+    "the least similar pair"
    ],
    "answer": 0,
    "why": "النتايج طلعت d(jack,mary)=0.33 وهي الأصغر، فمعناه إنهم الأقرب، أي الأكثر احتمالًا لنفس المرض."
@@ -358,12 +358,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Why does the lecture warn about units in numeric dissimilarity?",
    "options": [
-    "an attribute expressed in smaller units has a larger range and so gets a greater weight",
-    "smaller units make the distance negative",
     "units change the number of attributes",
-    "units change the class labels"
+    "smaller units make the distance negative",
+    "units change the class labels",
+    "an attribute expressed in smaller units has a larger range and so gets a greater weight"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الشريحة بتحذّر إن الوحدة الصغيرة بتكبّر المدى، فالخاصية دي بتاخد وزن أكبر من غير ما نقصد، وعلشان كده بنعمل normalization."
   },
   {
@@ -372,12 +372,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Euclidean distance is described as:",
    "options": [
-    "the straight line, shortest distance between two points",
-    "the sum of absolute differences",
     "the maximum coordinate difference",
-    "the cosine of the angle"
+    "the cosine of the angle",
+    "the sum of absolute differences",
+    "the straight line, shortest distance between two points"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الـ Euclidean هي المسافة على طول الخط المستقيم، وأشهر مقياس للمسافة بين نقطتين."
   },
   {
@@ -386,12 +386,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Manhattan distance is also known as:",
    "options": [
-    "city block distance",
     "supremum distance",
-    "cosine distance",
-    "Hamming distance"
+    "Hamming distance",
+    "city block distance",
+    "cosine distance"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الـ Manhattan معروفة كـ city block، لأنها بتمشي على المحاور زي شوارع المدينة بدل الخط المستقيم."
   },
   {
@@ -400,12 +400,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Minkowski distance is:",
    "options": [
-    "a generalization of Euclidean and Manhattan distances",
+    "a graphic display",
     "a measure of central tendency",
-    "a type of nominal attribute",
-    "a graphic display"
+    "a generalization of Euclidean and Manhattan distances",
+    "a type of nominal attribute"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الـ Minkowski بتعمّم الاتنين، والفرق بينهم بيبقى في قيمة الأس h."
   },
   {
@@ -415,9 +415,9 @@ window.REVISION_BANK = {
    "stem": "In Minkowski distance, h = 1 gives:",
    "options": [
     "the Manhattan (city block, L1) distance",
-    "the Euclidean distance",
     "the supremum distance",
-    "the cosine similarity"
+    "the cosine similarity",
+    "the Euclidean distance"
    ],
    "answer": 0,
    "why": "الشريحة بتقول h=1 هي L1 أي Manhattan، و h=2 هي L2 أي Euclidean، و h اللانهاية هي supremum."
@@ -428,12 +428,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "The Hamming distance is given as an example of:",
    "options": [
-    "the Manhattan distance on binary vectors",
+    "the Jaccard coefficient",
     "the Euclidean distance",
     "the cosine similarity",
-    "the Jaccard coefficient"
+    "the Manhattan distance on binary vectors"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الـ Hamming = عدد البتات المختلفة بين متجهين ثنائيين، والشريحة بتحطها مثال على مسافة L1."
   },
   {
@@ -443,9 +443,9 @@ window.REVISION_BANK = {
    "stem": "For a measure to be a metric, the slide lists four conditions. Which one is among them?",
    "options": [
     "non-negativity",
-    "symmetry of the data matrix",
+    "linearity",
     "normalization",
-    "linearity"
+    "symmetry of the data matrix"
    ],
    "answer": 0,
    "why": "من شروط المقياس: إن المسافة مش سالبة، ومعاها التماثل، والتماثل مع النفس بصفر، ومتباينة المثلث."
@@ -456,12 +456,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "An ordinal variable:",
    "options": [
-    "has an order that matters, such as a rank",
     "has no meaningful order",
     "is always continuous",
-    "must be binary"
+    "must be binary",
+    "has an order that matters, such as a rank"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الشريحة بتقول إن الترتيب مهم في الـ ordinal، زي الرتب، وممكن يتعامل معاملة interval بعد ما نحوله لرتب."
   },
   {
@@ -472,8 +472,8 @@ window.REVISION_BANK = {
    "options": [
     "replace each value by its rank, then normalize the ranks, then use a distance such as Euclidean",
     "delete the variable",
-    "convert it to a class label",
-    "sort the objects by name"
+    "sort the objects by name",
+    "convert it to a class label"
    ],
    "answer": 0,
    "why": "الخطوات على الشريحة: استبدال القيمة برتبتها، وتطبيع الرتب، وبعدها حساب المسافة عليها."
@@ -484,12 +484,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "For a dataset with mixed attribute types, the lecture recommends:",
    "options": [
-    "a weighted formula that combines the per-attribute dissimilarities",
     "dropping every non-numeric attribute",
+    "a weighted formula that combines the per-attribute dissimilarities",
     "converting everything to nominal",
     "using only the cosine measure"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الشريحة بتقول إن الداتا ممكن تجمع nominal و binary و numeric و ordinal، فبنستخدم صيغة موزونة بتجمع تأثير كل خصيصة."
   },
   {
@@ -498,12 +498,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "A document is represented for cosine similarity by:",
    "options": [
-    "a vector whose entries record the frequency of each term in the document",
-    "its file size",
     "its creation date",
-    "the number of paragraphs"
+    "the number of paragraphs",
+    "a vector whose entries record the frequency of each term in the document",
+    "its file size"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الشريحة بتقول إن المستند بيتحول لمتجه تكرارات للمصطلحات، وده اللي بنقيس بيه التشابه بين مستندين."
   },
   {
@@ -512,12 +512,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Cosine similarity is described as:",
    "options": [
-    "a nonmetric measure that compares documents by the angle between their vectors",
-    "a metric that satisfies the triangle inequality",
     "a measure of central tendency",
+    "a metric that satisfies the triangle inequality",
+    "a nonmetric measure that compares documents by the angle between their vectors",
     "a type of attribute"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الشريحة بتسميها nonmetric لأنها مش مسافة بالمعنى الرياضي، لكنها مقياس تشابه بيقيس جيب تمام الزاوية بين المتجهين."
   },
   {
@@ -528,8 +528,8 @@ window.REVISION_BANK = {
    "options": [
     "0.94",
     "0.33",
-    "1.00",
-    "0.50"
+    "0.50",
+    "1.00"
    ],
    "answer": 0,
    "why": "الحساب على الشريحة بيطلّع cos = 0.94، يعني المستندين قريبين جدًا في اتجاه المصطلحات."
@@ -540,12 +540,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "On the mixed-type example, the lecture notes that objects 1 and 4 are:",
    "options": [
-    "the most similar",
+    "missing",
     "the least similar",
-    "identical",
-    "missing"
+    "the most similar",
+    "identical"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الشريحة بتقول إن الكائنين 1 و4 الأكثر تشابهًا، وبعدها بتسأل مين الأقل تشابهًا عشان تتأكد إنك فاهم المصفوفة."
   },
   {
@@ -554,12 +554,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Central tendency measures the ______ of the data.",
    "options": [
-    "location",
     "spread",
-    "shape of the tail only",
-    "number of attributes"
+    "location",
+    "number of attributes",
+    "shape of the tail only"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الشريحة بتقسم الإحصاء الوصفي: central tendency للموقع، و dispersion للتشتت، والاتنين بيكملوا بعض."
   },
   {

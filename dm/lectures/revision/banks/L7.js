@@ -8,12 +8,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "KNN classifies a new, unseen instance based on:",
    "options": [
+    "the mean of the whole dataset",
     "the classes of its nearest neighbouring instances in the training dataset",
     "a decision boundary learned in advance",
-    "the mean of the whole dataset",
     "a set of rules written by an expert"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الشريحة بتعرّفه كخوارزمية supervised بتصنّف الحالة الجديدة على أساس فئات أقرب الجيران في بيانات التدريب."
   },
   {
@@ -22,12 +22,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "The first step of the KNN algorithm is to:",
    "options": [
-    "store the labelled training instances",
     "build a decision tree",
     "compute the mean of the target",
-    "normalize the target"
+    "normalize the target",
+    "store the labelled training instances"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الخطوات على الشريحة: تخزين الأمثلة المتسمّية، استقبال الحالة الجديدة، حساب المسافة لكل مثال، اختيار أقرب k، والتصويت."
   },
   {
@@ -36,12 +36,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "After computing the distance from every training instance, KNN:",
    "options": [
+    "splits the data into bins",
     "identifies the k nearest neighbours and lets them vote",
     "fits a line through the data",
-    "removes the farthest instances from the dataset",
-    "splits the data into bins"
+    "removes the farthest instances from the dataset"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الفكرة إن الجيران الأقرب هما اللي بيحددوا الفئة، فبنختارهم وبعدين بناخد تصويتهم."
   },
   {
@@ -50,12 +50,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "In the university example, the two features used for each student are:",
    "options": [
-    "number of hours studied and attendance",
     "height and weight",
     "income and age",
+    "number of hours studied and attendance",
     "price and tax"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الشريحة بتقول إن كل طالب بيتمثل بخصيصتين، والهدف تصنيفه لـ Pass أو Fail."
   },
   {
@@ -64,12 +64,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "In the KNN example, the distance used to compare students is:",
    "options": [
-    "Euclidean distance",
-    "cosine similarity",
     "Hamming distance",
-    "Manhattan distance"
+    "cosine similarity",
+    "Manhattan distance",
+    "Euclidean distance"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الشريحة بتقول suppose we use Euclidean distance، وبعدها بتعرض جدول المسافات والـ class الفعلي."
   },
   {
@@ -80,8 +80,8 @@ window.REVISION_BANK = {
    "options": [
     "the chosen distance metric",
     "the number of rows only",
-    "the number of classes only",
-    "the programming language"
+    "the programming language",
+    "the number of classes only"
    ],
    "answer": 0,
    "why": "الشريحة بتقول إن اختيار مقياس المسافة قرار حرج، لأنه هو اللي بيحدد مين الجيران الأقرب."
@@ -93,9 +93,9 @@ window.REVISION_BANK = {
    "stem": "The hyperparameter K represents:",
    "options": [
     "the number of nearest neighbours considered when classifying a new instance",
-    "the number of classes",
+    "the number of training rows",
     "the number of features",
-    "the number of training rows"
+    "the number of classes"
    ],
    "answer": 0,
    "why": "التعريف على الشريحة: k هو عدد الجيران اللي بنبص لهم، واختياره من أهم قرارات KNN."
@@ -106,12 +106,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Choosing K is described as:",
    "options": [
-    "one of the most important decisions in KNN, a bias-variance trade-off",
-    "irrelevant to the result",
     "fixed at 3 by definition",
-    "decided by the database"
+    "one of the most important decisions in KNN, a bias-variance trade-off",
+    "decided by the database",
+    "irrelevant to the result"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الشريحة بتعنونها bias-variance trade-off: k صغير بيبقى حساس للضوضاء، وكبير بيبقى أكثر ثباتًا لكن أقل حساسية للتفاصيل."
   },
   {
@@ -120,12 +120,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Which of these is listed as an advantage of KNN?",
    "options": [
-    "simple, intuitive and easy to implement, with no explicit model-building process",
-    "fast prediction on large datasets",
     "small storage requirement",
-    "handles high dimensions perfectly"
+    "simple, intuitive and easy to implement, with no explicit model-building process",
+    "handles high dimensions perfectly",
+    "fast prediction on large datasets"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "المزايا على الشريحة: بسيط وبديهي وسهل التنفيذ، ومفيش عملية بناء موديل صريحة."
   },
   {
@@ -134,12 +134,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Which of these is listed as a disadvantage of KNN?",
    "options": [
+    "it requires a kernel function",
     "prediction can be computationally expensive and the whole training set must be stored",
     "it needs a decision tree",
-    "it cannot handle classification",
-    "it requires a kernel function"
+    "it cannot handle classification"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "العيوب: التنبؤ مكلّف حسابيًا، ولازم نخزن بيانات التدريب كلها، وده بيكبر مع حجم الداتا."
   },
   {
@@ -162,12 +162,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "The curse of dimensionality hurts KNN because in high dimensions:",
    "options": [
-    "the concept of proximity becomes less informative",
     "the dataset becomes smaller",
+    "the distance becomes zero",
     "the classes disappear",
-    "the distance becomes zero"
+    "the concept of proximity becomes less informative"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "لما الأبعاد تزيد المسافات بتتقارب والقرب بيفقد معناه، فالخوارزمية اللي أساسها المسافة بتضعف."
   },
   {
@@ -176,12 +176,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Feature normalization matters in KNN because:",
    "options": [
-    "distance calculations are directly affected by the magnitude of feature values",
-    "it reduces the number of rows",
+    "it removes outliers",
     "it encodes categories",
-    "it removes outliers"
+    "it reduces the number of rows",
+    "distance calculations are directly affected by the magnitude of feature values"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "خصيصة بمقياس كبير بتسيطر على المسافة، فتطبيع الخصائص بيخلي كل خصيصة تشارك بعدل."
   },
   {
@@ -190,12 +190,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Distance-weighted KNN differs from plain KNN because:",
    "options": [
+    "it removes the neighbours",
     "closer neighbours get more influence than farther ones",
-    "all neighbours get exactly one vote",
     "the farthest neighbour decides",
-    "it removes the neighbours"
+    "all neighbours get exactly one vote"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الشريحة بتقول إن KNN العادي بيدي كل الجيران نفس الصوت، أما الموزون فبيدي القريب وزن أكبر."
   },
   {
@@ -205,9 +205,9 @@ window.REVISION_BANK = {
    "stem": "SVM is described as:",
    "options": [
     "a supervised learning algorithm used for classification and regression",
-    "an unsupervised clustering method",
     "a data cleaning tool",
-    "a feature encoding method"
+    "a feature encoding method",
+    "an unsupervised clustering method"
    ],
    "answer": 0,
    "why": "الشريحة بتعرّفه كخوارزمية supervised قوية للتصنيف، ومعاها regression في صورة SVR."
@@ -218,12 +218,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Given labelled data, there are infinitely many separating hyperplanes; SVM picks:",
    "options": [
-    "the one that is farthest from the closest points of each class",
+    "a random one",
     "the first one it finds",
     "the one with the largest slope",
-    "a random one"
+    "the one that is farthest from the closest points of each class"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "ده مبدأ SVM على الشريحة: مش أي حد فاصل، لكن الحد اللي عنده أكبر هامش من أقرب نقاط كل فئة."
   },
   {
@@ -232,12 +232,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "A hyperplane is:",
    "options": [
-    "the decision boundary that separates the classes",
-    "a cluster centre",
     "a distance metric",
+    "a cluster centre",
+    "the decision boundary that separates the classes",
     "a class label"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "التعريف على الشريحة، وبيتمثل رياضيًا بمعادلة فيها أوزان المتغيّرات."
   },
   {
@@ -247,9 +247,9 @@ window.REVISION_BANK = {
    "stem": "SVM classifies a new observation using:",
    "options": [
     "the sign of the decision function",
-    "the Euclidean distance only",
+    "the mean of the class",
     "the number of support vectors",
-    "the mean of the class"
+    "the Euclidean distance only"
    ],
    "answer": 0,
    "why": "الشريحة بتقول إن قاعدة التصنيف بتعتمد على إشارة الدالة: إشارة موجبة فئة +1، وسالبة الفئة التانية."
@@ -261,9 +261,9 @@ window.REVISION_BANK = {
    "stem": "The maximum-margin principle says SVM searches for the hyperplane that:",
    "options": [
     "maximizes the distance (margin) between the decision boundary and the closest points",
+    "touches every point",
     "minimizes the number of support vectors",
-    "passes through the origin",
-    "touches every point"
+    "passes through the origin"
    ],
    "answer": 0,
    "why": "الشريحة بتسميها أهم فكرة في SVM: مش أي حد فاصل، لكن الحد اللي بيبعد عن أقرب نقاط الفئتين بأكبر مسافة."
@@ -274,12 +274,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Why is SVM effective on high-dimensional data?",
    "options": [
-    "the complexity of the trained classifier depends on the number of support vectors, not on the dimensionality",
     "because it removes the extra dimensions",
     "because it uses KNN inside",
-    "because it ignores the data"
+    "because it ignores the data",
+    "the complexity of the trained classifier depends on the number of support vectors, not on the dimensionality"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الشريحة بتقول إن تعقيد المصنّف بيتحدد بعدد الـ support vectors، مش بعدد الأبعاد، وده اللي بيخليه يشتغل كويس في الأبعاد العالية."
   },
   {
@@ -288,12 +288,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "When classes are non-linearly separable in the original space, for example concentric circles, the fix is to:",
    "options": [
-    "map the data into a higher-dimensional space where it is linearly separable",
     "use fewer features",
     "remove the smaller class",
-    "increase K"
+    "increase K",
+    "map the data into a higher-dimensional space where it is linearly separable"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الشريحة بتقول إن الحدود الخطية بتفشل في الحالة دي، فالحل رفع الداتا لمساحة أعلى فيها الفصل ممكن."
   },
   {
@@ -302,12 +302,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "A kernel function lets SVM do the transformation:",
    "options": [
-    "mathematically, without explicitly creating all the new features",
     "by deleting the old features first",
-    "only after normalizing the labels",
-    "by storing every new dimension"
+    "mathematically, without explicitly creating all the new features",
+    "by storing every new dimension",
+    "only after normalizing the labels"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "ده اللي بيميز الـ kernel: بيحسب في المساحة الأصلية من غير ما يبني الإحداثيات العالية صراحة."
   },
   {
@@ -316,12 +316,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "The kernel is described as:",
    "options": [
-    "the dot product in feature space, computed without going to feature space",
     "the Euclidean distance in the original space",
     "the number of support vectors",
+    "the dot product in feature space, computed without going to feature space",
     "the margin width"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الشريحة بتكتب K(xi,xj) = φ(xi)·φ(xj) وبتسميها dot product في مساحة الخصائص من غير ما ندخلها."
   },
   {
@@ -330,12 +330,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "The original SVM formulation is:",
    "options": [
-    "a binary classifier that can be extended to multiclass classification",
-    "a multiclass classifier from the start",
+    "a regression-only method",
     "a clustering algorithm",
-    "a regression-only method"
+    "a binary classifier that can be extended to multiclass classification",
+    "a multiclass classifier from the start"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الشريحة بتقول إن الصيغة الأصلية ثنائية، لكنها بتتوسّع لتصنيف أكتر من فئتين، زي تصنيف الأخبار."
   },
   {
@@ -344,12 +344,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Feature scaling matters in SVM because:",
    "options": [
-    "a feature with a much larger scale can dominate the expression",
     "it changes the class labels",
     "it removes support vectors",
+    "a feature with a much larger scale can dominate the expression",
     "it makes the data linear"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الشريحة بتضرب مثال العمر من 18 لـ 60 والدخل اللي بمقياس أكبر بكتير، والمقياس الكبير بيطغى على حساب المسافة."
   },
   {
@@ -358,12 +358,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "In the comparison between KNN and SVM, KNN classification depends on:",
    "options": [
-    "the neighbouring observations around the new point",
+    "the number of classes",
     "a learned decision boundary determined by support vectors",
-    "a kernel matrix only",
-    "the number of classes"
+    "the neighbouring observations around the new point",
+    "a kernel matrix only"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الشريحة بتقابل الاتنين: KNN بيسأل على الجيران حوالي النقطة الجديدة، وSVM على الحد اللي اتعلمه من الـ support vectors."
   },
   {
@@ -372,12 +372,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Which of these is listed as a limitation of SVM?",
    "options": [
+    "it cannot be used for classification at all",
     "training can be computationally expensive on large datasets",
-    "it cannot handle non-linear classification",
     "it fails in high-dimensional spaces",
-    "it cannot be used for classification at all"
+    "it cannot handle non-linear classification"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الشريحة بتعدّد المزايا والعيوب، والتدريب على داتا كبيرة مكلّف، ومحتاج اختيار kernel وبارامترات بعناية."
   },
   {
@@ -386,12 +386,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Model evaluation is:",
    "options": [
-    "a method of assessing the correctness of models on test data",
+    "a distance metric",
     "a way of training the model",
     "a feature selection step",
-    "a distance metric"
+    "a method of assessing the correctness of models on test data"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "التعريف على الشريحة، وبيشترط إن بيانات الاختبار تكون نقاط ما شافهاش الموديل قبل كده."
   },
   {
@@ -400,12 +400,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Choosing the right evaluation metric:",
    "options": [
-    "is crucial and often depends on the problem being solved",
     "is the same for every problem",
-    "does not affect the conclusion",
-    "is decided by the dataset size only"
+    "is crucial and often depends on the problem being solved",
+    "is decided by the dataset size only",
+    "does not affect the conclusion"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الشريحة بتقول إن الموديلات بتتقاس بمقاييس كتير، لكن اختيار المقياس الصح بيعتمد على طبيعة المشكلة."
   },
   {
@@ -416,8 +416,8 @@ window.REVISION_BANK = {
    "options": [
     "the number of test cases correctly and incorrectly classified",
     "the number of features",
-    "the size of the margin",
-    "the value of K"
+    "the value of K",
+    "the size of the margin"
    ],
    "answer": 0,
    "why": "التعريف على الشريحة: مصفوفة بتوضح الصح والغلط في التصنيف، ومنها بتطلع المقاييس."
@@ -428,12 +428,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Precision asks:",
    "options": [
-    "of all patients predicted to have the disease, how many actually have it",
-    "of all patients who actually have the disease, how many were found",
     "how many rows the model stored",
-    "how wide the margin is"
+    "how wide the margin is",
+    "of all patients who actually have the disease, how many were found",
+    "of all patients predicted to have the disease, how many actually have it"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الشريحة بتسميها Exactness: نسبة اللي اتقال عليه إيجابي وكان إيجابي فعلًا."
   },
   {
@@ -443,9 +443,9 @@ window.REVISION_BANK = {
    "stem": "Recall asks:",
    "options": [
     "of all patients who actually have the disease, how many the model identified correctly",
-    "of all positive predictions, how many were right",
+    "the total accuracy",
     "how many negatives were predicted",
-    "the total accuracy"
+    "of all positive predictions, how many were right"
    ],
    "answer": 0,
    "why": "الشريحة بتسميها Completeness: القدرة على لقاء كل الحالات الإيجابية الحقيقية."
@@ -456,12 +456,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Accuracy in the classifier metrics is computed as:",
    "options": [
-    "(TP + TN) / All",
     "(TP + FP) / All",
     "TP / P",
+    "(TP + TN) / All",
     "TN / N"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الشريحة بتكتب المعادلة صريحة: نسبة tuples الاختبار اللي اتصنفت صح."
   },
   {
@@ -470,12 +470,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "The error rate equals:",
    "options": [
-    "1 minus accuracy, which is (FP + FN) / All",
     "accuracy divided by two",
-    "TP / P",
-    "TN / N"
+    "TN / N",
+    "1 minus accuracy, which is (FP + FN) / All",
+    "TP / P"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الشريحة بتكتب الاتنين: error rate = 1 – accuracy، وهي نفسها (FP+FN)/All."
   },
   {
@@ -485,9 +485,9 @@ window.REVISION_BANK = {
    "stem": "The F measure (F1 score) is:",
    "options": [
     "the harmonic mean of precision and recall",
+    "accuracy minus error rate",
     "the arithmetic mean of precision and recall",
-    "the product of precision and recall",
-    "accuracy minus error rate"
+    "the product of precision and recall"
    ],
    "answer": 0,
    "why": "الشريحة بتعرّفه كـ harmonic mean للـ precision والـ recall، يعني بيوازن بينهم في رقم واحد."
@@ -498,12 +498,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "The class imbalance problem appears when:",
    "options": [
-    "one class is rare, such as fraud or HIV-positive cases",
-    "the dataset has too many features",
     "the margin is too wide",
+    "the dataset has too many features",
+    "one class is rare, such as fraud or HIV-positive cases",
     "K is too large"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الشريحة بتقول إن فيه فئة نادرة والأغلبية من الفئة السالبة، وده اللي بيخلي الدقة مضللة."
   },
   {
@@ -512,12 +512,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Sensitivity is:",
    "options": [
-    "the true positive recognition rate, TP / P",
-    "the true negative recognition rate, TN / N",
     "(TP + TN) / All",
-    "TP / (TP + FP)"
+    "the true negative recognition rate, TN / N",
+    "TP / (TP + FP)",
+    "the true positive recognition rate, TP / P"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الشريحة بتكتب Sensitivity = TP/P، وبتحط السؤال بصيغة: من كل المرضى اللي عندهم المرض فعلًا، كام واحد اتحدد صح."
   },
   {
@@ -526,12 +526,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Specificity is:",
    "options": [
+    "the error rate",
     "the true negative recognition rate, TN / N",
     "the true positive rate",
-    "precision",
-    "the error rate"
+    "precision"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الشريحة بتكتب Specificity = TN/N، يعني من كل اللي مش عندهم المرض، كام واحد اتحدد كسليم صح."
   },
   {
@@ -541,8 +541,8 @@ window.REVISION_BANK = {
    "stem": "The accuracy paradox describes a case where accuracy rises from 98% to 98.5%:",
    "options": [
     "while the model has actually stopped working",
-    "because the dataset got smaller",
     "because K was reduced",
+    "because the dataset got smaller",
     "because precision equals recall"
    ],
    "answer": 0,
@@ -554,12 +554,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "The Cumulative Accuracy Profile (CAP) is used to:",
    "options": [
-    "visualize the discriminative power of a model",
+    "choose K",
     "train the model",
-    "normalize the features",
-    "choose K"
+    "visualize the discriminative power of a model",
+    "normalize the features"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الشريحة بتقول إنه بيرسم عدد النتائج الإيجابية التراكمي على المحور الرأسي مقابل العدد التراكمي لبارامتر التصنيف على الأفقي."
   },
   {

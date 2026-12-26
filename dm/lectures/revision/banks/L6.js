@@ -8,12 +8,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "The General View slide splits machine learning algorithms by one question:",
    "options": [
-    "whether the target labels are known or not",
-    "whether the data is numeric",
     "whether the algorithm is fast",
+    "whether the data is numeric",
+    "whether the target labels are known or not",
     "whether the model is linear"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الشريحة بتقسم الخوارزميات لـ supervised لو الـ target labels معروفة، و unsupervised لو مش معروفة، وده الفرق الوحيد اللي بتقيسه."
   },
   {
@@ -37,9 +37,9 @@ window.REVISION_BANK = {
    "stem": "Customer segmentation and market basket analysis are given as examples of:",
    "options": [
     "clustering and association, under unsupervised learning",
-    "classification and regression",
     "encoding and normalization",
-    "filter and wrapper selection"
+    "filter and wrapper selection",
+    "classification and regression"
    ],
    "answer": 0,
    "why": "الشريحة بتحط clustering و association تحت الـ unsupervised، وأمثلتها تقسيم العملاء وتحليل سلة السوق."
@@ -50,12 +50,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "The key difference between supervised and unsupervised learning on the comparison slide is:",
    "options": [
-    "whether the input data is labelled",
     "the number of rows",
     "the programming language",
+    "whether the input data is labelled",
     "the size of the model"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الجدول بيقارن: supervised داتا متسمّية وبتستخدم للتنبؤ، unsupervised داتا غير متسمّية وبتستخدم للتحليل."
   },
   {
@@ -64,12 +64,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "In unsupervised learning, the number of classes is:",
    "options": [
-    "unknown",
-    "known in advance",
     "always two",
-    "always equal to the number of rows"
+    "always equal to the number of rows",
+    "unknown",
+    "known in advance"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "من صفوف المقارنة: supervised عنده عدد فئات معروف، و unsupervised العدد مجهول، وده اللي بيخلي التجميع مفتوح."
   },
   {
@@ -79,9 +79,9 @@ window.REVISION_BANK = {
    "stem": "In classification the output variable is categorical, meaning:",
    "options": [
     "the target is one of two or more classes",
-    "the target is a real number",
     "the target is always missing",
-    "the target is a probability only"
+    "the target is a probability only",
+    "the target is a real number"
    ],
    "answer": 0,
    "why": "الشريحة بتقول إن الـ target في التصنيف واحد من فئتين أو أكتر، زي spam أو مش spam، وده اللي بيفرقه عن الـ regression."
@@ -92,12 +92,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Predicting the value of a house or a student's mark is given as an example of:",
    "options": [
-    "regression",
-    "classification",
     "clustering",
+    "classification",
+    "regression",
     "association"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "القيم دي continuous، فبتقع تحت الـ regression، ومعاها خوارزميات زي linear و polynomial regression."
   },
   {
@@ -107,8 +107,8 @@ window.REVISION_BANK = {
    "stem": "In the classification definition, a record is characterised by a tuple (x, y) where:",
    "options": [
     "x is the attribute set and y is the class label",
-    "x is the class label and y is the attribute set",
     "x is the row id and y is the column",
+    "x is the class label and y is the attribute set",
     "both are class labels"
    ],
    "answer": 0,
@@ -120,12 +120,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Which set of names refers to the attribute set x?",
    "options": [
-    "attribute, predictor, independent variable, input",
-    "class, response, target, output",
     "label, class, dependent variable",
-    "mean, median, mode"
+    "mean, median, mode",
+    "attribute, predictor, independent variable, input",
+    "class, response, target, output"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الشريحة بتجمع الأسماء دي تحت x، والـ y ليها أسماء تانية: class، response، dependent variable، target، output."
   },
   {
@@ -134,12 +134,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "The task of classification, as stated on the slide, is to:",
    "options": [
-    "learn a model that maps each attribute set x into one of the predefined class labels y",
     "find frequent itemsets",
-    "reduce the number of dimensions",
-    "cluster the records"
+    "learn a model that maps each attribute set x into one of the predefined class labels y",
+    "cluster the records",
+    "reduce the number of dimensions"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "ده نص المهمة على الشريحة: موديل بياخد أي x ويحطه في فئة من الفئات المعرفة مقدمًا."
   },
   {
@@ -148,12 +148,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Model construction, the first step of the two-step process, uses:",
    "options": [
-    "the training set, where each tuple belongs to a predefined class",
     "the test set only",
+    "the training set, where each tuple belongs to a predefined class",
     "unlabelled data",
     "the outliers"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "البناء بيستخدم الـ training set، وكل tuple فيه تابع لفئة محددة بالـ class label، وده اللي بيتعلم منه."
   },
   {
@@ -162,12 +162,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "A classification model can be represented as:",
    "options": [
-    "classification rules, decision trees, or mathematical formulae",
-    "only a decision tree",
     "only a neural network",
-    "only a table"
+    "classification rules, decision trees, or mathematical formulae",
+    "only a table",
+    "only a decision tree"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الشريحة بتعدّد التمثيلات التلاتة دي، وكلها أشكال لنفس الموديل اللي اتعلم من الداتا."
   },
   {
@@ -176,12 +176,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "The accuracy rate of a model is:",
    "options": [
-    "the percentage of test set samples that are correctly classified",
-    "the number of training rows",
     "the time taken to train",
-    "the number of attributes"
+    "the number of attributes",
+    "the number of training rows",
+    "the percentage of test set samples that are correctly classified"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "التعريف على الشريحة: نسبة عينات الاختبار اللي الموديل صنّفها صح، ودي اللي بنحكم بيها على الموديل."
   },
   {
@@ -190,12 +190,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Why must the test set be independent of the training set?",
    "options": [
-    "otherwise the accuracy measures memorisation, which is overfitting",
-    "otherwise the model cannot be trained",
+    "otherwise the data is categorical",
     "otherwise the labels are missing",
-    "otherwise the data is categorical"
+    "otherwise the accuracy measures memorisation, which is overfitting",
+    "otherwise the model cannot be trained"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "لو استخدمنا نفس الداتا، إحنا بنقيس حفظ الموديل مش قدرته على التعميم، وده الـ overfitting اللي الشريحة بتحذّر منه."
   },
   {
@@ -204,12 +204,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Which category of classification algorithms recursively splits data based on feature values?",
    "options": [
-    "tree-based",
-    "probabilistic",
     "distance-based",
-    "ensemble-based"
+    "tree-based",
+    "ensemble-based",
+    "probabilistic"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الجدول على الشريحة بيقول إن الـ tree-based بتقسم البيانات بشكل متكرر على قيم الخصائص، وأمثلتها ID3 و C4.5 و CART."
   },
   {
@@ -218,12 +218,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Naive Bayes belongs to which category in the table?",
    "options": [
-    "probabilistic",
+    "boundary-based",
     "tree-based",
     "distance-based",
-    "boundary-based"
+    "probabilistic"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الـ probabilistic بيحسب احتمال انتماء الحالة لكل فئة، و Naive Bayes هو المثال المذكور."
   },
   {
@@ -232,12 +232,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Which category classifies an instance based on similarity to known instances?",
    "options": [
+    "boundary-based",
     "distance-based",
-    "probabilistic",
     "ensemble-based",
-    "boundary-based"
+    "probabilistic"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "ده وصف الـ distance-based في الجدول، ومثاله k-NN، لأنه بيقيس القرب من الأمثلة المعروفة."
   },
   {
@@ -246,12 +246,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "SVM is listed in the table under:",
    "options": [
+    "neural network-based",
     "boundary-based",
     "tree-based",
-    "neural network-based",
     "probabilistic"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الـ boundary-based بيدور على حد فاصل بين الفئات، ومثالها SVM و logistic regression."
   },
   {
@@ -260,12 +260,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Random Forest, AdaBoost and Gradient Boosting appear in the table as:",
    "options": [
+    "probabilistic",
     "ensemble-based methods that combine multiple classifiers",
-    "tree-based only",
     "distance-based",
-    "probabilistic"
+    "tree-based only"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الـ ensemble بيجمع أكتر من مصنّف عشان يحسّن التنبؤ، والجدول بيحط التلاتة تحت الخانة دي."
   },
   {
@@ -274,12 +274,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "The lecture stresses that the categories of classification algorithms are:",
    "options": [
-    "not completely mutually exclusive, and best understood as methodological perspectives",
     "a strict taxonomy with no overlap",
+    "not completely mutually exclusive, and best understood as methodological perspectives",
     "only four in number",
     "unrelated to the algorithms"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الشريحة بتقول إن التقسيمة مش صارمة، وبتدي أمثلة على التداخل زي Random Forest اللي tree و ensemble في نفس الوقت."
   },
   {
@@ -288,12 +288,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "A decision tree is described as:",
    "options": [
-    "a tree-like structure used as a model for classifying data",
     "a table of probabilities",
     "a distance matrix",
-    "a linear equation only"
+    "a linear equation only",
+    "a tree-like structure used as a model for classifying data"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "التعريف على الشريحة: هيكل شجري بيستخدم كموديل للتصنيف، وبيقسم الداتا لفروع صغيرة تحت بعض."
   },
   {
@@ -302,12 +302,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Which node type has two or more branches?",
    "options": [
-    "decision node",
+    "none of them",
     "leaf node",
     "root node only",
-    "none of them"
+    "decision node"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الشريحة بتفرّق: الـ decision nodes ليها فرعين أو أكتر، والـ leaf هي النهاية، والـ root هو decision node في أعلى مستوى."
   },
   {
@@ -317,9 +317,9 @@ window.REVISION_BANK = {
    "stem": "A decision tree can be used for:",
    "options": [
     "both classification and regression",
-    "classification only",
+    "clustering only",
     "regression only",
-    "clustering only"
+    "classification only"
    ],
    "answer": 0,
    "why": "الشريحة بتقول إنها بتشتغل في الحالتين، ولو الهدف رقمي بتتسمى Regression Tree."
@@ -330,12 +330,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Entropy is a measure of:",
    "options": [
-    "impurity of a node, meaning the heterogeneity at that node",
     "the size of the dataset",
-    "the number of attributes",
-    "the accuracy of the model"
+    "the accuracy of the model",
+    "impurity of a node, meaning the heterogeneity at that node",
+    "the number of attributes"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "التعريف على الشريحة: مقياس عدم النقاء، يعني قد إيه اللي جوه الـ node مختلفين عن بعض."
   },
   {
@@ -344,12 +344,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "An entropy of zero implies:",
    "options": [
-    "a pure class, where all members are of the same category",
     "maximum heterogeneity",
-    "a missing value",
-    "a categorical attribute"
+    "a categorical attribute",
+    "a pure class, where all members are of the same category",
+    "a missing value"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الشريحة بتقول إن الصفر معناه نقي تمامًا، وكل ما الرقم يعلى النقاء يقل والخلط يزيد."
   },
   {
@@ -358,12 +358,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Information gain measures:",
    "options": [
-    "the reduction in entropy by splitting a dataset on a given attribute",
-    "the number of branches",
     "the depth of the tree",
-    "the size of the training set"
+    "the number of branches",
+    "the size of the training set",
+    "the reduction in entropy by splitting a dataset on a given attribute"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "التعريف على الشريحة: مقدار الانخفاض في الـ entropy لما نقسم الداتا على قيمة خاصية معينة."
   },
   {
@@ -372,12 +372,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Building a decision tree is about finding the attribute that returns:",
    "options": [
-    "the highest information gain, i.e. the most homogeneous branches",
     "the lowest information gain",
+    "the highest information gain, i.e. the most homogeneous branches",
     "the most branches",
     "the fewest leaves"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الشريحة بتقول إن البناء كله قايم على السؤال ده: أنهي خاصية بتطلع أنضف فروع."
   },
   {
@@ -386,12 +386,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "The basic decision tree algorithm is described as greedy, which means:",
    "options": [
-    "it makes the choice that looks best at the moment, with no backtracking",
-    "it uses all attributes at once",
     "it always finds the global optimum",
-    "it never splits"
+    "it never splits",
+    "it uses all attributes at once",
+    "it makes the choice that looks best at the moment, with no backtracking"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الشريحة بتوصفه كـ greedy بيبني من فوق لتحت، وبياخد أحسن قرار قدامه في كل خطوة من غير رجوع."
   },
   {
@@ -401,9 +401,9 @@ window.REVISION_BANK = {
    "stem": "Attributes used for splitting must be categorical; continuous ones are:",
    "options": [
     "discretized in advance",
+    "used without change",
     "dropped",
-    "converted to class labels",
-    "used without change"
+    "converted to class labels"
    ],
    "answer": 0,
    "why": "الشريحة بتقول إن الخاصية المستمرة لازم تتحول لقيم متقطعة قبل ما تدخل في التقسيم."
@@ -414,12 +414,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Which of these is a stopping condition for partitioning?",
    "options": [
-    "all samples for a given node belong to the same class",
-    "the tree has more than ten nodes",
+    "the accuracy is above zero",
     "the dataset has more than two attributes",
-    "the accuracy is above zero"
+    "the tree has more than ten nodes",
+    "all samples for a given node belong to the same class"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الشريحة بتعدّد تلات شروط: كل العينات نفس الفئة، أو خلصت الخصائص، أو مفيش عينات فضلت."
   },
   {
@@ -429,8 +429,8 @@ window.REVISION_BANK = {
    "stem": "ID3 builds decision trees using:",
    "options": [
     "a top-down greedy search with no backtracking",
-    "a bottom-up search",
     "random splits",
+    "a bottom-up search",
     "a distance matrix"
    ],
    "answer": 0,
@@ -442,12 +442,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "In the ID3 steps, after computing entropy for the dataset you:",
    "options": [
-    "compute entropy and information gain for each attribute, then split on the maximum gain",
+    "stop the algorithm",
     "split immediately on the first attribute",
     "delete the attribute with the lowest gain",
-    "stop the algorithm"
+    "compute entropy and information gain for each attribute, then split on the maximum gain"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الخطوات على الشريحة: entropy للداتا، وبعدها لكل خاصية entropy و gain، والتقسيم على أعلى gain، والتكرار."
   },
   {
@@ -456,12 +456,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "The ID3 example dataset on the slide predicts:",
    "options": [
-    "whether to play golf, from outlook, temperature, humidity and wind",
-    "the price of a house",
+    "the student's grade",
     "the customer's income",
-    "the student's grade"
+    "the price of a house",
+    "whether to play golf, from outlook, temperature, humidity and wind"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الجدول فيه أربع predictors والهدف play golf، وهو نفس المثال اللي بيتكرر في خطوات ID3."
   },
   {
@@ -484,12 +484,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "One advantage of the Bayesian approach named on the slide is that it is:",
    "options": [
-    "incremental, so each training example can increase or decrease a hypothesis's probability",
+    "unable to use prior knowledge",
     "always more accurate than every other method",
     "free of assumptions",
-    "unable to use prior knowledge"
+    "incremental, so each training example can increase or decrease a hypothesis's probability"
    ],
-   "answer": 0,
+   "answer": 3,
    "why": "الشريحة بتقول إن كل مثال تدريب بيعدّل الاحتمال، فالمعرفة السابقة بتتدمج مع اللي بنشوفه."
   },
   {
@@ -512,12 +512,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "In the 1000-person example, the point of the calculation is to show that:",
    "options": [
+    "probabilities are always equal",
     "the same evidence gives different probabilities depending on the class you condition on",
-    "the sample size does not matter",
     "Bayes' rule cannot be applied",
-    "probabilities are always equal"
+    "the sample size does not matter"
    ],
-   "answer": 0,
+   "answer": 1,
    "why": "الحساب بيتعمل للذكور وللإناث وبيطلع أرقام مختلفة، وده اللي بيخلي قاعدة Bayes أساس للتصنيف."
   },
   {
@@ -526,12 +526,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "Classification by maximum posteriori means choosing the class that maximises:",
    "options": [
-    "P(Ci|X)",
-    "P(X)",
     "P(X|Ci) alone",
+    "P(X)",
+    "P(Ci|X)",
     "the number of attributes"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الشريحة بتقول إن المطلوب نلاقي الفئة اللي ليها أعلى posterior، وبعدها بتوضح إن P(X) ثابتة فبتتشال من المقارنة."
   },
   {
@@ -540,12 +540,12 @@ window.REVISION_BANK = {
    "type": "mcq",
    "stem": "In the default example, the posterior probability is computed as:",
    "options": [
-    "likelihood multiplied by the prior, divided by the marginal likelihood",
     "prior divided by the likelihood",
     "the sum of the priors",
+    "likelihood multiplied by the prior, divided by the marginal likelihood",
     "the marginal likelihood alone"
    ],
-   "answer": 0,
+   "answer": 2,
    "why": "الشريحة بتكتب العملية بالأرقام: 0.25 × 0.33 مقسومة على 0.21 وتطلع 0.39."
   },
   {
@@ -555,9 +555,9 @@ window.REVISION_BANK = {
    "stem": "The zero-probability problem in Naive Bayes is solved by:",
    "options": [
     "Laplacian correction, adding 1 to each case before dividing",
-    "deleting the attribute",
+    "ignoring the class",
     "using a decision tree",
-    "ignoring the class"
+    "deleting the attribute"
    ],
    "answer": 0,
    "why": "الشريحة بتقول إن أي احتمال شرطي بصفر بيمسح الناتج، والحل إضافة واحد لكل حالة، فالأرقام تفضل قريبة من الأصلية."

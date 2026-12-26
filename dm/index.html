@@ -862,10 +862,22 @@ body.body-home {
     background: var(--card);
 }
 
+/* the quiz scrolls: it needs a tall frame, not a slide-shaped one */
+
+.panel iframe[data-id="quiz"] {
+    height: calc(100vh - 150px);
+    min-height: 520px;
+}
+
 @media (max-width: 760px) {
     .frame iframe {
         height: 460px;
         min-height: 0;
+    }
+
+    .panel iframe[data-id="quiz"] {
+        height: 78vh;
+        min-height: 420px;
     }
 }
 
@@ -1299,7 +1311,8 @@ window.PAGE = {
         {"n": 5, "frame": "lectures/lectures/dm5/index.html", "ar": 1.3333333},
         {"n": 6, "slots": [{}, {}]},
         {"n": 7, "slots": [{}, {}]},
-        {"n": 8}
+        {"n": 8},
+        {"n": 9, "id": "quiz", "label": "كويز المراجعة", "frame": "quiz/index.html"}
     ]
 };
 </script>
@@ -1461,7 +1474,7 @@ window.PAGE = {
         tabsEl.innerHTML = '';
         var selected = null;
         page.chapters.forEach(function (chapter) {
-            var button = el('button', 'tab' + (chapter.src ? ' ready' : ''), tabName(chapter.n));
+            var button = el('button', 'tab' + (chapter.src ? ' ready' : ''), chapter.label || tabName(chapter.n));
             button.type = 'button';
             button.setAttribute('role', 'tab');
             button.setAttribute('aria-selected', String(chapter.n === current));
@@ -1500,7 +1513,8 @@ window.PAGE = {
             var holder = el('div', 'frame');
             var frame = document.createElement('iframe');
             frame.src = chapter.frame;
-            frame.title = tabName(chapter.n);
+            frame.title = chapter.label || tabName(chapter.n);
+            if (chapter.id) frame.setAttribute('data-id', chapter.id);
             frame.setAttribute('allow', 'autoplay; fullscreen');
             holder.appendChild(frame);
             panelEl.appendChild(holder);

@@ -371,7 +371,15 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","No
     size();
     window.addEventListener('resize', size);
     window.addEventListener('load', size);
+    /* the first pass runs while the page may still be showing a scrollbar of its own,
+       and a scrollbar narrows the content box: measure again whenever the document's
+       own width changes, and twice more once the images have landed */
+    try {
+        new ResizeObserver(size).observe(document.documentElement);
+    } catch (e) {}
     setTimeout(size, 300);
+    setTimeout(size, 1200);
+    setTimeout(size, 2500);
 })();
 </script>
 </body>

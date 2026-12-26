@@ -1507,58 +1507,40 @@ window.PAGE = {
             return;
         }
         if (d.dm === 'fs-state') return;
-        if (d.type !== 'dm-height') return;
-        if (document.fullscreenElement) return;
-        if (frameSizer.settleUntil && Date.now() < frameSizer.settleUntil) return;
-        var h = Math.ceil(d.h);
-        frameSizer.reported = true;
-        /* a 1px difference is exactly the one that draws a scrollbar inside the frame,
-           so never ignore it, and keep a pixel of slack so rounding cannot bite */
-        if (h > 200 && Math.abs((h + 1) - frameSizer.el.clientHeight) >= 1) {
-            frameSizer.el.style.height = (h + 1) + 'px';
-            frameResize(frameSizer.el);
-        }
+        /* a height report from the lecture document is ignored on purpose: the player
+           fills whatever frame it is given, so its own height is not a fact about the
+           content, and believing it is what made the frame grow without bound */
+        return;
     });
+
+    /* The frame height is computed from the hub's own layout, never from the lecture
+       document. The player inside an iframe fills the frame it is given (flex: 1), so
+       measuring its content and feeding that back grows the frame without limit - that
+       is the runaway that left the play button 168,000 px down the page.
+       Desktop: the frame takes the viewport height minus the hub's own chrome, so the
+       whole player, dock included, is on screen without scrolling. Phone: the deck is
+       width-bound anyway, so the frame takes the deck's own aspect plus the dock. */
+    function frameHeightFor(frame) {
+        var ar = (frameSizer && frameSizer.ar) || 1.3333;
+        if (window.innerWidth > 760) {
+            var top = 0;
+            try { top = frame.getBoundingClientRect().top + window.scrollY; } catch (err) { top = 0; }
+            var foot = document.querySelector('.foot');
+            var footH = foot ? foot.getBoundingClientRect().height + 24 : 24;
+            var avail = window.innerHeight - (top - window.scrollY) - footH - 16;
+            return Math.max(360, Math.round(avail));
+        }
+        var w = frame.clientWidth || panelEl.clientWidth || 340;
+        return Math.round((w - 24) / ar + 150);
+    }
 
     function sizeFrame() {
         if (!frameSizer) return;
         var frame = frameSizer.el;
         if (!frame.isConnected || !frame.clientWidth) return;
-        var wrap = null;
-        try {
-            var doc = frame.contentDocument;
-            wrap = doc && doc.getElementById('stagewrap');
-        } catch (err) {
-            return;
-        }
-        /* nothing measured until the deck is really there: guessing here is what
-           left a deck short and squeezed */
-        if (!wrap) return;
-        var box = wrap.getBoundingClientRect();
-        if (!box.width || !box.height) return;
-        var chrome = Math.max(0, frame.clientHeight - box.height);
-        var need = box.width / frameSizer.ar;
-        if (box.height + 2 < need) {
-            /* the deck has already sized itself by height, so its width is a lie:
-               give it a tall frame first, then measure again on the next pass */
-            frame.style.height = Math.round((frame.clientWidth / frameSizer.ar) * 1.5) + 'px';
-            frameResize(frame);
-            return;
-        }
-        /* the deck measures its own content and reports it, and that number is the one
-           the frame follows - it is the only one that can also go down. This is just the
-           first guess for a deck that has not reported yet */
-        var next;
-        /* a deck that reports owns its height: do not fight it with a guess */
-        if (frameSizer.reported) return;
-        if (frameSizer.since && Date.now() - frameSizer.since > 4000) {
-            /* nothing arrived from the deck: fall back to what the document says */
-            var docEl = doc.documentElement;
-            var full = Math.max(docEl ? docEl.scrollHeight : 0, doc.body ? doc.body.scrollHeight : 0, need + chrome);
-            next = Math.ceil(full) + 1;
-        } else {
-            next = Math.ceil(need + chrome) + 1;
-        }
+        if (document.fullscreenElement) return;
+        if (frameSizer.settleUntil && Date.now() < frameSizer.settleUntil) return;
+        var next = frameHeightFor(frame);
         if (next > 200 && Math.abs(next - frame.clientHeight) >= 1) {
             frame.style.height = next + 'px';
             frameResize(frame);

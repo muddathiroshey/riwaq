@@ -324,6 +324,12 @@ html.fs .panel > :not(.player) { display: none }
    and the stage the deck draws always agree, at every breakpoint */
 html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
     aspect-ratio: var(--slide-ar, 1.2938); }
+
+/* the quiet line that says the page came back to where he stopped */
+.resume-note { margin: 8px 2px 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-2, #6f675e);
+    opacity: 0; animation: resumeIn .35s ease forwards; }
+.resume-note.gone { opacity: 0; transition: opacity .9s ease; }
+@keyframes resumeIn { from { opacity: 0; } to { opacity: 1; } }
 </style>
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
@@ -381,7 +387,7 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
 </div>
 <audio id="aud" preload="auto"></audio>
 <script src="manifest.js?v=9f0b9a8c"></script>
-<script src="player.js?v=a85b8335"></script>
+<script src="player.js?v=7fcd3368"></script>
 <script src="../../revision/banks/L2.js?v=fd5c2602"></script>
 <script src="../../revision/revision.js?v=fd5c2602"></script>
 <script>

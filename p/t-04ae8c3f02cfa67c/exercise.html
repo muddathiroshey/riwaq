@@ -477,6 +477,14 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
     var stepBtn = document.getElementById('stepPlay');
     var curAt = null;
 
+    var CUES = {
+        1: [2.44, 4.09, 6.69, 10.82, 16.44, 19.76, 23.50, 26.68, 30.40, 33.60, 37.96],
+        2: [2.36, 6.46, 8.58, 11.96, 15.23, 18.13, 21.86, 26.33, 29.75],
+        3: [1.47, 6.25, 8.89, 12.21, 15.75, 20.09, 21.91, 25.34, 30.51],
+        4: [1.25, 4.08, 6.81, 11.91, 14.67, 18.51],
+        5: [1.52, 4.75, 10.92, 14.08, 17.68, 19.40],
+    };
+
     var cues = [], cueI = 0, cueStep = null, audioOn = false, introWaiting = false;
 
     function clearTimers() {
@@ -575,11 +583,10 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
     }
 
     /* ---------- the voice, and the beats riding on it --------------------- */
-    function buildCues(step) {
-        var w = step.beats.map(function (b) { return (b.say || '').split(/\s+/).filter(Boolean).length || 5; });
-        var total = w.reduce(function (a, b) { return a + b; }, 0);
-        var acc = 0;
-        return w.map(function (n) { var mid = acc + n / 2; acc += n; return mid / total; });
+    /* the cue for each point is a real second in its own clip: the point's share
+       of the words, snapped to the nearest pause the voice actually takes */
+    function cuesFor(k) {
+        return CUES[k] ? CUES[k].slice() : [];
     }
     function setButtons() {
         var playing = nar && !nar.paused && !nar.ended;
@@ -606,10 +613,8 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
     if (nar) {
         nar.addEventListener('timeupdate', function () {
             if (!cueStep) { return; }
-            var d = nar.duration;
-            if (!d || !isFinite(d)) { return; }
-            var f = nar.currentTime / d;
-            while (cueI < cues.length && f >= cues[cueI]) { applyBeat(cueStep, cueI); cueI++; }
+            var t = nar.currentTime;
+            while (cueI < cues.length && t >= cues[cueI]) { applyBeat(cueStep, cueI); cueI++; }
         });
         nar.addEventListener('ended', function () {
             if (cueStep && cueI < cues.length) { revealAll(cueStep); }
@@ -629,7 +634,7 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
         var step = STEPS[k - 1];
         cueStep = step;
         cueI = 0;
-        cues = buildCues(step);
+        cues = cuesFor(k);
         beatsEl.innerHTML = '';
         stepCard.classList.add('on');
         document.getElementById('stepTitle').textContent = step.title;

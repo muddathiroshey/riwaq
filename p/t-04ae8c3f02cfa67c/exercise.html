@@ -338,7 +338,7 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
        up to a size that still reads as a real table on a desktop screen */
     function fitMatrix() {
         if (!mxCols) { return; }
-        var room = stage.parentNode.clientWidth - 12;
+        var room = cardRoom() - 12;
         if (!room) { return; }
         var cw = Math.floor(room / (mxCols + 1));
         if (cw > 96) { cw = 96; }
@@ -359,8 +359,14 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
     /* the surface takes the shape of what is on it: the chart keeps the card's
        width and its aspect, the matrix gets a box the size of the table, and both
        changes ride the same morph window as the cross-fade */
+    /* the room the card gives the surface: its content box, not its padding box */
+    function cardRoom() {
+        var p = stage.parentNode, cs = getComputedStyle(p);
+        return p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    }
+
     function layoutStage() {
-        var room = stage.parentNode.clientWidth;
+        var room = cardRoom();
         if (!room) { return; }
         var mx = stage.classList.contains('show-mx');
         var w = mx ? Math.min(room, mxW || room) : room;

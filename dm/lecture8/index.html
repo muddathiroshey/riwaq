@@ -29,7 +29,7 @@ h2{margin:0 0 8px;font-size:18px;line-height:1.4;font-weight:700}
 .drive .go{flex:none;font-size:12px;color:var(--accent)}
 /* the Drive card: the player box's own treatment and size, so it reads as the video
    area of this chapter, with the mark and "click here" inside it */
-.drivecard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;margin:0 auto;height:min(64vh,76vw);min-height:240px;background:var(--player);border-radius:16px;text-decoration:none}
+.drivecard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;margin:0 auto;height:min(64vh,76vw);min-height:240px;max-width:100%;box-sizing:border-box;background:var(--player);border-radius:16px;text-decoration:none}
 .drivecard .drivemark{display:block}
 .drivecard .cl{font-size:15px;color:var(--player-ink);letter-spacing:.2px}
 .drivecard:hover .cl{color:#fff}
@@ -350,8 +350,14 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","No
         try {
             if (window.parent && window.parent !== window) vh = window.parent.innerHeight || vh;
         } catch (e) {}
-        var h = Math.max(240, Math.round(Math.min(vh * 0.64, window.innerWidth * 0.76)));
-        var w = Math.max(240, Math.round(window.innerWidth - 22));
+        /* the width has to come from the document's content box, not the window: the
+           window still counts a scrollbar the document does not have, and a card sized
+           from it is 15px too wide, which is itself the overflow that puts the scrollbar
+           there. Sized from the content box the card cannot overflow, so the scrollbars
+           never appear and the two measurements agree. */
+        var cw = document.documentElement.clientWidth;
+        var h = Math.max(240, Math.round(Math.min(vh * 0.64, cw * 0.76)));
+        var w = Math.max(240, Math.round(cw - 22));
         if (h === lastH && w === lastW) return;
         lastH = h; lastW = w;
         card.style.height = h + 'px';

@@ -58,7 +58,8 @@ body { min-height: 100vh; padding: 12px 0 32px; }
 .cellpanel .src b { color: #d42a1e; font-size: 10px; }
 .cellpanel .ex { direction: ltr; text-align: left; font-family: 'Carlito', 'Calibri', sans-serif;
   font-size: 17px; line-height: 1.35; color: #111; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
-.crop { position: absolute; background-repeat: no-repeat; opacity: 0; transition: opacity .18s linear; pointer-events: none; }
+.crop { position: absolute; background-repeat: no-repeat; opacity: 0; transition: opacity .18s linear; pointer-events: none overflow: hidden;; }
+.crop img { display: block; max-width: none; }
 .crop.in { opacity: 1; }
 .ovl { position: absolute; z-index: 3; background: rgba(255,255,255,.95); border: 1px solid #d9d9d9;
   border-radius: 10px; padding: 14px 16px; direction: ltr; text-align: left; color: #111;
@@ -79,7 +80,7 @@ body { min-height: 100vh; padding: 12px 0 32px; }
     border-right: 9px solid transparent; border-top: 12px solid #cf3a2c; }
 #hl { pointer-events: none; display: none; }
 #hl.on { display: block; }
-#hl .box { position: absolute; outline: 3px solid var(--accent); outline-offset: -3px;
+#hl .box { position: absolute;
     box-shadow: 0 0 0 4000px rgba(250, 252, 255, .28); transition: left .16s ease, top .16s ease, width .16s ease, height .16s ease; }
 #hl .box.noveil { box-shadow: none; }
 #dbg { display: none; pointer-events: none; }
@@ -235,29 +236,15 @@ body.debug .crop { outline: 1px dashed rgba(0, 150, 255, .7); }
 }
 
 
-/* one scrollbar for the whole page: themed, thin, no white gutter, and it does not
-   shift the layout when it appears */
-html { scrollbar-gutter: stable; }
-* { scrollbar-width: thin; scrollbar-color: var(--hair-strong) transparent; }
-::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--hair-strong); border: 2px solid transparent;
-    border-radius: 9px; background-clip: content-box; }
-::-webkit-scrollbar-thumb:hover { background: var(--ink-2); background-clip: content-box; }
-::-webkit-scrollbar-corner { background: transparent; }
-
 /* when this lecture is shown inside the tabbed page, the page owns the header */
 html.embedded .head, html.embedded .foot { display: none; }
-html.embedded, html.embedded body { height: auto; min-height: 100%; }
+html.embedded, html.embedded body { height: 100%; }
 html.embedded body { padding: 0; }
-/* one scroll only: nothing here is its own scroll container, the document scrolls */
-html.embedded .wrap { width: 100%; height: auto; display: block; overflow: visible; }
-html.embedded .panel { height: auto; display: block; padding: 6px; border-radius: 12px; }
-html.embedded .player { display: flex; flex-direction: column; }
-html.embedded .stagewrap { flex: 0 0 auto; min-height: 0;
-    height: calc((100vw - 24px) / var(--slide-ar, 1.2938)); }
-html.embedded .caption { display: block; }
-html.embedded #revision { flex: 0 0 auto; }
+html.embedded .wrap { width: 100%; height: 100%; display: flex; flex-direction: column; }
+html.embedded .panel { flex: 1 1 0; display: flex; flex-direction: column; min-height: 0; padding: 6px; border-radius: 12px; }
+html.embedded .player { flex: 1 1 0; display: flex; flex-direction: column; min-height: 0; }
+html.embedded .stagewrap { flex: 1 1 0; height: auto; min-height: 0; }
+html.embedded .caption { flex: 0 0 auto; }
 @media (max-width: 760px) {
     /* on a phone the slide keeps its own aspect instead of stretching to fill */
     html.embedded .panel { flex: 0 0 auto; display: block; }
@@ -321,11 +308,21 @@ html.fs .player .topbtn { top: 14px; right: 14px; }
   body.inbranch #hl { z-index: 6; }
   .celllayer { z-index: 30; }
   .celltext { z-index: 30; }
-
-/* the stage keeps the deck's own aspect at any width, so the frame the hub sizes
-   and the stage the deck draws always agree, at every breakpoint */
-html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
+/* one scroller: the document scrolls, nothing inside it does */
+html.embedded, html.embedded body { height: auto; min-height: 100%; }
+html.embedded body { padding: 0; }
+html.embedded .head { display: none; }
+html.embedded .wrap { width: 100%; height: auto; display: block; overflow: visible; }
+html.embedded .panel { height: auto; display: block; padding: 6px; border-radius: 12px; }
+html.embedded .player { display: flex; flex-direction: column; }
+html.embedded .stagewrap { flex: 0 0 auto; min-height: 0; width: 100%; height: auto;
     aspect-ratio: var(--slide-ar, 1.2938); }
+html.embedded .caption { display: block; }
+html.embedded #revision { flex: 0 0 auto; }
+/* the questions are an ordinary page section: no container box */
+#revision { padding: 0; }
+#revision .rv-wrap { background: transparent; padding: 0; margin: 12px 0 0; }
+#revision .rv-in { max-width: none; }
 </style>
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
@@ -381,9 +378,28 @@ html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
     <section id="revision"></section>
 </div>
 <audio id="aud" preload="auto"></audio>
-<script src="manifest.js?v=d7720205bd"></script>
+<script src="manifest.js?v=ef9d1a5996"></script>
 <script src="player.js?v=666c5a62"></script>
 <script src="../../revision/banks/L3.js"></script>
 <script src="../../revision/revision.js"></script>
+<script>
+/* the hub sizes the frame to this document: report every real height change so
+   the page is the only thing that ever scrolls */
+(function () {
+    if (window.self === window.top) return;
+    var last = 0;
+    function send() {
+        var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+        if (Math.abs(h - last) > 1) {
+            last = h;
+            try { parent.postMessage({ type: 'dm-height', h: h }, '*'); } catch (e) {}
+        }
+    }
+    window.addEventListener('load', send);
+    window.addEventListener('resize', send);
+    if (window.ResizeObserver) { try { new ResizeObserver(send).observe(document.body); } catch (e) {} }
+    setInterval(send, 1200);
+})();
+</script>
 </body>
 </html>

@@ -1,8 +1,9 @@
 /* Service worker for the riwaq site.
    - keeps the downloaded videos in Cache storage and serves them back with Range
      support, so the player can seek with no network at all
-   - keeps a copy of the pages the reader has visited, and falls back to
-     downloads.html when a page is opened offline and is not cached */
+   - keeps a copy of the pages the reader has visited, and serves that copy when
+     the network is gone or a deploy is half-finished. A path that does not exist
+     keeps the server's 404: no page is ever substituted for it */
 var MEDIA = 'riwaq-media-v1';
 var SHELL = 'riwaq-shell-v1';
 var FALLBACK = 'downloads.html';
@@ -86,30 +87,24 @@ function mediaResponse(request) {
     });
 }
 
-function offlinePage() {
-    return caches.open(SHELL).then(function (cache) {
-        return cache.match(new URL(FALLBACK, self.registration.scope).href, { ignoreSearch: true });
-    }).then(function (page) {
-        if (page) return page;
-        return new Response(
-            '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">' +
-            '<title>مفيش اتصال</title>' +
-            '<body style="font-family:Tahoma,Arial,sans-serif;padding:40px;text-align:center">' +
-            '<h1>مفيش اتصال بالإنترنت</h1>' +
-            '<p>افتح الصفحة تاني لما النت يرجع.</p></body></html>',
-            { headers: { 'Content-Type': 'text/html; charset=utf-8' } }
-        );
-    });
+function notFound() {
+    return new Response(
+        '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">' +
+        '<title>الصفحة مش موجودة</title>' +
+        '<body style="font-family:Tahoma,Arial,sans-serif;padding:40px;text-align:center">' +
+        '<h1>الصفحة مش موجودة</h1>' +
+        '<p><a href="./">ارجع للصفحة الرئيسية</a></p></body></html>',
+        { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+    );
 }
 
 function pageResponse(request) {
-    /* network first; a failed or half-finished deploy falls back to the copy we
-       already have, and with no connection we land on the list of saved videos */
-    function fallback() {
+    /* network first, so a change shows on the next open. A transient deploy miss or
+       a dead connection serves the copy we already have for this exact page; a path
+       we never stored keeps the server's answer, so a wrong URL is a 404. */
+    function stored() {
         return caches.open(SHELL).then(function (cache) {
             return cache.match(request, { ignoreSearch: true });
-        }).then(function (hit) {
-            return hit || offlinePage();
         });
     }
     return fetch(request, { cache: 'no-store' }).then(function (response) {
@@ -120,8 +115,10 @@ function pageResponse(request) {
             });
             return response;
         }
-        return fallback();
-    }).catch(fallback);
+        return stored().then(function (hit) { return hit || response; });
+    }).catch(function () {
+        return stored().then(function (hit) { return hit || notFound(); });
+    });
 }
 
 function assetResponse(request) {

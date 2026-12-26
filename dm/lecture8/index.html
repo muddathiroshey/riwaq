@@ -62,9 +62,10 @@ h2{margin:0 0 8px;font-size:18px;line-height:1.4;font-weight:700}
 .q .body .k{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:var(--paper);border:1px solid var(--hair);border-radius:5px;padding:1px 5px;color:var(--ink)}
 .canvas{position:relative;border:1px solid var(--hair);border-radius:12px;background:#fff;padding:10px 8px 4px}
 .canvas svg{display:block;width:100%;height:auto}
-#next{position:absolute;top:8px;right:8px;padding:5px 13px;border:1px solid var(--hair-strong);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:12px;cursor:pointer;z-index:2}
+#next{padding:9px 18px;border:1px solid var(--hair-strong);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
 #next:hover{background:var(--paper)}
 #next[hidden]{display:none}
+#next[disabled]{opacity:.5;cursor:default}
 .ctr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
 .ctr .st{font-size:12px;color:var(--ink-2)}
 .btns{display:flex;gap:8px}
@@ -183,16 +184,16 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","No
   <p class="section-label">التمرين</p>
   <div class="q">
     <h2>ارسم الـ dendrogram</h2>
-    <p class="body">النقاط هي مثال المحاضرة نفسه: <b>P1 إلى P6</b> (سلايد 23). المحاضرة لا تعرض جدول مسافات، فالارتفاعات في الحل مأخوذة من الـ dendrogram المرسوم في نفس السلايد: الاندماج الأول عند <span class="k">5.7</span> ثم <span class="k">6.8</span> ثم <span class="k">9.0</span> ثم <span class="k">9.4</span>، والاندماج الأخير عند <span class="k">26.5</span>.</p>
+    <p class="body">النقاط هي مثال المحاضرة نفسه: <b>P1 إلى P6</b> (سلايد 23). المحاضرة لا تعرض جدول مسافات، والارتفاعات في الحل مأخوذة من الـ dendrogram المرسوم في نفس السلايد: الاندماج الأول عند <span class="k">5.8</span> ثم <span class="k">6.8</span> ثم <span class="k">9.0</span> ثم <span class="k">9.4</span>، والاندماج الأخير عند <span class="k">26.5</span>.</p>
     <p class="body">اضغط <b>«اعرض الحل»</b> فيظهر المحوران فقط، وبعدها كل ضغطة على <b>«التالي»</b> تضيف اندماجًا واحدًا بارتفاعه.</p>
     <div class="canvas" id="canvas">
-      <button id="next" hidden>التالي</button>
       <svg id="dg" viewBox="0 0 700 400" role="img" aria-label="مساحة رسم الـ dendrogram"></svg>
     </div>
     <div class="ctr">
       <span class="st" id="st">جاهز</span>
       <span class="btns">
         <button class="btn pri" id="show">اعرض الحل</button>
+        <button id="next" hidden>التالي</button>
         <button class="btn" id="reset" hidden>من الأول</button>
       </span>
     </div>
@@ -232,7 +233,7 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","No
   var L=['P1','P2','P3','P4','P5','P6'];
   var MAXH=26.5, X0=58, X1=678, Y0=48, Y1=352;
   var M=[
-    {a:'P2',b:'P3',r:'P23',h:5.7},
+    {a:'P2',b:'P3',r:'P23',h:5.8},
     {a:'P5',b:'P6',r:'P56',h:6.8},
     {a:'P4',b:'P56',r:'P456',h:9.0},
     {a:'P1',b:'P23',r:'P123',h:9.4},
@@ -255,28 +256,94 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","No
     L.forEach(function(p,i){
       var t=el('text',{x:xs(i),y:Y1+20,'text-anchor':'middle','font-size':13,fill:'#1c1917'});
       t.textContent=p; svg.appendChild(t);
-      cl[p]={x:xs(i),top:0};
+      cl[p]={x:xs(i),top:0,label:t};
     });
     var yl=el('text',{x:0,y:0,'text-anchor':'middle','font-size':12,fill:'#6f675e',transform:'translate(16,'+((Y0+Y1)/2)+') rotate(-90)'});
     yl.textContent='المسافة الإقليدية (Euclidean distance)'; svg.appendChild(yl);
     var xl=el('text',{x:(X0+X1)/2,y:Y1+38,'text-anchor':'middle','font-size':12,fill:'#6f675e'});
     xl.textContent='النقاط (Points)'; svg.appendChild(xl);
   }
+  /* every press is one merge, and it teaches how the merge was chosen: the pair lights
+     up, a guide rises from each node, a guide runs out to the axis and the value is
+     marked there, then the merge is drawn and the guides go - about 0.8s in all. A
+     press that lands mid-step is ignored, and من الأول stops the step it interrupts. */
+  var busy=false, gen=0;
+  function raf(dur,fn,done){
+    var g=gen,t0=null;
+    function f(t){
+      if(g!==gen)return;
+      if(t0===null)t0=t;
+      var p=Math.min(1,(t-t0)/dur);
+      fn(p);
+      if(p<1)requestAnimationFrame(f); else if(done)done();
+    }
+    requestAnimationFrame(f);
+  }
   function merge(){
-    if(step>=M.length)return;
-    var m=M[step], A=cl[m.a], B=cl[m.b], y=ys(m.h);
-    var g=el('g',{'class':'seg'});
-    [[A.x,A.top],[B.x,B.top]].forEach(function(p){
-      g.appendChild(el('line',{x1:p[0],y1:ys(p[1]),x2:p[0],y2:y,stroke:'#9a3f26','stroke-width':2.2}));
+    if(busy||step>=M.length)return;
+    busy=true; nextB.disabled=true;
+    var m=M[step], A=cl[m.a], B=cl[m.b], y=ys(m.h), yA=ys(A.top), yB=ys(B.top);
+    var g=el('g',{}); svg.appendChild(g);
+    var hA=el('circle',{cx:A.x,cy:yA,r:7,fill:'#9a3f26',opacity:0});
+    var hB=el('circle',{cx:B.x,cy:yB,r:7,fill:'#9a3f26',opacity:0});
+    g.appendChild(hA); g.appendChild(hB);
+    var lA=A.label, lB=B.label;
+    var fA=lA?lA.getAttribute('fill'):null, fB=lB?lB.getAttribute('fill'):null;
+    /* a. the pair the algorithm picked */
+    raf(140,function(p){
+      hA.setAttribute('opacity',p.toFixed(2));
+      hB.setAttribute('opacity',p.toFixed(2));
+      if(lA)lA.setAttribute('fill','#9a3f26');
+      if(lB)lB.setAttribute('fill','#9a3f26');
+    },function(){
+      var gA=el('line',{x1:A.x,y1:yA,x2:A.x,y2:yA,stroke:'#9a3f26','stroke-width':1.4,'stroke-dasharray':'5 4','opacity':0.9});
+      var gB=el('line',{x1:B.x,y1:yB,x2:B.x,y2:yB,stroke:'#9a3f26','stroke-width':1.4,'stroke-dasharray':'5 4','opacity':0.9});
+      g.appendChild(gA); g.appendChild(gB);
+      /* b. a guide rises from each of the two nodes */
+      raf(150,function(p){
+        gA.setAttribute('y2',(yA+(y-yA)*p).toFixed(1));
+        gB.setAttribute('y2',(yB+(y-yB)*p).toFixed(1));
+      },function(){
+        /* c. the guide runs out to the axis and the value is marked on it */
+        var xm=Math.min(A.x,B.x);
+        var gh=el('line',{x1:X0,y1:y,x2:X0,y2:y,stroke:'#9a3f26','stroke-width':1.4,'stroke-dasharray':'5 4','opacity':0.9});
+        g.appendChild(gh);
+        var tick=el('line',{x1:X0-8,y1:y,x2:X0,y2:y,stroke:'#9a3f26','stroke-width':2.6,opacity:0});
+        g.appendChild(tick);
+        var vt=el('text',{x:X0+7,y:y+4,'text-anchor':'start','font-size':11.5,'font-weight':'600',fill:'#9a3f26','stroke':'#ffffff','stroke-width':3.5,'paint-order':'stroke',opacity:0});
+        vt.textContent=m.h.toFixed(1); g.appendChild(vt);
+        raf(140,function(p){
+          gh.setAttribute('x2',(X0+(xm-X0)*p).toFixed(1));
+        },function(){
+          raf(100,function(p){
+            tick.setAttribute('opacity',p.toFixed(2));
+            vt.setAttribute('opacity',p.toFixed(2));
+          },function(){
+            /* d. the merge is drawn */
+            var v1=el('line',{x1:A.x,y1:yA,x2:A.x,y2:y,stroke:'#9a3f26','stroke-width':2.2});
+            var v2=el('line',{x1:B.x,y1:yB,x2:B.x,y2:y,stroke:'#9a3f26','stroke-width':2.2});
+            var hh=el('line',{x1:A.x,y1:y,x2:A.x,y2:y,stroke:'#9a3f26','stroke-width':2.2});
+            g.appendChild(v1); g.appendChild(v2); g.appendChild(hh);
+            raf(150,function(p){
+              hh.setAttribute('x2',(A.x+(B.x-A.x)*p).toFixed(1));
+            },function(){
+              /* e. the guides and the highlight go; the merge and its axis value stay */
+              raf(100,function(p){
+                [gA,gB,gh,hA,hB].forEach(function(n){n.setAttribute('opacity',(1-p).toFixed(2));});
+              },function(){
+                [gA,gB,gh,hA,hB].forEach(function(n){if(n.parentNode)n.parentNode.removeChild(n);});
+                if(lA)lA.setAttribute('fill',fA||'#1c1917');
+                if(lB)lB.setAttribute('fill',fB||'#1c1917');
+                cl[m.r]={x:(A.x+B.x)/2,top:m.h,label:null};
+                step++; busy=false; nextB.disabled=false;
+                st.textContent = step<M.length ? 'خطوة '+step+' من '+M.length : 'تم — قارن رسمك بالـ dendrogram في سلايد 23';
+                if(step>=M.length){nextB.hidden=true;}
+              });
+            });
+          });
+        });
+      });
     });
-    g.appendChild(el('line',{x1:A.x,y1:y,x2:B.x,y2:y,stroke:'#9a3f26','stroke-width':2.2}));
-    var t=el('text',{x:(A.x+B.x)/2,y:y-7,'text-anchor':'middle','font-size':11.5,fill:'#6f675e',stroke:'#ffffff','stroke-width':3.5,'paint-order':'stroke'});
-    t.textContent=m.h.toFixed(1); g.appendChild(t);
-    svg.appendChild(g);
-    cl[m.r]={x:(A.x+B.x)/2,top:m.h};
-    step++;
-    st.textContent = step<M.length ? 'خطوة '+step+' من '+M.length : 'تم — قارن رسمك بالـ dendrogram في سلايد 23';
-    if(step>=M.length){nextB.hidden=true;}
   }
   function placeholder(){
     svg.innerHTML='';
@@ -287,11 +354,13 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","No
   }
   placeholder();
   showB.addEventListener('click',function(){
+    gen++; busy=false; nextB.disabled=false;
     axes(); step=0; nextB.hidden=false; showB.hidden=true; resetB.hidden=false;
     st.textContent='خطوة 0 من '+M.length+' — المحوران فقط';
   });
   nextB.addEventListener('click',merge);
   resetB.addEventListener('click',function(){
+    gen++; busy=false; nextB.disabled=false;
     axes(); step=0; nextB.hidden=true; showB.hidden=false; resetB.hidden=true; st.textContent='جاهز';
   });
 })();

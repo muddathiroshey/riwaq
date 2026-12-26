@@ -1,0 +1,1849 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lecture="7">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شرح Data Mining — المحاضرة السابعة</title>
+<script src="../review.js"></script>
+<script>if (window.RIWAQ_REVIEW && window.RIWAQ_REVIEW[7]) document.documentElement.classList.add('review');</script>
+<base href="../../dm/lectures/lectures/dm7/">
+<meta name="description" content="المحاضرة السابعة من شرح Data Mining: التصنيف والتعلم المُوجَّه، الجزء الثاني — KNN وSVM ومصفوفة الالتباس ومقاييس التقييم.">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="../../revision/revision.css?v=d2a593ef39">
+<style>
+:root {
+    --paper: #f4efe7;
+    --card: #fffdf8;
+    --ink: #1c1917;
+    --ink-2: #6f675e;
+    --hair: #e6dccf;
+    --hair-strong: #d5c8b6;
+    --accent: #9a3f26;
+    --player: #100f0e;
+    --player-ink: #f6f2eb;
+    --player-dim: rgba(246, 242, 235, 0.55);
+    --radius: 18px;
+}
+* { box-sizing: border-box; }
+html, body {
+    margin: 0; padding: 0; background: var(--paper); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Arabic", "Segoe UI", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+}
+body { min-height: 100vh; padding: 12px 0 32px; }
+.wrap { width: min(1080px, calc(100% - 24px)); margin: 0 auto; }
+.head { padding: 4px 4px 10px; }
+.crumb { color: var(--ink-2); text-decoration: none; font-size: 14px; }
+.crumb:hover { color: var(--accent); }
+.head h1 { margin: 4px 0 2px; font-size: 24px; letter-spacing: 0; }
+.head .sub { margin: 0; color: var(--ink-2); font-size: 14px; }
+.panel {
+    background: var(--card); border: 1px solid var(--hair); border-radius: var(--radius);
+    padding: 10px; box-shadow: 0 10px 30px rgba(28, 25, 23, .06);
+}
+.player { position: relative; background: var(--player); border-radius: 14px; overflow: hidden; }
+.stagewrap { touch-action: manipulation; position: relative; height: min(64vh, 76vw); background: var(--player); overflow: hidden; }
+#stage { position: absolute; top: 0; left: 0; width: 1920px; height: 1484px; transform-origin: top left; background: #fff; }
+#plate { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; }
+#elems, #hl, #dbg { position: absolute; inset: 0; }
+#elems { pointer-events: none; }
+.celllayer { position: absolute; inset: 0; pointer-events: none; }
+.celltext { position: absolute; display: flex; align-items: center; overflow: hidden; white-space: nowrap;
+  direction: ltr; unicode-bidi: isolate; text-align: left; justify-content: flex-start;
+  font-family: 'Carlito', 'Calibri', sans-serif; font-size: 34px; color: #444; }
+.celltext.last { color: #111; font-weight: 700; }
+.marklayer { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
+.tri { position: absolute; width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent;
+  border-bottom: 10px solid #d42a1e; transform: translate(-50%, 0); }
+.cellpanel { position: absolute; left: 8px; right: 8px; top: 6px; z-index: 5; display: none;
+  background: rgba(255,255,255,.97); border: 1px solid #d9d9d9; border-radius: 10px; padding: 7px 10px 8px; }
+.cellpanel .src { direction: rtl; text-align: right; font-size: 11.5px; line-height: 1.5; color: #8a6a3f; }
+.cellpanel .src b { color: #d42a1e; font-size: 10px; }
+.cellpanel .ex { direction: ltr; text-align: left; font-family: 'Carlito', 'Calibri', sans-serif;
+  font-size: 17px; line-height: 1.35; color: #111; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
+.crop { position: absolute; background-repeat: no-repeat; opacity: 0; transition: opacity .18s linear; pointer-events: none; }
+.crop.in { opacity: 1; }
+.ovl { position: absolute; z-index: 3; background: rgba(255,255,255,.95); border: 1px solid #d9d9d9;
+  border-radius: 10px; padding: 14px 16px; direction: ltr; text-align: left; color: #111;
+  font-size: 24px; line-height: 1.5; box-shadow: 0 2px 10px rgba(0,0,0,.07); pointer-events: none; }
+.ovl .ln { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ovl .note { direction: rtl; text-align: right; margin-top: 10px; font-size: 17px; line-height: 1.45; color: #8a6a3f; }
+.ovlpanel { position: absolute; left: 8px; right: 8px; top: 6px; z-index: 4; display: none;
+  max-height: 45%; overflow: hidden;
+  background: #fff; border: 1px solid #c9c9c9; border-radius: 10px; padding: 8px 10px;
+  direction: ltr; text-align: left; color: #111; font-size: 12px; line-height: 1.3;
+  box-shadow: 0 4px 16px rgba(0,0,0,.18); pointer-events: none; }
+.ovlpanel .ln { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ovlpanel .note { direction: rtl; text-align: right; white-space: normal; margin-top: 4px; font-size: 10px; line-height: 1.35; color: #8a6a3f; }
+#tint { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
+#tint i { position: absolute; display: none; background: rgba(207,58,44,.13); border-radius: 6px; }
+#mk { position: absolute; inset: 0; pointer-events: none; z-index: 8; }
+#mk i { position: absolute; display: none; width: 0; height: 0; border-left: 9px solid transparent;
+    border-right: 9px solid transparent; border-top: 12px solid #cf3a2c; }
+#hl { pointer-events: none; display: none; }
+#hl.on { display: block; }
+#hl .box { position: absolute; outline: 3px solid var(--accent); outline-offset: -3px;
+    box-shadow: 0 0 0 4000px rgba(250, 252, 255, .28); transition: left .16s ease, top .16s ease, width .16s ease, height .16s ease; }
+#hl .box.noveil { box-shadow: none; }
+#dbg { display: none; pointer-events: none; }
+.bigplay { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    z-index: 5; width: 62px; height: 62px; border-radius: 50%; border: 0;
+    background: rgba(10, 9, 8, .62); color: #fff; font-size: 24px; line-height: 1;
+    display: flex; align-items: center; justify-content: center; padding: 0 0 0 4px;
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    box-shadow: 0 6px 22px rgba(0, 0, 0, .28); cursor: pointer; }
+.bigplay:hover { background: rgba(10, 9, 8, .78); }
+.player.playing .bigplay { display: none; }
+.bigplay[hidden] { display: none; }
+body.debug #dbg { display: block; }
+body.debug .crop { outline: 1px dashed rgba(0, 150, 255, .7); }
+#dbg .rect { position: absolute; border: 2px solid rgba(220, 30, 120, .55); background: rgba(220, 30, 120, .06); }
+#dbg .rect span { position: absolute; top: 0; right: 0; transform: translateY(-100%);
+    background: rgba(220, 30, 120, .9); color: #fff; font-size: 11px; line-height: 1.4; padding: 0 4px; direction: ltr; white-space: nowrap; }
+#dbg .rect.cur { border-color: #0a7; background: rgba(0, 170, 120, .12); }
+.player .topbtn { position: absolute; top: 10px; right: 10px; z-index: 6; width: 40px; height: 38px;
+    background: rgba(10, 9, 8, .56); color: var(--player-ink); border: 1px solid rgba(246, 242, 235, .22);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 2px 10px rgba(0, 0, 0, .18); }
+.player .topbtn:hover { background: rgba(10, 9, 8, .72); }
+.player.sideopen .topbtn { opacity: 0; pointer-events: none; }
+.dock {
+    position: absolute; inset-inline: 0; bottom: 0; z-index: 3; direction: ltr;
+    padding: 62px 12px 10px;
+    background: linear-gradient(to top, rgba(10, 9, 8, .52), rgba(10, 9, 8, .17) 55%, rgba(10, 9, 8, 0));
+    transition: opacity .32s ease;
+}
+.player.idle .dock { opacity: 0; pointer-events: none; }
+.dock .row { gap: 8px; }
+.sep { width: 1px; height: 22px; background: rgba(246, 242, 235, .22); margin: 0 2px; flex: none; }
+#play { width: 44px; height: 38px; background: rgba(246, 242, 235, .12); }
+#play:hover { background: rgba(246, 242, 235, .2); }
+.side {
+    position: absolute; top: 0; bottom: 0; right: 0; z-index: 7; width: 128px;
+    display: flex; flex-direction: column; direction: rtl;
+    background: rgba(255, 253, 248, .62); color: var(--ink);
+    -webkit-backdrop-filter: blur(22px) saturate(1.1); backdrop-filter: blur(22px) saturate(1.1);
+    border-left: 1px solid var(--hair-strong);
+    box-shadow: -14px 0 34px rgba(0, 0, 0, .22);
+    transform: translateX(100%); transition: transform .26s ease;
+}
+.side.open { transform: none; }
+.sidehead { display: flex; align-items: center; justify-content: flex-end;
+    padding: 10px 14px; font-size: 13px; color: var(--ink-2);
+    border-bottom: 1px solid var(--hair); }
+.sidehead b { color: var(--ink); font-weight: 600; font-size: 14px; }
+#sideClose { background: rgba(28, 25, 23, .06); color: var(--ink); }
+#sideClose:hover { background: rgba(28, 25, 23, .12); }
+.sidelist { overflow-y: auto; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px;
+    scrollbar-width: none; -ms-overflow-style: none; scroll-behavior: auto; }
+/* while opening: laid out but not painted, so the scroll position can be set unseen */
+.side.preopen { visibility: hidden; transform: none; transition: none; }
+.sidelist::-webkit-scrollbar { width: 0; height: 0; }
+.sbar { position: absolute; top: 46px; bottom: 10px; right: 5px; width: 4px; border-radius: 2px;
+    background: rgba(28, 25, 23, .10); opacity: 0; transition: opacity .2s ease; z-index: 2; }
+.side.open .sbar { opacity: 1; }
+.sbar i { position: absolute; left: 0; width: 100%; border-radius: 2px;
+    background: rgba(28, 25, 23, .32); transition: background .15s ease; }
+.sbar:hover i, .sbar.drag i { background: rgba(28, 25, 23, .5); }
+.sec { padding: 10px 8px 4px; font-size: 11px; color: var(--ink-2); }
+.sideitem { display: flex; gap: 8px; align-items: center; justify-content: space-between;
+    direction: ltr; width: 100%; text-align: left;
+    background: transparent; border: 1px solid transparent; border-radius: 10px;
+    padding: 5px 4px; color: var(--ink); font: inherit; cursor: pointer; }
+.sideitem:hover { background: rgba(28, 25, 23, .06); }
+.sideitem.cur { border-color: transparent; background: transparent; box-shadow: none; }
+.sideitem.cur img { box-shadow: 0 0 0 3px #fff, 0 2px 9px rgba(28, 25, 23, .18); }
+.sideitem img { width: 66px; height: 51px; object-fit: cover; border-radius: 5px; background: #fff;
+    border: 1px solid var(--hair); flex: none; }
+/* every slide except the one being played is quieter, thumbnail and label alike */
+.sideitem img { opacity: .42; filter: saturate(.3); transition: opacity .16s ease, filter .16s ease; }
+.sideitem .num, .sideitem .ttl { opacity: .55; transition: opacity .16s ease; }
+.sideitem:hover img { opacity: .75; }
+.sideitem.cur img { opacity: 1; filter: none; }
+.sideitem.cur .num, .sideitem.cur .ttl { opacity: 1; }
+.sideitem .txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sideitem .num { font-size: 13px; color: var(--ink-2); direction: ltr; font-variant-numeric: tabular-nums; min-width: 14px; text-align: right; flex: none; }
+.sideitem .num.tag { direction: rtl; color: var(--accent); font-size: 12px; font-weight: 700; }
+.sideitem.cur .num { color: var(--ink); font-weight: 600; }
+.sideitem .ttl { unicode-bidi: plaintext; font-size: 12px; line-height: 1.35; overflow: hidden; display: -webkit-box;
+    -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.seekrow { display: flex; align-items: center; gap: 10px; margin: 10px 2px 0; }
+.bar { flex: 1 1 auto; height: 4px; border-radius: 2px; background: rgba(246, 242, 235, .22); overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s linear; }
+.count { color: var(--player-dim); font-size: 12px; direction: ltr; font-variant-numeric: tabular-nums;
+    min-width: 124px; text-align: right; white-space: nowrap; letter-spacing: .01em; }
+.row { display: flex; align-items: center; gap: 6px; }
+.cbtn { border: 0; background: rgba(246, 242, 235, .08); color: var(--player-ink); border-radius: 10px;
+    width: 38px; height: 34px; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.cbtn:hover { background: rgba(246, 242, 235, .16); }
+.cbtn svg { display: block; }
+.cbtn:disabled { opacity: .35; cursor: default; }
+.cbtn.wide { width: auto; padding: 0 10px; font-size: 13px; }
+.spacer { flex: 1 1 auto; }
+.speedlabel { color: var(--player-dim); font-size: 12px; }
+.speedbox { display: flex; align-items: center; gap: 4px; background: rgba(246, 242, 235, .08); border-radius: 10px; padding: 2px; }
+.sbtn { width: 28px; height: 30px; background: transparent; }
+.speedval { min-width: 42px; text-align: center; color: var(--player-ink); font-size: 13px; direction: ltr; font-variant-numeric: tabular-nums; }
+.caption { padding: 8px 6px 2px; }
+.caption .cap { margin: 0; font-size: 15px; line-height: 1.75; color: var(--ink); }
+.caption .cap b { color: var(--accent); font-weight: 600; }
+.caption .meta { margin: 4px 0 0; font-size: 12px; color: var(--ink-2); direction: ltr; text-align: right; }
+.foot { margin: 14px 4px 0; color: var(--ink-2); font-size: 13px; }
+.foot a { color: var(--ink-2); }
+.soon { padding: 40px 10px; text-align: center; color: var(--ink-2); }
+@media (max-width: 600px) {
+    body { padding: 8px 0 16px; }
+    .wrap { width: calc(100% - 14px); }
+    .head { padding: 2px 2px 8px; }
+    .head h1 { font-size: 20px; }
+    .head .sub { font-size: 13px; }
+    .panel { padding: 6px; border-radius: 14px; }
+    .stagewrap { height: calc((100vw - 26px) / var(--slide-ar, 1.2938)); }
+    .dock { padding: 34px 8px 5px; }
+    .dock .row { gap: 6px; }
+    .cbtn { width: 36px; height: 36px; border-radius: 10px; }
+    #play { width: 42px; height: 36px; }
+    .speedbox { padding: 2px; gap: 0; }
+    .sbtn { width: 28px; height: 30px; }
+    .speedval { min-width: 28px; font-size: 12px; }
+    .seekrow { margin: 4px 2px 0; gap: 8px; }
+    .count { font-size: 11.5px; min-width: 108px; }
+    .caption { padding: 9px 4px 0; }
+    .caption .cap { font-size: 14px; line-height: 1.7; }
+    .side { width: 122px; }
+    .side::before { content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: 100vw;
+        background: rgba(10, 9, 8, .34); opacity: 0; transition: opacity .26s ease; pointer-events: none; }
+    .side.open::before { opacity: 1; }
+    .sideitem { padding: 5px 4px; }
+    .sideitem img { width: 60px; height: 46px; }
+    .sideitem .ttl { font-size: 12.5px; }
+    #sideClose { width: 40px; height: 40px; }
+    .player .topbtn { width: 38px; height: 36px; top: 8px; right: 8px; }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+    body { padding: 4px 0 4px; }
+    .head, .caption, .foot { display: none; }
+    .wrap { width: calc(100% - 16px); }
+    .panel { padding: 5px; border-radius: 12px; }
+    .stagewrap { height: calc(100vh - 26px); min-height: 150px; }
+    .dock { padding: 40px 8px 5px; }
+    .dock .row { gap: 6px; }
+    .cbtn { width: 38px; height: 34px; }
+    #play { width: 44px; height: 34px; }
+    .seekrow { margin: 5px 2px 0; }
+    .side { width: 122px; }
+    .player .topbtn { width: 36px; height: 34px; top: 6px; right: 6px; }
+    .side::before { content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: 100vw;
+        background: rgba(10, 9, 8, .34); opacity: 0; transition: opacity .26s ease; pointer-events: none; }
+    .side.open::before { opacity: 1; }
+}
+
+
+/* one scrollbar for the whole page: themed, thin, no white gutter, and it does not
+   shift the layout when it appears */
+* { scrollbar-width: thin; scrollbar-color: var(--hair-strong) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--hair-strong); border: 2px solid transparent;
+    border-radius: 9px; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-2); background-clip: content-box; }
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* when this lecture is shown inside the tabbed page, the page owns the header */
+html.embedded .head, html.embedded .foot { display: none; }
+html.embedded, html.embedded body { height: auto; min-height: 100%; }
+html.embedded body { padding: 0; }
+/* one scroll only: nothing here is its own scroll container, the document scrolls */
+html.embedded .wrap { width: 100%; height: auto; display: block; overflow: visible; }
+html.embedded .panel { height: auto; display: block; padding: 6px; border-radius: 12px; }
+html.embedded .player { display: flex; flex-direction: column; }
+html.embedded .stagewrap { flex: 0 0 auto; min-height: 0;
+    height: calc((100vw - 24px) / var(--slide-ar, 1.2938)); }
+html.embedded .caption { display: block; }
+html.embedded #revision { flex: 0 0 auto; }
+@media (max-width: 760px) {
+    /* on a phone the slide keeps its own aspect instead of stretching to fill */
+    html.embedded .panel { flex: 0 0 auto; display: block; }
+    html.embedded .player { display: block; }
+    html.embedded .stagewrap { height: calc((100vw - 24px) / var(--slide-ar, 1.2938)); }
+    html.embedded .caption { display: block; }
+}
+@media (max-width: 760px) {
+    .player, html.embedded .player { display: flex; flex-direction: column; }
+    .stagewrap, html.embedded .stagewrap { flex: 0 0 auto; min-height: 0;
+        height: calc((100vw - 24px) / var(--slide-ar, 1.2938)); }
+    /* one dock everywhere: the same translucent overlay, only the sizing changes */
+    .dock { padding: 30px 8px 6px; }
+    .dock .row { gap: 7px; }
+    .cbtn { width: 44px; height: 44px; border-radius: 12px; }
+    #play { width: 52px; height: 44px; }
+    .sbtn { width: 34px; height: 38px; }
+    .seekrow { margin: 5px 2px 0; }
+    .bigplay { width: 58px; height: 58px; font-size: 22px; }
+}
+
+/* ---- fullscreen -------------------------------------------------------------
+   The request goes to the element that really fills the screen: the hub's frame when the
+   lecture is embedded (an iframe cannot fill the screen from inside itself), the document
+   itself when the lecture is opened on its own. Either way the layout hangs off html.fs,
+   because when the frame is the fullscreen element nothing inside this document matches
+   :fullscreen. The stage keeps its fixed pixel size and fit() scales it to the viewport. */
+html.fs, html.fs body { height: 100%; overflow: hidden; }
+html.fs body { padding: 0; }
+html.fs .wrap { width: 100%; height: 100%; display: flex; flex-direction: column; }
+html.fs .head, html.fs .foot, html.fs .caption { display: none !important; }
+html.fs .panel { flex: 1 1 0; display: flex; flex-direction: column; min-height: 0;
+    padding: 0; border: 0; border-radius: 0; box-shadow: none; background: #0a0908; }
+html.fs .player { flex: 1 1 0; display: flex; flex-direction: column; min-height: 0;
+    border-radius: 0; background: #0a0908; }
+html.fs .stagewrap { flex: 1 1 0 !important; height: auto !important; min-height: 0 !important;
+    display: flex; align-items: center; justify-content: center; }
+html.fs .dock { position: absolute !important; inset-inline: 0; bottom: 0; border-radius: 0; }
+html.fs .player .topbtn { top: 14px; right: 14px; }
+  .celllayer { z-index: 30; }
+  .celltext { z-index: 30; }
+
+/* palette for the written-question block, carried from the mockup */
+:root {
+    --ok: #1f7a3f;
+    --ok-bg: #e8f4ec;
+    --ok-line: #a9d3b8;
+    --bad: #b3261e;
+    --bad-bg: #fbeae8;
+    --bad-line: #e6b3ae;
+}
+
+/* written questions, carried from the lecture 7 mockup */
+/* ---------- sections ---------- */
+
+.secs { padding: 0 18px; }
+.sec { margin: 22px 0 0; }
+.sec + .sec { border-top: 1px solid var(--hair); padding-top: 20px; }
+.eyebrow {
+    display: inline-block;
+    margin: 0 0 8px;
+    padding: 2px 9px;
+    border: 1px solid #ead7c9;
+    border-radius: 999px;
+    background: #f7ece5;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+}
+.sec h2 { margin: 0 0 6px; font-size: 20px; line-height: 1.35; letter-spacing: -0.01em; }
+.secsub { margin: 0 0 14px; font-size: 12.5px; line-height: 1.75; color: var(--ink-2); }
+/* ---------- the four cells ---------- */
+
+.mx {
+    direction: ltr;
+    display: grid;
+    grid-template-columns: 52px 1fr 1fr;
+    gap: 6px;
+    align-items: stretch;
+}
+.mxh {
+    font-size: 10.5px;
+    line-height: 1.35;
+    color: var(--ink-2);
+    text-align: center;
+    padding: 0 2px 2px;
+    font-weight: 600;
+}
+.mxl {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    line-height: 1.3;
+    color: var(--ink-2);
+    text-align: center;
+    font-weight: 600;
+}
+.cell {
+    border: 1.6px solid var(--hair-strong);
+    border-radius: 12px;
+    background: #fff;
+    padding: 9px 7px 8px;
+    text-align: center;
+}
+.cell.ok { border-color: var(--ok); }
+.cell.bad { border-color: var(--bad); }
+.cell .abbr {
+    display: inline-block;
+    padding: 1px 7px;
+    border: 1px solid var(--hair);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink-2);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+.cell.ok .abbr { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok); }
+.cell.bad .abbr { background: var(--bad-bg); border-color: var(--bad-line); color: var(--bad); }
+.cell b { display: block; margin: 6px 0 1px; font-size: 12.5px; line-height: 1.3; }
+.cell .desc { display: block; font-size: 11.5px; color: var(--ink-2); line-height: 1.4; }
+.cell .mn { display: block; margin-top: 5px; font-size: 10px; font-style: italic; line-height: 1.4; color: var(--ink-2); }
+.mxnote {
+    margin: 10px 0 0;
+    padding: 9px 11px;
+    border: 1px solid var(--hair);
+    border-radius: 11px;
+    background: #fbf7f0;
+    font-size: 11.5px;
+    line-height: 1.8;
+    color: var(--ink-2);
+}
+.mxnote b { color: var(--ink); font-weight: 600; }
+/* ---------- formulas ---------- */
+
+.frow {
+    display: grid;
+    grid-template-columns: 122px 1fr;
+    gap: 12px;
+    align-items: center;
+    margin: 0 0 8px;
+    padding: 11px 12px;
+    border: 1px solid var(--hair);
+    border-radius: 14px;
+    background: #fff;
+}
+.fx { min-width: 0; }
+.fname { font-size: 12.5px; font-weight: 700; line-height: 1.35; }
+.fname i { display: block; margin-top: 1px; font-style: normal; font-weight: 400; font-size: 10.5px; color: var(--ink-2); }
+.fexpr {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 7px;
+    direction: ltr;
+    font-family: Georgia, "DejaVu Serif", "Times New Roman", serif;
+    font-size: 11.5px;
+    line-height: 1.2;
+}
+.frac { display: inline-flex; flex-direction: column; align-items: center; }
+.frac .n { padding: 0 5px 2px; border-bottom: 1.2px solid var(--ink); white-space: nowrap; }
+.frac .d { padding: 2px 5px 0; white-space: nowrap; }
+.f1 .fexpr { font-size: 10.5px; }
+.fgloss { margin: 0; font-size: 12.5px; line-height: 1.8; color: #2b2622; }
+.fs { display: inline-block; margin-inline-start: 3px; font-size: 10.5px; color: var(--ink-2); white-space: nowrap; }
+.callout {
+    margin: 10px 0 0;
+    padding: 10px 12px;
+    border: 1px solid #e6d3c9;
+    border-radius: 12px;
+    background: #fdf4f0;
+    font-size: 11.5px;
+    line-height: 1.8;
+    color: #7d3a26;
+}
+.callout b { color: var(--accent); }
+/* ---------- lecture questions ---------- */
+
+.qhead { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.qhead h2 { margin: 0; }
+.sc {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    margin-top: 2px;
+    padding: 6px 12px;
+    border: 1px solid var(--hair);
+    border-radius: 999px;
+    background: var(--card);
+    direction: ltr;
+}
+.sc b { font-size: 17px; font-variant-numeric: tabular-nums; }
+.sc i { font-style: normal; font-size: 12px; color: var(--ink-2); }
+.qprog { height: 3px; margin: 12px 0 14px; border-radius: 999px; background: var(--hair); overflow: hidden; }
+.qprog i { display: block; height: 100%; width: 50%; background: var(--accent); }
+.q {
+    margin: 0 0 10px;
+    padding: 14px 14px 12px;
+    border: 1px solid var(--hair);
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: 0 6px 18px rgba(28, 25, 23, 0.05);
+}
+.qtop { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.qn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 6px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+.qt { font-size: 11.5px; color: var(--ink-2); }
+.qtag { margin-inline-start: auto; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; display: none; }
+.q.done .qtag { display: inline-block; }
+.qtag.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-line); }
+.qtag.bad { background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad-line); }
+.stem { margin: 0 0 10px; font-size: 16px; line-height: 1.45; direction: ltr; text-align: left; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 13px;
+    border: 1px solid var(--hair-strong);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    line-height: 1.4;
+    text-align: left;
+    direction: ltr;
+}
+.opt .k {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--hair-strong);
+    border-radius: 7px;
+    background: var(--paper);
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 700;
+}
+.opt .t { flex: 1 1 auto; direction: ltr; unicode-bidi: isolate; }
+.q.done .opt { opacity: 0.55; }
+.q.done .opt.ok, .q.done .opt.bad { opacity: 1; }
+.opt.ok { background: var(--ok-bg); border-color: var(--ok); }
+.opt.ok .k { background: var(--ok); border-color: var(--ok); color: #fff; }
+.opt.bad { background: var(--bad-bg); border-color: var(--bad); }
+.opt.bad .k { background: var(--bad); border-color: var(--bad); color: #fff; }
+.expl { display: none; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--hair-strong); }
+.q.done .expl { display: block; }
+.expl .chip {
+    display: inline-block;
+    margin-bottom: 6px;
+    padding: 2px 9px;
+    border: 1px solid #ead7c9;
+    border-radius: 999px;
+    background: #f7ece5;
+    color: var(--accent);
+    font-size: 11.5px;
+    font-weight: 700;
+}
+.expl p { margin: 0; font-size: 14px; line-height: 1.7; color: #2b2622; }
+.res {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 12px 0 2px;
+    padding: 12px 14px;
+    border: 1px solid var(--hair);
+    border-radius: 14px;
+    background: var(--card);
+    font-size: 14px;
+}
+.res b { font-size: 17px; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+/* ---------- written-exam problems ---------- */
+
+.wblock { margin: 0 0 2px; }
+.sh3 { margin: 0 0 6px; font-size: 15.5px; font-weight: 700; line-height: 1.45; letter-spacing: -0.01em; }
+.pnote { margin: 0 0 14px; font-size: 12px; line-height: 1.8; color: var(--ink-2); }
+.prob {
+    margin: 0 0 12px;
+    padding: 14px 13px 13px;
+    border: 1px solid var(--hair);
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: 0 6px 18px rgba(28, 25, 23, 0.05);
+}
+.ptop { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+.pn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 0 10px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.pmeta { margin-inline-start: auto; font-size: 10.5px; line-height: 1.4; color: var(--ink-2); text-align: left; }
+.pstem { margin: 0 0 12px; font-size: 13.5px; line-height: 1.9; }
+/* number inside a drawn cell */
+.cell .num {
+    display: block;
+    margin-top: 4px;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+}
+.cell .num.unk { color: var(--ink-2); font-size: 22px; }
+/* given-values strip */
+.givens { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin: 0 0 12px; }
+.gv {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 5px;
+    padding: 4px 9px;
+    font-size: 11px;
+    border: 1px solid var(--hair);
+    border-radius: 999px;
+    background: #fbf7f0;
+    font-size: 11.5px;
+}
+.gv i { font-style: normal; color: var(--ink-2); }
+.gv b { font-variant-numeric: tabular-nums; direction: ltr; }
+/* dataset rows */
+.rows {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 8px;
+    font-size: 11.5px;
+    direction: ltr;
+}
+.rows th {
+    padding: 4px;
+    border: 1px solid var(--hair);
+    background: #fbf7f0;
+    color: var(--ink-2);
+    font-size: 10px;
+    font-weight: 600;
+    text-align: center;
+}
+.rows td {
+    padding: 4px;
+    border: 1px solid var(--hair);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+.rows td.id { color: var(--ink-2); font-size: 10.5px; }
+.rows .lab { font-weight: 600; }
+.rows tr.tp td, .rows tr.tn td { background: var(--ok-bg); }
+.rows tr.fn td, .rows tr.fp td { background: var(--bad-bg); }
+.rows tr.tp .lab, .rows tr.tn .lab { color: var(--ok); }
+.rows tr.fn .lab, .rows tr.fp .lab { color: var(--bad); }
+.rowsum {
+    margin: 0 0 12px;
+    padding: 7px 10px;
+    border: 1px dashed var(--hair-strong);
+    border-radius: 10px;
+    font-size: 11.5px;
+    line-height: 1.8;
+    color: var(--ink-2);
+}
+/* two models side by side */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 12px; }
+.duo .one {
+    padding: 8px 7px 7px;
+    border: 1px solid var(--hair);
+    border-radius: 13px;
+    background: #fff;
+}
+.duo .cap { margin: 0 0 7px; font-size: 11px; font-weight: 700; text-align: center; }
+.duo .acc {
+    margin: 7px 0 0;
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    text-align: center;
+}
+.duo .acc b { color: var(--ink); font-variant-numeric: tabular-nums; direction: ltr; }
+.m4 { direction: ltr; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.duo .cell { padding: 7px 4px 6px; border-radius: 10px; }
+.duo .cell .abbr { padding: 0 5px; font-size: 9px; }
+.duo .cell .num { margin-top: 3px; font-size: 15px; }
+/* comparison table */
+.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 0;
+    border: 1px solid var(--hair);
+    border-radius: 11px;
+    overflow: hidden;
+    font-size: 12px;
+}
+.cmp th, .cmp td {
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--hair);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+.cmp th {
+    background: #fbf7f0;
+    color: var(--ink-2);
+    font-size: 10.5px;
+    font-weight: 600;
+}
+.cmp th:first-child, .cmp td:first-child { text-align: right; font-variant-numeric: normal; }
+.cmp tr:last-child td { border-bottom: 0; }
+.cmp .win { color: var(--ok); font-weight: 700; }
+/* worked solution */
+.psol { margin-top: 13px; padding-top: 11px; border-top: 1px dashed var(--hair-strong); }
+.psol-h { margin: 0 0 10px; font-size: 11px; font-weight: 700; color: var(--accent); }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: st; }
+.steps li {
+    position: relative;
+    margin: 0 0 10px;
+    padding-inline-start: 25px;
+    font-size: 12.5px;
+    line-height: 1.8;
+}
+.steps li::before {
+    counter-increment: st;
+    content: counter(st);
+    position: absolute;
+    inset-inline-start: 0;
+    top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    border: 1px solid var(--hair-strong);
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--ink-2);
+    font-size: 10px;
+    font-weight: 700;
+}
+.calc {
+    display: block;
+    margin-top: 5px;
+    padding: 5px 8px;
+    border: 1px solid var(--hair);
+    border-radius: 8px;
+    background: #fbf7f0;
+    direction: ltr;
+    text-align: left;
+    font-family: Georgia, "DejaVu Serif", serif;
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: var(--ink);
+}
+.pans {
+    margin: 11px 0 0;
+    padding: 10px 11px;
+    border: 1px solid var(--ok-line);
+    border-radius: 11px;
+    background: var(--ok-bg);
+    font-size: 12.5px;
+    line-height: 1.9;
+    color: #17452a;
+}
+.pans b { color: var(--ok); }
+.eqline {
+    display: block;
+    margin: 7px 0 1px;
+    direction: ltr;
+    text-align: left;
+    font-family: Georgia, "DejaVu Serif", "Times New Roman", serif;
+    font-size: 12.5px;
+    line-height: 1.75;
+    font-variant-numeric: tabular-nums;
+    color: #17452a;
+}
+.rowsum .eqline { margin: 6px 0 0; font-size: 12px; color: var(--ink); }
+/* ---------- questions section: English, left to right ---------- */
+
+#questions { text-align: left; }
+#questions .secsub,
+#questions .pnote,
+#questions .pstem,
+#questions .expl p,
+#questions .pans,
+#questions .rowsum { text-align: left; }
+#questions .cmp th:first-child,
+#questions .cmp td:first-child { text-align: left; }
+#questions .pmeta { text-align: right; }
+@media (min-width: 640px) {
+    .frow { grid-template-columns: 152px 1fr; gap: 14px; }
+    .fgloss { font-size: 13px; }
+    .fexpr { font-size: 12.5px; }
+    .f1 .fexpr { font-size: 11.5px; }
+}
+@media (max-width: 359px) {
+    .prob { padding: 12px 10px; }
+    .cell .num { font-size: 17px; }
+    .duo .cell .num { font-size: 13.5px; }
+    .calc { font-size: 10.5px; }
+    .steps li { font-size: 12px; padding-inline-start: 22px; }
+}
+@media (max-width: 359px) {
+    .secs { padding: 0 14px; }
+    .frow { grid-template-columns: 108px 1fr; gap: 9px; padding: 10px; }
+}
+
+/* the stage keeps the deck's own aspect at any width, so the frame the hub sizes
+   and the stage the deck draws always agree, at every breakpoint */
+html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
+    aspect-ratio: var(--slide-ar, 1.2938); }
+/* the written blocks and the questions are ordinary page sections: no container boxes */
+#revision { padding: 0; }
+/* ---------- the interactive questions, from the approved worksheet ---------- */
+#questions .sec { margin: 22px 0 0; }
+#questions .sec + .sec { border-top: 1px solid var(--hair); padding-top: 20px; }
+#questions .eyebrow { display: inline-block; margin: 0 0 8px; padding: 2px 9px; border: 1px solid #ead7c9; border-radius: 999px; background: #f7ece5; color: var(--accent); font-size: 11px; font-weight: 700; }
+#questions .sec h2 { margin: 0 0 6px; font-size: 20px; line-height: 1.35; letter-spacing: -0.01em; }
+#questions .secsub { margin: 0 0 14px; font-size: 12.5px; line-height: 1.75; color: var(--ink-2); }
+#questions .mx { direction: ltr; display: grid; grid-template-columns: 52px 1fr 1fr; gap: 6px; align-items: stretch; }
+#questions .mxh { font-size: 10.5px; line-height: 1.35; color: var(--ink-2); text-align: center; padding: 0 2px 2px; font-weight: 600; }
+#questions .mxl { display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 10.5px; line-height: 1.3; color: var(--ink-2); text-align: center; font-weight: 600; }
+#questions .cell { border: 1.6px solid var(--hair-strong); border-radius: 12px; background: #fff; padding: 9px 7px 8px; text-align: center; }
+#questions .cell.ok { border-color: var(--ok); }
+#questions .cell.bad { border-color: var(--bad); }
+#questions .cell .abbr { display: inline-block; padding: 1px 7px; border: 1px solid var(--hair); border-radius: 999px; background: var(--paper); color: var(--ink-2); font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; }
+#questions .cell.ok .abbr { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok); }
+#questions .cell.bad .abbr { background: var(--bad-bg); border-color: var(--bad-line); color: var(--bad); }
+#questions .cell b { display: block; margin: 6px 0 1px; font-size: 12.5px; line-height: 1.3; }
+#questions .qhead { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+#questions .qhead h2 { margin: 0; }
+#questions .sc { flex: 0 0 auto; display: flex; align-items: baseline; gap: 5px; margin-top: 2px; padding: 6px 12px; border: 1px solid var(--hair); border-radius: 999px; background: var(--card); direction: ltr; }
+#questions .sc b { font-size: 17px; font-variant-numeric: tabular-nums; }
+#questions .sc i { font-style: normal; font-size: 12px; color: var(--ink-2); }
+#questions .qprog { height: 3px; margin: 12px 0 14px; border-radius: 999px; background: var(--hair); overflow: hidden; }
+#questions .qprog i { display: block; height: 100%; width: 50%; background: var(--accent); }
+#questions .q { margin: 0 0 10px; padding: 14px 14px 12px; border: 1px solid var(--hair); border-radius: var(--radius); background: var(--card); box-shadow: 0 6px 18px rgba(28, 25, 23, 0.05); }
+#questions .qtop { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+#questions .qn { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 13px; font-variant-numeric: tabular-nums; }
+#questions .qt { font-size: 11.5px; color: var(--ink-2); }
+#questions .qtag.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-line); }
+#questions .qtag.bad { background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad-line); }
+#questions .stem { margin: 0 0 10px; font-size: 16px; line-height: 1.45; direction: ltr; text-align: left; }
+#questions .opts { display: flex; flex-direction: column; gap: 8px; }
+#questions .opt { display: flex; align-items: flex-start; gap: 10px; width: 100%; min-height: 52px; padding: 12px 13px; border: 1px solid var(--hair-strong); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-size: 15px; line-height: 1.4; text-align: left; direction: ltr; }
+#questions .opt .k { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: 1px solid var(--hair-strong); border-radius: 7px; background: var(--paper); color: var(--ink-2); font-size: 12px; font-weight: 700; }
+#questions .opt .t { flex: 1 1 auto; direction: ltr; unicode-bidi: isolate; }
+#questions .opt.ok { background: var(--ok-bg); border-color: var(--ok); }
+#questions .opt.ok .k { background: var(--ok); border-color: var(--ok); color: #fff; }
+#questions .opt.bad { background: var(--bad-bg); border-color: var(--bad); }
+#questions .opt.bad .k { background: var(--bad); border-color: var(--bad); color: #fff; }
+#questions .expl { display: none; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--hair-strong); }
+#questions .expl .chip { display: inline-block; margin-bottom: 6px; padding: 2px 9px; border: 1px solid #ead7c9; border-radius: 999px; background: #f7ece5; color: var(--accent); font-size: 11.5px; font-weight: 700; }
+#questions .expl p { margin: 0; font-size: 14px; line-height: 1.7; color: #2b2622; }
+#questions .res { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0 2px; padding: 12px 14px; border: 1px solid var(--hair); border-radius: 14px; background: var(--card); font-size: 14px; }
+#questions .res b { font-size: 17px; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+#questions .wblock { margin: 0 0 2px; }
+#questions .sh3 { margin: 0 0 6px; font-size: 15.5px; font-weight: 700; line-height: 1.45; letter-spacing: -0.01em; }
+#questions .pnote { margin: 0 0 14px; font-size: 12px; line-height: 1.8; color: var(--ink-2); }
+#questions .prob { margin: 0 0 12px; padding: 14px 13px 13px; border: 1px solid var(--hair); border-radius: var(--radius); background: var(--card); box-shadow: 0 6px 18px rgba(28, 25, 23, 0.05); }
+#questions .ptop { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+#questions .pn { display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+#questions .pmeta { margin-inline-start: auto; font-size: 10.5px; line-height: 1.4; color: var(--ink-2); text-align: left; }
+#questions .pstem { margin: 0 0 12px; font-size: 13.5px; line-height: 1.9; }
+#questions .cell .num { display: block; margin-top: 4px; font-size: 19px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+#questions .cell .num.unk { color: var(--ink-2); font-size: 22px; }
+#questions .givens { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin: 0 0 12px; }
+#questions .gv { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; padding: 4px 9px; font-size: 11px; border: 1px solid var(--hair); border-radius: 999px; background: #fbf7f0; font-size: 11.5px; }
+#questions .gv i { font-style: normal; color: var(--ink-2); }
+#questions .gv b { font-variant-numeric: tabular-nums; direction: ltr; }
+#questions .rows { width: 100%; border-collapse: collapse; margin: 0 0 8px; font-size: 11.5px; direction: ltr; }
+#questions .rows th { padding: 4px; border: 1px solid var(--hair); background: #fbf7f0; color: var(--ink-2); font-size: 10px; font-weight: 600; text-align: center; }
+#questions .rows td { padding: 4px; border: 1px solid var(--hair); text-align: center; font-variant-numeric: tabular-nums; }
+#questions .rows td.id { color: var(--ink-2); font-size: 10.5px; }
+#questions .rows .lab { font-weight: 600; }
+#questions .rows tr.tp td, #questions .rows tr.tn td { background: var(--ok-bg); }
+#questions .rows tr.fn td { background: var(--bad-bg); }
+#questions .rows tr.tp .lab, #questions .rows tr.tn .lab { color: var(--ok); }
+#questions .rows tr.fn .lab { color: var(--bad); }
+#questions .rowsum { margin: 0 0 12px; padding: 7px 10px; border: 1px dashed var(--hair-strong); border-radius: 10px; font-size: 11.5px; line-height: 1.8; color: var(--ink-2); }
+#questions .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 12px; }
+#questions .duo .one { padding: 8px 7px 7px; border: 1px solid var(--hair); border-radius: 13px; background: #fff; }
+#questions .duo .cap { margin: 0 0 7px; font-size: 11px; font-weight: 700; text-align: center; }
+#questions .duo .acc { margin: 7px 0 0; font-size: 10.5px; line-height: 1.5; color: var(--ink-2); text-align: center; }
+#questions .duo .acc b { color: var(--ink); font-variant-numeric: tabular-nums; direction: ltr; }
+#questions .m4 { direction: ltr; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+#questions .duo .cell { padding: 7px 4px 6px; border-radius: 10px; }
+#questions .duo .cell .abbr { padding: 0 5px; font-size: 9px; }
+#questions .duo .cell .num { margin-top: 3px; font-size: 15px; }
+#questions .cmp { width: 100%; border-collapse: collapse; margin: 12px 0 0; border: 1px solid var(--hair); border-radius: 11px; overflow: hidden; font-size: 12px; }
+#questions .cmp th, #questions .cmp td { padding: 7px 8px; border-bottom: 1px solid var(--hair); text-align: center; font-variant-numeric: tabular-nums; }
+#questions .cmp th { background: #fbf7f0; color: var(--ink-2); font-size: 10.5px; font-weight: 600; }
+#questions .cmp th:first-child, #questions .cmp td:first-child { text-align: right; font-variant-numeric: normal; }
+#questions .cmp tr:last-child td { border-bottom: 0; }
+#questions .cmp .win { color: var(--ok); font-weight: 700; }
+#questions .psol { margin-top: 13px; padding-top: 11px; border-top: 1px dashed var(--hair-strong); }
+#questions .psol-h { margin: 0 0 10px; font-size: 11px; font-weight: 700; color: var(--accent); }
+#questions .steps { margin: 0; padding: 0; list-style: none; counter-reset: st; }
+#questions .steps li { position: relative; margin: 0 0 10px; padding-inline-start: 25px; font-size: 12.5px; line-height: 1.8; }
+#questions .steps li::before { counter-increment: st; content: counter(st); position: absolute; inset-inline-start: 0; top: 2px; display: flex; align-items: center; justify-content: center; width: 17px; height: 17px; border: 1px solid var(--hair-strong); border-radius: 50%; background: var(--paper); color: var(--ink-2); font-size: 10px; font-weight: 700; }
+#questions .calc { display: block; margin-top: 5px; padding: 5px 8px; border: 1px solid var(--hair); border-radius: 8px; background: #fbf7f0; direction: ltr; text-align: left; font-family: Georgia, "DejaVu Serif", serif; font-size: 11.5px; line-height: 1.6; color: var(--ink); }
+#questions .pans { margin: 11px 0 0; padding: 10px 11px; border: 1px solid var(--ok-line); border-radius: 11px; background: var(--ok-bg); font-size: 12.5px; line-height: 1.9; color: #17452a; }
+#questions .pans b { color: var(--ok); }
+#questions .eqline { display: block; margin: 7px 0 1px; direction: ltr; text-align: left; font-family: Georgia, "DejaVu Serif", "Times New Roman", serif; font-size: 12.5px; line-height: 1.75; font-variant-numeric: tabular-nums; color: #17452a; }
+#questions .rowsum .eqline { margin: 6px 0 0; font-size: 12px; color: var(--ink); }
+#questions .secsub, #questions .pnote, #questions .pstem, #questions .expl p, #questions .pans, #questions .rowsum { text-align: left; }
+#questions .cmp th:first-child, #questions .cmp td:first-child { text-align: left; }
+#questions .pmeta { text-align: right; }
+@media (max-width: 359px) {
+#questions .prob { padding: 12px 10px; }
+#questions .cell .num { font-size: 17px; }
+#questions .duo .cell .num { font-size: 13.5px; }
+#questions .calc { font-size: 10.5px; }
+#questions .steps li { font-size: 12px; padding-inline-start: 22px; }
+}
+#questions .ws { margin-top: 13px; padding-top: 11px; border-top: 1px dashed var(--hair-strong); }
+#questions .ws-h { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; margin: 0 0 8px; }
+#questions .ws-h .psol-h { margin: 0; }
+#questions .ws-note { margin: 0; font-size: 11px; line-height: 1.6; color: var(--ink-2); }
+#questions .wrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 7px; padding: 7px 0 6px; border-top: 1px solid var(--hair); }
+#questions .wrow:first-of-type { border-top: 0; }
+#questions .wlab { flex: 1 1 96px; min-width: 92px; font-size: 12.5px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+#questions .win { flex: 0 0 auto; display: flex; align-items: center; gap: 5px; }
+#questions .wfld { width: 84px; padding: 6px 8px; border: 1px solid var(--hair-strong); border-radius: 9px; background: #fff; color: var(--ink); font: inherit; font-size: 12.5px; line-height: 1.2; direction: ltr; text-align: left; font-variant-numeric: tabular-nums; }
+#questions .wfld::placeholder { color: #bfb3a5; }
+#questions .wfld:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(154, 63, 38, 0.12); }
+#questions .wbtns { flex: 0 0 auto; display: flex; gap: 5px; }
+#questions .wbtn { padding: 6px 9px; border: 1px solid var(--hair-strong); border-radius: 9px; background: var(--paper); color: var(--ink); font: inherit; font-size: 11.5px; font-weight: 700; line-height: 1.1; cursor: pointer; }
+#questions .wbtn:active { transform: translateY(1px); }
+#questions .wchk { border-color: var(--ink); background: var(--ink); color: #fff; }
+#questions .wsol { border-color: #e2cdbe; background: #fdf4ef; color: var(--accent); }
+#questions .wmsg { flex: 1 1 100%; margin: 0; font-size: 11.5px; line-height: 1.65; color: var(--ink-2); display: none; }
+#questions .wmsg.ok { color: var(--ok); font-weight: 700; }
+#questions .wmsg.bad { color: var(--bad); font-weight: 700; }
+#questions .wdecide .wmsg { display: block; }
+#questions .wrev { flex: 1 1 100%; margin: 3px 0 1px; padding: 8px 9px 2px; border: 1px solid var(--hair); border-radius: 10px; background: #fbf7f0; }
+#questions .wrev[hidden] { display: none; }
+#questions .wrev .steps li { font-size: 12px; line-height: 1.75; margin-bottom: 8px; }
+#questions .wrev .pans { margin: 0 0 8px; }
+#questions .wscore { margin: 10px 0 0; padding: 8px 11px; border: 1px solid var(--hair); border-radius: 11px; background: var(--paper); font-size: 12px; color: var(--ink-2); }
+#questions .wsc-top { display: flex; align-items: baseline; gap: 6px; }
+#questions .wsc-top b { font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums; }
+#questions .wsc-top i { font-style: normal; }
+#questions .wsc-top .wnote { margin-inline-start: auto; }
+#questions .wsc-ans { margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed var(--hair-strong); }
+#questions .wsc-ans[hidden] { display: none; }
+#questions .wsc-ans .pans { margin: 0; padding: 0; border: 0; background: transparent; }
+#questions .wsc-ans .pans b { color: var(--ok); }
+#questions .pfull-btn { display: inline-block; margin: 11px 0 0; padding: 6px 11px; border: 1px dashed var(--hair-strong); border-radius: 9px; background: transparent; color: var(--accent); font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+#questions .pfull-btn:active { transform: translateY(1px); }
+#questions .psol[hidden] { display: none; }
+#questions .duo .acc b.unk { color: var(--ink-2); }
+#questions .wdecide .wfull { flex: 1 1 100%; }
+#questions .wdecide textarea { width: 100%; min-height: 52px; padding: 8px 9px; border: 1px solid var(--hair-strong); border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-size: 12.5px; line-height: 1.6; resize: vertical; }
+#questions .wdecide textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(154, 63, 38, 0.12); }
+/* the questions are ordinary page sections: nothing around them draws a box */
+html.embedded { scrollbar-gutter: auto; }
+#revision, #revision .rv-wrap, #revision .rv-in, #revision .rv-list {
+    background: transparent; box-shadow: none; border: 0; border-radius: 0; overflow: visible; }
+#revision .rv-wrap { padding: 0 6px; margin: 26px 0 0; }
+#revision .rv-in { max-width: none; }
+
+/* one surface edge to edge: the column is not a card (desktop only, mobile stays as it is) */
+@media (min-width: 601px) {
+    .panel { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
+}
+
+/* the bank's questions live in the questions section now: no second header, no bar, no total */
+#revision .rv-head, #revision .rv-bar, #revision .rv-total { display: none; }
+#revision .rv-wrap { margin: 0; padding: 0; }
+#revision .rv-q { margin-bottom: 12px; }
+
+/* fullscreen: the stage takes its height from the viewport, so it works inside the hub frame too,
+   and nothing but the player is on screen while fs is on */
+html.fs .wrap { width: 100%; height: 100vh; height: 100dvh; display: block; }
+html.fs .panel { display: block; height: 100vh; height: 100dvh; padding: 0; border: 0;
+    border-radius: 0; box-shadow: none; background: #0a0908; }
+html.fs .wrap > :not(.panel) { display: none !important; }
+html.fs .panel > :not(.player) { display: none !important; }
+html.fs .player { display: flex; flex-direction: column; height: 100vh; height: 100dvh;
+    border-radius: 0; background: #0a0908; }
+html.fs .stagewrap { flex: 1 1 auto !important; height: auto !important; min-height: 0 !important; }
+</style>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="رواق">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Data Mining Lecture 7">
+<meta property="og:description" content="المحاضرة السابعة من شرح Data Mining: التصنيف والتعلم المُوجَّه، الجزء الثاني — KNN وSVM ومصفوفة الالتباس ومقاييس التقييم.">
+<meta property="og:url" content="https://muddathiroshey.github.io/riwaq/dm/lectures/lectures/dm7/index.html">
+<meta property="og:image" content="https://muddathiroshey.github.io/riwaq/og/dm7.png?v=d2a593ef39">
+<meta property="og:image:secure_url" content="https://muddathiroshey.github.io/riwaq/og/dm7.png?v=d2a593ef39">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Data Mining Lecture 7">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Data Mining Lecture 7">
+<meta name="twitter:description" content="المحاضرة السابعة من شرح Data Mining: التصنيف والتعلم المُوجَّه، الجزء الثاني — KNN وSVM ومصفوفة الالتباس ومقاييس التقييم.">
+<meta name="twitter:image" content="https://muddathiroshey.github.io/riwaq/og/dm7.png?v=d2a593ef39">
+<link rel="image_src" href="https://muddathiroshey.github.io/riwaq/og/dm7.png?v=d2a593ef39">
+<style id="review-css">
+/* the public tree's under-revision state: the player is not there at all, a plain
+   note stands in its place, and the questions and revision below stay untouched */
+.review-note { display: none; }
+html.review .player, html.review .caption { display: none !important; }
+html.review .review-note {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 14px; text-align: center; padding: 64px 24px; min-height: 320px;
+    background: linear-gradient(180deg, #fffdf8, #f7f2ea);
+    border: 1px dashed var(--hair-strong); border-radius: 14px;
+}
+.review-note .rn-badge { font-size: 13px; color: var(--accent);
+    border: 1px solid currentColor; border-radius: 999px; padding: 5px 14px; }
+.review-note .rn-lead { margin: 0; font-size: 19px; font-weight: 600; color: var(--ink); }
+.review-note .rn-sub { margin: 0; font-size: 14px; color: var(--ink-2); }
+/* in the hub frame the note keeps its own height, so the frame sizes to it */
+html.review.embedded, html.review.embedded body { height: auto; }
+html.review.embedded .wrap { height: auto; }
+html.review.embedded .panel { flex: 0 0 auto; display: block; }
+@media (max-width: 600px) {
+    html.review .review-note { padding: 44px 16px; min-height: 260px; }
+    .review-note .rn-lead { font-size: 17px; }
+}
+</style>
+</head>
+<script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
+<body>
+<div class="wrap">
+    <header class="head">
+        <a class="crumb" href="../../../../p/index.html">→ كل الشروح</a>
+        <h1>شرح Data Mining</h1>
+        <p class="sub" id="sub">المحاضرة السابعة · التصنيف: KNN و SVM والتقييم</p>
+    </header>
+    <main class="panel" id="panel">
+        <div class="review-note" role="status">
+            <span class="rn-badge">قيد المراجعة</span>
+            <p class="rn-lead">شرح المحاضرة ده بيتظبط دلوقتي، والفيديو هينزل هنا أول ما يخلص.</p>
+            <p class="rn-sub">الأسئلة والمراجعة تحت شغالة زي ما هي.</p>
+        </div>
+
+        <div class="player">
+                    <button class="cbtn topbtn" id="slides" title="كل الشرائح (M)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M9 4.5v15"/><path d="M12.5 9h5M12.5 12.5h5M12.5 16h3"/></svg></button>
+            <div class="stagewrap" id="stagewrap">
+                <div id="stage">
+                    <img id="plate" alt="">
+                    <div id="elems"></div>
+                    <div id="hl"><div class="box"></div></div>
+                    <div id="tint"></div>
+                    <div id="mk"></div>
+                    <div id="dbg"></div>
+                </div>
+            </div>
+            <div class="dock">
+                <div class="row">
+                    <button class="cbtn" id="play" title="تشغيل / إيقاف (مسافة)">▶</button>
+                    <span class="sep"></span>
+                    <button class="cbtn" id="prev" title="المقطع السابق (←)"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M18.5 4.5v15L8 12z" fill="currentColor"/><rect x="4.6" y="4.5" width="2.4" height="15" rx="1" fill="currentColor"/></svg></button>
+                    <button class="cbtn" id="next" title="المقطع التالي (→)"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M5.5 4.5v15L16 12z" fill="currentColor"/><rect x="17" y="4.5" width="2.4" height="15" rx="1" fill="currentColor"/></svg></button>
+                    <span class="spacer"></span>
+                    <div class="speedbox">
+                        <button class="cbtn sbtn" id="slower" title="أبطأ (S)">−</button>
+                        <span class="speedval" id="speedVal" dir="ltr">1×</span>
+                        <button class="cbtn sbtn" id="faster" title="أسرع (D)">+</button>
+                    </div>
+                    <button class="cbtn" id="full" title="شاشة كاملة (F)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+                </div>
+                <div class="seekrow">
+                    <div class="bar"><i id="barFill"></i></div>
+                    <span class="count" id="count">0:00 / 0:00</span>
+                </div>
+            </div>
+            <aside class="side" id="side" aria-hidden="true">
+                <div class="sidehead"><button class="cbtn" id="sideClose" title="إغلاق">×</button></div>
+                <div class="sidelist" id="sidelist"></div>
+                <div class="sbar" id="sbar"><i id="sthumb"></i></div>
+            </aside>
+        </div>
+        <div class="caption">
+            <p class="meta" id="capMeta"></p>
+        </div>
+    </main>
+
+            <!-- 1. the four cells -->
+            <section class="sec">
+                <p class="eyebrow">شريحة 27</p>
+                <h2>الـ <bdi dir="ltr">Confusion Matrix</bdi></h2>
+                <p class="secsub">مصفوفة بتوريك عدد الـ <bdi dir="ltr">test cases</bdi> اللي اتصنّفت صح وغلط، ومنها بتتحسب كل المقاييس اللي تحت.</p>
+
+                <div class="mx">
+                    <div></div>
+                    <div class="mxh"><bdi dir="ltr">Predicted Positive</bdi></div>
+                    <div class="mxh"><bdi dir="ltr">Predicted Negative</bdi></div>
+
+                    <div class="mxl"><bdi dir="ltr">Actual</bdi><br><bdi dir="ltr">Positive</bdi></div>
+
+                    <div class="cell ok">
+                        <span class="abbr"><bdi dir="ltr">TP</bdi></span>
+                        <b><bdi dir="ltr">True Positive</bdi></b>
+                        <span class="desc"><bdi dir="ltr">Correct objects</bdi></span>
+                        <span class="mn"><bdi dir="ltr">we said yes, it was yes</bdi></span>
+                    </div>
+
+                    <div class="cell bad">
+                        <span class="abbr"><bdi dir="ltr">FN</bdi></span>
+                        <b><bdi dir="ltr">False Negative</bdi></b>
+                        <span class="desc"><bdi dir="ltr">Missed objects</bdi></span>
+                        <span class="mn"><bdi dir="ltr">we said no, it was yes</bdi></span>
+                    </div>
+
+                    <div class="mxl"><bdi dir="ltr">Actual</bdi><br><bdi dir="ltr">Negative</bdi></div>
+
+                    <div class="cell bad">
+                        <span class="abbr"><bdi dir="ltr">FP</bdi></span>
+                        <b><bdi dir="ltr">False Positive</bdi></b>
+                        <span class="desc"><bdi dir="ltr">Extra objects</bdi></span>
+                        <span class="mn"><bdi dir="ltr">we said yes, it was no</bdi></span>
+                    </div>
+
+                    <div class="cell ok">
+                        <span class="abbr"><bdi dir="ltr">TN</bdi></span>
+                        <b><bdi dir="ltr">True Negative</bdi></b>
+                        <span class="desc"><bdi dir="ltr">No objects</bdi></span>
+                        <span class="mn"><bdi dir="ltr">we said no, it was no</bdi></span>
+                    </div>
+                </div>
+
+                <p class="mxnote"><b><bdi dir="ltr">Type I Error</bdi></b> هي خلية الـ <bdi dir="ltr">FN</bdi>: فوّتنا حالة موجودة. و<b><bdi dir="ltr">Type II Error</bdi></b> هي خلية الـ <bdi dir="ltr">FP</bdi>: قلنا موجودة وهي مش موجودة. وده نفس ترتيب الأسهم على شريحة 27.</p>
+            </section>
+
+            <!-- 2. formulas -->
+            <section class="sec">
+                <p class="eyebrow">من شريحة 30 لـ 33</p>
+                <h2>القوانين اللي تتحفظ</h2>
+                <p class="secsub">كل مقياس، قانونه، وسطر واحد يفسّره. كلهم خارجين من نفس الأربع خلايا.</p>
+
+                <div class="frow">
+                    <div class="fx">
+                        <div class="fname"><bdi dir="ltr">Precision</bdi> <i><bdi dir="ltr">(Exactness)</bdi></i></div>
+                        <div class="fexpr"><span class="frac"><span class="n"><bdi dir="ltr">TP</bdi></span><span class="d"><bdi dir="ltr">(TP+FP)</bdi></span></span></div>
+                    </div>
+                    <p class="fgloss">من كل اللي قلنا عليهم موجب، كام واحد فعلاً موجب. <span class="fs">(شريحة 30)</span></p>
+                </div>
+
+                <div class="frow">
+                    <div class="fx">
+                        <div class="fname"><bdi dir="ltr">Recall</bdi> <i><bdi dir="ltr">(Completeness)</bdi></i></div>
+                        <div class="fexpr"><span class="frac"><span class="n"><bdi dir="ltr">TP</bdi></span><span class="d"><bdi dir="ltr">(TP+FN)</bdi></span></span></div>
+                    </div>
+                    <p class="fgloss">من كل الحالات الموجبة الحقيقية، كام واحد لقيناه. <span class="fs">(شريحة 30)</span></p>
+                </div>
+
+                <div class="frow">
+                    <div class="fx">
+                        <div class="fname"><bdi dir="ltr">Accuracy</bdi> <i><bdi dir="ltr">(recognition rate)</bdi></i></div>
+                        <div class="fexpr"><span class="frac"><span class="n"><bdi dir="ltr">TP + TN</bdi></span><span class="d"><bdi dir="ltr">All</bdi></span></span></div>
+                    </div>
+                    <p class="fgloss">نسبة الـ <bdi dir="ltr">tuples</bdi> اللي اتصنّفت صح على المجموع كله. <span class="fs">(شريحة 31)</span></p>
+                </div>
+
+                <div class="frow">
+                    <div class="fx">
+                        <div class="fname"><bdi dir="ltr">Error rate</bdi></div>
+                        <div class="fexpr"><span class="frac"><span class="n"><bdi dir="ltr">FP + FN</bdi></span><span class="d"><bdi dir="ltr">All</bdi></span></span></div>
+                    </div>
+                    <p class="fgloss">نسبة الغلط: واحد ناقص الـ <bdi dir="ltr">accuracy</bdi>. <span class="fs">(شريحة 31)</span></p>
+                </div>
+
+                <div class="frow f1">
+                    <div class="fx">
+                        <div class="fname"><bdi dir="ltr">F measure</bdi> <i><bdi dir="ltr">(F1 / F-score)</bdi></i></div>
+                        <div class="fexpr"><span class="frac"><span class="n"><bdi dir="ltr">2 × Recall × Precision</bdi></span><span class="d"><bdi dir="ltr">Recall + Precision</bdi></span></span></div>
+                    </div>
+                    <p class="fgloss">الـ <bdi dir="ltr">harmonic mean</bdi> بين الـ <bdi dir="ltr">precision</bdi> والـ <bdi dir="ltr">recall</bdi>، مش متوسط عادي، لو واحد فيهم صفر النتيجة صفر. <span class="fs">(شريحة 31)</span></p>
+                </div>
+
+                <div class="frow">
+                    <div class="fx">
+                        <div class="fname"><bdi dir="ltr">Sensitivity</bdi> <i><bdi dir="ltr">(True Positive rate)</bdi></i></div>
+                        <div class="fexpr"><span class="frac"><span class="n"><bdi dir="ltr">TP</bdi></span><span class="d"><bdi dir="ltr">P</bdi></span></span></div>
+                    </div>
+                    <p class="fgloss">من كل اللي عندهم المرض فعلاً، كام واحد اتصنّف صح. <span class="fs">(شريحة 32)</span></p>
+                </div>
+
+                <div class="frow">
+                    <div class="fx">
+                        <div class="fname"><bdi dir="ltr">Specificity</bdi> <i><bdi dir="ltr">(True Negative rate)</bdi></i></div>
+                        <div class="fexpr"><span class="frac"><span class="n"><bdi dir="ltr">TN</bdi></span><span class="d"><bdi dir="ltr">N</bdi></span></span></div>
+                    </div>
+                    <p class="fgloss">من كل اللي معندهمش المرض، كام واحد اتصنّف صح كسليم. <span class="fs">(شريحة 32)</span></p>
+                </div>
+
+                <p class="callout"><b><bdi dir="ltr">Accuracy paradox</bdi></b>: على شريحة 33 الـ <bdi dir="ltr">accuracy</bdi> بتطلع من <bdi dir="ltr">98%</bdi> لـ <bdi dir="ltr">98.5%</bdi> والموديل وقف يشتغل. عشان كده التقييم مايبقاش على الـ <bdi dir="ltr">accuracy</bdi> لوحدها، والـ <bdi dir="ltr">class imbalance</bdi> (زي الـ <bdi dir="ltr">fraud</bdi> أو الـ <bdi dir="ltr">HIV)</bdi> هو اللي بيخليها تضلّل.</p>
+            </section>
+
+            <!-- 3. the lecture's own questions -->
+                        <section class="sec" id="questions" dir="ltr">
+                <div class="qhead">
+                    <div>
+                        <p class="eyebrow">Test yourself</p>
+                        <h2>Lecture questions</h2>
+                    </div>
+                    <div class="sc"><b>0</b><i>/ 60</i></div>
+                </div>
+                <p class="secsub">Tap the answer you pick and it grades on the spot; every answer carries the slide it comes from.</p>
+
+                <div class="wblock">
+                    <p class="eyebrow">Written exam</p>
+                    <h3 class="sh3">Written-exam problems</h3>
+                    <p class="pnote">Four problems in the shape they come in the exam: they are not solved with one tap, they are solved step by step and the number has to come out of the arithmetic. Work each requirement on paper, then type it into its own field: Check grades that one line, and Solve opens its steps if you are stuck. The multiple-choice questions that grade themselves are below them.</p>
+                </div>
+
+                <article class="prob">
+                    <div class="ptop"><span class="pn">Problem 1</span><span class="pmeta">Slide 27 · from the matrix to every metric</span></div>
+                    <p class="pstem">A model classifies credit-card transactions as fraud or normal. On a test set of 2,000 transactions it produced this matrix. Compute every metric on this page from the matrix, and put them all on one line at the end.</p>
+
+                    <div class="mx">
+                        <div></div>
+                        <div class="mxh">Predicted Positive</div>
+                        <div class="mxh">Predicted Negative</div>
+                        <div class="mxl">Actual<br>Positive</div>
+                        <div class="cell ok"><span class="abbr">TP</span><span class="num">120</span></div>
+                        <div class="cell bad"><span class="abbr">FN</span><span class="num">60</span></div>
+                        <div class="mxl">Actual<br>Negative</div>
+                        <div class="cell bad"><span class="abbr">FP</span><span class="num">30</span></div>
+                        <div class="cell ok"><span class="abbr">TN</span><span class="num">1790</span></div>
+                    </div>
+
+                                        <div class="ws" data-prob="1">
+                        <div class="ws-h"><p class="psol-h">Your work</p><p class="ws-note">One line per requirement. Check grades that line only; Solve opens the steps for that line only.</p></div>
+                    <div class="wrow" data-val="0.8" data-disp="0.800" data-tol="0.005" data-kind="metric" data-rev="s1_2">
+                        <label class="wlab" for="w1_1">Precision</label>
+                        <div class="win"><input id="w1_1" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Precision"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.6666666667" data-disp="0.667" data-tol="0.005" data-kind="metric" data-rev="s1_3">
+                        <label class="wlab" for="w1_2">Recall</label>
+                        <div class="win"><input id="w1_2" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Recall"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.6666666667" data-disp="0.667" data-tol="0.005" data-kind="metric" data-rev="s1_4">
+                        <label class="wlab" for="w1_3">Sensitivity</label>
+                        <div class="win"><input id="w1_3" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Sensitivity"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.9835164835" data-disp="0.984" data-tol="0.005" data-kind="metric" data-rev="s1_5">
+                        <label class="wlab" for="w1_4">Specificity</label>
+                        <div class="win"><input id="w1_4" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Specificity"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.955" data-disp="0.955" data-tol="0.005" data-kind="metric" data-rev="s1_1 s1_6">
+                        <label class="wlab" for="w1_5">Accuracy</label>
+                        <div class="win"><input id="w1_5" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Accuracy"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.045" data-disp="0.045" data-tol="0.005" data-kind="metric" data-rev="s1_7">
+                        <label class="wlab" for="w1_6">Error rate</label>
+                        <div class="win"><input id="w1_6" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Error rate"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.7272727273" data-disp="0.727" data-tol="0.005" data-kind="metric" data-rev="s1_8">
+                        <label class="wlab" for="w1_7">F measure (F1)</label>
+                        <div class="win"><input id="w1_7" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="F measure (F1)"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                        <div class="wscore"><div class="wsc-top"><b>0</b> <i>/ 7</i><span class="wnote">attempted 0 of 7</span></div><div class="wsc-ans" data-pans="pans1" hidden></div></div>
+                        <button type="button" class="pfull-btn" data-prob="1" aria-expanded="false">Show the full solution</button>
+                    </div>
+                    <div class="psol" id="psol1" hidden>
+                        <p class="psol-h">Step by step</p>
+                        <ol class="steps">
+                            <li id="s1_1">Start with the grand total.
+                                <span class="calc">All = TP + FP + FN + TN = 120 + 30 + 60 + 1790 = 2000</span></li>
+                            <li id="s1_2">Precision: of everyone we called fraud, how many really were fraud.
+                                <span class="calc">Precision = TP / (TP + FP) = 120 / (120 + 30) = 120 / 150 = 0.800</span></li>
+                            <li id="s1_3">Recall: of everyone who really was fraud, how many did we catch.
+                                <span class="calc">Recall = TP / (TP + FN) = 120 / (120 + 60) = 120 / 180 = 0.667</span></li>
+                            <li id="s1_4">Sensitivity is exactly recall here, because its denominator is P, which is the same as TP + FN.
+                                <span class="calc">P = 120 + 60 = 180 → Sensitivity = TP / P = 120 / 180 = 0.667</span></li>
+                            <li id="s1_5">Specificity: of everyone who is not fraud, how many were correctly called clean.
+                                <span class="calc">N = FP + TN = 30 + 1790 = 1820 → Specificity = TN / N = 1790 / 1820 = 0.984</span></li>
+                            <li id="s1_6">Accuracy: the correct calls over the total.
+                                <span class="calc">Accuracy = (TP + TN) / All = (120 + 1790) / 2000 = 1910 / 2000 = 0.955</span></li>
+                            <li id="s1_7">Error rate: the wrong calls over the total, or one minus accuracy.
+                                <span class="calc">Error rate = (FP + FN) / All = (30 + 60) / 2000 = 90 / 2000 = 0.045 = 1 − 0.955 ✓</span></li>
+                            <li id="s1_8">F measure: the harmonic mean of precision and recall.
+                                <span class="calc">F1 = 2 × 0.800 × 0.667 / (0.800 + 0.667) = 1.067 / 1.467 = 0.727</span></li>
+                        </ol>
+                        <p class="pans" id="pans1"><b>Answer:</b><span class="eqline">precision 0.800 · recall = sensitivity 0.667 · specificity 0.984 · accuracy 0.955 · error rate 0.045 · F1 0.727</span>Note that accuracy looks high at 95.5% while recall is middling: the 1,790 true negatives are carrying the number, not the positive cases.</p>
+                    </div>
+                </article>
+
+                <article class="prob">
+                    <div class="ptop"><span class="pn">Problem 2</span><span class="pmeta">Slides 30-32 · the reverse direction</span></div>
+                    <p class="pstem">The reverse of the problem above: here we have the metrics and not the counts. A model on the same data gives recall = 0.60, precision = 0.75 and specificity = 0.90, with P = 500 real positive cases. Rebuild the whole matrix, then compute accuracy and error rate.</p>
+
+                    <div class="givens">
+                        <span class="gv"><i>precision</i><b>0.75</b></span>
+                        <span class="gv"><i>recall</i><b>0.60</b></span>
+                        <span class="gv"><i>specificity</i><b>0.90</b></span>
+                        <span class="gv"><i>P</i><b>500</b></span>
+                    </div>
+
+                    <div class="mx">
+                        <div></div>
+                        <div class="mxh">Predicted Positive</div>
+                        <div class="mxh">Predicted Negative</div>
+                        <div class="mxl">Actual<br>Positive</div>
+                        <div class="cell ok"><span class="abbr">TP</span><span class="num unk">?</span></div>
+                        <div class="cell bad"><span class="abbr">FN</span><span class="num unk">?</span></div>
+                        <div class="mxl">Actual<br>Negative</div>
+                        <div class="cell bad"><span class="abbr">FP</span><span class="num unk">?</span></div>
+                        <div class="cell ok"><span class="abbr">TN</span><span class="num unk">?</span></div>
+                    </div>
+
+                                        <div class="ws" data-prob="2">
+                        <div class="ws-h"><p class="psol-h">Your work</p><p class="ws-note">One line per requirement. Check grades that line only; Solve opens the steps for that line only.</p></div>
+                    <div class="wrow" data-val="300" data-disp="300" data-tol="0" data-kind="count" data-rev="s2_1">
+                        <label class="wlab" for="w2_1">TP</label>
+                        <div class="win"><input id="w2_1" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="TP"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="200" data-disp="200" data-tol="0" data-kind="count" data-rev="s2_2">
+                        <label class="wlab" for="w2_2">FN</label>
+                        <div class="win"><input id="w2_2" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="FN"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="100" data-disp="100" data-tol="0" data-kind="count" data-rev="s2_3">
+                        <label class="wlab" for="w2_3">FP</label>
+                        <div class="win"><input id="w2_3" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="FP"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="900" data-disp="900" data-tol="0" data-kind="count" data-rev="s2_4">
+                        <label class="wlab" for="w2_4">TN</label>
+                        <div class="win"><input id="w2_4" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="TN"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.8" data-disp="0.800" data-tol="0.005" data-kind="metric" data-rev="s2_6">
+                        <label class="wlab" for="w2_5">Accuracy</label>
+                        <div class="win"><input id="w2_5" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Accuracy"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.2" data-disp="0.200" data-tol="0.005" data-kind="metric" data-rev="s2_6">
+                        <label class="wlab" for="w2_6">Error rate</label>
+                        <div class="win"><input id="w2_6" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Error rate"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                        <div class="wscore"><div class="wsc-top"><b>0</b> <i>/ 6</i><span class="wnote">attempted 0 of 6</span></div><div class="wsc-ans" data-pans="pans2" hidden></div></div>
+                        <button type="button" class="pfull-btn" data-prob="2" aria-expanded="false">Show the full solution</button>
+                    </div>
+                    <div class="psol" id="psol2" hidden>
+                        <p class="psol-h">Step by step</p>
+                        <ol class="steps">
+                            <li id="s2_1">Get TP from recall, since recall = TP / P.
+                                <span class="calc">TP = recall × P = 0.60 × 500 = 300</span></li>
+                            <li id="s2_2">The rest of P is what we missed.
+                                <span class="calc">FN = P − TP = 500 − 300 = 200</span></li>
+                            <li id="s2_3">Get FP from precision.
+                                <span class="calc">0.75 = 300 / (300 + FP) → 300 + FP = 400 → FP = 100</span></li>
+                            <li id="s2_4">Specificity gives TN without knowing All, because N = FP + TN.
+                                <span class="calc">0.90 = TN / (100 + TN) → TN = 0.90 × (100 + TN) → 0.10 × TN = 90 → TN = 900</span></li>
+                            <li id="s2_5">Now everything is known, so fill the matrix.
+                                <span class="calc">N = FP + TN = 100 + 900 = 1000 · All = 300 + 100 + 200 + 900 = 1500</span></li>
+                            <li id="s2_6">Close with accuracy and error rate as a check that the arithmetic holds together.
+                                <span class="calc">Accuracy = (TP + TN) / All = (300 + 900) / 1500 = 1200 / 1500 = 0.800</span>
+                                <span class="calc">Error rate = (FP + FN) / All = (100 + 200) / 1500 = 300 / 1500 = 0.200 = 1 − 0.800 ✓</span></li>
+                        </ol>
+                        <p class="pans" id="pans2"><b>Answer:</b><span class="eqline">TP = 300 · FP = 100 · FN = 200 · TN = 900 · accuracy 0.800 · error rate 0.200</span>Specificity alone was enough to pull TN out without knowing All, and that is what separates the two problems.</p>
+                    </div>
+                </article>
+
+                <article class="prob">
+                    <div class="ptop"><span class="pn">Problem 3</span><span class="pmeta">Slides 32-33 · class imbalance</span></div>
+                    <p class="pstem">Imbalanced fraud data: of 1,000 transactions only 20 are fraud, that is 2%. A model decided to predict fraud in two cases only, and both were right. Below is a sample of the rows as the model saw them. Compute accuracy, precision, recall and F1, then compare against the accuracy of a trivial model that predicts "no fraud" everywhere.</p>
+
+                    <table class="rows">
+                        <thead><tr><th>#</th><th>Actual</th><th>Predicted</th><th>Outcome</th></tr></thead>
+                        <tbody>
+                            <tr class="tp"><td class="id">1</td><td class="lab">fraud</td><td class="lab">fraud</td><td>TP</td></tr>
+                            <tr class="fn"><td class="id">2</td><td class="lab">fraud</td><td class="lab">normal</td><td>FN</td></tr>
+                            <tr class="tn"><td class="id">3</td><td class="lab">normal</td><td class="lab">normal</td><td>TN</td></tr>
+                            <tr class="fn"><td class="id">4</td><td class="lab">fraud</td><td class="lab">normal</td><td>FN</td></tr>
+                            <tr class="tn"><td class="id">5</td><td class="lab">normal</td><td class="lab">normal</td><td>TN</td></tr>
+                            <tr class="tp"><td class="id">6</td><td class="lab">fraud</td><td class="lab">fraud</td><td>TP</td></tr>
+                            <tr class="tn"><td class="id">7</td><td class="lab">normal</td><td class="lab">normal</td><td>TN</td></tr>
+                            <tr class="tn"><td class="id">8</td><td class="lab">normal</td><td class="lab">normal</td><td>TN</td></tr>
+                            <tr class="tn"><td class="id">9</td><td class="lab">normal</td><td class="lab">normal</td><td>TN</td></tr>
+                            <tr class="tn"><td class="id">10</td><td class="lab">normal</td><td class="lab">normal</td><td>TN</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="rowsum">That is 10 rows out of 1,000. The remaining rows: 16 fraud all called normal, and 974 normal all classified correctly. So the totals:<span class="eqline">TP = 2 · FN = 18 · FP = 0 · TN = 980</span></p>
+
+                                        <div class="ws" data-prob="3">
+                        <div class="ws-h"><p class="psol-h">Your work</p><p class="ws-note">One line per requirement. Check grades that line only; Solve opens the steps for that line only.</p></div>
+                    <div class="wrow" data-val="0.982" data-disp="0.982" data-tol="0.005" data-kind="metric" data-rev="s3_4">
+                        <label class="wlab" for="w3_1">Accuracy</label>
+                        <div class="win"><input id="w3_1" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Accuracy"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="1" data-disp="1.000" data-tol="0.005" data-kind="metric" data-rev="s3_5">
+                        <label class="wlab" for="w3_2">Precision</label>
+                        <div class="win"><input id="w3_2" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Precision"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.1" data-disp="0.100" data-tol="0.005" data-kind="metric" data-rev="s3_6">
+                        <label class="wlab" for="w3_3">Recall</label>
+                        <div class="win"><input id="w3_3" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Recall"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.1818181818" data-disp="0.182" data-tol="0.005" data-kind="metric" data-rev="s3_7">
+                        <label class="wlab" for="w3_4">F measure (F1)</label>
+                        <div class="win"><input id="w3_4" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="F measure (F1)"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.98" data-disp="0.980" data-tol="0.005" data-kind="metric" data-rev="s3_1 s3_2">
+                        <label class="wlab" for="w3_5">Trivial model, accuracy</label>
+                        <div class="win"><input id="w3_5" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Trivial model, accuracy"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.002" data-disp="0.002" data-tol="0.0005" data-kind="metric" data-rev="s3_8">
+                        <label class="wlab" for="w3_6">Gap in accuracy</label>
+                        <div class="win"><input id="w3_6" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Gap in accuracy"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                        <div class="wscore"><div class="wsc-top"><b>0</b> <i>/ 6</i><span class="wnote">attempted 0 of 6</span></div><div class="wsc-ans" data-pans="pans3" hidden></div></div>
+                        <button type="button" class="pfull-btn" data-prob="3" aria-expanded="false">Show the full solution</button>
+                    </div>
+                    <div class="psol" id="psol3" hidden>
+                        <p class="psol-h">Step by step</p>
+                        <ol class="steps">
+                            <li id="s3_1">First the positive rate, because it is the root of the problem.
+                                <span class="calc">Base rate = 20 / 1000 = 0.02 = 2%</span></li>
+                            <li id="s3_2">The trivial model that says negative everywhere:
+                                <span class="calc">TP = 0, FP = 0, FN = 20, TN = 980 → Accuracy = (0 + 980) / 1000 = 0.980</span></li>
+                            <li id="s3_3">And this is its recall, to see what it catches.
+                                <span class="calc">Recall = TP / (TP + FN) = 0 / (0 + 20) = 0.000</span></li>
+                            <li id="s3_4">The model that actually works: its accuracy is almost the same.
+                                <span class="calc">Accuracy = (2 + 980) / 1000 = 982 / 1000 = 0.982</span></li>
+                            <li id="s3_5">But its precision says something else.
+                                <span class="calc">Precision = TP / (TP + FP) = 2 / (2 + 0) = 1.000</span></li>
+                            <li id="s3_6">And recall tells the truth.
+                                <span class="calc">Recall = TP / (TP + FN) = 2 / (2 + 18) = 2 / 20 = 0.100</span></li>
+                            <li id="s3_7">F1 folds the two into one number.
+                                <span class="calc">F1 = 2 × 1.000 × 0.100 / (1.000 + 0.100) = 0.200 / 1.100 = 0.182</span></li>
+                            <li id="s3_8">And the gap between it and the trivial model on accuracy.
+                                <span class="calc">0.982 − 0.980 = 0.002</span></li>
+                        </ol>
+                        <p class="pans" id="pans3"><b>Answer:</b><span class="eqline">accuracy 0.982 · precision 1.000 · recall 0.100 · F1 0.182</span>Precision 1.000 means every positive prediction was right, but it only made two of them. Its gap from a model that does nothing is 0.002 in accuracy. When the class is 2%, accuracy measures the negatives, not the model: that is class imbalance (slide 32) and the accuracy paradox (slide 33). The verdict here rests on recall, and precision alone misleads the same way accuracy does.</p>
+                    </div>
+                </article>
+
+                <article class="prob">
+                    <div class="ptop"><span class="pn">Problem 4</span><span class="pmeta">Slide 33 · two models</span></div>
+                    <p class="pstem">Two models trained on the same test set: 1,000 cases, 100 of them positive. X is cautious and Y is bold, and both matrices are below (row = actual, column = predicted, as in the matrix above). Compute precision, recall, accuracy and F1 for both, then decide: which one do you pick, and why?</p>
+
+                    <div class="duo">
+                        <div class="one">
+                            <p class="cap">Model X · cautious</p>
+                            <div class="m4">
+                                <div class="cell ok"><span class="abbr">TP</span><span class="num">70</span></div>
+                                <div class="cell bad"><span class="abbr">FN</span><span class="num">30</span></div>
+                                <div class="cell bad"><span class="abbr">FP</span><span class="num">20</span></div>
+                                <div class="cell ok"><span class="abbr">TN</span><span class="num">880</span></div>
+                            </div>
+                            <p class="acc">Accuracy = <b class="unk">?</b></p>
+                        </div>
+                        <div class="one">
+                            <p class="cap">Model Y · bold</p>
+                            <div class="m4">
+                                <div class="cell ok"><span class="abbr">TP</span><span class="num">92</span></div>
+                                <div class="cell bad"><span class="abbr">FN</span><span class="num">8</span></div>
+                                <div class="cell bad"><span class="abbr">FP</span><span class="num">120</span></div>
+                                <div class="cell ok"><span class="abbr">TN</span><span class="num">780</span></div>
+                            </div>
+                            <p class="acc">Accuracy = <b class="unk">?</b></p>
+                        </div>
+                    </div>
+
+                                        <div class="ws" data-prob="4">
+                        <div class="ws-h"><p class="psol-h">Your work</p><p class="ws-note">One line per requirement. Check grades that line only; Solve opens the steps for that line only.</p></div>
+                    <div class="wrow" data-val="0.7777777778" data-disp="0.778" data-tol="0.005" data-kind="metric" data-rev="s4_1">
+                        <label class="wlab" for="w4_1">Model X · precision</label>
+                        <div class="win"><input id="w4_1" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Model X · precision"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.7" data-disp="0.700" data-tol="0.005" data-kind="metric" data-rev="s4_2">
+                        <label class="wlab" for="w4_2">Model X · recall</label>
+                        <div class="win"><input id="w4_2" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Model X · recall"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.95" data-disp="0.950" data-tol="0.005" data-kind="metric" data-rev="s4_3">
+                        <label class="wlab" for="w4_3">Model X · accuracy</label>
+                        <div class="win"><input id="w4_3" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Model X · accuracy"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.7368421053" data-disp="0.737" data-tol="0.005" data-kind="metric" data-rev="s4_4">
+                        <label class="wlab" for="w4_4">Model X · F1</label>
+                        <div class="win"><input id="w4_4" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Model X · F1"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.4339622642" data-disp="0.434" data-tol="0.005" data-kind="metric" data-rev="s4_5">
+                        <label class="wlab" for="w4_5">Model Y · precision</label>
+                        <div class="win"><input id="w4_5" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Model Y · precision"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.92" data-disp="0.920" data-tol="0.005" data-kind="metric" data-rev="s4_6">
+                        <label class="wlab" for="w4_6">Model Y · recall</label>
+                        <div class="win"><input id="w4_6" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Model Y · recall"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.872" data-disp="0.872" data-tol="0.005" data-kind="metric" data-rev="s4_7">
+                        <label class="wlab" for="w4_7">Model Y · accuracy</label>
+                        <div class="win"><input id="w4_7" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Model Y · accuracy"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow" data-val="0.5897435897" data-disp="0.590" data-tol="0.005" data-kind="metric" data-rev="s4_8">
+                        <label class="wlab" for="w4_8">Model Y · F1</label>
+                        <div class="win"><input id="w4_8" class="wfld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="solution" aria-label="Model Y · F1"></div>
+                        <div class="wbtns"><button type="button" class="wbtn wchk">Check</button><button type="button" class="wbtn wsol" aria-expanded="false">Solve</button></div>
+                        <p class="wmsg" aria-live="polite"></p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                    <div class="wrow wdecide" data-kind="open" data-rev="pans4">
+                        <label class="wlab" for="w4_9">Your call: which model, and why</label>
+                        <div class="wfull"><textarea id="w4_9" rows="2" placeholder="Write your answer, then open the discussion."></textarea></div>
+                        <div class="wbtns"><button type="button" class="wbtn wsol" aria-expanded="false">Show the discussion</button></div>
+                        <p class="wmsg">Not graded, this one is a judgement call. The discussion opens on the button.</p>
+                        <div class="wrev" hidden></div>
+                    </div>
+                        <div class="wscore"><div class="wsc-top"><b>0</b> <i>/ 8</i><span class="wnote">attempted 0 of 8</span></div><div class="wsc-ans" hidden></div></div>
+                        <button type="button" class="pfull-btn" data-prob="4" aria-expanded="false">Show the full solution</button>
+                    </div>
+                    <div class="psol" id="psol4" hidden>
+                        <p class="psol-h">Step by step</p>
+                        <ol class="steps">
+                            <li id="s4_1">Model X · precision.
+                                <span class="calc">X: Precision = 70 / (70 + 20) = 70 / 90 = 0.778</span></li>
+                            <li id="s4_2">Model X · recall.
+                                <span class="calc">X: Recall = 70 / (70 + 30) = 70 / 100 = 0.700</span></li>
+                            <li id="s4_3">Model X · accuracy.
+                                <span class="calc">X: Accuracy = (70 + 880) / 1000 = 950 / 1000 = 0.950</span></li>
+                            <li id="s4_4">Model X · F1.
+                                <span class="calc">X: F1 = 2 × 0.778 × 0.700 / (0.778 + 0.700) = 1.089 / 1.478 = 0.737</span></li>
+                            <li id="s4_5">Model Y · precision.
+                                <span class="calc">Y: Precision = 92 / (92 + 120) = 92 / 212 = 0.434</span></li>
+                            <li id="s4_6">Model Y · recall.
+                                <span class="calc">Y: Recall = 92 / (92 + 8) = 92 / 100 = 0.920</span></li>
+                            <li id="s4_7">Model Y · accuracy.
+                                <span class="calc">Y: Accuracy = (92 + 780) / 1000 = 872 / 1000 = 0.872</span></li>
+                            <li id="s4_8">Model Y · F1.
+                                <span class="calc">Y: F1 = 2 × 0.434 × 0.920 / (0.434 + 0.920) = 0.799 / 1.354 = 0.590</span></li>
+                        </ol>
+
+                        <table class="cmp">
+                            <thead><tr><th>Metric</th><th>Model X</th><th>Model Y</th></tr></thead>
+                            <tbody>
+                                <tr><td>Precision</td><td class="win">0.778</td><td>0.434</td></tr>
+                                <tr><td>Recall</td><td>0.700</td><td class="win">0.920</td></tr>
+                                <tr><td>Accuracy</td><td class="win">0.950</td><td>0.872</td></tr>
+                                <tr><td>F1</td><td class="win">0.737</td><td>0.590</td></tr>
+                            </tbody>
+                        </table>
+
+                        <p class="pans" id="pans4"><b>Answer:</b> X wins on precision, accuracy and F1, and Y wins on recall only. There is no right choice without a cost. If an FN (a fraud that slipped through) costs far more than an FP (a false alarm and a review), take Y, because it catches 92 of 100 instead of 70, at the price of 100 extra false alarms. If an FP is expensive (you close a working customer's account), take X. F1 sides with X because it weighs precision and recall equally, and that is a choice, not a law.</p>
+                    </div>
+                </article>
+
+                <section id="revision"></section>
+            </section>
+</div>
+<audio id="aud" preload="auto"></audio>
+<script src="manifest.js?v=9e8bd51c1f"></script>
+<script>/* under revision the player is never loaded, so nothing can pretend to play */
+if (!document.documentElement.classList.contains('review')) document.write('<script src="player.js?v=d919926d"><\/script>');</script>
+<script src="../../revision/banks/L7.js?v=d2a593ef39"></script>
+<script src="../../revision/revision.js?v=d2a593ef39"></script>
+<script>
+/* the worksheet asks for a number and checks it, one row at a time */
+(function () {
+    'use strict';
+
+    /* ---------- numbers ---------- */
+    var AR = '٠١٢٣٤٥٦٧٨٩', FA = '۰۱۲۳۴۵۶۷۸۹';
+
+    function norm(s) {
+        s = String(s == null ? '' : s);
+        var out = '', i, ch, a, f;
+        for (i = 0; i < s.length; i++) {
+            ch = s.charAt(i);
+            a = AR.indexOf(ch);
+            f = FA.indexOf(ch);
+            if (a > -1) { out += a; }
+            else if (f > -1) { out += f; }
+            else { out += ch; }
+        }
+        out = out
+            .replace(/[\u00a0\u200e\u200f]/g, '')
+            .replace(/\s+/g, '')
+            .replace(/^=+/, '')
+            .replace(/[٬\u066c]/g, ',')
+            .replace(/٫/g, '.');
+        if (out.indexOf(',') > -1) {
+            if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(out)) {
+                out = out.replace(/,/g, '');
+            } else if (out.indexOf('.') === -1) {
+                out = out.replace(/,/g, '.');
+            } else {
+                out = out.replace(/,/g, '');
+            }
+        }
+        return out;
+    }
+
+    function parseNum(raw) {
+        var s = norm(raw), m, q, a, b;
+        if (!s) { return null; }
+        m = /^([-+]?\d*\.?\d+)\/([-+]?\d*\.?\d+)$/.exec(s);
+        if (m) {
+            a = parseFloat(m[1]);
+            b = parseFloat(m[2]);
+            if (!b) { return null; }
+            return a / b;
+        }
+        if (s.charAt(s.length - 1) === '%') {
+            q = s.slice(0, -1);
+            if (!/^[-+]?\d*\.?\d+$/.test(q)) { return null; }
+            return parseFloat(q) / 100;
+        }
+        if (/^[-+]?\d*\.?\d+$/.test(s)) { return parseFloat(s); }
+        return null;
+    }
+
+    function judge(row, v) {
+        var exact = parseFloat(row.getAttribute('data-val'));
+        var tol = parseFloat(row.getAttribute('data-tol') || '0.005');
+        var kind = row.getAttribute('data-kind') || 'metric';
+        var disp = parseFloat(row.getAttribute('data-disp'));
+        var d = Math.abs(v - exact);
+        if (kind === 'count') { return d < 1e-9; }
+        if (d <= tol + 1e-12) { return true; }
+        if (!isNaN(disp) && Math.abs(v - disp) <= 1e-9) { return true; }
+        return false;
+    }
+
+    function say(row, cls, text) {
+        var m = row.querySelector('.wmsg');
+        if (!m) { return; }
+        m.className = 'wmsg on ' + cls;
+        m.textContent = text;
+    }
+
+    /* ---------- per-requirement reveal ---------- */
+    function setReveal(row, on, byUser) {
+        var box = row.querySelector('.wrev');
+        var btn = row.querySelector('.wsol');
+        var open = row.getAttribute('data-kind') === 'open';
+        if (!box) { return; }
+        if (on && !box.getAttribute('data-built')) {
+            var ids = (row.getAttribute('data-rev') || '').split(/\s+/).filter(Boolean);
+            var ol = document.createElement('ol');
+            ol.className = 'steps bare';
+            var i, src, clone;
+            for (i = 0; i < ids.length; i++) {
+                src = document.getElementById(ids[i]);
+                if (!src) { continue; }
+                clone = src.cloneNode(true);
+                clone.removeAttribute('id');
+                ol.appendChild(clone);
+            }
+            box.appendChild(ol);
+            box.setAttribute('data-built', '1');
+        }
+        box.hidden = !on;
+        if (on && byUser && row.getAttribute('data-state') !== 'ok') { row.setAttribute('data-revealed', '1'); }
+        if (btn) {
+            btn.textContent = on ? 'Hide' : (open ? 'Show the discussion' : 'Solve');
+            btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+        }
+    }
+
+    /* ---------- worksheet wiring ---------- */
+    var refreshers = [];
+    function refreshAll() { refreshers.forEach(function (f) { f(); }); }
+
+    document.querySelectorAll('.ws').forEach(function (ws) {
+        var rows = Array.prototype.slice.call(ws.querySelectorAll('.wrow'));
+        var graded = rows.filter(function (r) { return r.getAttribute('data-kind') !== 'open'; });
+        var score = ws.querySelector('.wscore');
+
+        function refresh() {
+            var ok = 0, att = 0, rev = 0, i, r;
+            for (i = 0; i < graded.length; i++) {
+                r = graded[i];
+                if (r.getAttribute('data-state') || r.getAttribute('data-revealed') === '1') { att++; }
+                if (r.getAttribute('data-state') === 'ok') { ok++; }
+                if (r.getAttribute('data-revealed') === '1') { rev++; }
+            }
+            score.querySelector('.wsc-top b').textContent = ok;
+            var note = score.querySelector('.wnote');
+            if (att < graded.length) {
+                note.textContent = 'attempted ' + att + ' of ' + graded.length;
+                score.classList.remove('done');
+            } else {
+                note.textContent = rev
+                    ? 'all attempted · ' + rev + ' solved for you'
+                    : 'all attempted';
+                score.classList.add('done');
+            }
+        }
+
+        rows.forEach(function (row) {
+            var input = row.querySelector('.wfld');
+            var chk = row.querySelector('.wchk');
+            var sol = row.querySelector('.wsol');
+
+            function check() {
+                var v = parseNum(input.value);
+                var right = v !== null && judge(row, v);
+                row.setAttribute('data-state', right ? 'ok' : 'bad');
+                say(row, right ? 'ok' : 'bad', right ? '\u2713 correct' : '\u2717 wrong');
+                setReveal(row, true, false);
+                refresh();
+            }
+
+            if (chk) { chk.addEventListener('click', check); }
+            if (input) {
+                input.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter') { e.preventDefault(); check(); }
+                });
+                input.addEventListener('input', function () {
+                    if (row.getAttribute('data-state')) {
+                        row.removeAttribute('data-state');
+                        var m = row.querySelector('.wmsg');
+                        if (m) { m.className = 'wmsg'; m.textContent = ''; }
+                        refresh();
+                    }
+                });
+            }
+            if (sol) {
+                sol.addEventListener('click', function () {
+                    setReveal(row, row.querySelector('.wrev').hidden, true);
+                    refresh();
+                });
+            }
+        });
+
+        refreshers.push(refresh);
+        refresh();
+    });
+
+    /* ---------- full solution: opens every row's own steps in place ---------- */
+    document.querySelectorAll('.pfull-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var ws = document.querySelector('.ws[data-prob="' + btn.getAttribute('data-prob') + '"]');
+            if (!ws) { return; }
+            var open = btn.getAttribute('aria-expanded') !== 'true';
+            ws.querySelectorAll('.wrow').forEach(function (row) { setReveal(row, open, true); });
+
+            var ans = ws.querySelector('.wsc-ans');
+            if (ans && ans.getAttribute('data-pans')) {
+                if (open && !ans.getAttribute('data-built')) {
+                    var src = document.getElementById(ans.getAttribute('data-pans'));
+                    if (src) {
+                        var clone = src.cloneNode(true);
+                        clone.removeAttribute('id');
+                        ans.appendChild(clone);
+                        ans.setAttribute('data-built', '1');
+                    }
+                }
+                ans.hidden = !open;
+            }
+
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            btn.textContent = open ? 'Hide the full solution' : 'Show the full solution';
+            refreshAll();
+        });
+    });
+
+    /* ---------- the 60 bank questions feed the section counter ---------- */
+    function tickCounter() {
+        var scB = document.querySelector('#questions .sc b');
+        var list = document.querySelector('#revision .rv-list');
+        if (!scB || !list) { return; }
+        var done = list.querySelectorAll('.rv-q.rv-done').length;
+        if (scB.textContent !== String(done)) { scB.textContent = String(done); }
+    }
+    setInterval(tickCounter, 500);
+    document.addEventListener('click', function () { setTimeout(tickCounter, 0); }, true);
+    tickCounter();
+})();
+</script>
+<script>
+/* the hub sizes the frame to this document: report every real height change so
+   the page is the only thing that ever scrolls */
+(function () {
+    if (window.self === window.top) return;
+    var last = 0;
+    function send() {
+        /* the content's own bottom, not scrollHeight: the body has min-height 100% of
+           the frame, so scrollHeight can only grow and a closed row would never shrink it */
+        var el = document.querySelector('.wrap') || document.body;
+        var h = Math.ceil(el.getBoundingClientRect().bottom + window.scrollY);
+        if (h < 200) h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+        if (Math.abs(h - last) > 1) {
+            last = h;
+            try { parent.postMessage({ type: 'dm-height', h: h }, '*'); } catch (e) {}
+        }
+    }
+    window.addEventListener('load', send);
+    window.addEventListener('resize', send);
+    if (window.ResizeObserver) { try { new ResizeObserver(send).observe(document.body); } catch (e) {} }
+    setInterval(send, 1200);
+})();
+</script>
+</body>
+</html>

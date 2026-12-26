@@ -57,7 +57,7 @@ table.mx td.dim { opacity: .45; }
 /* dendrogram */
 .stage { position: relative; width: 100%; aspect-ratio: 120 / 101; background: #fffdf8;
     border: 1px solid var(--hair); border-radius: 14px; padding: 6px; overflow: hidden;
-    transition: height var(--morph, .32s) ease; }
+    transition: width var(--morph, .32s) ease, height var(--morph, .32s) ease; }
 .layer { position: absolute; inset: 6px; display: flex; align-items: center; justify-content: center;
     transition: opacity var(--morph, .32s) ease, transform var(--morph, .32s) ease, filter var(--morph, .32s) ease; }
 .layer.chart { opacity: 1; transform: none; filter: none; }
@@ -332,14 +332,15 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
 
     var stepMx = document.getElementById('stepmx');
     var mxnote = document.getElementById('mxnote');
-    var mxCols = 0, mxH = 0;
+    var mxCols = 0, mxH = 0, mxW = 0;
 
-    /* the matrix fills the surface: cells scale with the surface width, up to a
-       size that still reads as a real table on a desktop screen */
+    /* the matrix fills the surface: cells scale with the room the card gives,
+       up to a size that still reads as a real table on a desktop screen */
     function fitMatrix() {
-        if (!mxCols || !stage.clientWidth) { return; }
-        var inner = stage.clientWidth - 12;
-        var cw = Math.floor(inner / (mxCols + 1));
+        if (!mxCols) { return; }
+        var room = stage.parentNode.clientWidth - 12;
+        if (!room) { return; }
+        var cw = Math.floor(room / (mxCols + 1));
         if (cw > 96) { cw = 96; }
         if (cw < 30) { cw = 30; }
         var ch = Math.round(cw * 0.84);
@@ -350,20 +351,21 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
             t.style.setProperty('--ch', ch + 'px');
             t.style.setProperty('--cf', cf + 'px');
         }
-        mxH = ((t ? t.offsetHeight : 0) + 4) + 12 + 10;
+        mxW = (t ? t.offsetWidth : 0) + 14;
+        mxH = ((t ? t.offsetHeight : 0) + 4) + 22;
         layoutStage();
     }
 
-    /* the surface takes the shape of what is on it: the chart keeps its aspect,
-       the matrix gets a box the size of the table, and the change rides the same
-       morph window as the cross-fade */
+    /* the surface takes the shape of what is on it: the chart keeps the card's
+       width and its aspect, the matrix gets a box the size of the table, and both
+       changes ride the same morph window as the cross-fade */
     function layoutStage() {
-        var w = stage.getBoundingClientRect().width;
-        if (!w) { return; }
-        var h = stage.classList.contains('show-mx')
-            ? (mxH || Math.round(w * 101 / 120))
-            : Math.round(w * 101 / 120);
-        stage.style.height = h + 'px';
+        var room = stage.parentNode.clientWidth;
+        if (!room) { return; }
+        var mx = stage.classList.contains('show-mx');
+        var w = mx ? Math.min(room, mxW || room) : room;
+        stage.style.width = w + 'px';
+        stage.style.height = (mx ? (mxH || Math.round(w * 101 / 120)) : Math.round(w * 101 / 120)) + 'px';
     }
 
     function renderMatrix(idx) {

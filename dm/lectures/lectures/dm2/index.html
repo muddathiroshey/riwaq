@@ -6,7 +6,7 @@
 <title>شرح Data Mining — المحاضرة الثانية: Getting to Know Your Data</title>
 <meta name="description" content="المحاضرة الثانية: Getting to Know Your Data · شرح تفاعلي">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="../../revision/revision.css">
+<link rel="stylesheet" href="../../revision/revision.css?v=bd3bb25245">
 <style>
 :root {
     --paper: #f4efe7;
@@ -290,6 +290,10 @@ html.fs .stagewrap { flex: 1 1 0 !important; height: auto !important; min-height
     display: flex; align-items: center; justify-content: center; }
 html.fs .dock { position: absolute !important; inset-inline: 0; bottom: 0; border-radius: 0; }
 html.fs .player .topbtn { top: 14px; right: 14px; }
+/* the publisher's fullscreen fix: only the player survives, and it fills the screen */
+html.fs .wrap, .panel, .player { height: 100vh; height: 100dvh }
+html.fs .wrap > :not(.panel) { display: none }
+html.fs .panel > :not(.player) { display: none }
   .offer { position: absolute; inset: 0; display: none; z-index: 9; flex-direction: column;
     align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 20px;
     background: rgba(255,255,255,.965); font-family: 'Carlito', 'Calibri', sans-serif; }
@@ -318,17 +322,6 @@ html.fs .player .topbtn { top: 14px; right: 14px; }
    and the stage the deck draws always agree, at every breakpoint */
 html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
     aspect-ratio: var(--slide-ar, 1.2938); }
-
-/* fullscreen: the stage takes its height from the viewport, so it works inside the hub frame too,
-   and nothing but the player is on screen while fs is on */
-html.fs .wrap { width: 100%; height: 100vh; height: 100dvh; display: block; }
-html.fs .panel { display: block; height: 100vh; height: 100dvh; padding: 0; border: 0;
-    border-radius: 0; box-shadow: none; background: #0a0908; }
-html.fs .wrap > :not(.panel) { display: none !important; }
-html.fs .panel > :not(.player) { display: none !important; }
-html.fs .player { display: flex; flex-direction: column; height: 100vh; height: 100dvh;
-    border-radius: 0; background: #0a0908; }
-html.fs .stagewrap { flex: 1 1 auto !important; height: auto !important; min-height: 0 !important; }
 </style>
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
@@ -385,10 +378,10 @@ html.fs .stagewrap { flex: 1 1 auto !important; height: auto !important; min-hei
     <p class="foot" id="foot">شرح Instinct · آخر تحديث ٢٥/١٢/٢٠٢٦</p>
 </div>
 <audio id="aud" preload="auto"></audio>
-<script src="manifest.js?v=5d3c5a95"></script>
-<script src="player.js?v=9d9c8c96"></script>
-<script src="../../revision/banks/L2.js"></script>
-<script src="../../revision/revision.js"></script>
+<script src="manifest.js?v=047f65c4"></script>
+<script src="player.js?v=effc8a68"></script>
+<script src="../../revision/banks/L2.js?v=bd3bb25245"></script>
+<script src="../../revision/revision.js?v=bd3bb25245"></script>
 <script>
 /* the hub sizes the frame to this document: report every real height change so
    the page is the only thing that ever scrolls */

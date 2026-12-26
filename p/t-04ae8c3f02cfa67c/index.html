@@ -334,8 +334,7 @@ html.fs .panel > :not(.player) { display: none }
 /* the soft wash behind the player and the two cards */
 .wash { position: relative; margin: 0 8px; padding: 14px 12px; border-radius: 28px; }
 .wash::before {
-    content: "";
-    position: absolute; inset: -2px; z-index: 0; border-radius: 28px;
+    content: ""; position: absolute; inset: -2px; z-index: 0; border-radius: 28px;
     background:
         radial-gradient(58% 70% at 10% 4%, rgba(163, 66, 38, 0.30), rgba(163, 66, 38, 0) 74%),
         radial-gradient(54% 62% at 92% 18%, rgba(214, 168, 96, 0.34), rgba(214, 168, 96, 0) 72%),
@@ -367,10 +366,9 @@ html.embedded .wash::before { inset: 0; }
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: default; }
 .tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 @media (max-width: 359px) { .tabs { gap: 4px; padding: 0 14px 6px; } .tab { font-size: 11.5px; } }
-/* the stage is exactly the slide's own ratio, so the plate fills it edge to edge and there
-   is never a black band inside the frame, whatever the window is */
+/* the stage is exactly the slide's own ratio, so the plate fills it edge to edge */
 .stagewrap, html.embedded .stagewrap { height: auto; aspect-ratio: var(--slide-ar, 1.7777778); }
-/* two cards side by side on a phone too: the grid must not fall back to one column */
+/* two cards side by side on a phone too */
 @media (max-width: 460px) {
     .links { grid-template-columns: 1fr 1fr; gap: 10px; }
     .lcard { min-height: 96px; padding: 12px 9px; gap: 8px; }
@@ -378,8 +376,6 @@ html.embedded .wash::before { inset: 0; }
     .lc-t { font-size: 12.5px; }
     .lc-t.en { font-size: 11.5px; }
 }
-
-
 </style>
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
@@ -457,7 +453,7 @@ html.embedded .wash::before { inset: 0; }
     <p class="foot" id="foot">شرح Instinct · آخر تحديث ٢٦/١٢/٢٠٢٦</p>
 </div>
 <audio id="aud" preload="auto"></audio>
-<script src="manifest.js?v=f1672ef5"></script>
+<script src="manifest.js?v=ccb5b3e8"></script>
 <script src="player.js?v=8ce7bac5"></script>
 <script>
 (function () {

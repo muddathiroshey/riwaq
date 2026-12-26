@@ -417,7 +417,12 @@ html.fs .stagewrap { flex: 1 1 auto !important; height: auto !important; min-hei
         /* the content's own bottom, not scrollHeight: the body has min-height 100% of
            the frame, so scrollHeight can only grow and a closed row would never shrink it */
         var el = document.querySelector('.wrap') || document.body;
-        var h = Math.ceil(el.getBoundingClientRect().bottom + window.scrollY);
+        var rev = document.getElementById('revision');
+        var bottom = el.getBoundingClientRect().bottom + window.scrollY;
+        /* the revision list is the last thing on the page: its bottom is the real
+           content bottom even when the body is stretched to the frame */
+        if (rev) bottom = Math.max(bottom, rev.getBoundingClientRect().bottom + window.scrollY);
+        var h = Math.ceil(bottom);
         if (h < 200) h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
         if (Math.abs(h - last) > 1) {
             last = h;
@@ -426,7 +431,21 @@ html.fs .stagewrap { flex: 1 1 auto !important; height: auto !important; min-hei
     }
     window.addEventListener('load', send);
     window.addEventListener('resize', send);
-    if (window.ResizeObserver) { try { new ResizeObserver(send).observe(document.body); } catch (e) {} }
+    if (window.ResizeObserver) { try {
+        var ro = new ResizeObserver(send);
+        ro.observe(document.body);
+        var rv = document.getElementById('revision');
+        if (rv) ro.observe(rv);
+        var pn = document.getElementById('panel');
+        if (pn) ro.observe(pn);
+    } catch (e) {} }
+    /* a font or an image landing changes the height without a resize */
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(send); }
+    window.addEventListener('load', function () {
+        Array.prototype.forEach.call(document.images, function (im) {
+            if (!im.complete) im.addEventListener('load', send);
+        });
+    });
     setInterval(send, 1200);
 })();
 </script>

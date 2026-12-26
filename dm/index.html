@@ -1443,9 +1443,11 @@ window.PAGE = {
         var d = e.data;
         if (!d || d.type !== 'dm-height' || !frameSizer) return;
         if (e.source !== frameSizer.el.contentWindow) return;
-        var h = Math.round(d.h);
-        if (h > 200 && Math.abs(h - frameSizer.el.clientHeight) > 1) {
-            frameSizer.el.style.height = h + 'px';
+        var h = Math.ceil(d.h);
+        /* a 1px difference is exactly the one that draws a scrollbar inside the frame,
+           so never ignore it, and keep a pixel of slack so rounding cannot bite */
+        if (h > 200 && Math.abs((h + 1) - frameSizer.el.clientHeight) >= 1) {
+            frameSizer.el.style.height = (h + 1) + 'px';
             frameResize(frameSizer.el);
         }
     });
@@ -1478,9 +1480,11 @@ window.PAGE = {
         /* the deck is a single scrolling column now (player, written block, questions),
            so the frame is as tall as its whole content and the hub page does the scrolling */
         var docEl = doc.documentElement;
-        var full = Math.max(docEl ? docEl.scrollHeight : 0, doc.body ? doc.body.scrollHeight : 0, Math.round(need + chrome));
-        var next = Math.round(full);
-        if (next > 200 && Math.abs(next - frame.clientHeight) > 1) {
+        var full = Math.max(docEl ? docEl.scrollHeight : 0, doc.body ? doc.body.scrollHeight : 0, need + chrome);
+        /* ceil, never round: rounding down leaves the deck a fraction taller than its
+           frame, and that fraction is all a scrollbar needs to appear */
+        var next = Math.ceil(full) + 1;
+        if (next > 200 && Math.abs(next - frame.clientHeight) >= 1) {
             frame.style.height = next + 'px';
             frameResize(frame);
         }
@@ -1556,6 +1560,14 @@ window.PAGE = {
                     sizeFrame();
                     setTimeout(sizeFrame, 400);
                     setTimeout(sizeFrame, 1200);
+                    /* fonts and pictures change the deck's height after load */
+                    try {
+                        var fd = frame.contentDocument;
+                        if (fd && fd.fonts && fd.fonts.ready) fd.fonts.ready.then(function () { sizeFrame(); });
+                        if (fd) Array.prototype.forEach.call(fd.images, function (im) {
+                            if (!im.complete) im.addEventListener('load', function () { sizeFrame(); });
+                        });
+                    } catch (err) {}
                 });
             }
             frame.src = chapter.frame + (chapter.frame.indexOf('?') < 0 ? '?' : '&') + 'v=' + DECK_STAMP;

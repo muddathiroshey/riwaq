@@ -6,6 +6,7 @@
 <title>شرح Data Mining — المحاضرة الخامسة: Data Preprocessing III</title>
 <meta name="description" content="المحاضرة الخامسة: Data Preprocessing III · شرح تفاعلي">
 <link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="../../revision/revision.css?v=277fac83">
 <style>
 :root {
     --paper: #f4efe7;
@@ -237,13 +238,26 @@ body.debug .crop { outline: 1px dashed rgba(0, 150, 255, .7); }
 
 /* when this lecture is shown inside the tabbed page, the page owns the header */
 html.embedded .head, html.embedded .foot { display: none; }
-html.embedded, html.embedded body { height: 100%; }
+/* The tab sizes its frame from what it measures in here. If this layout also fills the frame
+   (height:100% plus flex:1 1 0 all the way down), the measurement depends on the frame and the
+   frame depends on the measurement: every pass grows the player and pushes the dock below the
+   fold. So in the tab the height comes from the design - the slide's own aspect at the frame's
+   width - and never from the frame's height. The 100vh cap only ever shrinks it, so it cannot
+   feed a growing loop. */
+/* The tab shows the same player, at the same size, as lectures 1 and 7 standalone: a centred
+   column of min(1080px, 100% - 24px) and a stage of min(64vh, 76vw). No fixed heights, no
+   flex chain and no scroller of its own - the body is as tall as the player, the quiz and the
+   revision block together, and the page is the only thing that scrolls. */
+html.embedded, html.embedded body { height: auto; min-height: 0; }
 html.embedded body { padding: 0; }
-html.embedded .wrap { width: 100%; height: 100%; display: flex; flex-direction: column; }
-html.embedded .panel { flex: 1 1 0; display: flex; flex-direction: column; min-height: 0; padding: 6px; border-radius: 12px; }
-html.embedded .player { flex: 1 1 0; display: flex; flex-direction: column; min-height: 0; }
-html.embedded .stagewrap { flex: 1 1 0; height: auto; min-height: 0; }
-html.embedded .caption { flex: 0 0 auto; }
+html.embedded .wrap { width: 100%; height: auto; display: block; }   /* width and margins stay the base rule's, including the phone breakpoint */
+html.embedded .panel { display: block; }
+html.embedded .player { display: block; }
+/* same rule as lectures 1 and 7 - min(64% of the window, 76% of the width) - except the 64%
+   is taken from the window space the hub publishes, not from this frame's own height, so the
+   number cannot depend on the frame the tab sizes from it. */
+html.embedded .stagewrap { height: min(calc(var(--avail, 100vh) * 0.64), 76vw); min-height: 0; }
+html.embedded .caption { display: block; }
 @media (max-width: 760px) {
     /* on a phone the slide keeps its own aspect instead of stretching to fill */
     html.embedded .panel { flex: 0 0 auto; display: block; }
@@ -284,9 +298,12 @@ html.fs .stagewrap { flex: 1 1 0 !important; height: auto !important; min-height
 html.fs .dock { position: absolute !important; inset-inline: 0; bottom: 0; border-radius: 0; }
 html.fs .player .topbtn { top: 14px; right: 14px; }
 /* the publisher's fullscreen fix: only the player survives, and it fills the screen */
-html.fs .wrap { height: 100vh; height: 100dvh }
-html.fs .panel { height: 100vh; height: 100dvh }
-html.fs .player { height: 100vh; height: 100dvh }
+/* these three used to be 100vh each, which stacked to three viewport heights the moment
+   html.fs outlived the browser's fullscreen state (leaving fullscreen while the class was
+   still on). They inherit from html.fs body { height:100% }, so 100% is one viewport. */
+html.fs .wrap { height: 100% }
+html.fs .panel { height: 100% }
+html.fs .player { height: 100% }
 html.fs .wrap > :not(.panel) { display: none }
 html.fs .panel > :not(.player) { display: none }
   .offer { position: absolute; inset: 0; display: none; z-index: 9; flex-direction: column;
@@ -313,14 +330,7 @@ html.fs .panel > :not(.player) { display: none }
   body.inbranch #hl { z-index: 6; }
   .celllayer { z-index: 30; }
   .celltext { z-index: 30; }
-
-/* the quiet line that says the page came back to where he stopped */
-.resume-note { margin: 8px 2px 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-2, #6f675e);
-    opacity: 0; animation: resumeIn .35s ease forwards; }
-.resume-note.gone { opacity: 0; transition: opacity .9s ease; }
-@keyframes resumeIn { from { opacity: 0; } to { opacity: 1; } }
 </style>
-<link rel="stylesheet" href="../../revision/revision.css?v=277fac83">
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
 <body>
@@ -372,12 +382,12 @@ html.fs .panel > :not(.player) { display: none }
             <p class="meta" id="capMeta"></p>
         </div>
     </main>
+    <section id="revision"></section>
     <p class="foot" id="foot">شرح Instinct · آخر تحديث ٢٦/١٢/٢٠٢٦</p>
 </div>
-    <section id="revision"></section>
 <audio id="aud" preload="auto"></audio>
-<script src="manifest.js?v=ee9c0045"></script>
-<script src="player.js?v=0dbeca22"></script>
+<script src="manifest.js?v=0c0b47ac"></script>
+<script src="player.js?v=7c83362a"></script>
 <script src="../../revision/banks/L5.js?v=277fac83"></script>
 <script src="../../revision/revision.js?v=277fac83"></script>
 <link rel="stylesheet" href="../../quiz/quiz.css?v=b81ceaab">

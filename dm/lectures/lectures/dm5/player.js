@@ -627,14 +627,6 @@
     }
     capLoad();
     aud.src = g.audio;
-    if (pendingSeek && pendingSeek.id === g.id) {
-      var want = pendingSeek.t;
-      pendingSeek = null;
-      aud.addEventListener('loadedmetadata', function once() {
-        aud.removeEventListener('loadedmetadata', once);
-        try { aud.currentTime = Math.max(0, Math.min(want, (aud.duration || want + 1) - 0.05)); } catch (e) {}
-      });
-    }
     aud.playbackRate = speed;
     aud.defaultPlaybackRate = speed;
     var p = aud.play();
@@ -672,7 +664,6 @@
     else { setPlaying(false); }
   }
   aud.addEventListener('ended', advance);
-  aud.addEventListener('pause', function () { if (!playing) savePos(true); });
   aud.addEventListener('error', function () {
     if (!aud.getAttribute('src')) return;
     setPlaying(false);
@@ -682,7 +673,6 @@
   function go(i) {
     gi = Math.max(0, Math.min(slide().segments.length - 1, i));
     applyState();
-    savePos(false);
   }
   function loadSlide(index, segIndex, keepPlaying) {
     if (BR) { BR = null; document.body.classList.remove('inbranch'); }
@@ -700,7 +690,6 @@
     buildDebug();
     applyState();
     if (side) syncSide();
-    savePos(false);
     if (keepPlaying) playSeg();
   }
   function nextSeg() {
@@ -925,10 +914,85 @@
     setFs(on);
     if (embedded) parent.postMessage({ dm: 'fs-state', on: on }, '*');
   });
+  /* ---- height report ------------------------------------------------------
+     The tab sizes its frame from this document. Measuring the document is a trap: the
+     document is laid out inside the frame, so a measurement feeds the next frame size and
+     the frame doubles on every pass. So the height is COMPUTED from the design and the
+     width - the slide's aspect at the frame's width, plus the caption band - and posted as
+     a number. Nothing here reads the frame's height. */
+  var SLIDE_AR = 1.2938;              /* 1920 x 1484 stage */
+  var CAPTION_BAND = 48;              /* caption line plus its margins */
+  var CHROME = 14;                    /* panel padding and body margin */
+  /* The tab owns the space this lecture may use. It publishes it as { dm: 'avail', h: px };
+     it is the window's space, never anything measured from this document, so it cannot feed a
+     loop. Until it arrives we fall back to the frame's own viewport, which can only ever make
+     the answer smaller, never bigger. */
+  var availH = 0;
+  function stageHeight() {
+    var w = (wrap && wrap.clientWidth) || Math.max(0, (window.innerWidth || 0) - 12);
+    if (!w) return 0;
+    var capEl = document.querySelector('.caption');
+    var cap = (capEl && capEl.offsetHeight) ? capEl.offsetHeight : CAPTION_BAND;
+    var avail = availH || (window.innerHeight || 0);
+    /* exactly the geometry lectures 1 and 7 use: min(64vh, 76vw), and on a phone the
+       slide's own aspect at the width. avail is the hub's window space, never our layout. */
+    var stage;
+    if (w < 760) {
+      stage = (w - 26) / 1.3333;
+    } else {
+      var byHeight = avail ? avail * 0.64 : (window.innerHeight || 0) * 0.64;
+      stage = Math.min(byHeight, w * 0.76);
+    }
+    return Math.round(Math.max(120, stage));
+  }
+  function reportedHeight() {
+    var capEl = document.querySelector('.caption');
+    var cap = (capEl && capEl.offsetHeight) ? capEl.offsetHeight : CAPTION_BAND;
+    var st = stageHeight();
+    if (!st) return 0;
+    return st + cap + CHROME;
+  }
+  function applyAvail(h) {
+    availH = Math.max(0, Math.round(h) || 0);
+    rootEl.style.setProperty('--avail', availH + 'px');
+    postHeight();
+    requestAnimationFrame(fit);
+  }
+  function postHeight() {
+    if (!embedded) return;
+    parent.postMessage({ dm: 'height', h: reportedHeight(), w: Math.round(window.innerWidth || 0) }, '*');
+  }
+  function seedAvail() {
+    /* before the hub speaks, the frame's own viewport is the best estimate; it is only ever a
+       starting point, replaced the moment the hub publishes the real window space */
+    if (!availH) { availH = window.innerHeight || 0; rootEl.style.setProperty('--avail', availH + 'px'); }
+  }
+  window.addEventListener('resize', function () { seedAvail(); postHeight(); });
+  if (document.readyState === 'complete') { seedAvail(); postHeight(); }
+  else window.addEventListener('load', function () { seedAvail(); postHeight(); });
+  setTimeout(function () { seedAvail(); postHeight(); }, 120);
+
   window.addEventListener('message', function (e) {
     var d = e.data || {};
-    if (d.dm === 'fs-state') setFs(!!d.on);
+    if (d.dm === 'height-query') { postHeight(); return; }
+    if (d.dm === 'avail') { applyAvail(d.h); return; }
+    if (d.dm === 'fs-state') { fsAcked = true; setFs(!!d.on); }
     else if (d.dm === 'fs-exit' && (document.fullscreenElement || document.webkitFullscreenElement)) exitFs();
+  });
+  /* html.fs must never outlive the browser's own fullscreen state. In the hub the frame is the
+     fullscreen element, so this document sees no fullscreenchange when the viewer leaves; if the
+     hub's reply goes missing the class stays on and the page keeps the fullscreen layout. So every
+     resize (which leaving fullscreen always causes) re-checks, and clears the class if nothing
+     inside this document is fullscreen and the hub has not confirmed it either. */
+  var fsAcked = false;
+  window.addEventListener('resize', function () {
+    if (!fsOn()) return;
+    if (document.fullscreenElement || document.webkitFullscreenElement) { fsAcked = true; return; }
+    fsAcked = false;
+    if (embedded) parent.postMessage({ dm: 'fs-query' }, '*');
+    setTimeout(function () {
+      if (!fsAcked && !document.fullscreenElement && !document.webkitFullscreenElement) setFs(false);
+    }, 350);
   });
 
   document.addEventListener('keydown', function (e) {
@@ -996,69 +1060,7 @@
   if (window.visualViewport) { window.visualViewport.addEventListener('resize', function () { fit(); }); }
   window.addEventListener('orientationchange', function () { fit(); setTimeout(fit, 300); });
   window.addEventListener('load', fit);
-
-  /* ---- resume: the page comes back where he stopped, and never plays on its own ----
-     one small record per lecture, written on a segment change and on pause only */
-  var RES_KEY = 'dm-pos-' + ((location.pathname.match(/dm(\d+)\//) || [0, 'x'])[1]);
-  var restoring = false, pendingSeek = null;
-  function curSegId() { var s = M.slides[si]; return (s && s.segments[gi] && s.segments[gi].id) || null; }
-  function savePos(withOffset) { return;
-    if (restoring || BR) return;
-    var id = curSegId();
-    if (!id) return;
-    var t = 0;
-    if (withOffset) { try { t = aud.currentTime || 0; } catch (e) { t = 0; } }
-    try {
-      localStorage.setItem(RES_KEY, JSON.stringify({
-        slide: si, seg: id, t: Math.max(0, Math.round(t * 10) / 10), ts: Date.now()
-      }));
-    } catch (e) {}
-  }
-  function noteResume(s, g) {
-    if (!playerEl || !playerEl.parentNode) return;
-    var old = document.querySelector('.resume-note');
-    if (old && old.parentNode) old.parentNode.removeChild(old);
-    var n = document.createElement('div');
-    n.className = 'resume-note';
-    n.setAttribute('dir', 'rtl');
-    var page = (M.slides[s] && M.slides[s].page) || (s + 1);
-    n.textContent = 'رجعت للمكان اللي وقفت عنده · شريحة ' + page;
-    playerEl.parentNode.insertBefore(n, playerEl.nextSibling);
-    setTimeout(function () { n.classList.add('gone'); }, 3600);
-    setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 4600);
-  }
-  function restorePos() {
-    var raw = null;
-    try { raw = localStorage.getItem(RES_KEY); } catch (e) { return false; }
-    if (!raw) return false;
-    var o = null;
-    try { o = JSON.parse(raw); } catch (e) { return false; }
-    if (!o || typeof o.slide !== 'number') return false;
-    var s = -1, g = 0, i, j, found = false;
-    if (o.seg) {
-      for (i = 0; i < M.slides.length && !found; i++) {
-        var ss = M.slides[i].segments;
-        for (j = 0; j < ss.length; j++) { if (ss[j].id === o.seg) { s = i; g = j; found = true; break; } }
-      }
-    }
-    if (!found) {
-      /* the rebuild changed the deck: same slide, its first segment */
-      if (o.slide >= 0 && o.slide < M.slides.length && M.slides[o.slide].segments.length) { s = o.slide; g = 0; }
-      else return false;
-    }
-    restoring = true;
-    loadSlide(s, g, false);
-    restoring = false;
-    var sg = M.slides[s].segments[g] || {};
-    var dur = sg.dur || 0;
-    var t = Math.max(0, Math.min(o.t || 0, dur ? dur - 0.15 : 0));
-    if (t > 0.4 && sg.id) pendingSeek = { id: sg.id, t: t };
-    noteResume(s, g);
-    return true;
-  }
-
   setSpeed(speed);
-  try { localStorage.removeItem(RES_KEY); } catch (e) {}
   if (!fromHash()) loadSlide(0, 0);
   syncSide();
 })();

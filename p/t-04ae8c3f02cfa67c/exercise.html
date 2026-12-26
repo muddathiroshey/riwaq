@@ -600,14 +600,20 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
         }
     }
 
+    /* one bad point must never freeze the rest of the explanation */
+    function safeBeat(step, i) {
+        try { applyBeat(step, i); }
+        catch (e) { window.__beatErr = (window.__beatErr || []).concat([i, String((e && e.message) || e)]); }
+    }
+
     function revealAll(step) {
-        for (var i = 0; i < step.beats.length; i++) { applyBeat(step, i); }
+        for (var i = 0; i < step.beats.length; i++) { safeBeat(step, i); }
         cueI = step.beats.length;
     }
 
     function timerRun(step) {
         step.beats.forEach(function (b, i) {
-            later(function () { applyBeat(step, i); }, 620 * (i + 1) * 0.9);
+            later(function () { safeBeat(step, i); }, 620 * (i + 1) * 0.9);
         });
         cueI = step.beats.length;
     }
@@ -649,7 +655,7 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
             if (cueStep !== step) { clearInterval(clockId); clockId = null; return; }
             var at = (nar && !nar.paused && nar.currentTime > 0.05) ? nar.currentTime
                    : ((((window.performance && performance.now) ? performance.now() : Date.now()) - base) / 1000);
-            while (cueI < cues.length && at >= cues[cueI]) { applyBeat(step, cueI); cueI++; }
+            while (cueI < cues.length && at >= cues[cueI]) { safeBeat(step, cueI); cueI++; }
             if (cueI >= cues.length) { clearInterval(clockId); clockId = null; }
         }, 100);
     }
@@ -658,7 +664,7 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
         nar.addEventListener('timeupdate', function () {
             if (!cueStep) { return; }
             var t = nar.currentTime;
-            while (cueI < cues.length && t >= cues[cueI]) { applyBeat(cueStep, cueI); cueI++; }
+            while (cueI < cues.length && t >= cues[cueI]) { safeBeat(cueStep, cueI); cueI++; }
         });
         nar.addEventListener('ended', function () {
             if (cueStep && cueI < cues.length) { revealAll(cueStep); }

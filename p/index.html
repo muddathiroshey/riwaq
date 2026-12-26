@@ -1520,7 +1520,8 @@ window.PAGE = {
     function postAvail(el) {
         var frame = el || (frameSizer && frameSizer.el);
         if (!frame || !frame.contentWindow) return;
-        try { frame.contentWindow.postMessage({ dm: 'avail', h: window.innerHeight }, '*'); } catch (err) {}
+        var room = window.innerHeight - frame.getBoundingClientRect().top - 6;
+        try { frame.contentWindow.postMessage({ dm: 'avail', h: Math.max(320, Math.round(room)) }, '*'); } catch (err) {}
     }
 
     function sizeFrame() {

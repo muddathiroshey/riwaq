@@ -266,11 +266,13 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
         gCut.innerHTML = '';
         var line = el('line', { x1: 15, y1: y(4.5), x2: 111, y2: y(4.5), 'class': 'cutline' });
         gCut.appendChild(line);
-        var lab = el('text', { x: 16, y: y(4.5) + 4.4, 'class': 'cutlab', 'text-anchor': 'start' });
+        /* the labels sit clear of the merge bars: cut above the line on the right,
+           the two clusters under the line, either side of the AB stem */
+        var lab = el('text', { x: 111, y: y(4.5) - 1.4, 'class': 'cutlab', 'text-anchor': 'end' });
         lab.textContent = 'cut = 4.5';
-        var c1 = el('text', { x: 30, y: y(4.5) - 1.4, 'class': 'cutlab', 'text-anchor': 'middle' });
+        var c1 = el('text', { x: 20, y: y(4.5) + 4.8, 'class': 'cutlab', 'text-anchor': 'middle' });
         c1.textContent = '{A, B}';
-        var c2 = el('text', { x: 84, y: y(4.5) - 1.4, 'class': 'cutlab', 'text-anchor': 'middle' });
+        var c2 = el('text', { x: 84, y: y(4.5) + 4.8, 'class': 'cutlab', 'text-anchor': 'middle' });
         c2.textContent = '{C, D, E}';
         gCut.appendChild(lab);
         gCut.appendChild(c1);

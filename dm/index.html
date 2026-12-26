@@ -866,15 +866,34 @@ body.body-home {
 /* one live frame per lecture tab: the tab he is on is laid out, the others keep their
    size but are not drawn, so their slide, audio position, quiz, revision block and open
    drawer are all still there when he comes back. A refresh builds them again. */
-.linktab {
-    padding: 48px 22px;
-    text-align: center;
+/* the video box, as a link: same size, radius and background as the player, so
+   switching to this tab does not move anything */
+.linkcard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    height: min(64vh, 76vw);
+    min-height: 240px;
+    background: var(--player);
+    border-radius: 16px;
+    text-decoration: none;
+    cursor: pointer;
 }
 
-.linktab .drivelink {
+.linkcard .drivemark {
+    display: block;
+}
+
+.linkcard .cl {
     font-size: 15px;
-    word-break: break-all;
-    color: var(--accent);
+    color: var(--player-ink);
+    letter-spacing: 0.2px;
+}
+
+.linkcard:hover .cl {
+    color: #fff;
 }
 
 .framestack {
@@ -1756,6 +1775,8 @@ window.PAGE = {
         }
     }
 
+    var DRIVE_MARK = '<svg class="drivemark" viewBox="0 0 87.3 78" width="86" height="77" aria-hidden="true"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg>';
+
     /* one live frame per lecture tab, kept for the whole session: switching away only hides
        it, so its slide, audio position, quiz answers, revision state and open drawer are all
        still there when he comes back. A refresh builds them again from nothing, and that is
@@ -1869,18 +1890,18 @@ window.PAGE = {
         }
 
         /* a chapter that is a link, not a lecture: the link itself is the whole content */
+        /* a chapter that is a link, not a lecture: the box the player would fill is the
+           link, the whole card, so the tab does not jump when he switches to it */
         if (chapter.link) {
             showFrame(null);
             frameSizer = null;
-            var linkWrap = el('div', 'linktab');
-            var link = document.createElement('a');
-            link.className = 'drivelink';
-            link.href = chapter.link;
-            link.target = '_blank';
-            link.rel = 'noopener';
-            link.textContent = chapter.link;
-            linkWrap.appendChild(link);
-            miscEl.appendChild(linkWrap);
+            var card = document.createElement('a');
+            card.className = 'linkcard';
+            card.href = chapter.link;
+            card.target = '_blank';
+            card.rel = 'noopener';
+            card.innerHTML = DRIVE_MARK + '<span class="cl">click here</span>';
+            miscEl.appendChild(card);
             return;
         }
 

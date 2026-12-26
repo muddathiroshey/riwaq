@@ -933,9 +933,9 @@
 
   document.addEventListener('keydown', function (e) {
     var t = e.target;
-    /* typing in a field is typing, not a shortcut: the builder's template guard */
-    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT'
-        || t.isContentEditable || (t.getAttribute && t.getAttribute('role') === 'textbox'))) return;
+    /* never steal a key from a field the viewer is typing in: answer boxes, inputs, anything editable */
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' ||
+              t.isContentEditable || (t.getAttribute && t.getAttribute('role') === 'textbox'))) return;
     if (offerOpen()) {
       var k = (e.key || '').toLowerCase();
       if (k === 'y' || e.key === 'Y') { e.preventDefault(); takeOffer(); return; }
@@ -996,6 +996,7 @@
   if (window.visualViewport) { window.visualViewport.addEventListener('resize', function () { fit(); }); }
   window.addEventListener('orientationchange', function () { fit(); setTimeout(fit, 300); });
   window.addEventListener('load', fit);
+
   /* ---- resume: the page comes back where he stopped, and never plays on its own ----
      one small record per lecture, written on a segment change and on pause only */
   var RES_KEY = 'dm-pos-' + ((location.pathname.match(/dm(\d+)\//) || [0, 'x'])[1]);
@@ -1058,8 +1059,6 @@
 
   setSpeed(speed);
   if (!fromHash()) { if (!restorePos()) loadSlide(0, 0); }
-
-
   syncSide();
 })();
 

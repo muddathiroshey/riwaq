@@ -486,6 +486,7 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
     };
 
     var cues = [], cueI = 0, cueStep = null, audioOn = false, introWaiting = false;
+    var clockId = null;
 
     function clearTimers() {
         timers.forEach(clearTimeout);
@@ -610,6 +611,20 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
         setButtons();
     }
 
+    /* the beats ride the clip when it plays, and the same cue list drives them
+       off the wall clock when the browser will not start the audio */
+    function startClock(step) {
+        if (clockId) { clearInterval(clockId); }
+        var base = (window.performance && performance.now) ? performance.now() : Date.now();
+        clockId = setInterval(function () {
+            if (cueStep !== step) { clearInterval(clockId); clockId = null; return; }
+            var at = (nar && !nar.paused && nar.currentTime > 0.05) ? nar.currentTime
+                   : ((((window.performance && performance.now) ? performance.now() : Date.now()) - base) / 1000);
+            while (cueI < cues.length && at >= cues[cueI]) { applyBeat(step, cueI); cueI++; }
+            if (cueI >= cues.length) { clearInterval(clockId); clockId = null; }
+        }, 100);
+    }
+
     if (nar) {
         nar.addEventListener('timeupdate', function () {
             if (!cueStep) { return; }
@@ -652,12 +667,13 @@ svg#dend text { font-family: 'Carlito', 'Calibri', -apple-system, Arial, sans-se
         next.disabled = k >= 5;
         next.textContent = k === 4 ? 'القطع' : 'التالي';
 
-        if (animate) { playClip(k, step, true); }
+        if (animate) { playClip(k, step, true); startClock(step); }
         else { revealAll(step); }
     }
 
     function reset() {
         clearTimers();
+        if (clockId) { clearInterval(clockId); clockId = null; }
         stopVoice();
         introWaiting = false;
         cueStep = null;

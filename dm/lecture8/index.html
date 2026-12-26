@@ -75,6 +75,7 @@ h2{margin:0 0 8px;font-size:18px;line-height:1.4;font-weight:700}
 .btn.pri:hover{background:#2b2724}
 .btn[hidden]{display:none}
 svg text{font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif}
+@media(max-width:600px){.pad,.grid{padding:0 7px}.drive,.lec,.q{margin:0 7px}.foot{margin:26px 7px 0}.drivecard{margin:0 7px}}
 .foot{margin:26px 11px 0;padding-top:14px;border-top:1px solid var(--hair);font-size:11.5px;line-height:1.7;color:var(--ink-2)}
 </style>
 </head>
@@ -432,7 +433,14 @@ svg text{font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","No
             if (window.parent && window.parent !== window) vh = window.parent.innerHeight || vh;
         } catch (e) {}
         var col = card.parentElement.clientWidth;
-        var h = Math.max(240, Math.round(Math.min(vh * 0.64, col * 0.76)));
+        var h;
+        if (window.innerWidth <= 600) {
+            /* the player pages size their player by the slide's aspect ratio on phones */
+            h = Math.round((window.innerWidth - 26) / 1.3333);
+        } else {
+            h = Math.round(Math.min(vh * 0.64, col * 0.76));
+        }
+        h = Math.max(240, h);
         if (h === lastH) return;
         lastH = h;
         card.style.height = h + 'px';

@@ -627,14 +627,6 @@
     }
     capLoad();
     aud.src = g.audio;
-    if (pendingSeek && pendingSeek.id === g.id) {
-      var want = pendingSeek.t;
-      pendingSeek = null;
-      aud.addEventListener('loadedmetadata', function once() {
-        aud.removeEventListener('loadedmetadata', once);
-        try { aud.currentTime = Math.max(0, Math.min(want, (aud.duration || want + 1) - 0.05)); } catch (e) {}
-      });
-    }
     aud.playbackRate = speed;
     aud.defaultPlaybackRate = speed;
     var p = aud.play();
@@ -672,7 +664,6 @@
     else { setPlaying(false); }
   }
   aud.addEventListener('ended', advance);
-  aud.addEventListener('pause', function () { if (!playing) savePos(true); });
   aud.addEventListener('error', function () {
     if (!aud.getAttribute('src')) return;
     setPlaying(false);
@@ -682,7 +673,6 @@
   function go(i) {
     gi = Math.max(0, Math.min(slide().segments.length - 1, i));
     applyState();
-    savePos(false);
   }
   function loadSlide(index, segIndex, keepPlaying) {
     if (BR) { BR = null; document.body.classList.remove('inbranch'); }
@@ -700,7 +690,6 @@
     buildDebug();
     applyState();
     if (side) syncSide();
-    savePos(false);
     if (keepPlaying) playSeg();
   }
   function nextSeg() {
@@ -927,8 +916,23 @@
   });
   window.addEventListener('message', function (e) {
     var d = e.data || {};
-    if (d.dm === 'fs-state') setFs(!!d.on);
+    if (d.dm === 'fs-state') { fsAcked = true; setFs(!!d.on); }
     else if (d.dm === 'fs-exit' && (document.fullscreenElement || document.webkitFullscreenElement)) exitFs();
+  });
+  /* html.fs must never outlive the browser's own fullscreen state. In the hub the frame is the
+     fullscreen element, so this document sees no fullscreenchange when the viewer leaves; if the
+     hub's reply goes missing the class stays on and the page keeps the fullscreen layout. So every
+     resize (which leaving fullscreen always causes) re-checks, and clears the class if nothing
+     inside this document is fullscreen and the hub has not confirmed it either. */
+  var fsAcked = false;
+  window.addEventListener('resize', function () {
+    if (!fsOn()) return;
+    if (document.fullscreenElement || document.webkitFullscreenElement) { fsAcked = true; return; }
+    fsAcked = false;
+    if (embedded) parent.postMessage({ dm: 'fs-query' }, '*');
+    setTimeout(function () {
+      if (!fsAcked && !document.fullscreenElement && !document.webkitFullscreenElement) setFs(false);
+    }, 350);
   });
 
   document.addEventListener('keydown', function (e) {
@@ -996,69 +1000,7 @@
   if (window.visualViewport) { window.visualViewport.addEventListener('resize', function () { fit(); }); }
   window.addEventListener('orientationchange', function () { fit(); setTimeout(fit, 300); });
   window.addEventListener('load', fit);
-
-  /* ---- resume: the page comes back where he stopped, and never plays on its own ----
-     one small record per lecture, written on a segment change and on pause only */
-  var RES_KEY = 'dm-pos-' + ((location.pathname.match(/dm(\d+)\//) || [0, 'x'])[1]);
-  var restoring = false, pendingSeek = null;
-  function curSegId() { var s = M.slides[si]; return (s && s.segments[gi] && s.segments[gi].id) || null; }
-  function savePos(withOffset) { return;
-    if (restoring || BR) return;
-    var id = curSegId();
-    if (!id) return;
-    var t = 0;
-    if (withOffset) { try { t = aud.currentTime || 0; } catch (e) { t = 0; } }
-    try {
-      localStorage.setItem(RES_KEY, JSON.stringify({
-        slide: si, seg: id, t: Math.max(0, Math.round(t * 10) / 10), ts: Date.now()
-      }));
-    } catch (e) {}
-  }
-  function noteResume(s, g) {
-    if (!playerEl || !playerEl.parentNode) return;
-    var old = document.querySelector('.resume-note');
-    if (old && old.parentNode) old.parentNode.removeChild(old);
-    var n = document.createElement('div');
-    n.className = 'resume-note';
-    n.setAttribute('dir', 'rtl');
-    var page = (M.slides[s] && M.slides[s].page) || (s + 1);
-    n.textContent = 'رجعت للمكان اللي وقفت عنده · شريحة ' + page;
-    playerEl.parentNode.insertBefore(n, playerEl.nextSibling);
-    setTimeout(function () { n.classList.add('gone'); }, 3600);
-    setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 4600);
-  }
-  function restorePos() {
-    var raw = null;
-    try { raw = localStorage.getItem(RES_KEY); } catch (e) { return false; }
-    if (!raw) return false;
-    var o = null;
-    try { o = JSON.parse(raw); } catch (e) { return false; }
-    if (!o || typeof o.slide !== 'number') return false;
-    var s = -1, g = 0, i, j, found = false;
-    if (o.seg) {
-      for (i = 0; i < M.slides.length && !found; i++) {
-        var ss = M.slides[i].segments;
-        for (j = 0; j < ss.length; j++) { if (ss[j].id === o.seg) { s = i; g = j; found = true; break; } }
-      }
-    }
-    if (!found) {
-      /* the rebuild changed the deck: same slide, its first segment */
-      if (o.slide >= 0 && o.slide < M.slides.length && M.slides[o.slide].segments.length) { s = o.slide; g = 0; }
-      else return false;
-    }
-    restoring = true;
-    loadSlide(s, g, false);
-    restoring = false;
-    var sg = M.slides[s].segments[g] || {};
-    var dur = sg.dur || 0;
-    var t = Math.max(0, Math.min(o.t || 0, dur ? dur - 0.15 : 0));
-    if (t > 0.4 && sg.id) pendingSeek = { id: sg.id, t: t };
-    noteResume(s, g);
-    return true;
-  }
-
   setSpeed(speed);
-  try { localStorage.removeItem(RES_KEY); } catch (e) {}
   if (!fromHash()) loadSlide(0, 0);
   syncSide();
 })();

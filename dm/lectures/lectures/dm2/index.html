@@ -284,9 +284,12 @@ html.fs .stagewrap { flex: 1 1 0 !important; height: auto !important; min-height
 html.fs .dock { position: absolute !important; inset-inline: 0; bottom: 0; border-radius: 0; }
 html.fs .player .topbtn { top: 14px; right: 14px; }
 /* the publisher's fullscreen fix: only the player survives, and it fills the screen */
-html.fs .wrap { height: 100vh; height: 100dvh }
-html.fs .panel { height: 100vh; height: 100dvh }
-html.fs .player { height: 100vh; height: 100dvh }
+/* these three used to be 100vh each, which stacked to three viewport heights the moment
+   html.fs outlived the browser's fullscreen state (leaving fullscreen while the class was
+   still on). They inherit from html.fs body { height:100% }, so 100% is one viewport. */
+html.fs .wrap { height: 100% }
+html.fs .panel { height: 100% }
+html.fs .player { height: 100% }
 html.fs .wrap > :not(.panel) { display: none }
 html.fs .panel > :not(.player) { display: none }
   .offer { position: absolute; inset: 0; display: none; z-index: 9; flex-direction: column;
@@ -313,12 +316,6 @@ html.fs .panel > :not(.player) { display: none }
   body.inbranch #hl { z-index: 6; }
   .celllayer { z-index: 30; }
   .celltext { z-index: 30; }
-
-/* the quiet line that says the page came back to where he stopped */
-.resume-note { margin: 8px 2px 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-2, #6f675e);
-    opacity: 0; animation: resumeIn .35s ease forwards; }
-.resume-note.gone { opacity: 0; transition: opacity .9s ease; }
-@keyframes resumeIn { from { opacity: 0; } to { opacity: 1; } }
 </style>
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
@@ -374,8 +371,8 @@ html.fs .panel > :not(.player) { display: none }
     <p class="foot" id="foot">شرح Instinct · آخر تحديث ٢٦/١٢/٢٠٢٦</p>
 </div>
 <audio id="aud" preload="auto"></audio>
-<script src="manifest.js?v=50972242"></script>
-<script src="player.js?v=0dbeca22"></script>
+<script src="manifest.js?v=9f0b9a8c"></script>
+<script src="player.js?v=3a600334"></script>
 <link rel="stylesheet" href="../../quiz/quiz.css?v=b81ceaab">
 <script src="../../quiz/quiz-data.js?v=08d23cca"></script>
 <script src="../../quiz/quiz.js?v=a25b5fea"></script>

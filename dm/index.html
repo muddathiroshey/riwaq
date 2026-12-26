@@ -1324,7 +1324,7 @@ window.PAGE = {
         {"n": 5, "frame": "lectures/lectures/dm5/index.html", "ar": 1.3333333},
         {"n": 6, "frame": "lectures/lectures/dm6/index.html", "ar": 1.3333333},
         {"n": 7, "frame": "lectures/lectures/dm7/index.html", "ar": 1.3333333},
-        {"n": 8}
+        {"n": 8, "soon": "المحاضرة 8 · مش منشورة لسه"}
     ]
 };
 </script>
@@ -1584,7 +1584,7 @@ window.PAGE = {
             built += 1;
         });
         if (!built) {
-            panelEl.appendChild(el('p', 'empty', soonText(chapter.n)));
+            panelEl.appendChild(el('p', 'empty', chapter.soon || soonText(chapter.n)));
         }
     }
 

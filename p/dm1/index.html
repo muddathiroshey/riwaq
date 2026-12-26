@@ -9,7 +9,7 @@
 <base href="../../dm/lectures/lectures/dm1/">
 <meta name="description" content="المحاضرة الأولى: مقدمة في الـ Data Mining · شرح تفاعلي">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="../../revision/revision.css?v=81dd849bb7">
+<link rel="stylesheet" href="../../revision/revision.css?v=d2a593ef39">
 <style>
 :root {
     --paper: #f4efe7;
@@ -41,10 +41,7 @@ body { min-height: 100vh; padding: 12px 0 32px; }
     background: var(--card); border: 1px solid var(--hair); border-radius: var(--radius);
     padding: 10px; box-shadow: 0 10px 30px rgba(28, 25, 23, .06);
 }
-.player { position: relative; background: var(--player); border-radius: 14px;
-    /* clip, not hidden: a hidden box is still a scroll container, and the slides
-       drawer opening used to scroll the whole player sideways and stay there */
-    overflow: clip; }
+.player { position: relative; background: var(--player); border-radius: 14px; overflow: hidden; }
 .stagewrap { touch-action: manipulation; position: relative; height: min(64vh, 76vw); background: var(--player); overflow: hidden; }
 #stage { position: absolute; top: 0; left: 0; width: 1920px; height: 1484px; transform-origin: top left; background: #fff; }
 #plate { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; }
@@ -242,6 +239,16 @@ body.debug .crop { outline: 1px dashed rgba(0, 150, 255, .7); }
 }
 
 
+/* one scrollbar for the whole page: themed, thin, no white gutter, and it does not
+   shift the layout when it appears */
+* { scrollbar-width: thin; scrollbar-color: var(--hair-strong) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--hair-strong); border: 2px solid transparent;
+    border-radius: 9px; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-2); background-clip: content-box; }
+::-webkit-scrollbar-corner { background: transparent; }
+
 /* when this lecture is shown inside the tabbed page, the page owns the header */
 html.embedded .head, html.embedded .foot { display: none; }
 html.embedded, html.embedded body { height: auto; min-height: 100%; }
@@ -317,10 +324,33 @@ html.fs .player .topbtn { top: 14px; right: 14px; }
   body.inbranch #hl { z-index: 6; }
   .celllayer { z-index: 30; }
   .celltext { z-index: 30; }
+
 /* the stage keeps the deck's own aspect at any width, so the frame the hub sizes
    and the stage the deck draws always agree, at every breakpoint */
 html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
     aspect-ratio: var(--slide-ar, 1.2938); }
+/* the questions are ordinary page sections: nothing around them draws a box */
+html.embedded { scrollbar-gutter: auto; }
+#revision, #revision .rv-wrap, #revision .rv-in, #revision .rv-list {
+    background: transparent; box-shadow: none; border: 0; border-radius: 0; overflow: visible; }
+#revision .rv-wrap { padding: 0 6px; margin: 26px 0 0; }
+#revision .rv-in { max-width: none; }
+
+/* one surface edge to edge: the column is not a card (desktop only, mobile stays as it is) */
+@media (min-width: 601px) {
+    .panel { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
+}
+
+/* fullscreen: the stage takes its height from the viewport, so it works inside the hub frame too,
+   and nothing but the player is on screen while fs is on */
+html.fs .wrap { width: 100%; height: 100vh; height: 100dvh; display: block; }
+html.fs .panel { display: block; height: 100vh; height: 100dvh; padding: 0; border: 0;
+    border-radius: 0; box-shadow: none; background: #0a0908; }
+html.fs .wrap > :not(.panel) { display: none !important; }
+html.fs .panel > :not(.player) { display: none !important; }
+html.fs .player { display: flex; flex-direction: column; height: 100vh; height: 100dvh;
+    border-radius: 0; background: #0a0908; }
+html.fs .stagewrap { flex: 1 1 auto !important; height: auto !important; min-height: 0 !important; }
 </style>
 <style id="review-css">
 /* the public tree's under-revision state: the player is not there at all, a plain
@@ -404,14 +434,13 @@ html.review.embedded .panel { flex: 0 0 auto; display: block; }
         </div>
     </main>
     <section id="revision"></section>
-    <p class="foot" id="foot">شرح Instinct · آخر تحديث ٢٦/١٢/٢٠٢٦</p>
 </div>
 <audio id="aud" preload="auto"></audio>
 <script src="manifest.js?v=9acd94ef"></script>
 <script>/* under revision the player is never loaded, so nothing can pretend to play */
 if (!document.documentElement.classList.contains('review')) document.write('<script src="player.js?v=666c5a62"><\/script>');</script>
-<script src="../../revision/banks/L1.js?v=81dd849bb7"></script>
-<script src="../../revision/revision.js?v=81dd849bb7"></script>
+<script src="../../revision/banks/L1.js?v=d2a593ef39"></script>
+<script src="../../revision/revision.js?v=d2a593ef39"></script>
 <script>
 /* the hub sizes the frame to this document: report every real height change so
    the page is the only thing that ever scrolls */

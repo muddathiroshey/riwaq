@@ -25,38 +25,8 @@
   var si = 0, gi = 0, playing = false, crops = {}, debug = false, BR = null;
   var SPEED_MIN = 0.75, SPEED_MAX = 3, KEY_STEP = 0.1, UI_STEP = 0.25;
 
-  /* a clip can cover several slides: while it runs, dispSi is the slide on screen */
-  var dispSi = -1;
-  function slide() { return BR ? BR.slide : M.slides[dispSi >= 0 ? dispSi : si]; }
-  function seg() {
-    if (!BR && dispSi >= 0 && dispSi !== si) {
-      var a = M.slides[si] && M.slides[si].segments[gi];
-      if (a && a.span > 1) return a;
-    }
-    return slide().segments[gi];
-  }
-  /* the frame under a spanning clip follows that clip's own clock */
-  function spanSeg() { var g = seg(); return (g && g.span > 1) ? g : null; }
-  function syncSpan() {
-    var g = spanSeg();
-    if (!g) { dispSi = -1; return; }
-    var step = g.dur / g.span, k = 0;
-    if (aud && aud.getAttribute('src') === g.audio && isFinite(aud.currentTime)) {
-      k = Math.floor(aud.currentTime / step + 0.0001);
-    }
-    k = Math.max(0, Math.min(g.span - 1, k));
-    var want = si + k;
-    if (dispSi === want) return;
-    if (dispSi < 0 && want === si) { dispSi = want; return; }
-    var t = M.slides[want];
-    if (!t) return;
-    dispSi = want;
-    plate.src = t.plate;
-    elems.innerHTML = '';
-    crops = {}; cellLayer = null; cellKey = '';
-    applyState();
-    if (side) syncSide();
-  }
+  function slide() { return BR ? BR.slide : M.slides[si]; }
+  function seg() { return slide().segments[gi]; }
 
   /* clock: time passed in the whole lecture over the lecture's full time.
      each clip carries its start offset, so the reading is exact before any audio loads */
@@ -90,7 +60,6 @@
   }
   function updateClock() {
     if (!slide() || !seg()) return;
-    syncSpan();
     var g = seg(), t;
     if (BR) t = BR.clock || 0;
     else {
@@ -291,22 +260,9 @@
     var w = Math.min(W - x, p.w + (p.x - x) + 1), h = Math.min(H - y, p.h + (p.y - y) + 1);
     d.style.left = x + 'px'; d.style.top = y + 'px';
     d.style.width = w + 'px'; d.style.height = h + 'px';
-    /* the revealed area is the slide image itself inside a clipping box, not a
-       background crop: an <img> is rasterised the same way as the plate, so the
-       two stay in register at any page zoom or scale */
-    d.style.overflow = 'hidden';
-    var im = document.createElement('img');
-    im.alt = '';
-    im.draggable = false;
-    im.src = slide().image;
-    im.style.position = 'absolute';
-    im.style.left = (-x) + 'px';
-    im.style.top = (-y) + 'px';
-    im.style.width = W + 'px';
-    im.style.height = H + 'px';
-    im.style.maxWidth = 'none';
-    im.style.display = 'block';
-    d.appendChild(im);
+    d.style.backgroundImage = 'url("' + slide().image + '")';
+    d.style.backgroundSize = W + 'px ' + H + 'px';
+    d.style.backgroundPosition = (-x) + 'px ' + (-y) + 'px';
     return d;
   }
 
@@ -502,7 +458,7 @@
     for (var k = 0; k < hl.children.length; k++) {
       if (k < hr.length) { place(hl.children[k], hr[k]);
         var oc = cur.hlc || '', ow = cur.hlw || 0;
-        hl.children[k].style.outline = oc ? (ow || 3) + 'px solid ' + oc : 'none';
+        hl.children[k].style.outline = oc ? (ow || 3) + 'px solid ' + oc : '';
         hl.children[k].style.outlineOffset = cur.hlo ? cur.hlo : (oc ? '-' + (ow || 3) + 'px' : '-3px');
         hl.children[k].style.display = 'block'; }
       else { hl.children[k].style.display = 'none'; }
@@ -657,8 +613,6 @@
     }
     var off = branchFor(seg().id);
     if (off) { openOffer(off, gi); return; }
-    var sp = spanSeg();
-    if (sp) { dispSi = -1; loadSlide(si + sp.span, 0, true); return; }
     if (gi < slide().segments.length - 1) { go(gi + 1); playSeg(); }
     else if (si < M.slides.length - 1) { loadSlide(si + 1, 0, true); }
     else { setPlaying(false); }
@@ -677,7 +631,6 @@
   function loadSlide(index, segIndex, keepPlaying) {
     if (BR) { BR = null; document.body.classList.remove('inbranch'); }
     hideOffer();
-    dispSi = -1;
     si = Math.max(0, Math.min(M.slides.length - 1, index));
     gi = segIndex || 0;
     stopAudio();
@@ -699,8 +652,6 @@
       else exitBranch(playing);
       return;
     }
-    var sp = spanSeg();
-    if (sp) { dispSi = -1; loadSlide(si + sp.span, 0, playing); return; }
     if (gi < slide().segments.length - 1) { go(gi + 1); if (playing) playSeg(); else stopAudio(); }
     else if (si < M.slides.length - 1) loadSlide(si + 1, 0, playing);
   }
@@ -711,11 +662,7 @@
       return;
     }
     if (gi > 0) { go(gi - 1); if (playing) playSeg(); else stopAudio(); }
-    else if (si > 0) {
-      var k = si - 1;
-      while (k > 0 && M.slides[k].hold) k--;
-      loadSlide(k, M.slides[k].segments.length - 1, playing);
-    }
+    else if (si > 0) loadSlide(si - 1, M.slides[si - 1].segments.length - 1, playing);
   }
   function togglePlay() {
     if (playing) { setPlaying(false); aud.pause(); return; }
@@ -977,11 +924,6 @@
 
   fit();
   window.addEventListener('resize', function () { fit(); drawMark(); drawCellPanel(); });
-  /* a phone's viewport changes without a window resize: the address bar sliding away,
-     the page being zoomed, an embedded frame being resized. Refit on all of them. */
-  if (window.ResizeObserver) { try { new ResizeObserver(function () { fit(); }).observe(wrap); } catch (e) {} }
-  if (window.visualViewport) { window.visualViewport.addEventListener('resize', function () { fit(); }); }
-  window.addEventListener('orientationchange', function () { fit(); setTimeout(fit, 300); });
   window.addEventListener('load', fit);
   setSpeed(speed);
   if (!fromHash()) loadSlide(0, 0);

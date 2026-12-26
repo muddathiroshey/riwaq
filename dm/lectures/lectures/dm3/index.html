@@ -6,7 +6,7 @@
 <title>شرح Data Mining — المحاضرة الثالثة: Data Preprocessing I</title>
 <meta name="description" content="المحاضرة الثالثة: Data Preprocessing I · شرح تفاعلي">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="../../revision/revision.css?v=81dd849bb7">
+<link rel="stylesheet" href="../../revision/revision.css?v=dc80777a00">
 <style>
 :root {
     --paper: #f4efe7;
@@ -61,8 +61,7 @@ body { min-height: 100vh; padding: 12px 0 32px; }
 .cellpanel .src b { color: #d42a1e; font-size: 10px; }
 .cellpanel .ex { direction: ltr; text-align: left; font-family: 'Carlito', 'Calibri', sans-serif;
   font-size: 17px; line-height: 1.35; color: #111; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
-.crop { position: absolute; background-repeat: no-repeat; opacity: 0; transition: opacity .18s linear; pointer-events: none overflow: hidden;; }
-.crop img { display: block; max-width: none; }
+.crop { position: absolute; background-repeat: no-repeat; opacity: 0; transition: opacity .18s linear; pointer-events: none; }
 .crop.in { opacity: 1; }
 .ovl { position: absolute; z-index: 3; background: rgba(255,255,255,.95); border: 1px solid #d9d9d9;
   border-radius: 10px; padding: 14px 16px; direction: ltr; text-align: left; color: #111;
@@ -83,7 +82,7 @@ body { min-height: 100vh; padding: 12px 0 32px; }
     border-right: 9px solid transparent; border-top: 12px solid #cf3a2c; }
 #hl { pointer-events: none; display: none; }
 #hl.on { display: block; }
-#hl .box { position: absolute;
+#hl .box { position: absolute; outline: 3px solid var(--accent); outline-offset: -3px;
     box-shadow: 0 0 0 4000px rgba(250, 252, 255, .28); transition: left .16s ease, top .16s ease, width .16s ease, height .16s ease; }
 #hl .box.noveil { box-shadow: none; }
 #dbg { display: none; pointer-events: none; }
@@ -314,39 +313,10 @@ html.fs .player .topbtn { top: 14px; right: 14px; }
   body.inbranch #hl { z-index: 6; }
   .celllayer { z-index: 30; }
   .celltext { z-index: 30; }
-/* one scroller: the document scrolls, nothing inside it does */
-html.embedded, html.embedded body { height: auto; min-height: 100%; }
-html.embedded body { padding: 0; }
-html.embedded .head { display: none; }
-html.embedded .wrap { width: 100%; height: auto; display: block; overflow: visible; }
-html.embedded .panel { height: auto; display: block; padding: 6px; border-radius: 12px; }
-html.embedded .player { display: flex; flex-direction: column; }
-html.embedded .stagewrap { flex: 0 0 auto; min-height: 0; width: 100%; height: auto;
+/* the stage keeps the deck's own aspect at any width, so the frame the hub sizes
+   and the stage the deck draws always agree, at every breakpoint */
+html.embedded .stagewrap { width: 100%; height: auto; flex: 0 0 auto;
     aspect-ratio: var(--slide-ar, 1.2938); }
-html.embedded .caption { display: block; }
-html.embedded #revision { flex: 0 0 auto; }
-/* the questions are ordinary page sections: nothing around them draws a box */
-html.embedded { scrollbar-gutter: auto; }
-#revision, #revision .rv-wrap, #revision .rv-in, #revision .rv-list {
-    background: transparent; box-shadow: none; border: 0; border-radius: 0; overflow: visible; }
-#revision .rv-wrap { padding: 0 6px; margin: 26px 0 0; }
-#revision .rv-in { max-width: none; }
-
-/* one surface edge to edge: the column is not a card (desktop only, mobile stays as it is) */
-@media (min-width: 601px) {
-    .panel { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
-}
-
-/* fullscreen: the stage takes its height from the viewport, so it works inside the hub frame too,
-   and nothing but the player is on screen while fs is on */
-html.fs .wrap { width: 100%; height: 100vh; height: 100dvh; display: block; }
-html.fs .panel { display: block; height: 100vh; height: 100dvh; padding: 0; border: 0;
-    border-radius: 0; box-shadow: none; background: #0a0908; }
-html.fs .wrap > :not(.panel) { display: none !important; }
-html.fs .panel > :not(.player) { display: none !important; }
-html.fs .player { display: flex; flex-direction: column; height: 100vh; height: 100dvh;
-    border-radius: 0; background: #0a0908; }
-html.fs .stagewrap { flex: 1 1 auto !important; height: auto !important; min-height: 0 !important; }
 </style>
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
@@ -400,12 +370,13 @@ html.fs .stagewrap { flex: 1 1 auto !important; height: auto !important; min-hei
         </div>
     </main>
     <section id="revision"></section>
+    <p class="foot" id="foot">شرح Instinct · آخر تحديث ٢٥/١٢/٢٠٢٦</p>
 </div>
 <audio id="aud" preload="auto"></audio>
-<script src="manifest.js?v=ef9d1a5996"></script>
+<script src="manifest.js?v=d63fc24c"></script>
 <script src="player.js?v=666c5a62"></script>
-<script src="../../revision/banks/L3.js?v=81dd849bb7"></script>
-<script src="../../revision/revision.js?v=81dd849bb7"></script>
+<script src="../../revision/banks/L3.js?v=dc80777a00"></script>
+<script src="../../revision/revision.js?v=dc80777a00"></script>
 <script>
 /* the hub sizes the frame to this document: report every real height change so
    the page is the only thing that ever scrolls */

@@ -1517,6 +1517,21 @@ window.PAGE = {
         }
     }
 
+    /* the deck's own keys only fire while the frame has the focus; forward the fullscreen
+       key from the hub so F works as soon as the lecture is on screen */
+    document.addEventListener('keydown', function (e) {
+        var t = e.target;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+        if (!frameSizer || !frameSizer.el.contentWindow) return;
+        if (e.code !== 'KeyF' && e.key !== 'f' && e.key !== 'F') return;
+        e.preventDefault();
+        try {
+            frameSizer.el.contentWindow.document.dispatchEvent(new KeyboardEvent('keydown', {
+                key: 'f', code: 'KeyF', bubbles: true, cancelable: true
+            }));
+        } catch (err) {}
+    });
+
     document.addEventListener('fullscreenchange', function () {
         var on = !!document.fullscreenElement;
         if (!frameSizer) return;

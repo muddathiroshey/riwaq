@@ -2293,7 +2293,8 @@ window.PAGE = {
 
     window.addEventListener('resize', sizeFrame);
 
-    current = page.defaultChapter;
+    /* current was already set from riwaq-lecture at boot, so the tab he was on is the one
+       that paints: no flash of tab 1 and then a jump */
     renderTabs();
     renderPanel();
 })();

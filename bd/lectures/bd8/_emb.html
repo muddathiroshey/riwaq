@@ -6,6 +6,7 @@
 <title>Big Data Technologies (IS 365) - Lecture 8</title>
 <meta name="description" content="Big Data Technologies (IS 365) - Lecture 8">
 <link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="../../revision/revision.css?v=dc42f87a">
 <style>
 :root {
     --paper: #f4efe7;
@@ -392,10 +393,66 @@ html.embedded .dock { position: static; inset: auto; padding: 10px 10px 8px; bac
             <p class="meta" id="capMeta"></p>
         </div>
     </main>
+    <section id="revision"></section>
     <p class="foot" id="foot">شرح Instinct · آخر تحديث ٢٦/١٢/٢٠٢٦</p>
 </div>
 <audio id="aud" preload="auto"></audio>
 <script src="manifest.js?v=ae3703a5"></script>
 <script src="player.js?v=8ce7bac5"></script>
+<script src="../../revision/banks/L8.js?v=dc42f87a"></script>
+<script src="../../revision/revision.js?v=dc42f87a"></script>
+<script>
+/* the hub sizes the frame to this document: report every real height change so
+   the page is the only thing that ever scrolls */
+(function () {
+    if (window.self === window.top) return;
+    var last = 0;
+    function send() {
+        /* the content's own bottom, not scrollHeight: the body has min-height 100% of
+           the frame, so scrollHeight can only grow and a closed row would never shrink it */
+        var el = document.querySelector('.wrap') || document.body;
+        var rev = document.getElementById('revision');
+        var bottom = el.getBoundingClientRect().bottom + window.scrollY;
+        /* the revision list is the last thing on the page: its bottom is the real
+           content bottom even when the body is stretched to the frame */
+        if (rev) bottom = Math.max(bottom, rev.getBoundingClientRect().bottom + window.scrollY);
+        /* measure with the frame's own scrollbar out of the way: a scrollbar narrows the
+           deck, rewraps the text, and then the height we read is the height of a deck that
+           is already short - which is how a frame ends up permanently a few pixels small */
+        var de = document.documentElement, prevOv = de.style.overflowY;
+        de.style.overflowY = 'hidden';
+        var natural = de.scrollHeight;
+        de.style.overflowY = prevOv;
+        /* scrollHeight can never be smaller than the frame the deck sits in, so it only
+           says something when it is bigger: that is content the frame is cutting off.
+           Otherwise the content bottom above is the honest number, and it can shrink */
+        var h = Math.ceil(bottom);
+        if (natural > window.innerHeight + 2) h = Math.max(h, natural);
+        if (h < 200) h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+        if (Math.abs(h - last) > 1) {
+            last = h;
+            try { parent.postMessage({ type: 'dm-height', h: h }, '*'); } catch (e) {}
+        }
+    }
+    window.addEventListener('load', send);
+    window.addEventListener('resize', send);
+    if (window.ResizeObserver) { try {
+        var ro = new ResizeObserver(send);
+        ro.observe(document.body);
+        var rv = document.getElementById('revision');
+        if (rv) ro.observe(rv);
+        var pn = document.getElementById('panel');
+        if (pn) ro.observe(pn);
+    } catch (e) {} }
+    /* a font or an image landing changes the height without a resize */
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(send); }
+    window.addEventListener('load', function () {
+        Array.prototype.forEach.call(document.images, function (im) {
+            if (!im.complete) im.addEventListener('load', send);
+        });
+    });
+    setInterval(send, 1200);
+})();
+</script>
 </body>
 </html>

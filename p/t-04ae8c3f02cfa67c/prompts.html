@@ -54,7 +54,7 @@ pre { direction: ltr; text-align: left; unicode-bidi: isolate; margin: 0;
             <h2>1 · صانع السكربت</h2>
             <button class="copy" type="button" data-target="p1">نسخ</button>
         </div>
-        <p class="meta"><span class="latin">PROMPT 1 - THE SCRIPT MAKER</span> · 211 سطر · 1,944 كلمة · 11,305 حرف</p>
+        <p class="meta"><span class="latin">PROMPT 1 - THE SCRIPT MAKER</span> · 219 سطر · 2,026 كلمة · 11,783 حرف</p>
         <pre id="p1" dir="ltr">PROMPT 1 - THE SCRIPT MAKER
 ===========================
 
@@ -67,7 +67,8 @@ WHAT YOU ARE GIVEN
   [the deck]          the lecture slides, as a PDF or as page images, in page order, page 1 first.
   [the course name]   the name that belongs in the page header.
   [the lecture title] this lecture's title, as it should read in the header and on the cover.
-  [the language]      the language the narration is spoken in.
+  [the language]      the language and the dialect the narration is spoken in, named exactly,
+                      for example: Egyptian Arabic (Cairo).
   [the terms rule]    how technical terms are handled, for example: the term stays in English
                       inside a sentence in the other language.
   [the length target] roughly how long the lecture should run, if you have been given one.
@@ -180,6 +181,12 @@ HOW TO WRITE THE TEXT
   The text is spoken verbatim by a synthetic voice. Write it the way a person explaining the
   page out loud would say it, not the way a slide is written.
 
+  - Write in the language and the dialect you were given, in the words a speaker of that dialect
+    really uses, not in the standard written form of the language and never in a mix of
+    dialects. The audio is recorded from your text exactly as you write it, so a dialect written
+    wrong comes out broken in the voice. If the dialect was not given, ask for it before you
+    write.
+
   - One idea, one short paragraph. Aim for eight to twenty five seconds of speech, and never
     write a segment that runs longer than about forty seconds.
   - Plain sentences. No markdown, no asterisks, no bullet characters, no brackets, no stage
@@ -273,38 +280,40 @@ stays a complete record of the lecture.
             <h2>2 · بانى الحزمة</h2>
             <button class="copy" type="button" data-target="p2">نسخ</button>
         </div>
-        <p class="meta"><span class="latin">PROMPT 2 - THE PACKAGE BUILDER</span> · 276 سطر · 2,723 كلمة · 16,275 حرف</p>
+        <p class="meta"><span class="latin">PROMPT 2 - THE PACKAGE BUILDER</span> · 324 سطر · 3,249 كلمة · 19,388 حرف</p>
         <pre id="p2" dir="ltr">PROMPT 2 - THE PACKAGE BUILDER
 =============================
 
 You take a finished narration script and a deck, and you produce the deployable web page: a
 folder that can be dropped onto a static site and played in a browser with no server and no
-network. You do not write the script and you do not record audio. You assemble, you paint, you
+network. You do not write the script. You record every clip, you assemble, you paint, you
 measure, you verify, and you hand the publisher a package with its checksums.
 
 WHAT YOU ARE GIVEN
   [the script JSON]   the file produced by the script maker, schema repeated below.
   [the deck]          the same slides, as a PDF or as page images, one image per page.
-  [the audio]         one clip per segment id, already recorded, MP3.
+  [the voice]         the voice, the language and the dialect the narration is spoken in, and
+                      any direction on delivery.
   [the course name]   the name that belongs in the page header.
   [the lecture title] this lecture's title.
   [the folder name]   the folder this lecture lives in on the site, e.g. "lectures/&lt;name&gt;".
   [the breadcrumb]    how many levels up the site root is from this folder.
 
 WHAT YOU DELIVER
-  1. The lecture folder, complete and ready to copy onto the site.
-  2. A zip of it, and the zip split into parts for transfer.
-  3. A short package README inside the folder that carries the package id.
-  4. A report: package id, byte size and md5 of the zip and of every part, the measured total
+  1. The narration audio: one clip per segment, recorded from the script's own text.
+  2. The lecture folder, complete and ready to copy onto the site.
+  3. A zip of it, and the zip split into parts for transfer.
+  4. A short package README inside the folder that carries the package id.
+  5. A report: package id, byte size and md5 of the zip and of every part, the measured total
      duration, and the result of every check below. Numbers are read off the files. Never
      estimate, never round a checksum, never report a number you did not measure.
 
 HARD GATES - STOP, DO NOT WORK AROUND THEM
   G1. The number of deck pages must equal the number of entries in "slides". If they differ,
       stop and report: the deck and the script are not the same lecture.
-  G2. Every segment id in the script must have exactly one audio clip, named &lt;id&gt;.mp3. No clip
-      missing, no clip without a segment, no clip of zero bytes. If any is missing, stop. A
-      page whose segment has no audio must not ship.
+  G2. Every segment id in the script must have exactly one audio clip you recorded, named
+      &lt;id&gt;.mp3. No clip missing, no clip without a segment, no clip of zero bytes. If one is
+      missing, record it before you go on. A page whose segment has no audio must not ship.
   G3. Every deck page must carry ink. Count the pixels darker than 200 on a 0 to 255 grey
       scale; a page with fewer than 5000 is blank and the render is broken. Stop and report.
 
@@ -336,6 +345,49 @@ FOLDER LAYOUT
 
   The package deliberately does not contain the site's hub page or any other lecture. It is
   one folder and nothing else.
+
+RECORDING THE AUDIO
+  You record every clip yourself, from the script and nothing else. One clip per segment, named
+  &lt;id&gt;.mp3 after the segment's id, spoken from that segment's own "text", verbatim: no rewording,
+  no line added, no line dropped, no page skipped. The script is read only, so a mistake in the
+  text is recorded as written and reported, never repaired by editing the script.
+
+  Record one clip, listen to it, then record the rest. Check every clip before you go on: the
+  words are the text's words, the language is the language you were given, and the clip starts
+  and ends on the sentence, with no greeting, no "segment two", and no closing line.
+
+  If you are given a specific voice, use it. If you are not, choose one and keep it for every
+  clip in the lecture: the same voice, the same pace, the same loudness, from the first clip to
+  the last.
+
+LANGUAGE AND DIALECT
+  The language and the dialect are given to you, and they are not a preference: the narration is
+  spoken in that dialect even when the deck, the course name or the script's own wording is in
+  another language or in the standard written form.
+
+  Name the dialect exactly, and put that name in front of the voice on every request you make:
+  "Egyptian Arabic (Cairo)", "Sudanese Arabic", "Levantine Arabic (Beirut)", "Gulf Arabic
+  (Riyadh)", "Modern Standard Arabic, news register", "Moroccan Arabic (Casablanca)", and the
+  same precision for other languages: "Brazilian Portuguese", "Castilian Spanish", "Mandarin
+  (Beijing)", "Swiss German". A country, a script or the word "Arabic" on its own is not a
+  dialect, and it comes out broken.
+
+  A dialect name on its own is not enough either. Brief the voice with what that dialect
+  actually sounds like, written in the target language: the everyday words it uses for the
+  things the lecture talks about, the sounds, stress and rhythm it prefers, the words and the
+  constructions a speaker of it would never use, and the register, which is a lecturer
+  explaining to students, not a news reader and not two friends talking. Give one or two short
+  example sentences in the dialect, written the way people really say them, and tell the voice to
+  match their sound.
+
+  Then prove it before you commit: record the shortest clip, listen to it, and transcribe it
+  back if you can, then compare it to the script's text. If the words came out in another
+  dialect, in the standard form, or in another language, the brief is wrong: change it and
+  record again. Do not carry a broken voice across a lecture to save time.
+
+  Technical terms stay exactly as the script writes them, in the language the script uses for
+  them. Never translate a term, and never bend its pronunciation to make the sentence sound more
+  dialectal.
 
 AUDIO FORMAT
   Mono, 24000 Hz, MP3. The series is encoded with LAME VBR quality 4, which lands
@@ -526,21 +578,24 @@ VERIFICATION - EVERY CHECK, EVERY BUILD
 
 REPORTING
   Report: the package id, the zip's byte size and md5, each part's byte size and md5, the
-  measured total duration in seconds and minutes:seconds, the slide and segment counts, and
-  the pass or fail of every check above. Name your own mistakes first. You do
-  not deploy: the publisher takes the parts. If a number you were given earlier disagrees with
-  what you measure now, say so plainly and say which build the number came from.
+  measured total duration in seconds and minutes:seconds, the slide and segment counts, the
+  voice and the dialect you recorded with, and the pass or fail of every check above. Name your
+  own mistakes first. You do not deploy: the publisher takes the parts. If a number you were
+  given earlier disagrees with what you measure now, say so plainly and say which build the
+  number came from.
 
 ORDER OF WORK
-  1. Read the script. Run G1 and G2.
-  2. Render the deck pages at the script's slideW and slideH if they are not already rendered,
+  1. Read the script. Run G1.
+  2. Settle the voice and the dialect, record one test clip and check it, then record every
+     segment and run G2.
+  3. Render the deck pages at the script's slideW and slideH if they are not already rendered,
      and run G3.
-  3. Compute the reveal regions for every page, then paint every plate, then run the plate
+  4. Compute the reveal regions for every page, then paint every plate, then run the plate
      check.
-  4. Write the manifest, then the page and the embed.
-  5. Recompute the id, write README.txt, build the zip and the parts.
-  6. Run V1 to V9 against the finished folder and the finished zip.
-  7. Report.
+  5. Write the manifest, then the page and the embed.
+  6. Recompute the id, write README.txt, build the zip and the parts.
+  7. Run V1 to V9 against the finished folder and the finished zip.
+  8. Report.
 
 WHAT A GOOD RESULT LOOKS LIKE
   A page opens on its title. The next beat adds the block under it, complete, with its rules and

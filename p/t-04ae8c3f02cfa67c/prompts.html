@@ -273,7 +273,7 @@ stays a complete record of the lecture.
             <h2>2 · بانى الحزمة</h2>
             <button class="copy" type="button" data-target="p2">نسخ</button>
         </div>
-        <p class="meta"><span class="latin">PROMPT 2 - THE PACKAGE BUILDER</span> · 277 سطر · 2,759 كلمة · 16,494 حرف</p>
+        <p class="meta"><span class="latin">PROMPT 2 - THE PACKAGE BUILDER</span> · 276 سطر · 2,723 كلمة · 16,275 حرف</p>
         <pre id="p2" dir="ltr">PROMPT 2 - THE PACKAGE BUILDER
 =============================
 
@@ -286,7 +286,6 @@ WHAT YOU ARE GIVEN
   [the script JSON]   the file produced by the script maker, schema repeated below.
   [the deck]          the same slides, as a PDF or as page images, one image per page.
   [the audio]         one clip per segment id, already recorded, MP3.
-  [the player]        a player.js and its fonts, the reference copy for this product.
   [the course name]   the name that belongs in the page header.
   [the lecture title] this lecture's title.
   [the folder name]   the folder this lecture lives in on the site, e.g. "lectures/&lt;name&gt;".
@@ -308,8 +307,6 @@ HARD GATES - STOP, DO NOT WORK AROUND THEM
       page whose segment has no audio must not ship.
   G3. Every deck page must carry ink. Count the pixels darker than 200 on a 0 to 255 grey
       scale; a page with fewer than 5000 is blank and the render is broken. Stop and report.
-  G4. The player file must be the reference copy, unmodified, md5 8ce7bac5f2b5b0731c06c37ad7504008.
-      If you do not have that file, implement the player contract below and say so in the report.
 
 THE SCHEMA YOU READ
   {
@@ -327,9 +324,9 @@ THE SCHEMA YOU READ
 FOLDER LAYOUT
   &lt;folder&gt;/index.html            the page
   &lt;folder&gt;/_emb.html             the same page, generated from the finished index.html
-  &lt;folder&gt;/player.js             the reference player, byte for byte
+  &lt;folder&gt;/player.js             the player, written from the contract below
   &lt;folder&gt;/manifest.js           window.CH1_MANIFEST = {...};  one line, generated
-  &lt;folder&gt;/fonts.css
+  &lt;folder&gt;/fonts.css             the fonts that player uses
   &lt;folder&gt;/fonts/*.woff2
   &lt;folder&gt;/slides/slide-NNN.webp one per deck page, the deck's own pages rendered at the
                                  script's slideW by slideH, three digit page number
@@ -341,7 +338,7 @@ FOLDER LAYOUT
   one folder and nothing else.
 
 AUDIO FORMAT
-  Mono, 24000 Hz, MP3. The reference series is encoded with LAME VBR quality 4, which lands
+  Mono, 24000 Hz, MP3. The series is encoded with LAME VBR quality 4, which lands
   around 65 to 72 kbps for speech. If you must use a constant bitrate instead, use one value
   for every clip in the lecture, so the loudness and bandwidth do not jump between segments.
   Do not resample or re-encode a clip that already matches; measure it and leave it alone.
@@ -482,7 +479,7 @@ PACKAGE ID, ZIP AND PARTS
 
 README.txt INSIDE THE FOLDER
   The folder it lives in, the counts (slides, segments), the measured total duration as
-  seconds and minutes:seconds, the voice, the player md5, the package id, the keyboard keys, and
+  seconds and minutes:seconds, the voice, the package id, the keyboard keys, and
   one line stating that the package ships no questions, no bank and no score line.
 
 COLLAPSING A RUN OF PAGES
@@ -520,7 +517,8 @@ VERIFICATION - EVERY CHECK, EVERY BUILD
       than 200 on grey). This check has caught a box that covered only white space.
   V5  page count. Deck pages equal script slides. See G1.
   V6  audio. Every segment has its clip, no extra clip, none empty. See G2.
-  V7  player. The player md5 is the reference. See G4.
+  V7  player. The player opens the page and every segment reveals its region; the controls in
+      the contract work.
   V8  manifest. The generated manifest.js parses, its slides match the script's slides, and its
       images and plates all exist in the folder.
   V9  id. Recompute the package id from the finished folder and confirm it matches the id in
@@ -528,13 +526,13 @@ VERIFICATION - EVERY CHECK, EVERY BUILD
 
 REPORTING
   Report: the package id, the zip's byte size and md5, each part's byte size and md5, the
-  measured total duration in seconds and minutes:seconds, the slide and segment counts, the
-  player md5, and the pass or fail of every check above. Name your own mistakes first. You do
+  measured total duration in seconds and minutes:seconds, the slide and segment counts, and
+  the pass or fail of every check above. Name your own mistakes first. You do
   not deploy: the publisher takes the parts. If a number you were given earlier disagrees with
   what you measure now, say so plainly and say which build the number came from.
 
 ORDER OF WORK
-  1. Read the script. Run G1, G2 and G4.
+  1. Read the script. Run G1 and G2.
   2. Render the deck pages at the script's slideW and slideH if they are not already rendered,
      and run G3.
   3. Compute the reveal regions for every page, then paint every plate, then run the plate

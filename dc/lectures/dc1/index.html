@@ -42,7 +42,8 @@ body{padding:12px 0 32px}
 #xref .box{position:relative;max-width:82%;max-height:78%;border-radius:10px;overflow:hidden;
  box-shadow:0 18px 48px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25)}
 #xref img{display:block;width:100%;height:auto}
-#xrefbadge{position:absolute;top:10px;left:10px;background:rgba(6,182,212,.94);color:#04202a;
+#xref .wrap{display:flex;flex-direction:column;gap:10px;align-items:flex-start;max-width:82%;max-height:80%}
+#xrefbadge{background:rgba(6,182,212,.94);color:#04202a;
  font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;direction:ltr;font-family:ui-monospace,Menlo,monospace}
 .bar{display:flex;align-items:center;gap:8px;margin:10px 2px 2px;direction:ltr}
 .bar button{border:1px solid var(--hair);background:transparent;color:var(--ink);border-radius:999px;
@@ -74,7 +75,7 @@ html.embedded .top{display:none}
       <div id="veil"><i id="vt"></i><i id="vb"></i><i id="vl"></i><i id="vr"></i></div>
       <div id="focus"></div>
       <div id="chev"></div>
-      <div id="xref"><div class="box"><img id="xrefimg" alt=""><span id="xrefbadge"></span></div></div>
+      <div id="xref"><div class="wrap"><span id="xrefbadge"></span><div class="box"><img id="xrefimg" alt=""></div></div></div>
     </div>
   </div>
   <div class="bar">

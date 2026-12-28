@@ -1381,8 +1381,8 @@ window.CH1_MANIFEST = {
    "label": "RDBMS مقابل MapReduce",
    "note": "",
    "rail": "R4",
-   "image": "slides/ours-summary-bd2-4.webp",
-   "plate": "slides/ours-summary-bd2-4.webp",
+   "image": "slides/ours-summary-bd2-4b.webp",
+   "plate": "slides/ours-summary-bd2-4b.webp",
    "segments": [
     {
      "id": "R4",
@@ -1447,8 +1447,8 @@ window.CH1_MANIFEST = {
    "label": "موقع المحاضرة على الخريطة",
    "note": "",
    "rail": "R7",
-   "image": "slides/ours-summary-bd2-7.webp",
-   "plate": "slides/ours-summary-bd2-7.webp",
+   "image": "slides/ours-summary-bd2-7b.webp",
+   "plate": "slides/ours-summary-bd2-7b.webp",
    "segments": [
     {
      "id": "R7",

@@ -385,12 +385,24 @@ html { scrollbar-gutter: stable; }
     }
 }
 </style>
-<style>/* final override: in a hub the frame IS the slide - the deck fills it edge to edge so no
-   dark plate shows at the slide's sides; the hub's cream page is what surrounds the player */
+<style>/* final override: in a hub the deck is laid out by its own width, exactly like the Data
+   Mining tab - the stage is the slide's aspect at the frame's width, and the hub sizes its
+   frame to the height this document reports. Nothing here fills the frame's height, so the
+   number the hub gets back cannot depend on the frame it came from. The hub header already
+   names the lecture, so the deck's own head and caption line stay out of the frame. */
+html.embedded, html.embedded body { height: auto !important; min-height: 0 !important; overflow: visible !important; }
+html.embedded body { padding: 0 !important; }
+html.embedded .wrap { width: 100% !important; height: auto !important; display: block !important;
+    overflow: visible !important; padding: 0 !important; }
+html.embedded .panel { display: block !important; height: auto !important; min-height: 0 !important;
+    padding: 6px !important; }
+html.embedded .player { display: flex !important; flex-direction: column !important;
+    width: 100% !important; height: auto !important; min-height: 0 !important;
+    aspect-ratio: auto !important; margin: 0 !important; }
+html.embedded .stagewrap { width: 100% !important; height: auto !important; margin: 0 !important;
+    min-height: 0 !important; aspect-ratio: var(--slide-ar, 1.3333333) !important; }
+html.embedded .caption, html.embedded .head, html.embedded .foot { display: none !important; }
 html.embedded { scrollbar-gutter: auto !important; }
-html.embedded .wrap { padding: 0 !important; }
-html.embedded .player { flex: 1 1 auto; min-height: 0; width: 100% !important; aspect-ratio: auto !important; margin: 0 !important; }
-html.embedded .stagewrap { width: 100% !important; height: 100% !important; margin: 0 !important; aspect-ratio: auto !important; }
 </style>
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>

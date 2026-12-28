@@ -1353,34 +1353,6 @@ body.body-home {
 }
 </style>
 
-<style>
-/* everything the viewer needs sits inside the window: header and pills keep their height,
-   the deck takes what is left, and the page never scrolls (the document bar is gone, which
-   is allowed; what matters is that play and the caption are always on screen) */
-html { height: 100%; overflow: hidden; }
-body { height: 100%; overflow: hidden; margin: 0; }
-.wrap { box-sizing: border-box; height: 100%; display: flex; flex-direction: column; padding-bottom: 10px; }
-.wrap > .head, .wrap > .tabs { flex: 0 0 auto; }
-.wrap > .panel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
-.wrap > .panel .framestack { flex: 1 1 auto; min-height: 0; }
-.wrap > .panel .frame, .wrap > .panel .frame iframe { height: 100% !important; min-height: 0 !important; display: block; }
-/* frame the slide 4:3: the frame takes the panel's height and its width from the slide's
-   aspect, centred, so the deck fills it edge to edge and the cream page is what surrounds
-   it - no dark plate at the slide's sides */
-.wrap > .panel .framestack { display: flex; align-items: center; justify-content: center; }
-.wrap > .panel .framestack .frame {
-    width: auto !important; max-width: 100%;
-    aspect-ratio: var(--ar, 1.3333333); margin-inline: auto;
-}
-.wrap > .panel .framestack .frame iframe { width: 100% !important; }
-/* a window too short for header + deck + caption at any legible size: fall back to a
-   scrolling page rather than a squeezed deck */
-@media (max-height: 560px) {
-  html, body { overflow: auto; }
-  .wrap { height: auto; min-height: 100%; }
-  .wrap > .panel .frame, .wrap > .panel .frame iframe { height: 62vh !important; }
-}
-</style>
 </head>
 <body class="body-dm">
 <div class="wrap">
@@ -1577,8 +1549,10 @@ window.PAGE = {
         frameSizer.reported = true;
         /* a 1px difference is exactly the one that draws a scrollbar inside the frame,
            so never ignore it, and keep a pixel of slack so rounding cannot bite */
-        /* the frame is laid out by the page, so the deck's report must not resize it */
-        if (h > 200) frameSizer.reported = true;
+        if (h > 200 && Math.abs((h + 1) - frameSizer.el.clientHeight) >= 1) {
+            frameSizer.el.style.height = (h + 1) + 'px';
+            frameResize(frameSizer.el);
+        }
     });
 
     function sizeFrame() {
@@ -1590,8 +1564,13 @@ window.PAGE = {
            much taller, the frame grows, and the two feed each other. The Data Mining hub has
            sent this from the start; this hub was copied before it did. */
         try {
-            frame.contentWindow.postMessage({ dm: 'avail', h: Math.max(240, Math.round(frame.clientHeight || window.innerHeight || 0)), w: frame.clientWidth }, '*');
-            frame.contentWindow.postMessage({ dm: 'height-query' }, '*');
+            /* the room the deck gets is the window under the tabs, minus whatever the hub
+               paints below the frame - the deck's own frame height is never the answer */
+            var rect = frame.getBoundingClientRect();
+            var below = document.documentElement.scrollHeight - rect.bottom;
+            if (!(below > 0) || below > 200) below = 0;
+            var room = window.innerHeight - rect.top - 6 - below;
+            frame.contentWindow.postMessage({ dm: 'avail', h: Math.max(320, Math.round(room)) }, '*');
         } catch (err) {}
         var wrap = null;
         try {

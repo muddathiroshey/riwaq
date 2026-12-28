@@ -942,21 +942,28 @@
     var avail = availH;
     /* exactly the geometry lectures 1 and 7 use: min(64vh, 76vw), and on a phone the
        slide's own aspect at the width. avail is the hub's window space, never our layout. */
-    var stage;
-    if (w < 760) {
-      stage = (w - 26) / 1.3333;
-    } else {
-      var byHeight = avail ? avail * 0.64 : (window.innerHeight || 0) * 0.64;
-      stage = Math.min(byHeight, w * 0.76);
-    }
-    return Math.round(Math.max(120, stage));
+    /* the slide is the frame's width at its own aspect - the Data Mining tab's rule. The
+       height of the window never enters, so this number cannot depend on the frame the hub
+       sizes from it, and the frame can follow it up and down without a loop. */
+    var ar = 0;
+    try { ar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--slide-ar')) || 0; } catch (err) {}
+    if (!(ar > 0.5 && ar < 4)) ar = SLIDE_AR;
+    return Math.round(Math.max(120, w / ar));
   }
   function reportedHeight() {
-    var capEl = document.querySelector('.caption');
-    var cap = (capEl && capEl.offsetHeight) ? capEl.offsetHeight : CAPTION_BAND;
-    var st = stageHeight();
-    if (!st) return 0;
-    return st + cap + CHROME;
+    /* the content's own bottom: the body is height:auto in a hub, so this is independent of
+       the frame the hub is sizing, and it can shrink as well as grow. scrollHeight only says
+       something when it is bigger than the frame - that is content the frame is cutting off. */
+    var el = document.querySelector('.wrap') || document.body;
+    if (!el) return 0;
+    var bottom = el.getBoundingClientRect().bottom + (window.pageYOffset || 0);
+    var de = document.documentElement, prev = de.style.overflowY;
+    de.style.overflowY = 'hidden';
+    var natural = de.scrollHeight;
+    de.style.overflowY = prev;
+    var h = Math.ceil(bottom);
+    if (natural > window.innerHeight + 2) h = Math.max(h, natural);
+    return h > 120 ? h : 0;
   }
   function applyAvail(h) {
     var n = Math.round(Number(h));
@@ -966,11 +973,20 @@
     postHeight();
     requestAnimationFrame(fit);
   }
+  var lastSent = 0;
   function postHeight() {
-    if (!embedded || !availH) return;
-    parent.postMessage({ dm: 'height', h: reportedHeight(), w: Math.round(window.innerWidth || 0) }, '*');
+    if (!embedded) return;
+    var h = reportedHeight();
+    if (!h || Math.abs(h - lastSent) <= 1) return;
+    lastSent = h;
+    /* the hub listens for the Data Mining tab's message shape; dm stays for older shells */
+    parent.postMessage({ type: 'dm-height', dm: 'height', h: h, w: Math.round(window.innerWidth || 0) }, '*');
   }
+  window.addEventListener('load', postHeight);
   window.addEventListener('resize', postHeight);
+  if (window.ResizeObserver) {
+    try { new ResizeObserver(postHeight).observe(document.body); } catch (err) {}
+  }
 
   window.addEventListener('message', function (e) {
     var d = e.data || {};

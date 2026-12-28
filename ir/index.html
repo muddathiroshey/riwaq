@@ -1354,15 +1354,10 @@ body.body-home {
 </style>
 
 <style>
-/* the hub is exactly one window tall: header and pills take what they need, the deck takes
-   the rest, and the page never exceeds the viewport, so no scrollbar can appear or shift it */
-html { height: 100%; overflow: hidden; }
-body { height: 100%; overflow: hidden; margin: 0; }
-.wrap { box-sizing: border-box; height: 100%; display: flex; flex-direction: column; padding-bottom: 12px; }
-.wrap > .head, .wrap > .tabs { flex: 0 0 auto; }
-.wrap > .panel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
-.wrap > .panel .framestack { flex: 1 1 auto; min-height: 0; }
-.wrap > .panel .frame, .wrap > .panel .frame iframe { height: 100% !important; min-height: 0 !important; }
+/* the embed must never scroll on its own, and the deck keeps the size the panel gives it;
+   the hub page itself may scroll (that is the document's own bar on the right, which he
+   is fine with) */
+.wrap > .panel .frame, .wrap > .panel .frame iframe { display: block; }
 </style>
 </head>
 <body class="body-dm">
@@ -1560,9 +1555,10 @@ window.PAGE = {
         frameSizer.reported = true;
         /* a 1px difference is exactly the one that draws a scrollbar inside the frame,
            so never ignore it, and keep a pixel of slack so rounding cannot bite */
-        /* the frame is laid out by the page (flex, one window tall), so the deck's report is
-           not allowed to resize it: it only tells us the deck has measured itself */
-        if (h > 200) frameSizer.reported = true;
+        if (h > 200 && Math.abs((h + 1) - frameSizer.el.clientHeight) >= 1) {
+            frameSizer.el.style.height = (h + 1) + 'px';
+            frameResize(frameSizer.el);
+        }
     });
 
     function sizeFrame() {
@@ -1594,7 +1590,7 @@ window.PAGE = {
         if (box.height + 2 < need) {
             /* the deck has already sized itself by height, so its width is a lie:
                give it a tall frame first, then measure again on the next pass */
-            frame.style.height = Math.round((frame.clientWidth / frameSizer.ar) * 1.5) + 'px';
+            frame.style.height = Math.round(frame.clientWidth / frameSizer.ar) + 'px';
             frameResize(frame);
             return;
         }

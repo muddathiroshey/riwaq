@@ -17,5 +17,5 @@ WHAT THIS PACKAGE IS
   narration     1103.4 s (18:23.40), one clip per segment
   voice         synthetic voice, the sample he approved (Egyptian Arabic lecturer, English terms kept English)
   player.js     md5 1cb31e26def3f44033a12783890f0913  BD chapters carry this player (8ce7bac5, adds sweepMs/hold for a clip that sweeps slides); the SAD chapters and dm7 carry 9405416f and are unchanged.
-  package id    654a4ab4f2
+  package id    ead34253e8
   questions     none - this course ships no quiz, no bank and no score line

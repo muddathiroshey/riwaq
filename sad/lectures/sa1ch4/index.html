@@ -330,6 +330,20 @@ html.fs .panel > :not(.player) { display: none }
   .celllayer { z-index: 30; }
   .celltext { z-index: 30; }
 </style>
+<style>
+/* no scrollbar on load: the stage is capped by the window height as well as the width, so the
+   page never exceeds the viewport before the player script runs; the gutter keeps any bar that
+   does appear from shifting the page sideways */
+html { scrollbar-gutter: stable; }
+@media (min-width: 761px) and (min-height: 520px) {
+  html:not(.embedded):not(.fs) .stagewrap {
+    width: min(100%, calc((100vh - 292px) * var(--slide-ar, 1.2938))) !important;
+    height: auto !important;
+    aspect-ratio: var(--slide-ar, 1.2938);
+    margin-inline: auto;
+  }
+}
+</style>
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
 <body>

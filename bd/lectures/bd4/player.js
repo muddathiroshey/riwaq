@@ -951,18 +951,22 @@
     return Math.round(Math.max(120, w / ar));
   }
   function reportedHeight() {
-    /* the content's own bottom: the body is height:auto in a hub, so this is independent of
-       the frame the hub is sizing, and it can shrink as well as grow. scrollHeight only says
-       something when it is bigger than the frame - that is content the frame is cutting off. */
-    var el = document.querySelector('.wrap') || document.body;
-    if (!el) return 0;
-    var bottom = el.getBoundingClientRect().bottom + (window.pageYOffset || 0);
-    var de = document.documentElement, prev = de.style.overflowY;
-    de.style.overflowY = 'hidden';
-    var natural = de.scrollHeight;
-    de.style.overflowY = prev;
-    var h = Math.ceil(bottom);
-    if (natural > window.innerHeight + 2) h = Math.max(h, natural);
+    /* The height of the CONTENT, never of the frame it is drawn in. body carries
+       min-height:100vh, so documentElement.scrollHeight equals the viewport whenever the
+       content is shorter than the frame - and feeding that back to the hub made the frame
+       and the report chase each other: the recap note appears under the player (only from
+       R1 on), the document becomes taller than the frame, the hub grows the frame, the
+       document now fits it, the report drops back to the player box, the hub shrinks it
+       again, and on. Zeroing the two min-heights for the measurement leaves a number that
+       depends on the content alone, so the hub can follow it once and stop. */
+    var body = document.body, de = document.documentElement;
+    if (!body) return 0;
+    var bm = body.style.minHeight, hm = de.style.minHeight;
+    body.style.minHeight = '0px';
+    de.style.minHeight = '0px';
+    var h = Math.ceil(body.getBoundingClientRect().height);
+    body.style.minHeight = bm;
+    de.style.minHeight = hm;
     return h > 120 ? h : 0;
   }
   function applyAvail(h) {

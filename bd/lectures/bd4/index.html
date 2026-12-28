@@ -470,8 +470,6 @@ html.embedded { scrollbar-gutter: auto !important; }
     </main>
 </div>
 <section class="recapnote" id="recapnote" hidden>
-<h2>الخلاصة المكتوبة</h2>
-<ol><li>سؤال المحاضرة: مين بيقرا الملف ويقسّمه قبل الـ Mapper، وإزاي بيتكتب job كامل من الأول للآخر.</li><li>InputFormat = إزاي الملف يتقري ويتقسم. InputSplit = القطعة المنطقية اللي بتوصل لكل Mapper. RecordReader = بيقرا السطور جوه القطعة ويطلعها key/value.</li><li>الفورمات: TextInputFormat (كل سطر record، المفتاح byte offset) · KeyValueTextInputFormat (مفتاح وقيمة بمُحدد) · NLineInputFormat (كل N سطور = Split) · SequenceFileInputFormat (باينري).</li><li>مشكلة الملفات الصغيرة: كل ملف = object في ذاكرة الـ NameNode، فالـ RAM بتخلص قبل الديسك. الحل: SequenceFile واحد كبير بيلمّ (filename, content).</li><li>الكود: Mapper (key/value وسيطة) · Reducer (تجميع لكل مفتاح) · Driver (يظبط ويشغّل). والنقل بـ Writable بدل Java Serializable — أخف وأسرع.</li><li>السيناريو: InputFormat إلى getSplits إلى InputSplit إلى RecordReader إلى Mapper إلى Reducer، والهودوب بيشتغل على البيانات اللي على نفس الجهاز وينقل أقل بايتات.</li><li>اللي جاي: نفس الأدوات على بيانات أكبر وتنظيم أعمق.</li></ol>
 <h2>أسئلة للمراجعة</h2>
 <ol><li>إيه الفرق بين InputFormat وInputSplit وRecordReader، ومين فيهم اللي بيقرا السطور فعليًا؟</li><li>إمتى تختار KeyValueTextInputFormat بدل TextInputFormat؟ وإيه اللي بيتغير في المفتاح؟</li><li>ليه الملفات الصغيرة مشكلة في HDFS، وإزاي SequenceFile بيحلها؟</li><li>إيه دور الـ Driver، وليه بنستخدم Writable بدل Java Serializable؟</li><li>في سيناريو اللوجز، إزاي الهودوب بيقلل البيانات اللي بتتنقل على الشبكة؟</li></ol>
 </section>

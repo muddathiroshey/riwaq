@@ -1354,10 +1354,23 @@ body.body-home {
 </style>
 
 <style>
-/* the embed must never scroll on its own, and the deck keeps the size the panel gives it;
-   the hub page itself may scroll (that is the document's own bar on the right, which he
-   is fine with) */
-.wrap > .panel .frame, .wrap > .panel .frame iframe { display: block; }
+/* everything the viewer needs sits inside the window: header and pills keep their height,
+   the deck takes what is left, and the page never scrolls (the document bar is gone, which
+   is allowed; what matters is that play and the caption are always on screen) */
+html { height: 100%; overflow: hidden; }
+body { height: 100%; overflow: hidden; margin: 0; }
+.wrap { box-sizing: border-box; height: 100%; display: flex; flex-direction: column; padding-bottom: 10px; }
+.wrap > .head, .wrap > .tabs { flex: 0 0 auto; }
+.wrap > .panel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.wrap > .panel .framestack { flex: 1 1 auto; min-height: 0; }
+.wrap > .panel .frame, .wrap > .panel .frame iframe { height: 100% !important; min-height: 0 !important; display: block; }
+/* a window too short for header + deck + caption at any legible size: fall back to a
+   scrolling page rather than a squeezed deck */
+@media (max-height: 560px) {
+  html, body { overflow: auto; }
+  .wrap { height: auto; min-height: 100%; }
+  .wrap > .panel .frame, .wrap > .panel .frame iframe { height: 62vh !important; }
+}
 </style>
 </head>
 <body class="body-dm">
@@ -1555,10 +1568,8 @@ window.PAGE = {
         frameSizer.reported = true;
         /* a 1px difference is exactly the one that draws a scrollbar inside the frame,
            so never ignore it, and keep a pixel of slack so rounding cannot bite */
-        if (h > 200 && Math.abs((h + 1) - frameSizer.el.clientHeight) >= 1) {
-            frameSizer.el.style.height = (h + 1) + 'px';
-            frameResize(frameSizer.el);
-        }
+        /* the frame is laid out by the page, so the deck's report must not resize it */
+        if (h > 200) frameSizer.reported = true;
     });
 
     function sizeFrame() {

@@ -1,5 +1,5 @@
 window.CH1_MANIFEST ={
- "version": 2,
+ "version": 3,
  "title": "Big Data Technologies (IS 365) - Lecture 1",
  "slideW": 1920,
  "slideH": 1440,
@@ -151,9 +151,9 @@ window.CH1_MANIFEST ={
      "id": "S08.01",
      "kind": "image",
      "label": "Center & Variety wedge (Structured -> Unstructured)",
-     "text": "أول جزء على الشمال — Variety (التنوع): زمان أغلب شغلنا كان على بيانات منظمة جوه جداول (Structured) زي قواعد البيانات العلائقية. النهارده في الـ Big Data بقينا بنتعامل مع بيانات منظمة وغير منظمة (Structured & Unstructured) مع بعض — زي إيميلات، صوت، فيديو، ومستندات.",
-     "audio": "audio/S08.01.mp3",
-     "dur": 19.24,
+     "text": "أول جزء على الشمال — Variety (التنوع): زمان أغلب شغلنا كان على بيانات منظمة جوه جداول (Structured) زي relational databases. النهارده في الـ Big Data بقينا بنتعامل مع بيانات منظمة وغير منظمة (Structured & Unstructured) مع بعض — زي إيميلات، صوت، فيديو، ومستندات.",
+     "audio": "audio/S08.01-v2.mp3",
+     "dur": 22.96,
      "off": 120.56,
      "rect": [
       12.5,
@@ -169,7 +169,7 @@ window.CH1_MANIFEST ={
      "text": "تاني جزء على اليمين — Velocity (السرعة): زمان كنا بنجمع الداتا ونعالجها على دفعات كل ليلة أو كل شهر (Batch processing). دلوقتي التحدي الحقيقي هو المعالجة اللحظية لتدفق مستمر من البيانات (Streaming Data) — وده اللي هيساعدنا فيه أدوات زي Kafka و Spark.",
      "audio": "audio/S08.02.mp3",
      "dur": 17.52,
-     "off": 139.8,
+     "off": 143.52,
      "rect": [
       50,
       23.0,
@@ -184,7 +184,7 @@ window.CH1_MANIFEST ={
      "text": "تالت جزء تحت — Volume (الحجم): المقياس نفسه اتفجر! من مستوى الـ Terabytes (آلاف الجيجا) طلعنا لمستوى الـ Zettabytes (يعني مليار تيرابايت تقريبًا — ⁦1 ZB ≈ 10^9 TB⁩)، وده مستحيل يتخزن على سيرفر واحد.",
      "audio": "audio/S08.03.mp3",
      "dur": 14.24,
-     "off": 157.32,
+     "off": 161.04,
      "rect": [
       0,
       0,
@@ -210,7 +210,7 @@ window.CH1_MANIFEST ={
      "text": "بعد ما فهمنا الـ 3 Vs عمليًا، تعال نقرا تعريف تاني رسمي وأشمل للـ Big Data من تقرير McKinsey المشهور.",
      "audio": "audio/S09.00.mp3",
      "dur": 8.88,
-     "off": 171.56,
+     "off": 175.28,
      "rect": [
       0.0,
       4.5,
@@ -225,7 +225,7 @@ window.CH1_MANIFEST ={
      "text": "التعريف بيقول إن الـ Big Data هي بيانات حجمها (scale)، وتوزيعها (distribution)، وتنوعها (diversity)، وسرعة توقيتها (timeliness) بتفرض علينا نستخدم معماريات تقنية جديدة وطرق تحليل جديدة — عشان نطلع منها رؤى (insights) تخلق قيمة حقيقية للبزنس.",
      "audio": "audio/S09.01.mp3",
      "dur": 20.76,
-     "off": 180.44,
+     "off": 184.16,
      "rect": [
       0.0,
       17.5,
@@ -240,7 +240,7 @@ window.CH1_MANIFEST ={
      "text": "بالتالي المؤسسات مابقتش تقدر تشتغل بنظام السيرفر الواحد التقليدي: هي محتاجة معماريات بيانات جديدة (data architectures)، وبيئات تحليل مرنة (analytic sandboxes)، وأدوات وأساليب تحليل حديثة — وده بالظبط سبب وجود كل الأدوات اللي في خطة الكورس.",
      "audio": "audio/S09.02.mp3",
      "dur": 17.04,
-     "off": 201.2,
+     "off": 204.92,
      "rect": [
       0.0,
       39.5,
@@ -255,7 +255,7 @@ window.CH1_MANIFEST ={
      "text": "وده المرجع الأساسي للتعريف: تقرير McKinsey Global Institute الشهير سنة 2011.",
      "audio": "audio/S09.03.mp3",
      "dur": 6.0,
-     "off": 218.24,
+     "off": 221.96,
      "rect": [
       0,
       0,
@@ -281,7 +281,7 @@ window.CH1_MANIFEST ={
      "text": "وختامًا، دي الخريطة الكبيرة لمنظومة Hadoop من كتاب Tom White اللي هنمشي عليها طول الترم (الأسهم بتوريك إزاي كل جزء بيخدم اللي بعده). فوق خالص — Part I: Hadoop Fundamentals — دي الأساسيات: Meet Hadoop، مقدمة MapReduce، نظام الملفات الموزع HDFS، مدير الموارد YARN، و Hadoop I/O.",
      "audio": "audio/S10.00.mp3",
      "dur": 22.96,
-     "off": 224.24,
+     "off": 227.96,
      "rect": [
       0.0,
       4.0,
@@ -296,7 +296,7 @@ window.CH1_MANIFEST ={
      "text": "الجزء التاني — Part II: MapReduce — بيتعمق في برمجة وفهم محرك المعالجة الموزعة: إزاي تبني تطبيق MapReduce، إزاي بيشتغل من جوه، الأنواع والصيغ (Types & Formats)، وميزاته المتقدمة.",
      "audio": "audio/S10.01.mp3",
      "dur": 15.2,
-     "off": 247.2,
+     "off": 250.92,
      "rect": [
       0.0,
       21.0,
@@ -311,7 +311,7 @@ window.CH1_MANIFEST ={
      "text": "الجزء التالت — Part III: Hadoop Operations — للجانب التشغيلي: إزاي تظبط Hadoop Cluster حقيقي وتديره (Administering Hadoop).",
      "audio": "audio/S10.02.mp3",
      "dur": 9.8,
-     "off": 262.4,
+     "off": 266.12,
      "rect": [
       0.0,
       45.0,
@@ -326,7 +326,7 @@ window.CH1_MANIFEST ={
      "text": "الجزء الرابع — Part IV: Related Projects — وده القلب الغني بتاع الـ Ecosystem! متقسم لخمس طبقات واضحة: صيغ البيانات Data Formats (Avro و Parquet)، سحب البيانات Data Ingestion (Flume و Sqoop)، المعالجة Data Processing (Pig و Hive و Crunch و Spark)، التخزين Storage (HBase)، والتنسيق Coordination (ZooKeeper).",
      "audio": "audio/S10.03.mp3",
      "dur": 25.12,
-     "off": 272.2,
+     "off": 275.92,
      "rect": [
       28,
       61.0,
@@ -341,7 +341,7 @@ window.CH1_MANIFEST ={
      "text": "وعلى الشمال — Part V: Case Studies — أمثلة وتطبيقات حقيقية من الصناعة، زي Composable Data at Cerner وعلوم البيانات الحيوية و Cascading. كده بقى عندك الصورة الكاملة للكورس ومن المحاضرة الجاية هنبدأ نغوص في أول أداة حقيقية: MapReduce!",
      "audio": "audio/S10.04.mp3",
      "dur": 21.6,
-     "off": 297.32,
+     "off": 301.04,
      "rect": [
       0,
       0,
@@ -369,7 +369,7 @@ window.CH1_MANIFEST ={
      "audio": "audio/summary-1.mp3",
      "dur": 41.09,
      "rect": null,
-     "off": 318.92
+     "off": 322.64
     }
    ]
   },
@@ -391,7 +391,7 @@ window.CH1_MANIFEST ={
      "audio": "audio/summary-2.mp3",
      "dur": 18.38,
      "rect": null,
-     "off": 360.01
+     "off": 363.73
     }
    ]
   },
@@ -413,10 +413,10 @@ window.CH1_MANIFEST ={
      "audio": "audio/summary-3.mp3",
      "dur": 44.89,
      "rect": null,
-     "off": 378.39
+     "off": 382.11
     }
    ]
   }
  ],
- "totalDur": 423.28
+ "totalDur": 427.0
 }

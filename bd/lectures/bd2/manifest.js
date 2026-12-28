@@ -1447,8 +1447,8 @@ window.CH1_MANIFEST = {
    "label": "موقع المحاضرة على الخريطة",
    "note": "",
    "rail": "R7",
-   "image": "slides/ours-summary-bd2-7b.webp",
-   "plate": "slides/ours-summary-bd2-7b.webp",
+   "image": "slides/ours-summary-bd2-7c.webp",
+   "plate": "slides/ours-summary-bd2-7c.webp",
    "segments": [
     {
      "id": "R7",

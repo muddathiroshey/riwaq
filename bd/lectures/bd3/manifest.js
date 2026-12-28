@@ -1629,8 +1629,8 @@ window.CH1_MANIFEST = {
    "label": "موقع المحاضرة على الخريطة",
    "note": "",
    "rail": "R9",
-   "image": "slides/ours-summary-bd3-9b.webp",
-   "plate": "slides/ours-summary-bd3-9b.webp",
+   "image": "slides/ours-summary-bd3-9c.webp",
+   "plate": "slides/ours-summary-bd3-9c.webp",
    "segments": [
     {
      "id": "R9",

@@ -417,6 +417,17 @@ html.embedded { scrollbar-gutter: auto !important; }
 .recapnote ol{margin:0;padding-inline-start:20px;font-size:13.5px;line-height:1.9;color:var(--ink)}
 .recapnote ol li{margin-bottom:4px}
 </style>
+<style>
+/* mobile fullscreen: the player must fill the screen whatever the course CSS says about
+   the stage, and it must not depend on html/body heights (an embedded deck inside a
+   fullscreen frame collapsed its stage to 0 and the player vanished). Sizes are taken
+   from the viewport, so the fullscreen layout holds on every page. */
+html.fs body { height: auto !important; padding: 0 !important; overflow: hidden !important; }
+html.fs .wrap, html.fs.embedded .wrap { height: 100vh !important; min-height: 100vh !important; width: 100% !important; display: flex !important; flex-direction: column !important; }
+html.fs .panel, html.fs.embedded .panel { height: auto !important; flex: 1 1 auto !important; min-height: 0 !important; display: flex !important; flex-direction: column !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; }
+html.fs .player, html.fs.embedded .player { height: auto !important; flex: 1 1 auto !important; min-height: 0 !important; aspect-ratio: auto !important; width: 100% !important; max-width: none !important; margin: 0 !important; display: flex !important; flex-direction: column !important; }
+html.fs .stagewrap, html.fs.embedded .stagewrap { height: auto !important; min-height: 0 !important; flex: 1 1 0 !important; aspect-ratio: auto !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+</style>
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
 <body>

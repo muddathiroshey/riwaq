@@ -23,7 +23,7 @@
 * { box-sizing: border-box; }
 html, body {
     margin: 0; padding: 0; background: var(--paper); color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "SF Arabic", "Segoe UI", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+    font-family: "Cairo", -apple-system, BlinkMacSystemFont, "SF Arabic", "Segoe UI", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
     -webkit-text-size-adjust: 100%;
 }
 body { min-height: 100vh; padding: 12px 0 32px; }
@@ -411,6 +411,12 @@ html.embedded .stagewrap { width: 100% !important; height: auto !important; marg
 html.embedded .caption, html.embedded .head, html.embedded .foot { display: none !important; }
 html.embedded { scrollbar-gutter: auto !important; }
 </style>
+<style>
+.recapnote{margin:18px auto 0;max-width:820px;padding:0 18px;color:var(--ink)}
+.recapnote h2{font-size:15px;font-weight:700;margin:14px 0 6px;color:var(--accent)}
+.recapnote ol{margin:0;padding-inline-start:20px;font-size:13.5px;line-height:1.9;color:var(--ink)}
+.recapnote ol li{margin-bottom:4px}
+</style>
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
 <body>
@@ -462,8 +468,19 @@ html.embedded { scrollbar-gutter: auto !important; }
             <p class="meta" id="capMeta"></p>
         </div>
     </main>
-    <p class="foot" id="foot">شرح Instinct · آخر تحديث ٢٨/١٢/٢٠٢٦</p>
 </div>
+<section class="recapnote" id="recapnote" hidden>
+<h2>الخلاصة المكتوبة</h2>
+<ol><li>سؤال المحاضرة: مين بيقرا الملف ويقسّمه قبل الـ Mapper، وإزاي بيتكتب job كامل من الأول للآخر.</li><li>InputFormat = إزاي الملف يتقري ويتقسم. InputSplit = القطعة المنطقية اللي بتوصل لكل Mapper. RecordReader = بيقرا السطور جوه القطعة ويطلعها key/value.</li><li>الفورمات: TextInputFormat (كل سطر record، المفتاح byte offset) · KeyValueTextInputFormat (مفتاح وقيمة بمُحدد) · NLineInputFormat (كل N سطور = Split) · SequenceFileInputFormat (باينري).</li><li>مشكلة الملفات الصغيرة: كل ملف = object في ذاكرة الـ NameNode، فالـ RAM بتخلص قبل الديسك. الحل: SequenceFile واحد كبير بيلمّ (filename, content).</li><li>الكود: Mapper (key/value وسيطة) · Reducer (تجميع لكل مفتاح) · Driver (يظبط ويشغّل). والنقل بـ Writable بدل Java Serializable — أخف وأسرع.</li><li>السيناريو: InputFormat إلى getSplits إلى InputSplit إلى RecordReader إلى Mapper إلى Reducer، والهودوب بيشتغل على البيانات اللي على نفس الجهاز وينقل أقل بايتات.</li><li>اللي جاي: نفس الأدوات على بيانات أكبر وتنظيم أعمق.</li></ol>
+<h2>أسئلة للمراجعة</h2>
+<ol><li>إيه الفرق بين InputFormat وInputSplit وRecordReader، ومين فيهم اللي بيقرا السطور فعليًا؟</li><li>إمتى تختار KeyValueTextInputFormat بدل TextInputFormat؟ وإيه اللي بيتغير في المفتاح؟</li><li>ليه الملفات الصغيرة مشكلة في HDFS، وإزاي SequenceFile بيحلها؟</li><li>إيه دور الـ Driver، وليه بنستخدم Writable بدل Java Serializable؟</li><li>في سيناريو اللوجز، إزاي الهودوب بيقلل البيانات اللي بتتنقل على الشبكة؟</li></ol>
+</section>
+<script>
+(function(){var n=document.getElementById('recapnote'),m=document.getElementById('capMeta');
+if(!n||!m)return;var f=function(){n.hidden=!/ · R0[1-7]$/.test(m.textContent.trim());};
+new MutationObserver(f).observe(m,{childList:true,characterData:true,subtree:true});f();})();
+</script>
+<p class="foot" id="foot">شرح Instinct · آخر تحديث ٢٨/١٢/٢٠٢٦</p>
 <audio id="aud" preload="auto"></audio>
 <script src="manifest.js?v=c9a3b2a1"></script>
 <script src="player.js?v=08659249"></script>

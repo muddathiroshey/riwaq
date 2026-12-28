@@ -1575,7 +1575,7 @@ window.PAGE = {
            much taller, the frame grows, and the two feed each other. The Data Mining hub has
            sent this from the start; this hub was copied before it did. */
         try {
-            frame.contentWindow.postMessage({ dm: 'avail', h: Math.max(360, Math.round(window.innerHeight || 0)), w: frame.clientWidth }, '*');
+            frame.contentWindow.postMessage({ dm: 'avail', h: Math.max(240, Math.round(frame.clientHeight || window.innerHeight || 0)), w: frame.clientWidth }, '*');
             frame.contentWindow.postMessage({ dm: 'height-query' }, '*');
         } catch (err) {}
         var wrap = null;
@@ -1692,6 +1692,10 @@ window.PAGE = {
         if (entry) return entry;
         var holder = el('div', 'frame');
         var frame = document.createElement('iframe');
+        /* the embed must never scroll on its own: in an RTL page its bar lands on the left
+           edge of the player box, which is what he sees appear and disappear on load */
+        frame.setAttribute('scrolling', 'no');
+        frame.style.overflow = 'hidden';
         frame.title = chapter.label || tabName(chapter.n);
         if (chapter.id) frame.setAttribute('data-id', chapter.id);
         frame.setAttribute('allow', 'autoplay; fullscreen');

@@ -329,6 +329,18 @@ html.fs .panel > :not(.player) { display: none }
   body.inbranch #hl { z-index: 6; }
   .celllayer { z-index: 30; }
   .celltext { z-index: 30; }
+
+/* embedded in a hub: the frame is the slide. The deck fills it edge to edge so the slide's
+   own edges are the player's edges and the hub's cream page is what surrounds it - no dark
+   plate at the sides. The hub header already names the lecture, so the caption line stays
+   out of the frame. */
+html.embedded, html.embedded body { height: 100%; overflow: hidden; }
+html.embedded .wrap { height: 100%; display: flex; flex-direction: column; }
+html.embedded .panel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+html.embedded .player { flex: 1 1 auto; min-height: 0; aspect-ratio: var(--slide-ar, 1.3333333);
+    width: auto; max-width: 100%; margin-inline: auto; }
+html.embedded .stagewrap { width: 100% !important; height: 100% !important; aspect-ratio: auto !important; }
+html.embedded .caption, html.embedded .head, html.embedded .foot { display: none !important; }
 </style>
 
 <style>
@@ -357,12 +369,11 @@ html { scrollbar-gutter: stable; }
         height: calc(100vh - 44px);
         display: flex; flex-direction: column;
     }
-    html:not(.embedded):not(.fs) .panel { flex: 1 1 auto; min-height: 0; display: flex; }
-    html:not(.embedded):not(.fs) .player { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+    html:not(.embedded):not(.fs) .panel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+    html:not(.embedded):not(.fs) .player { flex: 1 1 auto; min-height: 0; display: block;
+        aspect-ratio: var(--slide-ar, 1.3333333); height: 100%; max-width: 100%; margin-inline: auto; }
     html:not(.embedded):not(.fs) .stagewrap {
-        flex: 1 1 auto; min-height: 0;
-        height: auto !important; width: auto !important;
-        aspect-ratio: 1600 / 1200; margin-inline: auto;
+        width: 100% !important; height: 100% !important; aspect-ratio: auto;
     }
     html:not(.embedded):not(.fs) .head, html:not(.embedded):not(.fs) .caption,
     html:not(.embedded):not(.fs) .dock, html:not(.embedded):not(.fs) .foot { flex: 0 0 auto; }
@@ -373,6 +384,13 @@ html { scrollbar-gutter: stable; }
         margin-inline: auto !important;
     }
 }
+</style>
+<style>/* final override: in a hub the frame IS the slide - the deck fills it edge to edge so no
+   dark plate shows at the slide's sides; the hub's cream page is what surrounds the player */
+html.embedded { scrollbar-gutter: auto !important; }
+html.embedded .wrap { padding: 0 !important; }
+html.embedded .player { flex: 1 1 auto; min-height: 0; width: 100% !important; aspect-ratio: auto !important; margin: 0 !important; }
+html.embedded .stagewrap { width: 100% !important; height: 100% !important; margin: 0 !important; aspect-ratio: auto !important; }
 </style>
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>

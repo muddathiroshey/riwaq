@@ -1364,6 +1364,15 @@ body { height: 100%; overflow: hidden; margin: 0; }
 .wrap > .panel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
 .wrap > .panel .framestack { flex: 1 1 auto; min-height: 0; }
 .wrap > .panel .frame, .wrap > .panel .frame iframe { height: 100% !important; min-height: 0 !important; display: block; }
+/* frame the slide 4:3: the frame takes the panel's height and its width from the slide's
+   aspect, centred, so the deck fills it edge to edge and the cream page is what surrounds
+   it - no dark plate at the slide's sides */
+.wrap > .panel .framestack { display: flex; align-items: center; justify-content: center; }
+.wrap > .panel .framestack .frame {
+    width: auto !important; max-width: 100%;
+    aspect-ratio: var(--ar, 1.3333333); margin-inline: auto;
+}
+.wrap > .panel .framestack .frame iframe { width: 100% !important; }
 /* a window too short for header + deck + caption at any legible size: fall back to a
    scrolling page rather than a squeezed deck */
 @media (max-height: 560px) {
@@ -1706,6 +1715,7 @@ window.PAGE = {
         if (chapter.id) frame.setAttribute('data-id', chapter.id);
         frame.setAttribute('allow', 'autoplay; fullscreen');
         entry = { el: frame, holder: holder, ar: chapter.ar, since: Date.now(), reported: false, audio: null };
+        if (chapter.ar) frame.style.setProperty('--ar', String(chapter.ar));
         holder.appendChild(frame);
         stackEl.appendChild(holder);
         if (chapter.ar) {

@@ -6,7 +6,6 @@
 <title>Big Data Technologies (IS 365) - Lecture 1</title>
 <meta name="description" content="Big Data Technologies (IS 365) - Lecture 1">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="../../revision/revision.css?v=dc42f87a">
 <style>
 :root {
     --paper: #f4efe7;
@@ -40,7 +39,7 @@ body { min-height: 100vh; padding: 12px 0 32px; }
 }
 .player { position: relative; background: var(--player); border-radius: 14px; overflow: hidden; }
 .stagewrap { touch-action: manipulation; position: relative; height: min(64vh, 76vw); background: var(--player); overflow: hidden; }
-#stage { position: absolute; top: 0; left: 0; width: 1920px; height: 1484px; transform-origin: top left; background: #fff; }
+#stage { position: absolute; top: 0; left: 0; width: 1920px; height: 1440px; transform-origin: top left; background: #fff; }
 #plate { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; }
 #elems, #hl, #dbg { position: absolute; inset: 0; }
 #elems { pointer-events: none; }
@@ -330,17 +329,75 @@ html.fs .panel > :not(.player) { display: none }
   body.inbranch #hl { z-index: 6; }
   .celllayer { z-index: 30; }
   .celltext { z-index: 30; }
-/* the tab shows the deck at its own shape: the stage is the slide's aspect at the
-   frame's width, so the slide fills the frame edge to edge and no black band can
-   appear inside it at any width */
-html.embedded .stagewrap { height: auto; aspect-ratio: var(--slide-ar, 1.3333); }
 
-/* the controls sit under the slide, never on top of it: at phone widths the dock was
-   covering half the stage, so the bottom of the plate - the lecturer band and the
-   references on the first slide - was hidden behind it */
-html.embedded .player { display: flex; flex-direction: column; }
-html.embedded .stagewrap { order: 0; }
-html.embedded .dock { position: static; inset: auto; padding: 10px 10px 8px; background: var(--player); }
+/* embedded in a hub: the frame is the slide. The deck fills it edge to edge so the slide's
+   own edges are the player's edges and the hub's cream page is what surrounds it - no dark
+   plate at the sides. The hub header already names the lecture, so the caption line stays
+   out of the frame. */
+html.embedded, html.embedded body { height: 100%; overflow: hidden; }
+html.embedded .wrap { height: 100%; display: flex; flex-direction: column; }
+html.embedded .panel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+html.embedded .player { flex: 1 1 auto; min-height: 0; aspect-ratio: var(--slide-ar, 1.3333333);
+    width: auto; max-width: 100%; margin-inline: auto; }
+html.embedded .stagewrap { width: 100% !important; height: 100% !important; aspect-ratio: auto !important; }
+html.embedded .caption, html.embedded .head, html.embedded .foot { display: none !important; }
+</style>
+
+<style>
+/* IR: the stage is the page's own 4:3 (1600x1200) and the player hugs it, so the page fills
+   the frame edge to edge - no letterbox bars, no black surround */
+.stagewrap, html.embedded .stagewrap {
+    aspect-ratio: 1600 / 1200 !important;
+    height: auto !important;
+    min-height: 0 !important;
+}
+html.fs .stagewrap, html.fs.embedded .stagewrap { aspect-ratio: auto !important; }
+/* inside a hub the deck must fit the window it was given, not the width of its frame:
+   an aspect-ratio stage sized by width alone made a 900px stage in a 657px window,
+   so the hub page grew past the viewport and the scrollbar appeared after load */
+html.embedded body, html.embedded .player { background: var(--card); }
+html.embedded .stagewrap {
+    /* inside a hub the deck takes the largest 4:3 box that fits the frame it was given:
+       the frame's height minus the caption line and the panel padding, never more */
+    height: max(140px, min(calc(var(--avail, 100vh) - 62px), calc((100vw - 24px) * 3 / 4))) !important;
+    width: auto !important;
+    margin-inline: auto;
+}
+/* and nothing may shift sideways when a scrollbar would have appeared */
+html { scrollbar-gutter: stable; }
+/* standalone on a laptop: the page keeps its 4:3 and shrinks by width so the dock and the
+   caption line stay on screen - the aspect is never broken, the column just narrows */
+@media (min-width: 761px) and (min-height: 520px) {
+    /* the page is exactly one window tall: the header, the dock and the caption take what they
+       need and the stage takes the rest, so nothing can overflow before the player script runs
+       and no scrollbar ever paints on load */
+    html:not(.embedded):not(.fs) .wrap {
+        width: min(1080px, calc(100% - 24px));
+        height: calc(100vh - 44px);
+        display: flex; flex-direction: column;
+    }
+    html:not(.embedded):not(.fs) .panel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+    html:not(.embedded):not(.fs) .player { flex: 1 1 auto; min-height: 0; display: block;
+        aspect-ratio: var(--slide-ar, 1.3333333); height: 100%; max-width: 100%; margin-inline: auto; }
+    html:not(.embedded):not(.fs) .stagewrap {
+        width: 100% !important; height: 100% !important; aspect-ratio: auto;
+    }
+    html:not(.embedded):not(.fs) .head, html:not(.embedded):not(.fs) .caption,
+    html:not(.embedded):not(.fs) .dock, html:not(.embedded):not(.fs) .foot { flex: 0 0 auto; }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+    .stagewrap, html.embedded .stagewrap {
+        width: min(100%, calc((100vh - 40px) * 4 / 3)) !important;
+        margin-inline: auto !important;
+    }
+}
+</style>
+<style>/* final override: in a hub the frame IS the slide - the deck fills it edge to edge so no
+   dark plate shows at the slide's sides; the hub's cream page is what surrounds the player */
+html.embedded { scrollbar-gutter: auto !important; }
+html.embedded .wrap { padding: 0 !important; }
+html.embedded .player { flex: 1 1 auto; min-height: 0; width: 100% !important; aspect-ratio: auto !important; margin: 0 !important; }
+html.embedded .stagewrap { width: 100% !important; height: 100% !important; margin: 0 !important; aspect-ratio: auto !important; }
 </style>
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
@@ -393,66 +450,10 @@ html.embedded .dock { position: static; inset: auto; padding: 10px 10px 8px; bac
             <p class="meta" id="capMeta"></p>
         </div>
     </main>
-    <section id="revision"></section>
-    <p class="foot" id="foot">شرح Instinct · آخر تحديث ٢٦/١٢/٢٠٢٦</p>
+    <p class="foot" id="foot">شرح Instinct · آخر تحديث ٢٨/١٢/٢٠٢٦</p>
 </div>
 <audio id="aud" preload="auto"></audio>
-<script src="manifest.js?v=21dfd383"></script>
-<script src="player.js?v=8ce7bac5"></script>
-<script src="../../revision/banks/L1.js?v=dc42f87a"></script>
-<script src="../../revision/revision.js?v=dc42f87a"></script>
-<script>
-/* the hub sizes the frame to this document: report every real height change so
-   the page is the only thing that ever scrolls */
-(function () {
-    if (window.self === window.top) return;
-    var last = 0;
-    function send() {
-        /* the content's own bottom, not scrollHeight: the body has min-height 100% of
-           the frame, so scrollHeight can only grow and a closed row would never shrink it */
-        var el = document.querySelector('.wrap') || document.body;
-        var rev = document.getElementById('revision');
-        var bottom = el.getBoundingClientRect().bottom + window.scrollY;
-        /* the revision list is the last thing on the page: its bottom is the real
-           content bottom even when the body is stretched to the frame */
-        if (rev) bottom = Math.max(bottom, rev.getBoundingClientRect().bottom + window.scrollY);
-        /* measure with the frame's own scrollbar out of the way: a scrollbar narrows the
-           deck, rewraps the text, and then the height we read is the height of a deck that
-           is already short - which is how a frame ends up permanently a few pixels small */
-        var de = document.documentElement, prevOv = de.style.overflowY;
-        de.style.overflowY = 'hidden';
-        var natural = de.scrollHeight;
-        de.style.overflowY = prevOv;
-        /* scrollHeight can never be smaller than the frame the deck sits in, so it only
-           says something when it is bigger: that is content the frame is cutting off.
-           Otherwise the content bottom above is the honest number, and it can shrink */
-        var h = Math.ceil(bottom);
-        if (natural > window.innerHeight + 2) h = Math.max(h, natural);
-        if (h < 200) h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
-        if (Math.abs(h - last) > 1) {
-            last = h;
-            try { parent.postMessage({ type: 'dm-height', h: h }, '*'); } catch (e) {}
-        }
-    }
-    window.addEventListener('load', send);
-    window.addEventListener('resize', send);
-    if (window.ResizeObserver) { try {
-        var ro = new ResizeObserver(send);
-        ro.observe(document.body);
-        var rv = document.getElementById('revision');
-        if (rv) ro.observe(rv);
-        var pn = document.getElementById('panel');
-        if (pn) ro.observe(pn);
-    } catch (e) {} }
-    /* a font or an image landing changes the height without a resize */
-    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(send); }
-    window.addEventListener('load', function () {
-        Array.prototype.forEach.call(document.images, function (im) {
-            if (!im.complete) im.addEventListener('load', send);
-        });
-    });
-    setInterval(send, 1200);
-})();
-</script>
+<script src="manifest.js?v=ffc4bcb0"></script>
+<script src="player.js?v=08659249"></script>
 </body>
 </html>

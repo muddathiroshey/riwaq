@@ -4,23 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>شرح Big Data Technologies</title>
-<meta name="description" content="Big Data Technologies · 10 محاضرات">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="رواق">
-<meta property="og:locale" content="ar_EG">
-<meta property="og:title" content="شرح Big Data Technologies">
-<meta property="og:description" content="Big Data Technologies · 10 محاضرات">
-<meta property="og:url" content="https://muddathiroshey.github.io/riwaq/bd/">
-<meta property="og:image" content="https://muddathiroshey.github.io/riwaq/og/bd.png?v=9f8c9717">
-<meta property="og:image:secure_url" content="https://muddathiroshey.github.io/riwaq/og/bd.png?v=9f8c9717">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Big Data Technologies">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="شرح Big Data Technologies">
-<meta name="twitter:description" content="Big Data Technologies · 10 محاضرات">
-<meta name="twitter:image" content="https://muddathiroshey.github.io/riwaq/og/bd.png?v=9f8c9717">
+<meta name="description" content="Big Data Technologies (IS 365) · 10 محاضرات">
 <style>
 /* one scrollbar for the whole page: themed, thin, no white gutter, and it does not
    shift the layout when it appears */
@@ -1353,20 +1337,44 @@ body.body-home {
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="رواق">
 <meta property="og:locale" content="ar_EG">
-<meta property="og:title" content="شرح Systems Analysis &amp; Design">
-<meta property="og:description" content="Systems Analysis &amp; Design · 6 محاضرات">
-<meta property="og:url" content="https://muddathiroshey.github.io/riwaq/sad/">
-<meta property="og:image" content="https://muddathiroshey.github.io/riwaq/og/sad.png?v=1a7c04de">
-<meta property="og:image:secure_url" content="https://muddathiroshey.github.io/riwaq/og/sad.png?v=1a7c04de">
+<meta property="og:title" content="شرح Big Data Technologies">
+<meta property="og:description" content="Big Data Technologies · 6 محاضرات">
+<meta property="og:url" content="https://muddathiroshey.github.io/riwaq/bd/">
+<meta property="og:image" content="https://muddathiroshey.github.io/riwaq/og/bd.png">
+<meta property="og:image:secure_url" content="https://muddathiroshey.github.io/riwaq/og/bd.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Systems Analysis &amp; Design">
+<meta property="og:image:alt" content="Big Data Technologies">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="شرح Systems Analysis &amp; Design">
-<meta name="twitter:description" content="Systems Analysis &amp; Design · 6 محاضرات">
-<meta name="twitter:image" content="https://muddathiroshey.github.io/riwaq/og/sad.png?v=1a7c04de">
-<link rel="image_src" href="https://muddathiroshey.github.io/riwaq/og/sad.png?v=1a7c04de">
+<meta name="twitter:title" content="شرح Big Data Technologies">
+<meta name="twitter:description" content="Big Data Technologies · 6 محاضرات">
+<meta name="twitter:image" content="https://muddathiroshey.github.io/riwaq/og/bd.png">
+<link rel="image_src" href="https://muddathiroshey.github.io/riwaq/og/bd.png">
+
+<style>
+html { height: 100%; overflow: hidden; }
+body { height: 100%; overflow: hidden; margin: 0; }
+.wrap { box-sizing: border-box; height: 100%; display: flex; flex-direction: column; padding-bottom: 10px; }
+.wrap > .head, .wrap > .tabs { flex: 0 0 auto; }
+.wrap > .panel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.wrap > .panel .framestack { flex: 1 1 auto; min-height: 0; }
+.wrap > .panel .frame, .wrap > .panel .frame iframe { height: 100% !important; min-height: 0 !important; display: block; }
+/* frame the slide 4:3: the frame takes the panel's height and its width from the slide's
+   aspect, centred, so the deck fills it edge to edge and the cream page is what surrounds
+   it - no dark plate at the slide's sides */
+.wrap > .panel .framestack { display: flex; align-items: center; justify-content: center; }
+.wrap > .panel .framestack .frame {
+    width: auto !important; max-width: 100%;
+    aspect-ratio: var(--ar, 1.3333333); margin-inline: auto;
+}
+.wrap > .panel .framestack .frame iframe { width: 100% !important; }
+@media (max-height: 560px) {
+  html, body { overflow: auto; }
+  .wrap { height: auto; min-height: 100%; }
+  .wrap > .panel .frame, .wrap > .panel .frame iframe { height: 62vh !important; }
+}
+</style>
 </head>
 <body class="body-dm">
 <div class="wrap">
@@ -1381,25 +1389,14 @@ body.body-home {
 <script src="../offline.js?v=9103c080"></script>
 <script>
 /* bumped on every publish: the deck URL changes with it */
-var DECK_STAMP = 'e201ba0d';
+var DECK_STAMP = '85fc4f41';
 
 window.PAGE = {
     source: "Big Data Technologies",
     tabWord: "المحاضرة",
     soonText: "المحاضرة {n} · بتتبني من جديد",
     defaultChapter: 1,
-    chapters: [
-        {"n": 1, "frame": "lectures/bd1/_emb.html", "ar": 1.3333},
-        {"n": 2, "frame": "lectures/bd2/_emb.html", "ar": 1.3333},
-        {"n": 3, "frame": "lectures/bd3/_emb.html", "ar": 1.3333},
-        {"n": 4, "frame": "lectures/bd4/_emb.html", "ar": 1.3333},
-        {"n": 5, "frame": "lectures/bd5/_emb.html", "ar": 1.3333},
-        {"n": 6, "frame": "lectures/bd6/_emb.html", "ar": 1.3333},
-        {"n": 7, "frame": "lectures/bd7/_emb.html", "ar": 1.3333},
-        {"n": 8, "frame": "lectures/bd8/_emb.html", "ar": 1.3333},
-        {"n": 9, "frame": "lectures/bd9/_emb.html", "ar": 1.7778},
-        {"n": 10, "frame": "lectures/bd10/_emb.html", "ar": 1.7778},
-    ]
+    chapters: [{"n": 1, "frame": "lectures/bd1/_emb.html", "ar": 1.3333}, {"n": 2, "frame": "lectures/bd2/_emb.html", "ar": 1.3333}, {"n": 3, "frame": "lectures/bd3/_emb.html", "ar": 1.3333}, {"n": 4, "frame": "lectures/bd4/_emb.html", "ar": 1.3333}, {"n": 5, "frame": "lectures/bd5/_emb.html", "ar": 1.3333}, {"n": 6, "frame": "lectures/bd6/_emb.html", "ar": 1.3333}, {"n": 7, "frame": "lectures/bd7/_emb.html", "ar": 1.3333}, {"n": 8, "frame": "lectures/bd8/_emb.html", "ar": 1.3333}, {"n": 9, "frame": "lectures/bd9/_emb.html", "ar": 1.3333}, {"n": 10, "frame": "lectures/bd10/_emb.html", "ar": 1.3333}]
 };
 </script>
 <script>
@@ -1574,10 +1571,8 @@ window.PAGE = {
         frameSizer.reported = true;
         /* a 1px difference is exactly the one that draws a scrollbar inside the frame,
            so never ignore it, and keep a pixel of slack so rounding cannot bite */
-        if (h > 200 && Math.abs((h + 1) - frameSizer.el.clientHeight) >= 1) {
-            frameSizer.el.style.height = (h + 1) + 'px';
-            frameResize(frameSizer.el);
-        }
+        /* the frame is laid out by the page, so the deck's report must not resize it */
+        if (h > 200) frameSizer.reported = true;
     });
 
     function sizeFrame() {
@@ -1589,7 +1584,7 @@ window.PAGE = {
            much taller, the frame grows, and the two feed each other. The Data Mining hub has
            sent this from the start; this hub was copied before it did. */
         try {
-            frame.contentWindow.postMessage({ dm: 'avail', h: Math.max(360, Math.round(window.innerHeight || 0)), w: frame.clientWidth }, '*');
+            frame.contentWindow.postMessage({ dm: 'avail', h: Math.max(240, Math.round(frame.clientHeight || window.innerHeight || 0)), w: frame.clientWidth }, '*');
             frame.contentWindow.postMessage({ dm: 'height-query' }, '*');
         } catch (err) {}
         var wrap = null;
@@ -1609,7 +1604,7 @@ window.PAGE = {
         if (box.height + 2 < need) {
             /* the deck has already sized itself by height, so its width is a lie:
                give it a tall frame first, then measure again on the next pass */
-            frame.style.height = Math.round((frame.clientWidth / frameSizer.ar) * 1.5) + 'px';
+            frame.style.height = Math.round(frame.clientWidth / frameSizer.ar) + 'px';
             frameResize(frame);
             return;
         }
@@ -1706,10 +1701,15 @@ window.PAGE = {
         if (entry) return entry;
         var holder = el('div', 'frame');
         var frame = document.createElement('iframe');
+        /* the embed must never scroll on its own: in an RTL page its bar lands on the left
+           edge of the player box, which is what he sees appear and disappear on load */
+        frame.setAttribute('scrolling', 'no');
+        frame.style.overflow = 'hidden';
         frame.title = chapter.label || tabName(chapter.n);
         if (chapter.id) frame.setAttribute('data-id', chapter.id);
         frame.setAttribute('allow', 'autoplay; fullscreen');
         entry = { el: frame, holder: holder, ar: chapter.ar, since: Date.now(), reported: false, audio: null };
+        if (chapter.ar) frame.style.setProperty('--ar', String(chapter.ar));
         holder.appendChild(frame);
         stackEl.appendChild(holder);
         if (chapter.ar) {

@@ -480,12 +480,8 @@ html.fs .stagewrap, html.fs.embedded .stagewrap { height: auto !important; min-h
         </div>
     </main>
 </div>
-<section class="recapnote" id="recapnote" hidden><h2>أسئلة للمراجعة</h2><ol><li>إيه الفرق بين InputFormat وInputSplit وRecordReader، ومين فيهم اللي بيقرا السجلات فعليًا؟</li><li>الـ InputSplit وصف مش نسخة من الداتا — يعني إيه ده عمليًا، وإيه اللي بيتبعت للـ Mapper؟</li><li>ليه الملفات الصغيرة مشكلة للـ NameNode وللماب ريدوس، وإزاي SequenceFile بيحلها؟</li><li>لو سطر لوج اتقسم بين بلوكين، إزاي الـ LineRecordReader بيطلّع السطر كامل من غير تكرار؟</li><li>إيه دور الـ Driver، وليه Hadoop بيستخدم Writable بدل Java Serializable؟</li></ol></section>
-<script>
-(function(){var n=document.getElementById('recapnote'),m=document.getElementById('capMeta');
-if(!n||!m)return;var f=function(){n.hidden=!/ · J\d$/.test(m.textContent.trim());};
-new MutationObserver(f).observe(m,{childList:true,characterData:true,subtree:true});f();})();
-</script>
+<section class="recapnote" id="recapnote"><h2>أسئلة للمراجعة</h2><ol><li>إيه الفرق بين InputFormat وInputSplit وRecordReader، ومين فيهم اللي بيقرا السجلات فعليًا؟</li><li>الـ InputSplit وصف مش نسخة من الداتا — يعني إيه ده عمليًا، وإيه اللي بيتبعت للـ Mapper؟</li><li>ليه الملفات الصغيرة مشكلة للـ NameNode وللماب ريدوس، وإزاي SequenceFile بيحلها؟</li><li>لو سطر لوج اتقسم بين بلوكين، إزاي الـ LineRecordReader بيطلّع السطر كامل من غير تكرار؟</li><li>إيه دور الـ Driver، وليه Hadoop بيستخدم Writable بدل Java Serializable؟</li></ol></section>
+<script>(function(){var n=document.getElementById('recapnote');if(n)n.hidden=false;})();</script>
 <p class="foot" id="foot">شرح Instinct · آخر تحديث ٢٨/١٢/٢٠٢٦</p>
 <audio id="aud" preload="auto"></audio>
 <script src="manifest.js?v=3101aaba"></script>

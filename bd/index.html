@@ -135,6 +135,18 @@ h1 {
     grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
 }
 
+/* BD has ten chapters: on a laptop they share one row instead of wrapping to two, which
+   pushed the player 44px lower than the Data Mining page's. Below 900px the pills go back
+   to wrapping rather than squeezing the labels. */
+@media (min-width: 900px) {
+    .body-dm .tabs {
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+        gap: 5px;
+        padding: 0 12px 6px;
+    }
+    .body-dm .tab { font-size: 12px; }
+}
+
 /* Resume / retry bar under the player */
 
 .resume {

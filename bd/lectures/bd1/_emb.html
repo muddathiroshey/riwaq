@@ -355,7 +355,10 @@ html.fs .stagewrap, html.fs.embedded .stagewrap { aspect-ratio: auto !important;
 /* inside a hub the deck must fit the window it was given, not the width of its frame:
    an aspect-ratio stage sized by width alone made a 900px stage in a 657px window,
    so the hub page grew past the viewport and the scrollbar appeared after load */
-html.embedded body, html.embedded .player { background: var(--card); }
+html.embedded .player { background: var(--card); }
+/* the revision block sits on the page itself: the tab paints the same paper here, so
+   nothing shows behind the questions */
+html.embedded body { background: var(--paper); }
 html.embedded .stagewrap {
     /* inside a hub the deck takes the largest 4:3 box that fits the frame it was given:
        the frame's height minus the caption line and the panel padding, never more */

@@ -1362,7 +1362,7 @@ body { height: 100%; overflow: hidden; margin: 0; }
 .wrap > .head, .wrap > .tabs { flex: 0 0 auto; }
 .wrap > .panel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
 .wrap > .panel .framestack { flex: 1 1 auto; min-height: 0; }
-.wrap > .panel .frame, .wrap > .panel .frame iframe { height: 100% !important; }
+.wrap > .panel .frame, .wrap > .panel .frame iframe { height: 100% !important; min-height: 0 !important; }
 </style>
 </head>
 <body class="body-dm">
@@ -1560,10 +1560,9 @@ window.PAGE = {
         frameSizer.reported = true;
         /* a 1px difference is exactly the one that draws a scrollbar inside the frame,
            so never ignore it, and keep a pixel of slack so rounding cannot bite */
-        if (h > 200 && Math.abs((h + 1) - frameSizer.el.clientHeight) >= 1) {
-            frameSizer.el.style.height = (h + 1) + 'px';
-            frameResize(frameSizer.el);
-        }
+        /* the frame is laid out by the page (flex, one window tall), so the deck's report is
+           not allowed to resize it: it only tells us the deck has measured itself */
+        if (h > 200) frameSizer.reported = true;
     });
 
     function sizeFrame() {

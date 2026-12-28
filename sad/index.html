@@ -1571,10 +1571,9 @@ window.PAGE = {
         frameSizer.reported = true;
         /* a 1px difference is exactly the one that draws a scrollbar inside the frame,
            so never ignore it, and keep a pixel of slack so rounding cannot bite */
-        if (h > 200 && Math.abs((h + 1) - frameSizer.el.clientHeight) >= 1) {
-            frameSizer.el.style.height = (h + 1) + 'px';
-            frameResize(frameSizer.el);
-        }
+        /* the frame is laid out by the page (flex, one window tall), so the deck's report is
+           not allowed to resize it: it only tells us the deck has measured itself */
+        if (h > 200) frameSizer.reported = true;
     });
 
     function sizeFrame() {

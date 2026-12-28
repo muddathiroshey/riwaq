@@ -343,7 +343,13 @@ html.fs .stagewrap, html.fs.embedded .stagewrap { aspect-ratio: auto !important;
 /* inside a hub the deck must fit the window it was given, not the width of its frame:
    an aspect-ratio stage sized by width alone made a 900px stage in a 657px window,
    so the hub page grew past the viewport and the scrollbar appeared after load */
-html.embedded .wrap { width: min(100%, calc(var(--avail, 100vh) * 0.64 * 4 / 3 + 20px)); margin-inline: auto; }
+html.embedded .stagewrap {
+    /* inside a hub the deck takes the largest 4:3 box that fits the frame it was given:
+       the frame's height minus the caption line and the panel padding, never more */
+    height: min(calc(var(--avail, 100vh) - 62px), calc((100vw - 24px) * 3 / 4)) !important;
+    width: auto !important;
+    margin-inline: auto;
+}
 /* and nothing may shift sideways when a scrollbar would have appeared */
 html { scrollbar-gutter: stable; }
 /* standalone on a laptop: the page keeps its 4:3 and shrinks by width so the dock and the

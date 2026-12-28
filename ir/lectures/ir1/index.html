@@ -358,12 +358,32 @@ html.fs .panel > :not(.player) { display: none }
     min-height: 0 !important;
 }
 html.fs .stagewrap, html.fs.embedded .stagewrap { aspect-ratio: auto !important; }
+/* inside a hub the deck must fit the window it was given, not the width of its frame:
+   an aspect-ratio stage sized by width alone made a 900px stage in a 657px window,
+   so the hub page grew past the viewport and the scrollbar appeared after load */
+html.embedded .wrap { width: min(100%, calc(var(--avail, 100vh) * 0.64 * 4 / 3 + 20px)); margin-inline: auto; }
+/* and nothing may shift sideways when a scrollbar would have appeared */
+html { scrollbar-gutter: stable; }
 /* standalone on a laptop: the page keeps its 4:3 and shrinks by width so the dock and the
    caption line stay on screen - the aspect is never broken, the column just narrows */
 @media (min-width: 761px) and (min-height: 520px) {
+    /* the page is exactly one window tall: the header, the dock and the caption take what they
+       need and the stage takes the rest, so nothing can overflow before the player script runs
+       and no scrollbar ever paints on load */
     html:not(.embedded):not(.fs) .wrap {
-        width: min(1080px, calc(100% - 24px), calc((100vh - 210px) * 4 / 3 + 20px));
+        width: min(1080px, calc(100% - 24px));
+        height: calc(100vh - 44px);
+        display: flex; flex-direction: column;
     }
+    html:not(.embedded):not(.fs) .panel { flex: 1 1 auto; min-height: 0; display: flex; }
+    html:not(.embedded):not(.fs) .player { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+    html:not(.embedded):not(.fs) .stagewrap {
+        flex: 1 1 auto; min-height: 0;
+        height: auto !important; width: auto !important;
+        aspect-ratio: 1600 / 1200; margin-inline: auto;
+    }
+    html:not(.embedded):not(.fs) .head, html:not(.embedded):not(.fs) .caption,
+    html:not(.embedded):not(.fs) .dock, html:not(.embedded):not(.fs) .foot { flex: 0 0 auto; }
 }
 @media (orientation: landscape) and (max-height: 480px) {
     .stagewrap, html.embedded .stagewrap {

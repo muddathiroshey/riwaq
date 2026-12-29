@@ -461,6 +461,27 @@
     });
   }
 
+  /* the page's own frame is furniture, not a block: painted above the veil so it is whole and at
+     full strength from the page's first segment, and only its strokes are painted, so the inside
+     still builds block by block */
+  var furnLayer = null;
+  function renderFurniture() {
+    var fu = (slide() && slide().furniture) || [];
+    if (!fu.length) { if (furnLayer) { furnLayer.remove(); furnLayer = null; } return; }
+    if (!furnLayer) {
+      furnLayer = document.createElement('div');
+      furnLayer.className = 'furnlayer';
+      furnLayer.style.cssText = 'position:absolute;inset:0;pointer-events:none';
+      var hlEl = $('hl');
+      hlEl.parentNode.insertBefore(furnLayer, hlEl.nextSibling);
+    }
+    furnLayer.innerHTML = '';
+    fu.forEach(function (r) {
+      var el = makeCrop({ rect: r });
+      el.classList.add('in');
+      furnLayer.appendChild(el);
+    });
+  }
   function applyState() {
     var segs = slide().segments;
     var i0 = 0;
@@ -490,6 +511,7 @@
       requestAnimationFrame(function () { te.classList.add('in'); });
       crops.title = [te];
     }
+    renderFurniture();
     var cur = seg();
     if (cur.overlay) showOverlay(cur.overlay);
     else clearOverlay();

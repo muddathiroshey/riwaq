@@ -133,7 +133,7 @@ body { min-height: 100vh; padding: 12px 0 32px; }
                 </div>
         </div>
         <p class="sub"><b id="secname">—</b><span id="slidecap">—</span></p>
-        <div class="testflag">نسخة اختبار — المحاضرة الأولى من Big Data Technologies، مبنية من الـ JSON بنظام البلوكات. الصوت لسه ما اتسجلش، فالبلوكات بتتقدّم على توقيت مقدّر مش على الصوت. الصفحة مش مربوطة بأي حاجة على الموقع.</div>
+        <div class="testflag">نسخة اختبار — المحاضرة الأولى من Big Data Technologies، مبنية من الـ JSON بنظام البلوكات. الصفحة مش مربوطة بأي حاجة على الموقع.</div>
     </div>
 </div>
 <script src="manifest.js"></script>
@@ -365,6 +365,28 @@ body { min-height: 100vh; padding: 12px 0 32px; }
         render();
     } else {
         loadSeg(0, false);
+    }
+
+    if (q.get('selftest')) {
+        var errs = [];
+        segs.forEach(function (s, i) {
+            loadSeg(i, false); render();
+            var sl = M.slides[s.si];
+            segs.forEach(function (x) {
+                if (x.si !== s.si) return;
+                var should = sl.cover ? true : x.bi <= s.bi;
+                if (x.el.classList.contains('on') !== should) errs.push('vis:' + s.id + ':' + x.bi);
+            });
+            if (document.getElementById('slidecap').textContent.indexOf(s.id) < 0) errs.push('cap:' + s.id);
+            if (!sl.cover && sl.blocks.length > 1) {
+                var r = s.el.getBoundingClientRect(), pr = document.getElementById('page').getBoundingClientRect();
+                var sc = pr.width / 1920;
+                if (!hl.classList.contains('on')) errs.push('veiloff:' + s.id);
+                if (Math.abs((r.left - pr.left) / sc - parseFloat(hlBox.style.left)) > 0.6) errs.push('veilpos:' + s.id);
+                if (Math.abs((r.width) / sc - parseFloat(hlBox.style.width)) > 0.6) errs.push('veilw:' + s.id);
+            }
+        });
+        document.title = 'SELFTEST segs=' + segs.length + ' total=' + total.toFixed(2) + ' errors=' + errs.length + (errs.length ? ' :: ' + errs.slice(0, 8).join(' ; ') : ' :: clean');
     }
     window.BDT = { loadSeg: loadSeg, render: render, segs: segs, total: total };
 })();

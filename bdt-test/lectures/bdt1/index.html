@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Data Technologies · Lecture 1 (test)</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root {
+    --paper: #f4efe7;
+    --card: #fffdf8;
+    --ink: #1c1917;
+    --ink-2: #6f675e;
+    --hair: #e6dccf;
+    --hair-strong: #d5c8b6;
+    --accent: #9a3f26;
+    --player: #100f0e;
+    --player-ink: #f6f2eb;
+    --player-dim: rgba(246, 242, 235, 0.55);
+    --radius: 18px;
+}
+* { box-sizing: border-box; }
+html, body {
+    margin: 0; padding: 0; background: var(--paper); color: var(--ink);
+    font-family: "Cairo", -apple-system, BlinkMacSystemFont, "SF Arabic", "Segoe UI", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+}
+body { min-height: 100vh; padding: 12px 0 32px; }
+.wrap { width: min(1080px, calc(100% - 24px)); margin: 0 auto; }
+.head { padding: 4px 4px 10px; }
+.head h1 { margin: 4px 0 2px; font-size: 24px; }
+.head .sub { margin: 0; color: var(--ink-2); font-size: 14px; }
+.panel {
+    background: var(--card); border: 1px solid var(--hair); border-radius: var(--radius);
+    padding: 10px; box-shadow: 0 10px 30px rgba(28, 25, 23, .06);
+}
+.player { position: relative; width: min(100%, 90.66vh); margin: 0 auto; background: transparent; }
+.stagewrap { position: relative; width: 100%; aspect-ratio: 4 / 3; margin: 0 auto; background: transparent; overflow: hidden; touch-action: manipulation; }
+
+/* the page: 1920x1440, scaled to fit the stage box */
+#stage { position: absolute; top: 0; left: 0; width: 1920px; height: 1440px; transform-origin: top left; }
+#page { position: absolute; inset: 0; background: #fffdf8; border: 1px solid var(--hair); border-radius: 10px; overflow: hidden; }
+.slide { position: absolute; inset: 0; }
+.blk {
+    position: absolute; display: flex; align-items: center; justify-content: center;
+    overflow: hidden; opacity: 0; transition: opacity .22s linear;
+    padding: 8px 14px; text-align: center;
+    direction: ltr; unicode-bidi: isolate;
+}
+.blk.on { opacity: 1; }
+.blk.k-title { font-weight: 700; color: #17140f; line-height: 1.15; }
+.blk.k-point { font-weight: 600; color: #2b2721; line-height: 1.25; }
+.blk.k-note  { font-weight: 500; color: #6f675e; line-height: 1.35; }
+.blk.k-example { font-weight: 600; color: #2b2721; line-height: 1.25;
+    background: #fdf9f2; border: 2px solid var(--hair-strong); border-radius: 14px; }
+.blk[dir="rtl"] { text-align: center; }
+/* past blocks sit under the 28% curtain; the current block stays full */
+#hl { position: absolute; inset: 0; pointer-events: none; display: none; }
+#hl.on { display: block; }
+#hl .box { position: absolute; border-radius: 6px;
+    box-shadow: 0 0 0 4000px rgba(255, 255, 255, .28);
+    transition: left .18s ease, top .18s ease, width .18s ease, height .18s ease; }
+#hl .box.noveil { box-shadow: none; }
+
+.dock {
+    position: relative; z-index: 5; display: flex; align-items: center; gap: 8px; margin-top: 8px;
+    padding: 8px 10px; color: var(--player-ink); background: var(--player); border-radius: 10px;
+    transition: opacity .3s ease; direction: ltr;
+}
+.cbtn {
+    display: inline-flex; align-items: center; justify-content: center; height: 34px; min-width: 34px;
+    border: 0; border-radius: 9px; background: rgba(246, 242, 235, .12); color: var(--player-ink);
+    font: inherit; font-size: 14px; cursor: pointer;
+}
+.cbtn:hover { background: rgba(246, 242, 235, .22); }
+#play { width: 44px; height: 38px; font-size: 15px; }
+.seek { flex: 1; min-width: 0; height: 18px; margin: 0; accent-color: var(--player-ink); cursor: pointer; }
+.clock { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--player-dim); min-width: 96px; text-align: center; }
+.speedval { font-size: 13px; min-width: 34px; text-align: center; color: var(--player-dim); }
+.bigplay { position: absolute; left: 14px; bottom: 14px; z-index: 4;
+    width: 58px; height: 58px; border-radius: 50%; border: 0; cursor: pointer;
+    background: rgba(10, 9, 8, .62); color: #fff; font-size: 24px; line-height: 1;
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    box-shadow: 0 6px 22px rgba(0, 0, 0, .28); }
+.bigplay.hidden { display: none; }
+.sub { margin: 8px 4px 0; color: var(--ink-2); font-size: 13px; display: flex; justify-content: space-between; gap: 12px; }
+.sub b { color: var(--ink); font-weight: 600; }
+.side { position: absolute; top: 0; right: 0; bottom: 0; width: 300px; z-index: 6;
+    background: rgba(255, 253, 248, .96); border-left: 1px solid var(--hair);
+    transform: translateX(100%); transition: transform .24s ease; overflow: auto; direction: rtl; }
+.player.sideopen .side { transform: none; }
+.sidehead { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px;
+    border-bottom: 1px solid var(--hair); font-size: 14px; font-weight: 600; }
+.sec { padding: 10px 12px 4px; font-size: 12px; color: var(--accent); font-weight: 700; }
+.sideitem { display: block; width: 100%; text-align: right; border: 0; background: transparent;
+    padding: 7px 12px; font: inherit; font-size: 13px; color: var(--ink); cursor: pointer; }
+.sideitem:hover { background: rgba(28, 25, 23, .06); }
+.sideitem.cur { background: rgba(154, 63, 38, .1); font-weight: 700; }
+.testflag { margin: 10px 4px 0; padding: 8px 12px; border-radius: 10px; background: #fdf3ec;
+    border: 1px solid #f0d9c9; color: #8a4b2c; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="head">
+        <h1 id="h1">شرح Big Data</h1>
+        <p class="sub" id="hsub">Lecture 1 · Introduction to the Course</p>
+    </div>
+    <div class="panel">
+        <div class="player" id="player">
+            <div class="stagewrap" id="stagewrap">
+                <div id="stage">
+                    <div id="page"><div id="slides"></div><div id="hl"><div class="box"></div></div></div>
+                </div>
+                <button class="bigplay" id="bigplay" aria-label="تشغيل">▶</button>
+                <div class="side" id="side">
+                    <div class="sidehead"><span>المحاضرة</span><button class="cbtn" id="sideClose" aria-label="إغلاق">✕</button></div>
+                    <div id="sidelist"></div>
+                </div>
+                </div>
+                <div class="dock" id="dock">
+                    <button class="cbtn" id="play" title="تشغيل / إيقاف (مسافة)">▶</button>
+                    <button class="cbtn" id="prev" title="المقطع السابق">⏮</button>
+                    <button class="cbtn" id="next" title="المقطع التالي">⏭</button>
+                    <input class="seek" id="seek" type="range" min="0" max="1000" value="0" step="1">
+                    <span class="clock" id="clock">0:00 / 0:00</span>
+                    <button class="cbtn" id="slow" title="أبطأ">−</button>
+                    <span class="speedval" id="speedval">1×</span>
+                    <button class="cbtn" id="fast" title="أسرع">+</button>
+                    <button class="cbtn" id="menu" title="قائمة المحاضرة">☰</button>
+                    <button class="cbtn" id="fs" title="ملء الشاشة">⛶</button>
+                </div>
+        </div>
+        <p class="sub"><b id="secname">—</b><span id="slidecap">—</span></p>
+        <div class="testflag">نسخة اختبار — المحاضرة الأولى من Big Data Technologies، مبنية من الـ JSON بنظام البلوكات. الصوت لسه ما اتسجلش، فالبلوكات بتتقدّم على توقيت مقدّر مش على الصوت. الصفحة مش مربوطة بأي حاجة على الموقع.</div>
+    </div>
+</div>
+<script src="manifest.js"></script>
+<script>
+(function () {
+    var M = window.BDT_MANIFEST;
+    var slidesEl = document.getElementById('slides');
+    var hl = document.getElementById('hl'), hlBox = hl.firstChild;
+    var aud = new Audio();
+    aud.preload = 'auto';
+    var segs = [], total = 0, cur = 0, playing = false, simMode = false, simTimer = null, simBase = 0, simStart = 0;
+    var speed = 1;
+
+    /* ---------- build the DOM ---------- */
+    M.slides.forEach(function (sl, si) {
+        var wrap = document.createElement('div');
+        wrap.className = 'slide';
+        wrap.dataset.si = si;
+        sl.blocks.forEach(function (b, bi) {
+            var d = document.createElement('div');
+            d.className = 'blk k-' + (b.kind || 'point');
+            var r = b.rect || [0, 0, 100, 100];
+            d.style.left = r[0] + '%'; d.style.top = r[1] + '%';
+            d.style.width = r[2] + '%'; d.style.height = r[3] + '%';
+            d.textContent = b.label;
+            if (/[\u0600-\u06FF]/.test(b.label)) d.setAttribute('dir', 'rtl');
+            wrap.appendChild(d);
+            segs.push({ si: si, bi: bi, el: d, off: 0, dur: b.dur || 0, audio: b.audio, id: b.id });
+        });
+        slidesEl.appendChild(wrap);
+    });
+    /* timeline: placeholders are replaced by the measured clip lengths once audio is wired */
+    segs.forEach(function (s, i) { s.off = i ? segs[i - 1].off + segs[i - 1].dur : 0; total = s.off + s.dur; });
+
+    /* ---------- fit every label into its box ---------- */
+    function fit(el) {
+        var box = el.getBoundingClientRect();
+        if (!box.height) return;
+        var max = Math.min(box.height * 0.62, 150), min = 14, size = max;
+        el.style.fontSize = size + 'px';
+        var guard = 0;
+        while (guard++ < 60) {
+            if (el.scrollHeight <= el.clientHeight + 1 && el.scrollWidth <= el.clientWidth + 1) break;
+            size -= Math.max(1, size * 0.06);
+            if (size <= min) { size = min; el.style.fontSize = size + 'px'; break; }
+            el.style.fontSize = size + 'px';
+        }
+    }
+    function fitAll() {
+        var st = document.getElementById('stage');
+        var sc = st.getBoundingClientRect().width / 1920;
+        if (!sc) return;
+        document.querySelectorAll('.blk').forEach(function (el) { el.style.fontSize = ''; });
+        document.querySelectorAll('.blk').forEach(function (el) {
+            var r = el.getBoundingClientRect();
+            el.style.fontSize = '';
+            var h = el.offsetHeight;
+            var base = /k-title/.test(el.className) ? 150 : /k-note/.test(el.className) ? 64
+                     : /k-example/.test(el.className) ? 80 : 100;
+            var min = 14, size = Math.min(base, h * 0.5);
+            el.style.fontSize = size + 'px';
+            var guard = 0;
+            while (guard++ < 80) {
+                if (el.scrollHeight <= el.clientHeight + 1 && el.scrollWidth <= el.clientWidth + 1) break;
+                size -= Math.max(1, size * 0.06);
+                if (size <= min) { size = min; break; }
+                el.style.fontSize = size + 'px';
+            }
+            el.style.fontSize = size + 'px';
+        });
+    }
+
+    /* ---------- stage scaling ---------- */
+    function fitStage() {
+        var w = document.getElementById('stagewrap');
+        var sw = w.clientWidth, sh = w.clientHeight;
+        var sc = Math.min(sw / 1920, sh / 1440);
+        var st = document.getElementById('stage');
+        st.style.transform = 'scale(' + sc + ')';
+        st.style.left = ((sw - 1920 * sc) / 2) + 'px';
+        st.style.top = ((sh - 1440 * sc) / 2) + 'px';
+    }
+
+    /* ---------- state ---------- */
+    function curSeg() { return segs[cur]; }
+    function render() {
+        var s = curSeg(); if (!s) return;
+        var si = s.si;
+        document.querySelectorAll('.slide').forEach(function (w, i) { w.style.display = (i === si) ? 'block' : 'none'; });
+        var sl = M.slides[si];
+        segs.forEach(function (x, i) {
+            if (x.si !== si) return;
+            x.el.classList.toggle('on', sl.cover ? true : x.bi <= s.bi);
+        });
+        /* rule 2: past blocks under a 28% white curtain, current block full;
+           rule 3: the cover is shown whole and is not divided */
+        if (sl.cover || sl.blocks.length === 1) {
+            hl.classList.remove('on');
+        } else {
+            var r = s.el.getBoundingClientRect(), pr = document.getElementById('page').getBoundingClientRect();
+            var sc = pr.width / 1920;
+            hlBox.className = 'box';
+            hlBox.style.left = ((r.left - pr.left) / sc) + 'px';
+            hlBox.style.top = ((r.top - pr.top) / sc) + 'px';
+            hlBox.style.width = (r.width / sc) + 'px';
+            hlBox.style.height = (r.height / sc) + 'px';
+            hl.classList.add('on');
+        }
+        document.getElementById('secname').textContent = (sl.sectionTitle || '');
+        document.getElementById('slidecap').textContent = sl.title + ' · ' + s.id;
+        document.querySelectorAll('.sideitem').forEach(function (b, i) { b.classList.toggle('cur', i === si); });
+        document.getElementById('seek').value = Math.round(1000 * time() / (total || 1));
+        document.getElementById('clock').textContent = fmt(time()) + ' / ' + fmt(total);
+    }
+    function fmt(t) { t = Math.max(0, t | 0); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }
+    function time() {
+        var s = curSeg(); if (!s) return 0;
+        if (simMode) return s.off + (playing ? (Date.now() - simStart) / 1000 * speed : simBase);
+        return s.off + (aud.currentTime || 0);
+    }
+
+    /* ---------- transport ---------- */
+    function loadSeg(i, autoplay) {
+        i = Math.max(0, Math.min(segs.length - 1, i));
+        cur = i;
+        var s = curSeg();
+        simMode = false; clearInterval(simTimer); simBase = 0;
+        if (s.audio) {
+            aud.src = s.audio;
+            aud.playbackRate = speed;
+            if (autoplay) aud.play().catch(function () { startSim(autoplay); });
+        } else { startSim(autoplay); }
+        render();
+    }
+    function startSim(autoplay) {
+        simMode = true; simBase = 0;
+        if (autoplay) { playing = true; simStart = Date.now(); document.getElementById('play').textContent = '❚❚'; }
+        clearInterval(simTimer);
+        simTimer = setInterval(function () {
+            if (!playing) return;
+            if ((Date.now() - simStart) / 1000 * speed >= curSeg().dur) nextSeg();
+            else { document.getElementById('clock').textContent = fmt(time()) + ' / ' + fmt(total); }
+        }, 200);
+    }
+    function play() {
+        playing = true;
+        document.getElementById('play').textContent = '❚❚';
+        document.getElementById('bigplay').classList.add('hidden');
+        if (simMode) { simStart = Date.now(); }
+        else aud.play().catch(function () { startSim(true); });
+    }
+    function pause() {
+        playing = false;
+        document.getElementById('play').textContent = '▶';
+        document.getElementById('bigplay').classList.remove('hidden');
+        if (simMode) simBase = (Date.now() - simStart) / 1000 * speed;
+        else aud.pause();
+    }
+    function toggle() { playing ? pause() : play(); }
+    function nextSeg() { if (cur < segs.length - 1) loadSeg(cur + 1, playing); else pause(); }
+    function prevSeg() {
+        var s = curSeg();
+        if (!simMode && s && aud.currentTime > 1.2) { aud.currentTime = 0; return; }
+        if (cur > 0) loadSeg(cur - 1, playing);
+    }
+
+    aud.addEventListener('ended', function () { if (playing) nextSeg(); });
+    aud.addEventListener('timeupdate', function () {
+        if (simMode) return;
+        document.getElementById('seek').value = Math.round(1000 * time() / (total || 1));
+        document.getElementById('clock').textContent = fmt(time()) + ' / ' + fmt(total);
+    });
+    aud.addEventListener('error', function () { if (playing) startSim(true); });
+
+    document.getElementById('play').onclick = toggle;
+    document.getElementById('bigplay').onclick = play;
+    document.getElementById('next').onclick = nextSeg;
+    document.getElementById('prev').onclick = prevSeg;
+    document.getElementById('seek').oninput = function () {
+        var t = (this.value / 1000) * total, i = 0;
+        while (i < segs.length - 1 && segs[i + 1].off <= t) i++;
+        loadSeg(i, playing);
+        if (!simMode) { aud.currentTime = Math.max(0, t - segs[i].off); }
+        else { simBase = Math.max(0, t - segs[i].off); simStart = Date.now(); }
+        render();
+    };
+    document.getElementById('fast').onclick = function () { speed = Math.min(2, speed + 0.25); setSpeed(); };
+    document.getElementById('slow').onclick = function () { speed = Math.max(0.5, speed - 0.25); setSpeed(); };
+    function setSpeed() { aud.playbackRate = speed; document.getElementById('speedval').textContent = speed + '×'; }
+    document.getElementById('menu').onclick = function () { document.getElementById('player').classList.toggle('sideopen'); };
+    document.getElementById('sideClose').onclick = function () { document.getElementById('player').classList.remove('sideopen'); };
+    document.getElementById('fs').onclick = function () {
+        var p = document.getElementById('player');
+        if (document.fullscreenElement) document.exitFullscreen(); else p.requestFullscreen && p.requestFullscreen();
+    };
+    document.addEventListener('keydown', function (e) {
+        if (e.code === 'Space') { e.preventDefault(); toggle(); }
+        else if (e.code === 'ArrowRight') { e.preventDefault(); nextSeg(); }
+        else if (e.code === 'ArrowLeft') { e.preventDefault(); prevSeg(); }
+    });
+
+    /* ---------- side list ---------- */
+    (function () {
+        var list = document.getElementById('sidelist'), lastSec = null;
+        M.slides.forEach(function (sl, si) {
+            if (sl.sectionTitle !== lastSec) {
+                lastSec = sl.sectionTitle;
+                var h = document.createElement('div'); h.className = 'sec'; h.textContent = sl.sectionTitle || ''; list.appendChild(h);
+            }
+            var b = document.createElement('button'); b.className = 'sideitem'; b.textContent = sl.title;
+            b.onclick = function () { loadSeg(segs.findIndex(function (x) { return x.si === si; }), playing); };
+            list.appendChild(b);
+        });
+    })();
+
+    /* ---------- boot ---------- */
+    document.getElementById('h1').textContent = 'شرح Big Data';
+    document.getElementById('hsub').textContent = 'Lecture 1 · Introduction to the Course';
+    fitStage();
+    fitAll();
+    window.addEventListener('resize', function () { fitStage(); fitAll(); });
+
+    var q = new URLSearchParams(location.search);
+    if (q.get('t')) {
+        var t = parseFloat(q.get('t')), i = 0;
+        while (i < segs.length - 1 && segs[i + 1].off <= t) i++;
+        loadSeg(i, false);
+        if (simMode) simBase = Math.max(0, t - segs[i].off); else aud.currentTime = Math.max(0, t - segs[i].off);
+        render();
+    } else {
+        loadSeg(0, false);
+    }
+    window.BDT = { loadSeg: loadSeg, render: render, segs: segs, total: total };
+})();
+</script>
+</body>
+</html>

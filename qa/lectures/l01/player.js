@@ -22,7 +22,7 @@
   }
   recount();
 
-  var si = 0, gi = 0, playing = false, crops = {}, debug = false, BR = null;
+  var si = 0, gi = 0, playing = false, crops = {}, masks = {}, debug = false, BR = null;
   var SPEED_MIN = 0.75, SPEED_MAX = 3, KEY_STEP = 0.1, UI_STEP = 0.25;
 
   /* a clip can cover several slides: while it runs, dispSi is the slide on screen */
@@ -53,7 +53,7 @@
     dispSi = want;
     plate.src = t.plate;
     elems.innerHTML = '';
-    crops = {}; cellLayer = null; cellKey = '';
+    crops = {}; masks = {}; cellLayer = null; cellKey = '';
     applyState();
     if (side) syncSide();
   }
@@ -128,7 +128,7 @@
     BR.slide.segments = sl.segments;
     gi = 0;
     stopAudio();
-    crops = {}; cellLayer = null; cellKey = '';
+    crops = {}; masks = {}; cellLayer = null; cellKey = '';
     clearOverlay();
     elems.innerHTML = '';
     plate.src = BR.slide.plate;
@@ -190,7 +190,7 @@
     gi = idx || 0;
     stopAudio();
     hideOffer();
-    crops = {}; cellLayer = null; cellKey = '';
+    crops = {}; masks = {}; cellLayer = null; cellKey = '';
     clearOverlay();
     elems.innerHTML = '';
     plate.src = BR.slide.plate;
@@ -482,13 +482,53 @@
       furnLayer.appendChild(el);
     });
   }
+  /* MASKS. A slide marked `mask` keeps the doctor's page whole: nothing is blanked and no crop is
+     ever painted back. Every block carries a white mask over its own extent, and the reveal is the
+     mask's opacity alone - unreached 1, passed .28, current 0. A mask edge that is a few pixels out
+     only moves the boundary of a veil; it cannot delete a line or show the next one early. */
+  function maskRect(i) {
+    var segs = slide().segments;
+    var g = segs[i];
+    var r = g.rbox || (g.rects && g.rects[0]) || g.rect;
+    if (!r) return null;
+    function rb(q) { return q.rbox || (q.rects && q.rects[0]) || q.rect || null; }
+    var x0 = r[0], y0 = r[1], x1 = r[0] + r[2], y1 = r[1] + r[3];
+    for (var j = i - 1; j >= 0; j--) {
+      var q = rb(segs[j]);
+      if (q && q[1] + q[3] <= y0) { y0 = Math.min(y0, (q[1] + q[3] + y0) / 2); break; }
+    }
+    for (var k = i + 1; k < segs.length; k++) {
+      var q2 = rb(segs[k]);
+      if (q2 && q2[1] >= y1) { y1 = Math.max(y1, (q2[1] + y1) / 2); break; }
+    }
+    x0 = Math.max(0, x0 - 2); y0 = Math.max(0, y0 - 2);
+    return [x0, y0, Math.min(100, x1 + 2) - x0, Math.min(100, y1 + 2) - y0];
+  }
   function applyState() {
     var segs = slide().segments;
     var i0 = 0;
+    if (slide() && slide().mask) {
+      for (var m = 0; m < segs.length; m++) {
+        var mr = maskRect(m);
+        if (!mr) continue;
+        if (!masks[m]) {
+          var mp = px(mr);
+          var d = document.createElement('div');
+          d.className = 'mask';
+          d.style.cssText = 'position:absolute;pointer-events:none;background:#fff;' +
+            'transition:opacity .18s linear;left:' + mp.x + 'px;top:' + mp.y + 'px;' +
+            'width:' + mp.w + 'px;height:' + mp.h + 'px;';
+          elems.appendChild(d);
+          masks[m] = d;
+        }
+        masks[m].style.opacity = (m > gi ? '1' : (m === gi ? '0' : '0.28'));
+      }
+    }
     for (var i = i0; i < segs.length; i++) {
       var g = segs[i];
       var rr = g.rbox ? [g.rbox] : (g.rects || (g.rect ? [g.rect] : []));
       if (!rr.length) continue;
+      if (slide() && slide().mask) continue;
       if (i <= gi) {
         if (!crops[i]) {
           var areas = rr.concat(g.reveal || []);

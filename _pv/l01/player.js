@@ -489,8 +489,9 @@
   function maskRect(i) {
     var segs = slide().segments;
     var g = segs[i];
-    var r = g.rbox || (g.rects && g.rects[0]) || g.rect;
+    var r = g.mrbox || g.rbox || (g.rects && g.rects[0]) || g.rect;
     if (!r) return null;
+    if (g.mrbox) return [r[0], r[1], r[2], r[3]];
     function rb(q) { return q.rbox || (q.rects && q.rects[0]) || q.rect || null; }
     var x0 = r[0], y0 = r[1], x1 = r[0] + r[2], y1 = r[1] + r[3];
     for (var j = i - 1; j >= 0; j--) {

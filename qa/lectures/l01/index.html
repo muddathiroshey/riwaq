@@ -341,12 +341,7 @@ html.embedded .player { flex: 1 1 auto; min-height: 0; aspect-ratio: var(--slide
     width: auto; max-width: 100%; margin-inline: auto; }
 html.embedded .stagewrap { width: 100% !important; height: 100% !important; aspect-ratio: auto !important; }
 html.embedded .caption, html.embedded .head, html.embedded .foot { display: none !important; }
-
-/* the narration line: this course ships the spoken text, so the reader can follow it
-   whether the deck is played through or stepped */
-.narr{margin:8px 2px 2px;padding:12px 16px 14px;background:var(--paper);border:1px solid var(--hair);border-radius:12px}
-.narr .tag{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--accent)}
-.narr .ntext{margin:0;font-size:15.5px;line-height:1.95;color:var(--ink);min-height:3.9em;max-height:11em;overflow:auto}
+.caption{display:none!important}
 </style>
 
 <style>
@@ -484,7 +479,6 @@ html.fs .stagewrap, html.fs.embedded .stagewrap { height: auto !important; min-h
         <div class="caption">
             <p class="meta" id="capMeta"></p>
         </div>
-        <div class="narr" id="narr"><p class="tag">الشرح</p><p class="ntext" id="narrText"></p></div>
     </main>
 </div>
 <section class="recapnote" id="recapnote" hidden>
@@ -497,28 +491,8 @@ if(!n||!m)return;var f=function(){n.hidden=!/ · R0[1-5]$/.test(m.textContent.tr
 new MutationObserver(f).observe(m,{childList:true,characterData:true,subtree:true});f();})();
 </script>
 <p class="foot" id="foot">شرح Instinct · آخر تحديث ٢٩/١٢/٢٠٢٦</p>
-<script>
-(function(){
-  var m=document.getElementById('capMeta'), t=document.getElementById('narrText');
-  if(!m||!t) return;
-  var last=null;
-  function upd(){
-    try{
-      var M=window.CH1_MANIFEST||{};
-      var st=window.__ch1&&window.__ch1.state?window.__ch1.state():null;
-      if(!st||st.branch) return;
-      var sl=(M.slides||[])[st.si]; if(!sl) return;
-      var g=sl.segments[st.gi]; if(!g||!g.text) return;
-      if(g.id===last) return;
-      last=g.id; t.textContent=g.text; t.scrollTop=0;
-    }catch(e){}
-  }
-  new MutationObserver(upd).observe(m,{childList:true,characterData:true,subtree:true});
-  setInterval(upd,400); upd();
-})();
-</script>
 <audio id="aud" preload="auto"></audio>
-<script src="manifest.js?v=1766e623"></script>
-<script src="player.js?v=cee0a782"></script>
+<script src="manifest.js?v=67cfdc61"></script>
+<script src="player.js?v=f5f94828"></script>
 </body>
 </html>

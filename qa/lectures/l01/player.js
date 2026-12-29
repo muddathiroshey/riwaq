@@ -466,7 +466,7 @@
     var i0 = 0;
     for (var i = i0; i < segs.length; i++) {
       var g = segs[i];
-      var rr = g.rects || (g.rect ? [g.rect] : []);
+      var rr = g.rbox ? [g.rbox] : (g.rects || (g.rect ? [g.rect] : []));
       if (!rr.length) continue;
       if (i <= gi) {
         if (!crops[i]) {

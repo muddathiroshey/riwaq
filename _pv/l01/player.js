@@ -507,12 +507,12 @@
   function applyState() {
     var segs = slide().segments;
     var i0 = 0;
-    if (slide() && slide().mask) {
+    if (slide() && slide().mask) { try {
       for (var m = 0; m < segs.length; m++) {
         var mr = maskRect(m);
         if (!mr) continue;
         if (!masks[m]) {
-          var mp = px(mr);
+          var mp = { x: mr[0] / 100 * W, y: mr[1] / 100 * H, w: mr[2] / 100 * W, h: mr[3] / 100 * H };
           var d = document.createElement('div');
           d.className = 'mask';
           d.style.cssText = 'position:absolute;pointer-events:none;background:#fff;' +
@@ -523,7 +523,7 @@
         }
         masks[m].style.opacity = (m > gi ? '1' : (m === gi ? '0' : '0.28'));
       }
-    }
+    } catch (e) { window.__maskErr = String(e); } }
     for (var i = i0; i < segs.length; i++) {
       var g = segs[i];
       var rr = g.rbox ? [g.rbox] : (g.rects || (g.rect ? [g.rect] : []));

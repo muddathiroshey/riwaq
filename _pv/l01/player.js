@@ -511,7 +511,7 @@
       for (var m = 0; m < segs.length; m++) {
         var mr = maskRect(m);
         if (!mr) continue;
-        if (!masks[m]) {
+        if (!masks[m] || !masks[m].isConnected) {
           var mp = { x: mr[0] / 100 * W, y: mr[1] / 100 * H, w: mr[2] / 100 * W, h: mr[3] / 100 * H };
           var d = document.createElement('div');
           d.className = 'mask';

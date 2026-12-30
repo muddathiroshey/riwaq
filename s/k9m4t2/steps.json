@@ -1,0 +1,218 @@
+[
+ {
+  "n": 1,
+  "page": 1,
+  "seg": "S01.00",
+  "part": 1,
+  "of": 1,
+  "file": "step-01.webp"
+ },
+ {
+  "n": 2,
+  "page": 2,
+  "seg": "S02.00",
+  "part": 1,
+  "of": 3,
+  "file": "step-02.webp"
+ },
+ {
+  "n": 3,
+  "page": 2,
+  "seg": "S02.01",
+  "part": 2,
+  "of": 3,
+  "file": "step-03.webp"
+ },
+ {
+  "n": 4,
+  "page": 2,
+  "seg": "S02.02",
+  "part": 3,
+  "of": 3,
+  "file": "step-04.webp"
+ },
+ {
+  "n": 5,
+  "page": 3,
+  "seg": "S03.00",
+  "part": 1,
+  "of": 2,
+  "file": "step-05.webp"
+ },
+ {
+  "n": 6,
+  "page": 3,
+  "seg": "S03.01",
+  "part": 2,
+  "of": 2,
+  "file": "step-06.webp"
+ },
+ {
+  "n": 7,
+  "page": 4,
+  "seg": "S04.00",
+  "part": 1,
+  "of": 3,
+  "file": "step-07.webp"
+ },
+ {
+  "n": 8,
+  "page": 4,
+  "seg": "S04.01",
+  "part": 2,
+  "of": 3,
+  "file": "step-08.webp"
+ },
+ {
+  "n": 9,
+  "page": 4,
+  "seg": "S04.02",
+  "part": 3,
+  "of": 3,
+  "file": "step-09.webp"
+ },
+ {
+  "n": 10,
+  "page": 5,
+  "seg": "S05.00",
+  "part": 1,
+  "of": 1,
+  "file": "step-10.webp"
+ },
+ {
+  "n": 11,
+  "page": 6,
+  "seg": "S06.00",
+  "part": 1,
+  "of": 2,
+  "file": "step-11.webp"
+ },
+ {
+  "n": 12,
+  "page": 6,
+  "seg": "S06.01",
+  "part": 2,
+  "of": 2,
+  "file": "step-12.webp"
+ },
+ {
+  "n": 13,
+  "page": 7,
+  "seg": "S07.00",
+  "part": 1,
+  "of": 4,
+  "file": "step-13.webp"
+ },
+ {
+  "n": 14,
+  "page": 7,
+  "seg": "S07.01",
+  "part": 2,
+  "of": 4,
+  "file": "step-14.webp"
+ },
+ {
+  "n": 15,
+  "page": 7,
+  "seg": "S07.02",
+  "part": 3,
+  "of": 4,
+  "file": "step-15.webp"
+ },
+ {
+  "n": 16,
+  "page": 7,
+  "seg": "S07.03",
+  "part": 4,
+  "of": 4,
+  "file": "step-16.webp"
+ },
+ {
+  "n": 17,
+  "page": 8,
+  "seg": "S08.00",
+  "part": 1,
+  "of": 2,
+  "file": "step-17.webp"
+ },
+ {
+  "n": 18,
+  "page": 8,
+  "seg": "S08.01",
+  "part": 2,
+  "of": 2,
+  "file": "step-18.webp"
+ },
+ {
+  "n": 19,
+  "page": 9,
+  "seg": "S09.00",
+  "part": 1,
+  "of": 1,
+  "file": "step-19.webp"
+ },
+ {
+  "n": 20,
+  "page": 10,
+  "seg": "S10.00",
+  "part": 1,
+  "of": 5,
+  "file": "step-20.webp"
+ },
+ {
+  "n": 21,
+  "page": 10,
+  "seg": "S10.01",
+  "part": 2,
+  "of": 5,
+  "file": "step-21.webp"
+ },
+ {
+  "n": 22,
+  "page": 10,
+  "seg": "S10.02",
+  "part": 3,
+  "of": 5,
+  "file": "step-22.webp"
+ },
+ {
+  "n": 23,
+  "page": 10,
+  "seg": "S10.03",
+  "part": 4,
+  "of": 5,
+  "file": "step-23.webp"
+ },
+ {
+  "n": 24,
+  "page": 10,
+  "seg": "S10.04",
+  "part": 5,
+  "of": 5,
+  "file": "step-24.webp"
+ },
+ {
+  "n": 25,
+  "page": 11,
+  "seg": "S11.00",
+  "part": 1,
+  "of": 3,
+  "file": "step-25.webp"
+ },
+ {
+  "n": 26,
+  "page": 11,
+  "seg": "S11.01",
+  "part": 2,
+  "of": 3,
+  "file": "step-26.webp"
+ },
+ {
+  "n": 27,
+  "page": 11,
+  "seg": "S11.02",
+  "part": 3,
+  "of": 3,
+  "file": "step-27.webp"
+ }
+]

@@ -48,7 +48,7 @@ window.CH1_MANIFEST ={
    "title": "Big Data Technologies",
    "label": "Big Data Technologies",
    "note": "",
-   "rail": "Big Data Technologies",
+   "rail": "1",
    "image": "slides/slide-001.webp",
    "plate": "slides/plate-001.webp",
    "segments": [
@@ -135,7 +135,7 @@ window.CH1_MANIFEST ={
    "title": "المقدمة",
    "label": "المقدمة",
    "note": "",
-   "rail": "المقدمة",
+   "rail": "مقدمة",
    "image": "slides/slide-002.webp",
    "plate": "slides/plate-002.webp",
    "segments": [
@@ -157,7 +157,7 @@ window.CH1_MANIFEST ={
    "title": "Reading Data in MapReduce",
    "label": "Reading Data in MapReduce",
    "note": "",
-   "rail": "Reading Data in MapReduce",
+   "rail": "2",
    "image": "slides/slide-003.webp",
    "plate": "slides/plate-003.webp",
    "segments": [
@@ -259,7 +259,7 @@ window.CH1_MANIFEST ={
    "title": "Input Pipeline",
    "label": "Input Pipeline",
    "note": "",
-   "rail": "Input Pipeline",
+   "rail": "3",
    "image": "slides/slide-004.webp",
    "plate": "slides/plate-004.webp",
    "segments": [
@@ -331,7 +331,7 @@ window.CH1_MANIFEST ={
    "title": "InputFormat Comparison",
    "label": "InputFormat Comparison",
    "note": "",
-   "rail": "InputFormat Comparison",
+   "rail": "4",
    "image": "slides/slide-005.webp",
    "plate": "slides/plate-005.webp",
    "segments": [
@@ -433,7 +433,7 @@ window.CH1_MANIFEST ={
    "title": "TextInputFormat",
    "label": "TextInputFormat",
    "note": "",
-   "rail": "TextInputFormat",
+   "rail": "5",
    "image": "slides/slide-006.webp",
    "plate": "slides/plate-006.webp",
    "segments": [
@@ -550,7 +550,7 @@ window.CH1_MANIFEST ={
    "title": "Byte Offsets",
    "label": "Byte Offsets",
    "note": "",
-   "rail": "Byte Offsets",
+   "rail": "6",
    "image": "slides/slide-007.webp",
    "plate": "slides/plate-007.webp",
    "segments": [
@@ -682,7 +682,7 @@ window.CH1_MANIFEST ={
    "title": "Splits and HDFS Blocks",
    "label": "Splits and HDFS Blocks",
    "note": "",
-   "rail": "Splits and HDFS Blocks",
+   "rail": "7",
    "image": "slides/slide-008.webp",
    "plate": "slides/plate-008.webp",
    "segments": [
@@ -784,7 +784,7 @@ window.CH1_MANIFEST ={
    "title": "KeyValueTextInputFormat",
    "label": "KeyValueTextInputFormat",
    "note": "",
-   "rail": "KeyValueTextInputFormat",
+   "rail": "8",
    "image": "slides/slide-009.webp",
    "plate": "slides/plate-009.webp",
    "segments": [
@@ -871,7 +871,7 @@ window.CH1_MANIFEST ={
    "title": "Key and Value Separator",
    "label": "Key and Value Separator",
    "note": "",
-   "rail": "Key and Value Separator",
+   "rail": "9",
    "image": "slides/slide-010.webp",
    "plate": "slides/plate-010.webp",
    "segments": [
@@ -958,7 +958,7 @@ window.CH1_MANIFEST ={
    "title": "Text Keys",
    "label": "Text Keys",
    "note": "",
-   "rail": "Text Keys",
+   "rail": "10",
    "image": "slides/slide-011.webp",
    "plate": "slides/plate-011.webp",
    "segments": [
@@ -1075,7 +1075,7 @@ window.CH1_MANIFEST ={
    "title": "NLineInputFormat",
    "label": "NLineInputFormat",
    "note": "",
-   "rail": "NLineInputFormat",
+   "rail": "11",
    "image": "slides/slide-012.webp",
    "plate": "slides/plate-012.webp",
    "segments": [
@@ -1177,7 +1177,7 @@ window.CH1_MANIFEST ={
    "title": "Lines per Map",
    "label": "Lines per Map",
    "note": "",
-   "rail": "Lines per Map",
+   "rail": "12",
    "image": "slides/slide-013.webp",
    "plate": "slides/plate-013.webp",
    "segments": [
@@ -1309,7 +1309,7 @@ window.CH1_MANIFEST ={
    "title": "Second Mapper",
    "label": "Second Mapper",
    "note": "",
-   "rail": "Second Mapper",
+   "rail": "13",
    "image": "slides/slide-014.webp",
    "plate": "slides/plate-014.webp",
    "segments": [
@@ -1426,7 +1426,7 @@ window.CH1_MANIFEST ={
    "title": "Binary Input",
    "label": "Binary Input",
    "note": "",
-   "rail": "Binary Input",
+   "rail": "14",
    "image": "slides/slide-015.webp",
    "plate": "slides/plate-015.webp",
    "segments": [
@@ -1528,7 +1528,7 @@ window.CH1_MANIFEST ={
    "title": "SequenceFileInputFormat",
    "label": "SequenceFileInputFormat",
    "note": "",
-   "rail": "SequenceFileInputFormat",
+   "rail": "15",
    "image": "slides/slide-016.webp",
    "plate": "slides/plate-016.webp",
    "segments": [
@@ -1600,7 +1600,7 @@ window.CH1_MANIFEST ={
    "title": "Small Files in HDFS",
    "label": "Small Files in HDFS",
    "note": "",
-   "rail": "Small Files in HDFS",
+   "rail": "16",
    "image": "slides/slide-017.webp",
    "plate": "slides/plate-017.webp",
    "segments": [
@@ -1717,7 +1717,7 @@ window.CH1_MANIFEST ={
    "title": "Small Files in MapReduce",
    "label": "Small Files in MapReduce",
    "note": "",
-   "rail": "Small Files in MapReduce",
+   "rail": "17",
    "image": "slides/slide-018.webp",
    "plate": "slides/plate-018.webp",
    "segments": [
@@ -1819,7 +1819,7 @@ window.CH1_MANIFEST ={
    "title": "SequenceFile Layout",
    "label": "SequenceFile Layout",
    "note": "",
-   "rail": "SequenceFile Layout",
+   "rail": "18",
    "image": "slides/slide-019.webp",
    "plate": "slides/plate-019.webp",
    "segments": [
@@ -1891,7 +1891,7 @@ window.CH1_MANIFEST ={
    "title": "Memory Savings",
    "label": "Memory Savings",
    "note": "",
-   "rail": "Memory Savings",
+   "rail": "19",
    "image": "slides/slide-020.webp",
    "plate": "slides/plate-020.webp",
    "segments": [
@@ -1993,7 +1993,7 @@ window.CH1_MANIFEST ={
    "title": "NameNode Objects",
    "label": "NameNode Objects",
    "note": "",
-   "rail": "NameNode Objects",
+   "rail": "20",
    "image": "slides/slide-021.webp",
    "plate": "slides/plate-021.webp",
    "segments": [
@@ -2140,7 +2140,7 @@ window.CH1_MANIFEST ={
    "title": "Before and After Packing",
    "label": "Before and After Packing",
    "note": "",
-   "rail": "Before and After Packing",
+   "rail": "21",
    "image": "slides/slide-022.webp",
    "plate": "slides/plate-022.webp",
    "segments": [
@@ -2302,7 +2302,7 @@ window.CH1_MANIFEST ={
    "title": "RecordReader",
    "label": "RecordReader",
    "note": "",
-   "rail": "RecordReader",
+   "rail": "22",
    "image": "slides/slide-023.webp",
    "plate": "slides/plate-023.webp",
    "segments": [
@@ -2449,7 +2449,7 @@ window.CH1_MANIFEST ={
    "title": "Word Count Mapper",
    "label": "Word Count Mapper",
    "note": "",
-   "rail": "Word Count Mapper",
+   "rail": "23",
    "image": "slides/slide-024.webp",
    "plate": "slides/plate-024.webp",
    "segments": [
@@ -2596,7 +2596,7 @@ window.CH1_MANIFEST ={
    "title": "Mapper Type Parameters",
    "label": "Mapper Type Parameters",
    "note": "",
-   "rail": "Mapper Type Parameters",
+   "rail": "24",
    "image": "slides/slide-025.webp",
    "plate": "slides/plate-025.webp",
    "segments": [
@@ -2653,7 +2653,7 @@ window.CH1_MANIFEST ={
    "title": "Word Count Reducer",
    "label": "Word Count Reducer",
    "note": "",
-   "rail": "Word Count Reducer",
+   "rail": "25",
    "image": "slides/slide-026.webp",
    "plate": "slides/plate-026.webp",
    "segments": [
@@ -2785,7 +2785,7 @@ window.CH1_MANIFEST ={
    "title": "Reducer Type Parameters",
    "label": "Reducer Type Parameters",
    "note": "",
-   "rail": "Reducer Type Parameters",
+   "rail": "26",
    "image": "slides/slide-027.webp",
    "plate": "slides/plate-027.webp",
    "segments": [
@@ -2857,7 +2857,7 @@ window.CH1_MANIFEST ={
    "title": "Word Count Driver",
    "label": "Word Count Driver",
    "note": "",
-   "rail": "Word Count Driver",
+   "rail": "27",
    "image": "slides/slide-028.webp",
    "plate": "slides/plate-028.webp",
    "segments": [
@@ -3034,7 +3034,7 @@ window.CH1_MANIFEST ={
    "title": "Map and Reduce Output Types",
    "label": "Map and Reduce Output Types",
    "note": "",
-   "rail": "Map and Reduce Output Types",
+   "rail": "28",
    "image": "slides/slide-029.webp",
    "plate": "slides/plate-029.webp",
    "segments": [
@@ -3091,7 +3091,7 @@ window.CH1_MANIFEST ={
    "title": "Serialization and Deserialization",
    "label": "Serialization and Deserialization",
    "note": "",
-   "rail": "Serialization and Deserialization",
+   "rail": "29",
    "image": "slides/slide-030.webp",
    "plate": "slides/plate-030.webp",
    "segments": [
@@ -3178,7 +3178,7 @@ window.CH1_MANIFEST ={
    "title": "Writable Types",
    "label": "Writable Types",
    "note": "",
-   "rail": "Writable Types",
+   "rail": "30",
    "image": "slides/slide-031.webp",
    "plate": "slides/plate-031.webp",
    "segments": [
@@ -3235,7 +3235,7 @@ window.CH1_MANIFEST ={
    "title": "When to Use Hadoop",
    "label": "When to Use Hadoop",
    "note": "",
-   "rail": "When to Use Hadoop",
+   "rail": "31",
    "image": "slides/slide-032.webp",
    "plate": "slides/plate-032.webp",
    "segments": [
@@ -3412,7 +3412,7 @@ window.CH1_MANIFEST ={
    "title": "Website Access Log",
    "label": "Website Access Log",
    "note": "",
-   "rail": "Website Access Log",
+   "rail": "32",
    "image": "slides/slide-033.webp",
    "plate": "slides/plate-033.webp",
    "segments": [
@@ -3529,7 +3529,7 @@ window.CH1_MANIFEST ={
    "title": "InputFormat in the Driver",
    "label": "InputFormat in the Driver",
    "note": "",
-   "rail": "InputFormat in the Driver",
+   "rail": "33",
    "image": "slides/slide-034.webp",
    "plate": "slides/plate-034.webp",
    "segments": [
@@ -3616,7 +3616,7 @@ window.CH1_MANIFEST ={
    "title": "Creating Input Splits",
    "label": "Creating Input Splits",
    "note": "",
-   "rail": "Creating Input Splits",
+   "rail": "34",
    "image": "slides/slide-035.webp",
    "plate": "slides/plate-035.webp",
    "segments": [
@@ -3733,7 +3733,7 @@ window.CH1_MANIFEST ={
    "title": "Data Across Blocks",
    "label": "Data Across Blocks",
    "note": "",
-   "rail": "Data Across Blocks",
+   "rail": "35",
    "image": "slides/slide-036.webp",
    "plate": "slides/plate-036.webp",
    "segments": [
@@ -3835,7 +3835,7 @@ window.CH1_MANIFEST ={
    "title": "LineRecordReader",
    "label": "LineRecordReader",
    "note": "",
-   "rail": "LineRecordReader",
+   "rail": "36",
    "image": "slides/slide-037.webp",
    "plate": "slides/plate-037.webp",
    "segments": [
@@ -4042,7 +4042,7 @@ window.CH1_MANIFEST ={
    "title": "Mapper 1 at the Boundary",
    "label": "Mapper 1 at the Boundary",
    "note": "",
-   "rail": "Mapper 1 at the Boundary",
+   "rail": "37",
    "image": "slides/slide-038.webp",
    "plate": "slides/plate-038.webp",
    "segments": [
@@ -4219,7 +4219,7 @@ window.CH1_MANIFEST ={
    "title": "Mapper 2 and Network Cost",
    "label": "Mapper 2 and Network Cost",
    "note": "",
-   "rail": "Mapper 2 and Network Cost",
+   "rail": "38",
    "image": "slides/slide-039.webp",
    "plate": "slides/plate-039.webp",
    "segments": [
@@ -4381,7 +4381,7 @@ window.CH1_MANIFEST ={
    "title": "TrafficMapper",
    "label": "TrafficMapper",
    "note": "",
-   "rail": "TrafficMapper",
+   "rail": "39",
    "image": "slides/slide-040.webp",
    "plate": "slides/plate-040.webp",
    "segments": [
@@ -4513,7 +4513,7 @@ window.CH1_MANIFEST ={
    "title": "PageViewReducer",
    "label": "PageViewReducer",
    "note": "",
-   "rail": "PageViewReducer",
+   "rail": "40",
    "image": "slides/slide-041.webp",
    "plate": "slides/plate-041.webp",
    "segments": [
@@ -4660,7 +4660,7 @@ window.CH1_MANIFEST ={
    "title": "Pipeline Summary",
    "label": "Pipeline Summary",
    "note": "",
-   "rail": "Pipeline Summary",
+   "rail": "41",
    "image": "slides/slide-042.webp",
    "plate": "slides/plate-042.webp",
    "segments": [
@@ -4792,7 +4792,7 @@ window.CH1_MANIFEST ={
    "title": "Automatic Boundary Handling",
    "label": "Automatic Boundary Handling",
    "note": "",
-   "rail": "Automatic Boundary Handling",
+   "rail": "42",
    "image": "slides/slide-043.webp",
    "plate": "slides/plate-043.webp",
    "segments": [
@@ -4909,7 +4909,7 @@ window.CH1_MANIFEST ={
    "title": "الخلاصة — إزاي البيانات بتوصل للمابر",
    "label": "الخلاصة — إزاي البيانات بتوصل للمابر",
    "note": "",
-   "rail": "الخلاصة — إزاي البيانات بتوصل للمابر",
+   "rail": "ملخص",
    "image": "slides/slide-044.webp",
    "plate": "slides/slide-044.webp",
    "segments": [
@@ -4931,7 +4931,7 @@ window.CH1_MANIFEST ={
    "title": "الخلاصة — أربع صيغ، ومشكلة واحدة اتحلّت",
    "label": "الخلاصة — أربع صيغ، ومشكلة واحدة اتحلّت",
    "note": "",
-   "rail": "الخلاصة — أربع صيغ، ومشكلة واحدة اتحلّت",
+   "rail": "ملخص",
    "image": "slides/slide-045.webp",
    "plate": "slides/slide-045.webp",
    "segments": [
@@ -4953,7 +4953,7 @@ window.CH1_MANIFEST ={
    "title": "الخلاصة — موقع المحاضرة على الخريطة",
    "label": "الخلاصة — موقع المحاضرة على الخريطة",
    "note": "",
-   "rail": "الخلاصة — موقع المحاضرة على الخريطة",
+   "rail": "ملخص",
    "image": "slides/slide-046.webp",
    "plate": "slides/slide-046.webp",
    "segments": [

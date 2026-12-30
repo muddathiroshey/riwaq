@@ -56,7 +56,7 @@ window.CH1_MANIFEST ={
    "title": "Big Data Technologies",
    "label": "Big Data Technologies",
    "note": "",
-   "rail": "Big Data Technologies",
+   "rail": "1",
    "image": "slides/slide-001.webp",
    "plate": "slides/plate-001.webp",
    "segments": [
@@ -143,7 +143,7 @@ window.CH1_MANIFEST ={
    "title": "المقدمة",
    "label": "المقدمة",
    "note": "",
-   "rail": "المقدمة",
+   "rail": "مقدمة",
    "image": "slides/slide-002.webp",
    "plate": "slides/plate-002.webp",
    "segments": [
@@ -165,7 +165,7 @@ window.CH1_MANIFEST ={
    "title": "Origins of Apache Hive",
    "label": "Origins of Apache Hive",
    "note": "",
-   "rail": "Origins of Apache Hive",
+   "rail": "2",
    "image": "slides/slide-003.webp",
    "plate": "slides/plate-003.webp",
    "segments": [
@@ -237,7 +237,7 @@ window.CH1_MANIFEST ={
    "title": "SQL for Analysts",
    "label": "SQL for Analysts",
    "note": "",
-   "rail": "SQL for Analysts",
+   "rail": "3",
    "image": "slides/slide-004.webp",
    "plate": "slides/plate-004.webp",
    "segments": [
@@ -309,7 +309,7 @@ window.CH1_MANIFEST ={
    "title": "Hive vs Traditional Databases",
    "label": "Hive vs Traditional Databases",
    "note": "",
-   "rail": "Hive vs Traditional Databases",
+   "rail": "4",
    "image": "slides/slide-005.webp",
    "plate": "slides/plate-005.webp",
    "segments": [
@@ -471,7 +471,7 @@ window.CH1_MANIFEST ={
    "title": "Schema on Write and Read",
    "label": "Schema on Write and Read",
    "note": "",
-   "rail": "Schema on Write and Read",
+   "rail": "5",
    "image": "slides/slide-006.webp",
    "plate": "slides/plate-006.webp",
    "segments": [
@@ -528,7 +528,7 @@ window.CH1_MANIFEST ={
    "title": "Schema Trade-offs",
    "label": "Schema Trade-offs",
    "note": "",
-   "rail": "Schema Trade-offs",
+   "rail": "6",
    "image": "slides/slide-007.webp",
    "plate": "slides/plate-007.webp",
    "segments": [
@@ -630,7 +630,7 @@ window.CH1_MANIFEST ={
    "title": "Updates, Transactions and Indexes",
    "label": "Updates, Transactions and Indexes",
    "note": "",
-   "rail": "Updates, Transactions and Indexes",
+   "rail": "7",
    "image": "slides/slide-008.webp",
    "plate": "slides/plate-008.webp",
    "segments": [
@@ -717,7 +717,7 @@ window.CH1_MANIFEST ={
    "title": "Delta Files and Indexes",
    "label": "Delta Files and Indexes",
    "note": "",
-   "rail": "Delta Files and Indexes",
+   "rail": "8",
    "image": "slides/slide-009.webp",
    "plate": "slides/plate-009.webp",
    "segments": [
@@ -804,7 +804,7 @@ window.CH1_MANIFEST ={
    "title": "Granularity of Changes",
    "label": "Granularity of Changes",
    "note": "",
-   "rail": "Granularity of Changes",
+   "rail": "9",
    "image": "slides/slide-010.webp",
    "plate": "slides/plate-010.webp",
    "segments": [
@@ -891,7 +891,7 @@ window.CH1_MANIFEST ={
    "title": "Coarse-Grained Updates",
    "label": "Coarse-Grained Updates",
    "note": "",
-   "rail": "Coarse-Grained Updates",
+   "rail": "10",
    "image": "slides/slide-011.webp",
    "plate": "slides/plate-011.webp",
    "segments": [
@@ -993,7 +993,7 @@ window.CH1_MANIFEST ={
    "title": "Rewrite Limitations",
    "label": "Rewrite Limitations",
    "note": "",
-   "rail": "Rewrite Limitations",
+   "rail": "11",
    "image": "slides/slide-012.webp",
    "plate": "slides/plate-012.webp",
    "segments": [
@@ -1095,7 +1095,7 @@ window.CH1_MANIFEST ={
    "title": "Fine-Grained Updates",
    "label": "Fine-Grained Updates",
    "note": "",
-   "rail": "Fine-Grained Updates",
+   "rail": "12",
    "image": "slides/slide-013.webp",
    "plate": "slides/plate-013.webp",
    "segments": [
@@ -1197,7 +1197,7 @@ window.CH1_MANIFEST ={
    "title": "Transactional Tables and ORC",
    "label": "Transactional Tables and ORC",
    "note": "",
-   "rail": "Transactional Tables and ORC",
+   "rail": "13",
    "image": "slides/slide-014.webp",
    "plate": "slides/plate-014.webp",
    "segments": [
@@ -1299,7 +1299,7 @@ window.CH1_MANIFEST ={
    "title": "Update Strategies Compared",
    "label": "Update Strategies Compared",
    "note": "",
-   "rail": "Update Strategies Compared",
+   "rail": "14",
    "image": "slides/slide-015.webp",
    "plate": "slides/plate-015.webp",
    "segments": [
@@ -1446,7 +1446,7 @@ window.CH1_MANIFEST ={
    "title": "Why Updates Are Hard",
    "label": "Why Updates Are Hard",
    "note": "",
-   "rail": "Why Updates Are Hard",
+   "rail": "15",
    "image": "slides/slide-016.webp",
    "plate": "slides/plate-016.webp",
    "segments": [
@@ -1533,7 +1533,7 @@ window.CH1_MANIFEST ={
    "title": "Two Update Strategies",
    "label": "Two Update Strategies",
    "note": "",
-   "rail": "Two Update Strategies",
+   "rail": "16",
    "image": "slides/slide-017.webp",
    "plate": "slides/plate-017.webp",
    "segments": [
@@ -1650,7 +1650,7 @@ window.CH1_MANIFEST ={
    "title": "Sales Data",
    "label": "Sales Data",
    "note": "",
-   "rail": "Sales Data",
+   "rail": "17",
    "image": "slides/slide-018.webp",
    "plate": "slides/plate-018.webp",
    "segments": [
@@ -1812,7 +1812,7 @@ window.CH1_MANIFEST ={
    "title": "INSERT OVERWRITE",
    "label": "INSERT OVERWRITE",
    "note": "",
-   "rail": "INSERT OVERWRITE",
+   "rail": "18",
    "image": "slides/slide-019.webp",
    "plate": "slides/plate-019.webp",
    "segments": [
@@ -1944,7 +1944,7 @@ window.CH1_MANIFEST ={
    "title": "Rewrite Execution",
    "label": "Rewrite Execution",
    "note": "",
-   "rail": "Rewrite Execution",
+   "rail": "19",
    "image": "slides/slide-020.webp",
    "plate": "slides/plate-020.webp",
    "segments": [
@@ -2076,7 +2076,7 @@ window.CH1_MANIFEST ={
    "title": "Rewritten Sales Table",
    "label": "Rewritten Sales Table",
    "note": "",
-   "rail": "Rewritten Sales Table",
+   "rail": "20",
    "image": "slides/slide-021.webp",
    "plate": "slides/plate-021.webp",
    "segments": [
@@ -2223,7 +2223,7 @@ window.CH1_MANIFEST ={
    "title": "Delta File Strategy",
    "label": "Delta File Strategy",
    "note": "",
-   "rail": "Delta File Strategy",
+   "rail": "21",
    "image": "slides/slide-022.webp",
    "plate": "slides/plate-022.webp",
    "segments": [
@@ -2325,7 +2325,7 @@ window.CH1_MANIFEST ={
    "title": "UPDATE and DELETE",
    "label": "UPDATE and DELETE",
    "note": "",
-   "rail": "UPDATE and DELETE",
+   "rail": "22",
    "image": "slides/slide-023.webp",
    "plate": "slides/plate-023.webp",
    "segments": [
@@ -2442,7 +2442,7 @@ window.CH1_MANIFEST ={
    "title": "UPDATE Execution",
    "label": "UPDATE Execution",
    "note": "",
-   "rail": "UPDATE Execution",
+   "rail": "23",
    "image": "slides/slide-024.webp",
    "plate": "slides/plate-024.webp",
    "segments": [
@@ -2559,7 +2559,7 @@ window.CH1_MANIFEST ={
    "title": "ROW__ID",
    "label": "ROW__ID",
    "note": "",
-   "rail": "ROW__ID",
+   "rail": "24",
    "image": "slides/slide-025.webp",
    "plate": "slides/plate-025.webp",
    "segments": [
@@ -2646,7 +2646,7 @@ window.CH1_MANIFEST ={
    "title": "Files on Disk",
    "label": "Files on Disk",
    "note": "",
-   "rail": "Files on Disk",
+   "rail": "25",
    "image": "slides/slide-026.webp",
    "plate": "slides/plate-026.webp",
    "segments": [
@@ -2763,7 +2763,7 @@ window.CH1_MANIFEST ={
    "title": "Reading and Compaction",
    "label": "Reading and Compaction",
    "note": "",
-   "rail": "Reading and Compaction",
+   "rail": "26",
    "image": "slides/slide-027.webp",
    "plate": "slides/plate-027.webp",
    "segments": [
@@ -2925,7 +2925,7 @@ window.CH1_MANIFEST ={
    "title": "Transactional Sales Result",
    "label": "Transactional Sales Result",
    "note": "",
-   "rail": "Transactional Sales Result",
+   "rail": "27",
    "image": "slides/slide-028.webp",
    "plate": "slides/plate-028.webp",
    "segments": [
@@ -3072,7 +3072,7 @@ window.CH1_MANIFEST ={
    "title": "Compaction and Locking",
    "label": "Compaction and Locking",
    "note": "",
-   "rail": "Compaction and Locking",
+   "rail": "28",
    "image": "slides/slide-029.webp",
    "plate": "slides/plate-029.webp",
    "segments": [
@@ -3234,7 +3234,7 @@ window.CH1_MANIFEST ={
    "title": "Strategy Comparison",
    "label": "Strategy Comparison",
    "note": "",
-   "rail": "Strategy Comparison",
+   "rail": "29",
    "image": "slides/slide-030.webp",
    "plate": "slides/plate-030.webp",
    "segments": [
@@ -3366,7 +3366,7 @@ window.CH1_MANIFEST ={
    "title": "Cloudera Impala",
    "label": "Cloudera Impala",
    "note": "",
-   "rail": "Cloudera Impala",
+   "rail": "30",
    "image": "slides/slide-031.webp",
    "plate": "slides/plate-031.webp",
    "segments": [
@@ -3453,7 +3453,7 @@ window.CH1_MANIFEST ={
    "title": "Presto, Drill, Spark SQL and Phoenix",
    "label": "Presto, Drill, Spark SQL and Phoenix",
    "note": "",
-   "rail": "Presto, Drill, Spark SQL and Phoenix",
+   "rail": "31",
    "image": "slides/slide-032.webp",
    "plate": "slides/plate-032.webp",
    "segments": [
@@ -3555,7 +3555,7 @@ window.CH1_MANIFEST ={
    "title": "Hive on Spark vs Spark SQL",
    "label": "Hive on Spark vs Spark SQL",
    "note": "",
-   "rail": "Hive on Spark vs Spark SQL",
+   "rail": "32",
    "image": "slides/slide-033.webp",
    "plate": "slides/plate-033.webp",
    "segments": [
@@ -3627,7 +3627,7 @@ window.CH1_MANIFEST ={
    "title": "Hive Architecture",
    "label": "Hive Architecture",
    "note": "",
-   "rail": "Hive Architecture",
+   "rail": "33",
    "image": "slides/slide-034.webp",
    "plate": "slides/plate-034.webp",
    "segments": [
@@ -3774,7 +3774,7 @@ window.CH1_MANIFEST ={
    "title": "Thrift and JDBC Clients",
    "label": "Thrift and JDBC Clients",
    "note": "",
-   "rail": "Thrift and JDBC Clients",
+   "rail": "34",
    "image": "slides/slide-035.webp",
    "plate": "slides/plate-035.webp",
    "segments": [
@@ -3861,7 +3861,7 @@ window.CH1_MANIFEST ={
    "title": "ODBC Clients",
    "label": "ODBC Clients",
    "note": "",
-   "rail": "ODBC Clients",
+   "rail": "35",
    "image": "slides/slide-036.webp",
    "plate": "slides/plate-036.webp",
    "segments": [
@@ -3948,7 +3948,7 @@ window.CH1_MANIFEST ={
    "title": "Hive Service Interfaces",
    "label": "Hive Service Interfaces",
    "note": "",
-   "rail": "Hive Service Interfaces",
+   "rail": "36",
    "image": "slides/slide-037.webp",
    "plate": "slides/plate-037.webp",
    "segments": [
@@ -4050,7 +4050,7 @@ window.CH1_MANIFEST ={
    "title": "HiveServer2",
    "label": "HiveServer2",
    "note": "",
-   "rail": "HiveServer2",
+   "rail": "37",
    "image": "slides/slide-038.webp",
    "plate": "slides/plate-038.webp",
    "segments": [
@@ -4152,7 +4152,7 @@ window.CH1_MANIFEST ={
    "title": "Execution Engines",
    "label": "Execution Engines",
    "note": "",
-   "rail": "Execution Engines",
+   "rail": "38",
    "image": "slides/slide-039.webp",
    "plate": "slides/plate-039.webp",
    "segments": [
@@ -4239,7 +4239,7 @@ window.CH1_MANIFEST ={
    "title": "Execution Engine Tasks",
    "label": "Execution Engine Tasks",
    "note": "",
-   "rail": "Execution Engine Tasks",
+   "rail": "39",
    "image": "slides/slide-040.webp",
    "plate": "slides/plate-040.webp",
    "segments": [
@@ -4356,7 +4356,7 @@ window.CH1_MANIFEST ={
    "title": "Driver, Compiler and Optimizer",
    "label": "Driver, Compiler and Optimizer",
    "note": "",
-   "rail": "Driver, Compiler and Optimizer",
+   "rail": "40",
    "image": "slides/slide-041.webp",
    "plate": "slides/plate-041.webp",
    "segments": [
@@ -4443,7 +4443,7 @@ window.CH1_MANIFEST ={
    "title": "Hive Metastore",
    "label": "Hive Metastore",
    "note": "",
-   "rail": "Hive Metastore",
+   "rail": "41",
    "image": "slides/slide-042.webp",
    "plate": "slides/plate-042.webp",
    "segments": [
@@ -4530,7 +4530,7 @@ window.CH1_MANIFEST ={
    "title": "Embedded Metastore",
    "label": "Embedded Metastore",
    "note": "",
-   "rail": "Embedded Metastore",
+   "rail": "42",
    "image": "slides/slide-043.webp",
    "plate": "slides/plate-043.webp",
    "segments": [
@@ -4617,7 +4617,7 @@ window.CH1_MANIFEST ={
    "title": "Local Metastore",
    "label": "Local Metastore",
    "note": "",
-   "rail": "Local Metastore",
+   "rail": "43",
    "image": "slides/slide-044.webp",
    "plate": "slides/plate-044.webp",
    "segments": [
@@ -4704,7 +4704,7 @@ window.CH1_MANIFEST ={
    "title": "Remote Metastore",
    "label": "Remote Metastore",
    "note": "",
-   "rail": "Remote Metastore",
+   "rail": "44",
    "image": "slides/slide-045.webp",
    "plate": "slides/plate-045.webp",
    "segments": [
@@ -4776,7 +4776,7 @@ window.CH1_MANIFEST ={
    "title": "Managed and External Tables",
    "label": "Managed and External Tables",
    "note": "",
-   "rail": "Managed and External Tables",
+   "rail": "45",
    "image": "slides/slide-046.webp",
    "plate": "slides/plate-046.webp",
    "segments": [
@@ -4863,7 +4863,7 @@ window.CH1_MANIFEST ={
    "title": "Loading a Managed Table",
    "label": "Loading a Managed Table",
    "note": "",
-   "rail": "Loading a Managed Table",
+   "rail": "46",
    "image": "slides/slide-047.webp",
    "plate": "slides/plate-047.webp",
    "segments": [
@@ -4950,7 +4950,7 @@ window.CH1_MANIFEST ={
    "title": "هايف: إس كيو إل فوق الملفات",
    "label": "هايف: إس كيو إل فوق الملفات",
    "note": "",
-   "rail": "هايف: إس كيو إل فوق الملفات",
+   "rail": "ملخص",
    "image": "slides/slide-048.webp",
    "plate": "slides/slide-048.webp",
    "segments": [
@@ -4972,7 +4972,7 @@ window.CH1_MANIFEST ={
    "title": "التحديثات: واسع ولا دقيق؟",
    "label": "التحديثات: واسع ولا دقيق؟",
    "note": "",
-   "rail": "التحديثات: واسع ولا دقيق؟",
+   "rail": "ملخص",
    "image": "slides/slide-049.webp",
    "plate": "slides/slide-049.webp",
    "segments": [
@@ -4994,7 +4994,7 @@ window.CH1_MANIFEST ={
    "title": "خريطة Tom White",
    "label": "خريطة Tom White",
    "note": "",
-   "rail": "خريطة Tom White",
+   "rail": "ملخص",
    "image": "slides/slide-050.webp",
    "plate": "slides/slide-050.webp",
    "segments": [

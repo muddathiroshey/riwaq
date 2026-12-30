@@ -44,7 +44,7 @@ window.CH1_MANIFEST ={
    "title": "Big Data Technologies",
    "label": "Big Data Technologies",
    "note": "",
-   "rail": "Big Data Technologies",
+   "rail": "1",
    "image": "slides/slide-001.webp",
    "plate": "slides/plate-001.webp",
    "segments": [
@@ -131,7 +131,7 @@ window.CH1_MANIFEST ={
    "title": "المقدمة",
    "label": "المقدمة",
    "note": "",
-   "rail": "المقدمة",
+   "rail": "مقدمة",
    "image": "slides/slide-002.webp",
    "plate": "slides/plate-002.webp",
    "segments": [
@@ -153,7 +153,7 @@ window.CH1_MANIFEST ={
    "title": "Side Data in MapReduce",
    "label": "Side Data in MapReduce",
    "note": "",
-   "rail": "Side Data in MapReduce",
+   "rail": "2",
    "image": "slides/slide-003.webp",
    "plate": "slides/plate-003.webp",
    "segments": [
@@ -240,7 +240,7 @@ window.CH1_MANIFEST ={
    "title": "Configuration Properties",
    "label": "Configuration Properties",
    "note": "",
-   "rail": "Configuration Properties",
+   "rail": "3",
    "image": "slides/slide-004.webp",
    "plate": "slides/plate-004.webp",
    "segments": [
@@ -342,7 +342,7 @@ window.CH1_MANIFEST ={
    "title": "Configuration Limits",
    "label": "Configuration Limits",
    "note": "",
-   "rail": "Configuration Limits",
+   "rail": "4",
    "image": "slides/slide-005.webp",
    "plate": "slides/plate-005.webp",
    "segments": [
@@ -429,7 +429,7 @@ window.CH1_MANIFEST ={
    "title": "City Filter",
    "label": "City Filter",
    "note": "",
-   "rail": "City Filter",
+   "rail": "5",
    "image": "slides/slide-006.webp",
    "plate": "slides/plate-006.webp",
    "segments": [
@@ -501,7 +501,7 @@ window.CH1_MANIFEST ={
    "title": "Input Dataset",
    "label": "Input Dataset",
    "note": "",
-   "rail": "Input Dataset",
+   "rail": "6",
    "image": "slides/slide-007.webp",
    "plate": "slides/plate-007.webp",
    "segments": [
@@ -603,7 +603,7 @@ window.CH1_MANIFEST ={
    "title": "Storing Java Objects",
    "label": "Storing Java Objects",
    "note": "",
-   "rail": "Storing Java Objects",
+   "rail": "7",
    "image": "slides/slide-008.webp",
    "plate": "slides/plate-008.webp",
    "segments": [
@@ -675,7 +675,7 @@ window.CH1_MANIFEST ={
    "title": "Driver Setup",
    "label": "Driver Setup",
    "note": "",
-   "rail": "Driver Setup",
+   "rail": "8",
    "image": "slides/slide-009.webp",
    "plate": "slides/plate-009.webp",
    "segments": [
@@ -777,7 +777,7 @@ window.CH1_MANIFEST ={
    "title": "Mapper Setup",
    "label": "Mapper Setup",
    "note": "",
-   "rail": "Mapper Setup",
+   "rail": "9",
    "image": "slides/slide-010.webp",
    "plate": "slides/plate-010.webp",
    "segments": [
@@ -849,7 +849,7 @@ window.CH1_MANIFEST ={
    "title": "Filtering Records",
    "label": "Filtering Records",
    "note": "",
-   "rail": "Filtering Records",
+   "rail": "10",
    "image": "slides/slide-011.webp",
    "plate": "slides/plate-011.webp",
    "segments": [
@@ -951,7 +951,7 @@ window.CH1_MANIFEST ={
    "title": "Driver Example",
    "label": "Driver Example",
    "note": "",
-   "rail": "Driver Example",
+   "rail": "11",
    "image": "slides/slide-012.webp",
    "plate": "slides/plate-012.webp",
    "segments": [
@@ -1068,7 +1068,7 @@ window.CH1_MANIFEST ={
    "title": "Setup Example",
    "label": "Setup Example",
    "note": "",
-   "rail": "Setup Example",
+   "rail": "12",
    "image": "slides/slide-013.webp",
    "plate": "slides/plate-013.webp",
    "segments": [
@@ -1155,7 +1155,7 @@ window.CH1_MANIFEST ={
    "title": "Map Example",
    "label": "Map Example",
    "note": "",
-   "rail": "Map Example",
+   "rail": "13",
    "image": "slides/slide-014.webp",
    "plate": "slides/plate-014.webp",
    "segments": [
@@ -1272,7 +1272,7 @@ window.CH1_MANIFEST ={
    "title": "Distributed Cache",
    "label": "Distributed Cache",
    "note": "",
-   "rail": "Distributed Cache",
+   "rail": "14",
    "image": "slides/slide-015.webp",
    "plate": "slides/plate-015.webp",
    "segments": [
@@ -1359,7 +1359,7 @@ window.CH1_MANIFEST ={
    "title": "Lookup Files",
    "label": "Lookup Files",
    "note": "",
-   "rail": "Lookup Files",
+   "rail": "15",
    "image": "slides/slide-016.webp",
    "plate": "slides/plate-016.webp",
    "segments": [
@@ -1431,7 +1431,7 @@ window.CH1_MANIFEST ={
    "title": "Localizing Files",
    "label": "Localizing Files",
    "note": "",
-   "rail": "Localizing Files",
+   "rail": "16",
    "image": "slides/slide-017.webp",
    "plate": "slides/plate-017.webp",
    "segments": [
@@ -1548,7 +1548,7 @@ window.CH1_MANIFEST ={
    "title": "Customer Spending Task",
    "label": "Customer Spending Task",
    "note": "",
-   "rail": "Customer Spending Task",
+   "rail": "17",
    "image": "slides/slide-018.webp",
    "plate": "slides/plate-018.webp",
    "segments": [
@@ -1650,7 +1650,7 @@ window.CH1_MANIFEST ={
    "title": "Customer Details",
    "label": "Customer Details",
    "note": "",
-   "rail": "Customer Details",
+   "rail": "18",
    "image": "slides/slide-019.webp",
    "plate": "slides/plate-019.webp",
    "segments": [
@@ -1797,7 +1797,7 @@ window.CH1_MANIFEST ={
    "title": "Transaction Details",
    "label": "Transaction Details",
    "note": "",
-   "rail": "Transaction Details",
+   "rail": "19",
    "image": "slides/slide-020.webp",
    "plate": "slides/plate-020.webp",
    "segments": [
@@ -1989,7 +1989,7 @@ window.CH1_MANIFEST ={
    "title": "Transaction Mapper",
    "label": "Transaction Mapper",
    "note": "",
-   "rail": "Transaction Mapper",
+   "rail": "20",
    "image": "slides/slide-021.webp",
    "plate": "slides/plate-021.webp",
    "segments": [
@@ -2121,7 +2121,7 @@ window.CH1_MANIFEST ={
    "title": "Reducer Setup and Index",
    "label": "Reducer Setup and Index",
    "note": "",
-   "rail": "Reducer Setup and Index",
+   "rail": "21",
    "image": "slides/slide-022.webp",
    "plate": "slides/plate-022.webp",
    "segments": [
@@ -2298,7 +2298,7 @@ window.CH1_MANIFEST ={
    "title": "Reducer Aggregation",
    "label": "Reducer Aggregation",
    "note": "",
-   "rail": "Reducer Aggregation",
+   "rail": "22",
    "image": "slides/slide-023.webp",
    "plate": "slides/plate-023.webp",
    "segments": [
@@ -2415,7 +2415,7 @@ window.CH1_MANIFEST ={
    "title": "Setup and File Lifetime",
    "label": "Setup and File Lifetime",
    "note": "",
-   "rail": "Setup and File Lifetime",
+   "rail": "23",
    "image": "slides/slide-024.webp",
    "plate": "slides/plate-024.webp",
    "segments": [
@@ -2502,7 +2502,7 @@ window.CH1_MANIFEST ={
    "title": "Distributed Cache Driver",
    "label": "Distributed Cache Driver",
    "note": "",
-   "rail": "Distributed Cache Driver",
+   "rail": "24",
    "image": "slides/slide-025.webp",
    "plate": "slides/plate-025.webp",
    "segments": [
@@ -2664,7 +2664,7 @@ window.CH1_MANIFEST ={
    "title": "Map-Side and Reduce-Side Joins",
    "label": "Map-Side and Reduce-Side Joins",
    "note": "",
-   "rail": "Map-Side and Reduce-Side Joins",
+   "rail": "25",
    "image": "slides/slide-026.webp",
    "plate": "slides/plate-026.webp",
    "segments": [
@@ -2736,7 +2736,7 @@ window.CH1_MANIFEST ={
    "title": "Join Requirements",
    "label": "Join Requirements",
    "note": "",
-   "rail": "Join Requirements",
+   "rail": "26",
    "image": "slides/slide-027.webp",
    "plate": "slides/plate-027.webp",
    "segments": [
@@ -2808,7 +2808,7 @@ window.CH1_MANIFEST ={
    "title": "Reduce Join",
    "label": "Reduce Join",
    "note": "",
-   "rail": "Reduce Join",
+   "rail": "27",
    "image": "slides/slide-028.webp",
    "plate": "slides/plate-028.webp",
    "segments": [
@@ -2895,7 +2895,7 @@ window.CH1_MANIFEST ={
    "title": "Reduce Join Steps",
    "label": "Reduce Join Steps",
    "note": "",
-   "rail": "Reduce Join Steps",
+   "rail": "28",
    "image": "slides/slide-029.webp",
    "plate": "slides/plate-029.webp",
    "segments": [
@@ -3012,7 +3012,7 @@ window.CH1_MANIFEST ={
    "title": "Customer Join Task",
    "label": "Customer Join Task",
    "note": "",
-   "rail": "Customer Join Task",
+   "rail": "29",
    "image": "slides/slide-030.webp",
    "plate": "slides/plate-030.webp",
    "segments": [
@@ -3114,7 +3114,7 @@ window.CH1_MANIFEST ={
    "title": "Customer Mapper",
    "label": "Customer Mapper",
    "note": "",
-   "rail": "Customer Mapper",
+   "rail": "30",
    "image": "slides/slide-031.webp",
    "plate": "slides/plate-031.webp",
    "segments": [
@@ -3246,7 +3246,7 @@ window.CH1_MANIFEST ={
    "title": "Transaction Mapper for Join",
    "label": "Transaction Mapper for Join",
    "note": "",
-   "rail": "Transaction Mapper for Join",
+   "rail": "31",
    "image": "slides/slide-032.webp",
    "plate": "slides/plate-032.webp",
    "segments": [
@@ -3378,7 +3378,7 @@ window.CH1_MANIFEST ={
    "title": "Tagged Mapper Output",
    "label": "Tagged Mapper Output",
    "note": "",
-   "rail": "Tagged Mapper Output",
+   "rail": "32",
    "image": "slides/slide-033.webp",
    "plate": "slides/plate-033.webp",
    "segments": [
@@ -3495,7 +3495,7 @@ window.CH1_MANIFEST ={
    "title": "Join Reducer",
    "label": "Join Reducer",
    "note": "",
-   "rail": "Join Reducer",
+   "rail": "33",
    "image": "slides/slide-034.webp",
    "plate": "slides/plate-034.webp",
    "segments": [
@@ -3657,7 +3657,7 @@ window.CH1_MANIFEST ={
    "title": "MultipleInputs Driver",
    "label": "MultipleInputs Driver",
    "note": "",
-   "rail": "MultipleInputs Driver",
+   "rail": "34",
    "image": "slides/slide-035.webp",
    "plate": "slides/plate-035.webp",
    "segments": [
@@ -3834,7 +3834,7 @@ window.CH1_MANIFEST ={
    "title": "بيانات زيادة، وطريقين توصّلها",
    "label": "بيانات زيادة، وطريقين توصّلها",
    "note": "",
-   "rail": "بيانات زيادة، وطريقين توصّلها",
+   "rail": "ملخص",
    "image": "slides/slide-036.webp",
    "plate": "slides/slide-036.webp",
    "segments": [
@@ -3856,7 +3856,7 @@ window.CH1_MANIFEST ={
    "title": "الربط بيتحسم عند الريديُوسر",
    "label": "الربط بيتحسم عند الريديُوسر",
    "note": "",
-   "rail": "الربط بيتحسم عند الريديُوسر",
+   "rail": "ملخص",
    "image": "slides/slide-037.webp",
    "plate": "slides/slide-037.webp",
    "segments": [
@@ -3878,7 +3878,7 @@ window.CH1_MANIFEST ={
    "title": "خريطة Tom White",
    "label": "خريطة Tom White",
    "note": "",
-   "rail": "خريطة Tom White",
+   "rail": "ملخص",
    "image": "slides/slide-038.webp",
    "plate": "slides/slide-038.webp",
    "segments": [

@@ -52,7 +52,7 @@ window.CH1_MANIFEST ={
    "title": "Big Data Technologies",
    "label": "Big Data Technologies",
    "note": "",
-   "rail": "Big Data Technologies",
+   "rail": "1",
    "image": "slides/slide-001.webp",
    "plate": "slides/plate-001.webp",
    "segments": [
@@ -139,7 +139,7 @@ window.CH1_MANIFEST ={
    "title": "المقدمة",
    "label": "المقدمة",
    "note": "",
-   "rail": "المقدمة",
+   "rail": "مقدمة",
    "image": "slides/slide-002.webp",
    "plate": "slides/plate-002.webp",
    "segments": [
@@ -161,7 +161,7 @@ window.CH1_MANIFEST ={
    "title": "Hadoop Components",
    "label": "Hadoop Components",
    "note": "",
-   "rail": "Hadoop Components",
+   "rail": "2",
    "image": "slides/slide-003.webp",
    "plate": "slides/plate-003.webp",
    "segments": [
@@ -248,7 +248,7 @@ window.CH1_MANIFEST ={
    "title": "Large Files and Streaming",
    "label": "Large Files and Streaming",
    "note": "",
-   "rail": "Large Files and Streaming",
+   "rail": "3",
    "image": "slides/slide-004.webp",
    "plate": "slides/plate-004.webp",
    "segments": [
@@ -350,7 +350,7 @@ window.CH1_MANIFEST ={
    "title": "Commodity Hardware",
    "label": "Commodity Hardware",
    "note": "",
-   "rail": "Commodity Hardware",
+   "rail": "4",
    "image": "slides/slide-005.webp",
    "plate": "slides/plate-005.webp",
    "segments": [
@@ -422,7 +422,7 @@ window.CH1_MANIFEST ={
    "title": "HDFS Limitations",
    "label": "HDFS Limitations",
    "note": "",
-   "rail": "HDFS Limitations",
+   "rail": "5",
    "image": "slides/slide-006.webp",
    "plate": "slides/plate-006.webp",
    "segments": [
@@ -509,7 +509,7 @@ window.CH1_MANIFEST ={
    "title": "NameNodes and DataNodes",
    "label": "NameNodes and DataNodes",
    "note": "",
-   "rail": "NameNodes and DataNodes",
+   "rail": "6",
    "image": "slides/slide-007.webp",
    "plate": "slides/plate-007.webp",
    "segments": [
@@ -626,7 +626,7 @@ window.CH1_MANIFEST ={
    "title": "Blocks and Replicas",
    "label": "Blocks and Replicas",
    "note": "",
-   "rail": "Blocks and Replicas",
+   "rail": "7",
    "image": "slides/slide-008.webp",
    "plate": "slides/plate-008.webp",
    "segments": [
@@ -698,7 +698,7 @@ window.CH1_MANIFEST ={
    "title": "YARN",
    "label": "YARN",
    "note": "",
-   "rail": "YARN",
+   "rail": "8",
    "image": "slides/slide-009.webp",
    "plate": "slides/plate-009.webp",
    "segments": [
@@ -770,7 +770,7 @@ window.CH1_MANIFEST ={
    "title": "Cluster Layers",
    "label": "Cluster Layers",
    "note": "",
-   "rail": "Cluster Layers",
+   "rail": "9",
    "image": "slides/slide-010.webp",
    "plate": "slides/plate-010.webp",
    "segments": [
@@ -842,7 +842,7 @@ window.CH1_MANIFEST ={
    "title": "YARN Applications",
    "label": "YARN Applications",
    "note": "",
-   "rail": "YARN Applications",
+   "rail": "10",
    "image": "slides/slide-011.webp",
    "plate": "slides/plate-011.webp",
    "segments": [
@@ -884,7 +884,7 @@ window.CH1_MANIFEST ={
    "title": "YARN Architecture",
    "label": "YARN Architecture",
    "note": "",
-   "rail": "YARN Architecture",
+   "rail": "11",
    "image": "slides/slide-012.webp",
    "plate": "slides/plate-012.webp",
    "segments": [
@@ -1046,7 +1046,7 @@ window.CH1_MANIFEST ={
    "title": "Resource Manager",
    "label": "Resource Manager",
    "note": "",
-   "rail": "Resource Manager",
+   "rail": "12",
    "image": "slides/slide-013.webp",
    "plate": "slides/plate-013.webp",
    "segments": [
@@ -1148,7 +1148,7 @@ window.CH1_MANIFEST ={
    "title": "Resource Manager Duties",
    "label": "Resource Manager Duties",
    "note": "",
-   "rail": "Resource Manager Duties",
+   "rail": "13",
    "image": "slides/slide-014.webp",
    "plate": "slides/plate-014.webp",
    "segments": [
@@ -1280,7 +1280,7 @@ window.CH1_MANIFEST ={
    "title": "Application Manager",
    "label": "Application Manager",
    "note": "",
-   "rail": "Application Manager",
+   "rail": "14",
    "image": "slides/slide-015.webp",
    "plate": "slides/plate-015.webp",
    "segments": [
@@ -1412,7 +1412,7 @@ window.CH1_MANIFEST ={
    "title": "Completed Applications",
    "label": "Completed Applications",
    "note": "",
-   "rail": "Completed Applications",
+   "rail": "15",
    "image": "slides/slide-016.webp",
    "plate": "slides/plate-016.webp",
    "segments": [
@@ -1499,7 +1499,7 @@ window.CH1_MANIFEST ={
    "title": "YARN Scheduler",
    "label": "YARN Scheduler",
    "note": "",
-   "rail": "YARN Scheduler",
+   "rail": "16",
    "image": "slides/slide-017.webp",
    "plate": "slides/plate-017.webp",
    "segments": [
@@ -1631,7 +1631,7 @@ window.CH1_MANIFEST ={
    "title": "FIFO, Capacity and Fair",
    "label": "FIFO, Capacity and Fair",
    "note": "",
-   "rail": "FIFO, Capacity and Fair",
+   "rail": "17",
    "image": "slides/slide-018.webp",
    "plate": "slides/plate-018.webp",
    "segments": [
@@ -1718,7 +1718,7 @@ window.CH1_MANIFEST ={
    "title": "Node Manager",
    "label": "Node Manager",
    "note": "",
-   "rail": "Node Manager",
+   "rail": "18",
    "image": "slides/slide-019.webp",
    "plate": "slides/plate-019.webp",
    "segments": [
@@ -1850,7 +1850,7 @@ window.CH1_MANIFEST ={
    "title": "Node Manager Duties",
    "label": "Node Manager Duties",
    "note": "",
-   "rail": "Node Manager Duties",
+   "rail": "19",
    "image": "slides/slide-020.webp",
    "plate": "slides/plate-020.webp",
    "segments": [
@@ -1952,7 +1952,7 @@ window.CH1_MANIFEST ={
    "title": "Containers",
    "label": "Containers",
    "note": "",
-   "rail": "Containers",
+   "rail": "20",
    "image": "slides/slide-021.webp",
    "plate": "slides/plate-021.webp",
    "segments": [
@@ -2099,7 +2099,7 @@ window.CH1_MANIFEST ={
    "title": "Application Master Requests",
    "label": "Application Master Requests",
    "note": "",
-   "rail": "Application Master Requests",
+   "rail": "21",
    "image": "slides/slide-022.webp",
    "plate": "slides/plate-022.webp",
    "segments": [
@@ -2201,7 +2201,7 @@ window.CH1_MANIFEST ={
    "title": "Application Coordination",
    "label": "Application Coordination",
    "note": "",
-   "rail": "Application Coordination",
+   "rail": "22",
    "image": "slides/slide-023.webp",
    "plate": "slides/plate-023.webp",
    "segments": [
@@ -2288,7 +2288,7 @@ window.CH1_MANIFEST ={
    "title": "Application Lifecycle",
    "label": "Application Lifecycle",
    "note": "",
-   "rail": "Application Lifecycle",
+   "rail": "23",
    "image": "slides/slide-024.webp",
    "plate": "slides/plate-024.webp",
    "segments": [
@@ -2405,7 +2405,7 @@ window.CH1_MANIFEST ={
    "title": "Cluster Mode",
    "label": "Cluster Mode",
    "note": "",
-   "rail": "Cluster Mode",
+   "rail": "24",
    "image": "slides/slide-025.webp",
    "plate": "slides/plate-025.webp",
    "segments": [
@@ -2507,7 +2507,7 @@ window.CH1_MANIFEST ={
    "title": "Spark Submission",
    "label": "Spark Submission",
    "note": "",
-   "rail": "Spark Submission",
+   "rail": "25",
    "image": "slides/slide-026.webp",
    "plate": "slides/plate-026.webp",
    "segments": [
@@ -2594,7 +2594,7 @@ window.CH1_MANIFEST ={
    "title": "Executors and Results",
    "label": "Executors and Results",
    "note": "",
-   "rail": "Executors and Results",
+   "rail": "26",
    "image": "slides/slide-027.webp",
    "plate": "slides/plate-027.webp",
    "segments": [
@@ -2681,7 +2681,7 @@ window.CH1_MANIFEST ={
    "title": "YARN Benefits",
    "label": "YARN Benefits",
    "note": "",
-   "rail": "YARN Benefits",
+   "rail": "27",
    "image": "slides/slide-028.webp",
    "plate": "slides/plate-028.webp",
    "segments": [
@@ -2753,7 +2753,7 @@ window.CH1_MANIFEST ={
    "title": "Utilization and Cost",
    "label": "Utilization and Cost",
    "note": "",
-   "rail": "Utilization and Cost",
+   "rail": "28",
    "image": "slides/slide-029.webp",
    "plate": "slides/plate-029.webp",
    "segments": [
@@ -2825,7 +2825,7 @@ window.CH1_MANIFEST ={
    "title": "JobTracker and TaskTracker",
    "label": "JobTracker and TaskTracker",
    "note": "",
-   "rail": "JobTracker and TaskTracker",
+   "rail": "29",
    "image": "slides/slide-030.webp",
    "plate": "slides/plate-030.webp",
    "segments": [
@@ -2912,7 +2912,7 @@ window.CH1_MANIFEST ={
    "title": "Dividing JobTracker Duties",
    "label": "Dividing JobTracker Duties",
    "note": "",
-   "rail": "Dividing JobTracker Duties",
+   "rail": "30",
    "image": "slides/slide-031.webp",
    "plate": "slides/plate-031.webp",
    "segments": [
@@ -2984,7 +2984,7 @@ window.CH1_MANIFEST ={
    "title": "Component Mapping",
    "label": "Component Mapping",
    "note": "",
-   "rail": "Component Mapping",
+   "rail": "31",
    "image": "slides/slide-032.webp",
    "plate": "slides/plate-032.webp",
    "segments": [
@@ -3071,7 +3071,7 @@ window.CH1_MANIFEST ={
    "title": "إتش دي إف إس: اتعمل لمين، وحدوده إيه؟",
    "label": "إتش دي إف إس: اتعمل لمين، وحدوده إيه؟",
    "note": "",
-   "rail": "إتش دي إف إس: اتعمل لمين، وحدوده إيه؟",
+   "rail": "ملخص",
    "image": "slides/slide-033.webp",
    "plate": "slides/slide-033.webp",
    "segments": [
@@ -3093,7 +3093,7 @@ window.CH1_MANIFEST ={
    "title": "يارن: الموارد بقت حاجة مستقلة",
    "label": "يارن: الموارد بقت حاجة مستقلة",
    "note": "",
-   "rail": "يارن: الموارد بقت حاجة مستقلة",
+   "rail": "ملخص",
    "image": "slides/slide-034.webp",
    "plate": "slides/slide-034.webp",
    "segments": [
@@ -3115,7 +3115,7 @@ window.CH1_MANIFEST ={
    "title": "خريطة Tom White",
    "label": "خريطة Tom White",
    "note": "",
-   "rail": "خريطة Tom White",
+   "rail": "ملخص",
    "image": "slides/slide-035.webp",
    "plate": "slides/slide-035.webp",
    "segments": [

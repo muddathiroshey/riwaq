@@ -752,7 +752,7 @@
       var num = document.createElement('span');
       num.className = 'num';
       num.textContent = s.rail || String(s.page);
-      if (s.rail) num.classList.add('tag');
+      if (s.rail && isNaN(Number(s.rail))) num.classList.add('tag');
       b.appendChild(img); b.appendChild(num);
       b.addEventListener('click', function () { loadSlide(i, 0); closeSide(); });
       items[s.page] = b;

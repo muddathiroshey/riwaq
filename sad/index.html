@@ -1,12 +1,22 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<link rel="stylesheet" href="fonts.css?v=f30587b8">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>شرح Systems Analysis &amp; Design</title>
 <meta name="description" content="Systems Analysis &amp; Design · المحاضرات">
-<link rel="stylesheet" href="fonts.css?v=f30587b8">
 <style>
+/* one scrollbar for the whole page: themed, thin, no white gutter, and it does not
+   shift the layout when it appears */
+* { scrollbar-width: thin; scrollbar-color: var(--hair-strong) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--hair-strong); border: 2px solid transparent;
+    border-radius: 9px; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-2); background-clip: content-box; }
+::-webkit-scrollbar-corner { background: transparent; }
+
 :root {
     --paper: #f4efe7;
     --card: #fffdf8;
@@ -63,7 +73,7 @@ body {
 }
 
 .head {
-    padding: 0 22px;
+    padding: 22px 22px 0;
 }
 
 .crumb {
@@ -124,6 +134,16 @@ h1 {
 .body-dc .tabs,
 .body-dm .tabs {
     grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+}
+
+/* six chapters: one row on a laptop, wrapping below 900px rather than squeezing */
+@media (min-width: 900px) {
+    .body-dm .tabs {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 5px;
+        padding: 0 12px 6px;
+    }
+    .body-dm .tab { font-size: 12px; }
 }
 
 /* Resume / retry bar under the player */
@@ -848,15 +868,102 @@ body.body-home {
     color: var(--ink-2);
 }
 
-/* Footer */
+/* A chapter that plays its interactive deck inside this page */
 
-.foot {
-    margin: 24px 22px 0;
-    padding-top: 16px;
-    border-top: 1px solid var(--hair);
-    font-size: 12px;
+.frame {
+    margin: 0;
+}
+
+/* one live frame per lecture tab: the tab he is on is laid out, the others keep their
+   size but are not drawn, so their video, its time and the answers he has given are all
+   still there when he comes back. A refresh builds them again, which is what starts a
+   lecture over. */
+/* the under-revision placeholder, the same one the public Data Mining pages draw */
+.review-note {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    text-align: center;
+    padding: 64px 24px;
+    min-height: 320px;
+    background: linear-gradient(180deg, #fffdf8, #f7f2ea);
+    border: 1px dashed var(--hair-strong);
+    border-radius: 14px;
+}
+
+.review-note .rn-badge {
+    font-size: 13px;
+    color: var(--accent);
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    padding: 5px 14px;
+}
+
+.review-note .rn-lead {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.review-note .rn-sub {
+    margin: 0;
+    font-size: 14px;
     color: var(--ink-2);
 }
+
+@media (max-width: 600px) {
+    .review-note { padding: 44px 16px; min-height: 260px; }
+    .review-note .rn-lead { font-size: 17px; }
+}
+
+.framestack {
+    position: relative;
+}
+
+.framestack .frame {
+    margin: 0;
+}
+
+.framestack .frame.away {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.frame iframe {
+    display: block;
+    width: 100%;
+    height: calc(100vh - 240px);
+    min-height: 460px;
+    border: 0;
+    background: var(--card);
+}
+
+/* the quiz scrolls: it needs a tall frame, not a slide-shaped one */
+
+.panel iframe[data-id="quiz"] {
+    height: calc(100vh - 150px);
+    min-height: 520px;
+}
+
+@media (max-width: 760px) {
+    .frame iframe {
+        height: 460px;
+        min-height: 0;
+    }
+
+    .panel iframe[data-id="quiz"] {
+        height: 78vh;
+        min-height: 420px;
+    }
+}
+
 
 .foot a {
     color: var(--accent);
@@ -1233,18 +1340,33 @@ body.body-home {
 }
 
 
+/* one surface edge to edge on desktop: the column is not a card (mobile keeps its sheet) */
+@media (min-width: 780px) {
+    .wrap { background: transparent; border-radius: 0; box-shadow: none; }
+}
+
 .crumb{display:inline-flex;align-items:center;gap:6px;min-height:32px;margin-bottom:10px;font-size:13px;
        color:var(--ink-2);text-decoration:none}
 .crumb:hover{color:var(--accent)}
 .pagelogo svg.qalogo,.pagelogo svg.seclogo{height:30px;width:auto}
-
 </style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="رواق">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="شرح Software Quality Assurance">
+<meta property="og:description" content="Software Quality Assurance · المحاضرات">
+<meta property="og:url" content="https://muddathiroshey.github.io/riwaq/bd/">
+<meta property="og:image:secure_url" content="https://muddathiroshey.github.io/riwaq/og/bd.png?v=5">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:title" content="شرح Software Quality Assurance">
+<meta name="twitter:description" content="Software Quality Assurance · المحاضرات">
+
 </head>
-<body class="body-home">
-<div class="home">
-    <header class="band">
-        <div class="band-inner">
-            <div class="pagelogo"><svg class="sadlogo" viewBox="0 0 64 64" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<body class="body-dm">
+<div class="wrap">
+    <header class="head">
+        <a class="crumb" href="../index.html">→ شرح Systems Analysis &amp; Design</a>
+        <div class="pagelogo"><svg class="sadlogo" viewBox="0 0 64 64" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <!-- dashboard card -->
 <rect x="5.5" y="20" width="52" height="37.5" rx="8" stroke="#1c1917" stroke-width="4.2"/>
 <!-- line chart inside the card: rising and falling, a dot at every vertex -->
@@ -1262,43 +1384,1024 @@ body.body-home {
 <path d="M43.4 15.2l3.7 3.6 6-6.6" stroke="#9a3f26" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M57.2 22.8l3.8 3.8" stroke="#1c1917" stroke-width="4.2" stroke-linecap="round"/>
 </svg></div>
-            <h1>شرح Systems Analysis &amp; Design</h1>
-            <p class="sub">المحاضرات والسكاشن</p>
-            <p class="lede">شرح بالعربي المصري والمصطلحات بالإنجليزي، على شرائح المحاضرة نفسها، والصوت من أول المحاضرة لآخرها. كل فصل صفحة واحدة بتتبني مع الصوت خطوة خطوة.</p>
-        </div>
+        <h1>شرح Systems Analysis &amp; Design</h1>
+        <p class="sub">6 محاضرات</p>
     </header>
-    <main class="subjects">
-        <p class="section-label">الجزئين</p>
-        <div class="grid">
-            <a class="tile" href="lectures/index.html">
-                <span class="art"><svg class="sadlogo" viewBox="0 0 64 64" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-<!-- dashboard card -->
-<rect x="5.5" y="20" width="52" height="37.5" rx="8" stroke="#1c1917" stroke-width="4.2"/>
-<!-- line chart inside the card: rising and falling, a dot at every vertex -->
-<polyline points="9,48.6 15,45.5 26,34 37,41.5 48,31.5" stroke="#1c1917" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="9" cy="48.6" r="3" fill="#9a3f26"/>
-<circle cx="15" cy="45.5" r="3" fill="#9a3f26"/>
-<circle cx="26" cy="34" r="3" fill="#9a3f26"/>
-<circle cx="37" cy="41.5" r="3" fill="#9a3f26"/>
-<circle cx="48" cy="31.5" r="3" fill="#9a3f26"/>
-<!-- small bar-chart card on the top-left corner -->
-<rect x="2" y="2" width="24.5" height="17.7" rx="5" fill="#fffdf8" stroke="#1c1917" stroke-width="4.2"/>
-<path d="M7.4 16v-4.6M12 16V6.8M16.6 16V9.4" stroke="#1c1917" stroke-width="3" stroke-linecap="round"/>
-<!-- magnifier with a check, on the top-right corner -->
-<circle cx="48.9" cy="14.8" r="11.8" fill="#fffdf8" stroke="#1c1917" stroke-width="4.2"/>
-<path d="M43.4 15.2l3.7 3.6 6-6.6" stroke="#9a3f26" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M57.2 22.8l3.8 3.8" stroke="#1c1917" stroke-width="4.2" stroke-linecap="round"/>
-</svg></span>
-                <span class="cap"><b>المحاضرات</b><i>6 محاضرات</i></span>
-            </a>
-            <span class="tile">
-                <span class="art"><svg class="seclogo" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="7" y="9" width="21" height="21" rx="5.5" stroke="#1c1917" stroke-width="4.2"/><rect x="36" y="9" width="21" height="21" rx="5.5" stroke="#1c1917" stroke-width="4.2"/><rect x="7" y="36" width="21" height="21" rx="5.5" stroke="#1c1917" stroke-width="4.2"/><rect x="36" y="36" width="21" height="21" rx="5.5" fill="#9a3f26"/></svg></span>
-                <span class="cap"><b>السكاشن</b><i>بتتضاف أول بأول</i></span>
-            </span>
-        </div>
-    </main>
-    <p class="foot">آخر تحديث ٣١/١٢/٢٠٢٦</p>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="المحاضرات"></nav>
+    <main class="panel" id="panel"></main>
 </div>
 <script src="../offline.js?v=9103c080"></script>
+<script>
+/* bumped on every publish: the deck URL changes with it */
+var DECK_STAMP = '94431d38';
+
+window.PAGE = {
+    source: "Systems Analysis & Design",
+    tabWord: "المحاضرة",
+    soonText: "المحاضرة {n} · بتتبني من جديد",
+    defaultChapter: 1,
+    chapters: [
+        {"n": 1, "frame": "lectures/sa1ch1/_emb.html", "ar": 1.2938},
+        {"n": 2, "frame": "lectures/sa1ch2/_emb.html", "ar": 1.3333},
+        {"n": 3, "frame": "lectures/sa1ch3/_emb.html", "ar": 1.2938},
+        {"n": 4, "frame": "lectures/sa1ch4/_emb.html", "ar": 1.3333},
+        {"n": 5, "frame": "lectures/sa1ch5/_emb.html", "ar": 1.3333},
+        {"n": 6, "frame": "lectures/sa1ch6/_emb.html", "ar": 1.3333}
+    ]
+};
+</script>
+<script>
+(function () {
+    var STEP = 10;
+    var MB = 1000 * 1000;
+    var SPEED_MIN = 1;
+    var SPEED_MAX = 3;
+    var SPEED_KEY_STEP = 0.1;
+    var SPEED_UI_STEP = 0.25;
+
+    function clampSpeed(value) {
+        var v = Math.round(Number(value) * 100) / 100;
+        if (!isFinite(v)) v = SPEED_MIN;
+        return Math.min(SPEED_MAX, Math.max(SPEED_MIN, v));
+    }
+
+    function speedText(value) {
+        return String(Math.round(value * 100) / 100) + '\u00d7';
+    }
+
+    function readSpeed() {
+        try {
+            var raw = window.sessionStorage.getItem('riwaqSpeed');
+            if (raw !== null) return clampSpeed(parseFloat(raw));
+        } catch (err) {}
+        return SPEED_MIN;
+    }
+
+    function saveSpeed(value) {
+        try {
+            window.sessionStorage.setItem('riwaqSpeed', String(value));
+        } catch (err) {}
+    }
+
+    var speed = readSpeed();
+    var page = window.PAGE;
+    var tabsEl = document.getElementById('tabs');
+    var panelEl = document.getElementById('panel');
+    /* the lecture frames live here for the session; everything else is rebuilt per tab */
+    var stackEl = el('div', 'framestack');
+    panelEl.appendChild(stackEl);
+    var miscEl = el('div', 'misc');
+    panelEl.appendChild(miscEl);
+
+    /* A refresh starts a lecture from the beginning. The lecture pages keep their own
+       answers on the device, so those are cleared here before any frame is built. The tab
+       he was on is the one thing a refresh keeps, and it lives in riwaq-lecture. */
+    try {
+        var stale = [];
+        for (var si = 0; si < window.localStorage.length; si += 1) {
+            var sk = window.localStorage.key(si) || '';
+            if (sk.indexOf('dm7c.') === 0 || sk.indexOf('dm-rev-') === 0 || sk.indexOf('dm-pos-') === 0) stale.push(sk);
+        }
+        stale.forEach(function (k) { window.localStorage.removeItem(k); });
+    } catch (err) {}
+
+    var LAST_KEY = 'riwaq-lecture';
+    function readLastLecture() {
+        try { return parseInt(window.localStorage.getItem(LAST_KEY), 10) || 0; } catch (err) { return 0; }
+    }
+    function saveLastLecture(n) {
+        try { window.localStorage.setItem(LAST_KEY, String(n)); } catch (err) {}
+    }
+    var current = page.defaultChapter;
+    (function () {
+        var last = readLastLecture();
+        if (!last) return;
+        var hit = page.chapters.some(function (c) { return c.n === last; });
+        if (hit) current = last;
+    })();
+    /* offline: the worker lives next to this page and caches the decks under it */
+    if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+        try {
+            navigator.serviceWorker.register('lectures/sw.js?v=' + DECK_STAMP, { scope: './lectures/' })
+                .catch(function () {});
+        } catch (err) {}
+    }
+    var tabWord = page.tabWord || 'الفصل';
+    function tabName(n) {
+        return tabWord + ' ' + n;
+    }
+    function soonText(n) {
+        var t = page.soonText || 'الفصل ' + n + ' لسه مش جاهز.';
+        return t.replace('{n}', n);
+    }
+
+    function clock(seconds) {
+        if (!isFinite(seconds) || seconds < 0) seconds = 0;
+        var total = Math.floor(seconds);
+        var h = Math.floor(total / 3600);
+        var m = Math.floor((total % 3600) / 60);
+        var s = total % 60;
+        function two(v) {
+            return String(v).padStart(2, '0');
+        }
+        return h > 0 ? h + ':' + two(m) + ':' + two(s) : m + ':' + two(s);
+    }
+
+    function mb(bytes) {
+        return (bytes / MB).toFixed(1);
+    }
+
+    function icon(name, size) {
+        var paths = {
+            play: 'M8 5v14l11-7z',
+            pause: 'M7 5h4v14H7zM13 5h4v14h-4z',
+            back: 'M12 4V1L7 6l5 5V8a5 5 0 1 1-5 5H4a8 8 0 1 0 8-9z',
+            forward: 'M12 4V1l5 5-5 5V8a5 5 0 1 0 5 5h3a8 8 0 1 1-8-9z',
+            expand: 'M4 9V4h5v2H6v3H4zm11-5h5v5h-2V6h-3V4zM4 15h2v3h3v2H4v-5zm14 0h2v5h-5v-2h3v-3z',
+            shrink: 'M9 4v5H4V7h3V4h2zm6 0h2v3h3v2h-5V4zM4 15h5v5H7v-3H4v-2zm11 0h5v2h-3v3h-2v-5z',
+            download: 'M12 3v10l4-4 1.4 1.4L12 16 6.6 10.4 8 9l4 4V3zM5 18h14v2H5z'
+,
+            minus: 'M5 11h14v2H5z',
+            plus: 'M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z'
+        };
+        var s = size || 22;
+        var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('width', String(s));
+        svg.setAttribute('height', String(s));
+        svg.setAttribute('aria-hidden', 'true');
+        var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('fill', 'currentColor');
+        path.setAttribute('d', paths[name]);
+        svg.appendChild(path);
+        return svg;
+    }
+
+    function el(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text) node.textContent = text;
+        return node;
+    }
+
+    /* an embedded deck is sized to its own aspect ratio: the panel is as tall as
+       the slide needs, so the slide fills it instead of sitting between bars */
+    var frameSizer = null;
+
+    function frameResize(frame) {
+        try {
+            frame.contentWindow.dispatchEvent(new Event('resize'));
+        } catch (err) {}
+    }
+
+    /* a deck reports its own height when its content grows (an answer opening, a
+       font landing); the frame follows it, so the hub page is the only scroller */
+    window.addEventListener('message', function (e) {
+        var d = e.data;
+        if (!d || !frameSizer) return;
+        if (e.source !== frameSizer.el.contentWindow) return;
+        /* fullscreen: a deck inside the frame cannot fullscreen itself out of the frame,
+           so it asks the hub to promote the frame and reports the state back */
+        if (d.dm === 'fs-request') {
+            var fr = frameSizer.el;
+            var fn = fr.requestFullscreen || fr.webkitRequestFullscreen;
+            if (fn) {
+                var pr = fn.call(fr);
+                if (pr && pr.then) pr.then(function () {
+                    try { fr.contentWindow.postMessage({ dm: 'fs-state', on: true }, '*'); } catch (err) {}
+                }).catch(function () {});
+            }
+            return;
+        }
+        if (d.dm === 'fs-exit') {
+            if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+            return;
+        }
+        if (d.dm === 'fs-state') return;
+        if (d.type !== 'dm-height') return;
+        var h = Math.ceil(d.h);
+        frameSizer.reported = true;
+        /* a 1px difference is exactly the one that draws a scrollbar inside the frame,
+           so never ignore it, and keep a pixel of slack so rounding cannot bite */
+        if (h > 200 && Math.abs((h + 1) - frameSizer.el.clientHeight) >= 1) {
+            frameSizer.el.style.height = (h + 1) + 'px';
+            frameResize(frameSizer.el);
+        }
+    });
+
+    function sizeFrame() {
+        if (!frameSizer) return;
+        var frame = frameSizer.el;
+        if (!frame.isConnected || !frame.clientWidth) return;
+        /* the lecture fits its player to the window the hub actually has, not to the frame it
+           was handed: without this it takes 64% of its own frame, reports a document that
+           much taller, the frame grows, and the two feed each other. The Data Mining hub has
+           sent this from the start; this hub was copied before it did. */
+        try {
+            /* the room the deck gets is the window under the tabs, minus whatever the hub
+               paints below the frame - the deck's own frame height is never the answer */
+            var rect = frame.getBoundingClientRect();
+            var below = document.documentElement.scrollHeight - rect.bottom;
+            if (!(below > 0) || below > 200) below = 0;
+            var room = window.innerHeight - rect.top - 6 - below;
+            frame.contentWindow.postMessage({ dm: 'avail', h: Math.max(320, Math.round(room)) }, '*');
+        } catch (err) {}
+        var wrap = null;
+        try {
+            var doc = frame.contentDocument;
+            wrap = doc && doc.getElementById('stagewrap');
+        } catch (err) {
+            return;
+        }
+        /* nothing measured until the deck is really there: guessing here is what
+           left a deck short and squeezed */
+        if (!wrap) return;
+        var box = wrap.getBoundingClientRect();
+        if (!box.width || !box.height) return;
+        var chrome = Math.max(0, frame.clientHeight - box.height);
+        var need = box.width / frameSizer.ar;
+        if (box.height + 2 < need) {
+            /* the deck has already sized itself by height, so its width is a lie:
+               give it a tall frame first, then measure again on the next pass */
+            frame.style.height = Math.round(frame.clientWidth / frameSizer.ar) + 'px';
+            frameResize(frame);
+            return;
+        }
+        /* the deck measures its own content and reports it, and that number is the one
+           the frame follows - it is the only one that can also go down. This is just the
+           first guess for a deck that has not reported yet */
+        var next;
+        /* a deck that reports owns its height: do not fight it with a guess */
+        if (frameSizer.reported) return;
+        if (frameSizer.since && Date.now() - frameSizer.since > 4000) {
+            /* nothing arrived from the deck: fall back to what the document says */
+            var docEl = doc.documentElement;
+            var full = Math.max(docEl ? docEl.scrollHeight : 0, doc.body ? doc.body.scrollHeight : 0, need + chrome);
+            next = Math.ceil(full) + 1;
+        } else {
+            next = Math.ceil(need + chrome) + 1;
+        }
+        if (next > 200 && Math.abs(next - frame.clientHeight) >= 1) {
+            frame.style.height = next + 'px';
+            frameResize(frame);
+        }
+    }
+
+    /* the deck's own keys only fire while the frame has the focus; forward the fullscreen
+       key from the hub so F works as soon as the lecture is on screen */
+    document.addEventListener('keydown', function (e) {
+        var t = e.target;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT'
+            || t.isContentEditable || (t.getAttribute && t.getAttribute('role') === 'textbox'))) return;
+        if (!frameSizer || !frameSizer.el.contentWindow) return;
+        if (e.code !== 'KeyF' && e.key !== 'f' && e.key !== 'F') return;
+        e.preventDefault();
+        try {
+            frameSizer.el.contentWindow.document.dispatchEvent(new KeyboardEvent('keydown', {
+                key: 'f', code: 'KeyF', bubbles: true, cancelable: true
+            }));
+        } catch (err) {}
+    });
+
+    document.addEventListener('fullscreenchange', function () {
+        var on = !!document.fullscreenElement;
+        if (!frameSizer) return;
+        try { frameSizer.el.contentWindow.postMessage({ dm: 'fs-state', on: on }, '*'); } catch (err) {}
+    });
+
+    var watchdogs = [];
+    var activeSavers = [];
+
+    function saveAll() {
+        activeSavers.forEach(function (fn) {
+            try {
+                fn();
+            } catch (err) {}
+        });
+    }
+
+    window.addEventListener('pagehide', saveAll);
+    document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden') saveAll();
+    });
+
+    function renderTabs() {
+        tabsEl.innerHTML = '';
+        var selected = null;
+        page.chapters.forEach(function (chapter) {
+            var button = el('button', 'tab' + (chapter.src ? ' ready' : ''), chapter.label || tabName(chapter.n));
+            button.type = 'button';
+            button.setAttribute('role', 'tab');
+            button.setAttribute('aria-selected', String(chapter.n === current));
+            button.addEventListener('click', function () {
+                if (chapter.n === current) return;
+                captureFrame(frameSizer);
+                current = chapter.n;
+                saveLastLecture(chapter.n);
+                renderTabs();
+                renderPanel();
+                resumeFrame(frameSizer);
+            });
+            tabsEl.appendChild(button);
+            if (chapter.n === current) selected = button;
+        });
+        if (selected && selected.scrollIntoView) {
+            selected.scrollIntoView({ inline: 'center', block: 'nearest' });
+        }
+    }
+
+    /* one live frame per lecture tab, kept for the session: switching away only hides it,
+       so its video, its time and the answers he has given are still there when he comes
+       back. A refresh builds them again from nothing. */
+    var frameCache = {};
+
+    function frameEntry(chapter) {
+        var entry = frameCache[chapter.n];
+        if (entry) return entry;
+        var holder = el('div', 'frame');
+        var frame = document.createElement('iframe');
+        /* the embed must never scroll on its own: in an RTL page its bar lands on the left
+           edge of the player box, which is what he sees appear and disappear on load */
+        frame.setAttribute('scrolling', 'no');
+        frame.style.overflow = 'hidden';
+        frame.title = chapter.label || tabName(chapter.n);
+        if (chapter.id) frame.setAttribute('data-id', chapter.id);
+        frame.setAttribute('allow', 'autoplay; fullscreen');
+        entry = { el: frame, holder: holder, ar: chapter.ar, since: Date.now(), reported: false, audio: null };
+        if (chapter.ar) frame.style.setProperty('--ar', String(chapter.ar));
+        holder.appendChild(frame);
+        stackEl.appendChild(holder);
+        if (chapter.ar) {
+            /* the deck lays out late and its own box only settles once the fonts and the
+               first slide are in: measure on its load and a few times after, not once */
+            frame.addEventListener('load', function () {
+                if (frameCache[chapter.n] !== entry) return;
+                sizeFrame();
+                setTimeout(sizeFrame, 400);
+                setTimeout(sizeFrame, 1200);
+                try {
+                    var fd = frame.contentDocument;
+                    if (fd && fd.fonts && fd.fonts.ready) fd.fonts.ready.then(function () {
+                        if (frameSizer === entry) sizeFrame();
+                    });
+                    if (fd) Array.prototype.forEach.call(fd.images, function (im) {
+                        if (!im.complete) im.addEventListener('load', function () {
+                            if (frameSizer === entry) sizeFrame();
+                        });
+                    });
+                } catch (err) {}
+            });
+        }
+        frame.src = chapter.frame + (chapter.frame.indexOf('?') < 0 ? '?' : '&') + 'v=' + DECK_STAMP;
+        frameCache[chapter.n] = entry;
+        return entry;
+    }
+
+    function showFrame(n) {
+        Object.keys(frameCache).forEach(function (key) {
+            frameCache[key].holder.classList.toggle('away', Number(key) !== n);
+        });
+        stackEl.style.display = (n === null) ? 'none' : '';
+    }
+
+    /* the lecture being left: remember where its audio was and stop it, so two lectures
+       never play at once. The document itself is untouched. */
+    function captureFrame(entry) {
+        if (!entry) return;
+        try {
+            var doc = entry.el.contentDocument;
+            if (!doc) return;
+            var aud = doc.getElementById('aud');
+            if (!aud) return;
+            entry.audio = { playing: !aud.paused && !aud.ended, t: aud.currentTime || 0 };
+            if (!aud.paused) aud.pause();
+        } catch (err) {}
+    }
+
+    function resumeFrame(entry) {
+        if (!entry || !entry.audio) return;
+        var st = entry.audio;
+        entry.audio = null;
+        try {
+            var doc = entry.el.contentDocument;
+            if (!doc) return;
+            var aud = doc.getElementById('aud');
+            if (!aud) return;
+            if (st.t > 0.05 && Math.abs((aud.currentTime || 0) - st.t) > 0.35) {
+                try { aud.currentTime = st.t; } catch (err) {}
+            }
+            if (st.playing) {
+                var p = aud.play();
+                if (p && p.catch) p.catch(function () {});
+            }
+        } catch (err) {}
+    }
+
+    /* the same placeholder the public Data Mining tab showed before its lecture was
+       uploaded: the badge, the two lines, nothing else. No player, no frame, no request. */
+    function noteBlock() {
+        var box = el('div', 'review-note');
+        box.setAttribute('role', 'status');
+        box.appendChild(el('span', 'rn-badge', 'قيد المراجعة'));
+        box.appendChild(el('p', 'rn-lead', 'شرح المحاضرة ده بيتظبط دلوقتي، وهينزل هنا أول ما يخلص.'));
+        return box;
+    }
+
+    function renderPanel() {
+        var chapter = page.chapters.filter(function (item) {
+            return item.n === current;
+        })[0];
+        miscEl.innerHTML = '';
+        frameSizer = null;
+        document.onkeydown = null;
+        watchdogs.forEach(function (id) {
+            clearInterval(id);
+        });
+        watchdogs = [];
+        activeSavers = [];
+
+        if (!chapter) {
+            showFrame(null);
+            miscEl.appendChild(noteBlock());
+            return;
+        }
+
+        if (chapter.frame) {
+            var entry = frameEntry(chapter);
+            showFrame(chapter.n);
+            frameSizer = entry;
+            sizeFrame();
+            if (chapter.ar) {
+                [0, 250, 700, 1500, 2500, 4000].forEach(function (delay) {
+                    setTimeout(sizeFrame, delay);
+                });
+            }
+            return;
+        }
+
+        showFrame(null);
+        var blocks = (chapter.slots && chapter.slots.length) ? chapter.slots : [chapter];
+        var host = miscEl;
+        var built = 0;
+        if (blocks.length > 1) {
+            host = el('div', 'videostack');
+            miscEl.appendChild(host);
+        }
+        blocks.forEach(function (block) {
+            if (!block || !block.src) return;
+            var target = host;
+            if (host !== miscEl) {
+                target = el('div', 'vslot');
+                host.appendChild(target);
+            }
+            buildBlock(block, target);
+            built += 1;
+        });
+        if (!built) {
+            miscEl.appendChild(noteBlock());
+        }
+    }
+
+    function buildBlock(chapter, panelEl) {
+        var player = el('div', 'player');
+        var stage = el('div', 'stage');
+        var video = document.createElement('video');
+        video.poster = chapter.poster || '';
+        video.preload = 'none';
+        video.defaultPlaybackRate = speed;
+        video.playbackRate = speed;
+        video.playsInline = true;
+        video.setAttribute('playsinline', '');
+        stage.appendChild(video);
+
+        var bigPlay = el('button', 'bigplay');
+        bigPlay.type = 'button';
+        bigPlay.setAttribute('aria-label', 'تشغيل الفيديو');
+        bigPlay.appendChild(icon('play', 26));
+        stage.appendChild(bigPlay);
+
+        var controls = el('div', 'controls');
+        var seek = document.createElement('input');
+        seek.type = 'range';
+        seek.className = 'seek';
+        seek.min = '0';
+        seek.step = '0.1';
+        seek.value = '0';
+        seek.max = '100';
+        seek.disabled = true;
+        seek.setAttribute('aria-label', 'التقدم في الفيديو');
+
+        var row = el('div', 'buttons');
+        var toggle = el('button', 'cbtn primary');
+        toggle.type = 'button';
+        toggle.setAttribute('aria-label', 'تشغيل');
+        toggle.appendChild(icon('play'));
+
+        var back = el('button', 'cbtn');
+        back.type = 'button';
+        back.title = 'رجوع 10 ثواني';
+        back.setAttribute('aria-label', 'رجوع 10 ثواني');
+        back.appendChild(icon('back'));
+        back.appendChild(el('span', 'stepnum', '10'));
+
+        var forward = el('button', 'cbtn');
+        forward.type = 'button';
+        forward.title = 'تقدم 10 ثواني';
+        forward.setAttribute('aria-label', 'تقدم 10 ثواني');
+        forward.appendChild(icon('forward'));
+        forward.appendChild(el('span', 'stepnum', '10'));
+
+        var time = el('span', 'time');
+        var timeNow = el('b', '', '0:00');
+        time.appendChild(timeNow);
+        time.appendChild(document.createTextNode(' / ' + (chapter.durText || clock(chapter.dur))));
+
+        var spacer = el('span', 'spacer');
+
+        var full = el('button', 'cbtn');
+        full.type = 'button';
+        full.title = 'شاشة كاملة (F)';
+        full.setAttribute('aria-label', 'شاشة كاملة');
+        full.appendChild(icon('expand'));
+
+        var speedLabel = el('span', 'speedlabel', 'السرعة');
+        var speedBox = el('div', 'speedbox');
+        var slower = el('button', 'cbtn sbtn');
+        slower.type = 'button';
+        slower.title = 'أبطأ (S)';
+        slower.setAttribute('aria-label', 'أبطأ');
+        slower.appendChild(icon('minus', 18));
+        var speedVal = el('span', 'speedval');
+        speedVal.setAttribute('aria-live', 'polite');
+        speedVal.setAttribute('dir', 'ltr');
+        var faster = el('button', 'cbtn sbtn');
+        faster.type = 'button';
+        faster.title = 'أسرع (D)';
+        faster.setAttribute('aria-label', 'أسرع');
+        faster.appendChild(icon('plus', 18));
+        speedBox.appendChild(slower);
+        speedBox.appendChild(speedVal);
+        speedBox.appendChild(faster);
+
+        row.appendChild(toggle);
+        row.appendChild(back);
+        row.appendChild(forward);
+        row.appendChild(spacer);
+        row.appendChild(speedLabel);
+        row.appendChild(speedBox);
+        row.appendChild(full);
+
+        var seekRow = el('div', 'seekrow');
+        seekRow.appendChild(seek);
+        seekRow.appendChild(time);
+        controls.appendChild(seekRow);
+        controls.appendChild(row);
+
+        player.appendChild(stage);
+        player.appendChild(controls);
+
+        var saveRow = el('div', 'saverow');
+
+        panelEl.appendChild(player);
+        if (chapter.title) {
+            var cap = el('p', 'chtitle');
+            var capAr = el('span', 'cap-ar', chapter.title);
+            capAr.setAttribute('dir', 'rtl');
+            cap.appendChild(capAr);
+            if (chapter.titleEn) {
+                var capSep = el('span', 'cap-sep', '·');
+                capSep.setAttribute('dir', 'ltr');
+                var capEn = el('span', 'cap-en', chapter.titleEn);
+                capEn.setAttribute('dir', 'ltr');
+                cap.appendChild(capSep);
+                cap.appendChild(capEn);
+            }
+            panelEl.appendChild(cap);
+        }
+        panelEl.appendChild(saveRow);
+
+        var playing = false;
+        var started = false;
+        var wantPlay = false;
+        var resumeDone = false;
+
+        /* ---- where he stopped: kept on this device, per video, across deploys ---- */
+        var posKey = 'riwaqPos:' + absSrc(chapter.src);
+        var savedAt = readPos(posKey);
+        var lastTime = savedAt;
+        var saveTick = 0;
+        var noticeEl = null;
+        var recoveries = 0;
+        var recoverTimer = null;
+        var progressAt = Date.now();
+
+        function absSrc(src) {
+            try {
+                return new URL(src, location.href).href;
+            } catch (err) {
+                return src;
+            }
+        }
+
+        function readPos(key) {
+            try {
+                var raw = window.localStorage.getItem(key);
+                var value = raw === null ? 0 : parseFloat(raw);
+                return isFinite(value) && value > 3 ? value : 0;
+            } catch (err) {
+                return 0;
+            }
+        }
+
+        function writePos(value) {
+            try {
+                if (value > 3) window.localStorage.setItem(posKey, String(Math.floor(value)));
+            } catch (err) {}
+        }
+
+        function clearPos() {
+            try {
+                window.localStorage.removeItem(posKey);
+            } catch (err) {}
+            savedAt = 0;
+            lastTime = 0;
+        }
+
+        function showNotice(text, actionLabel, action) {
+            if (!noticeEl) {
+                noticeEl = el('div', 'resume');
+                var span = el('span', 'resume-t');
+                var btn = el('button', 'resume-b');
+                btn.type = 'button';
+                noticeEl.appendChild(span);
+                noticeEl.appendChild(btn);
+                noticeEl._text = span;
+                noticeEl._btn = btn;
+                player.parentNode.insertBefore(noticeEl, player.nextSibling);
+            }
+            noticeEl._text.textContent = text;
+            noticeEl._btn.textContent = actionLabel;
+            noticeEl._btn.onclick = action;
+            noticeEl.hidden = false;
+        }
+
+        function hideNotice() {
+            if (noticeEl) noticeEl.hidden = true;
+        }
+
+        function startOver() {
+            try {
+                video.currentTime = 0;
+            } catch (err) {}
+            timeNow.textContent = '0:00';
+            seek.value = '0';
+            lastTime = 0;
+            clearPos();
+            hideNotice();
+        }
+
+        function offerResume() {
+            if (!savedAt) return;
+            showNotice('هتكمل من ' + clock(savedAt), 'ابدأ من الأول', startOver);
+        }
+
+        function applyResume() {
+            if (!savedAt) return;
+            var dur = video.duration || chapter.dur || 0;
+            if (dur && savedAt > dur - 10) {
+                clearPos();
+                return;
+            }
+            try {
+                video.currentTime = savedAt;
+            } catch (err) {}
+            timeNow.textContent = clock(savedAt);
+        }
+
+        function noteTime() {
+            var t = video.currentTime || 0;
+            if (!t) return;
+            lastTime = t;
+            progressAt = Date.now();
+            var now = Date.now();
+            if (now - saveTick > 2000) {
+                saveTick = now;
+                writePos(t);
+            }
+        }
+
+        /* a deploy, a dropped connection or a dead request must never freeze the player.
+           the retries are spaced out so they outlast a deploy window instead of
+           burning themselves out inside it. */
+        var RETRY_DELAYS = [1000, 2500, 5000, 10000, 20000];
+        var retryPending = false;
+
+        function recover() {
+            if (recoveries >= RETRY_DELAYS.length) {
+                showNotice('الفيديو وقف. جرّب تشغيله تاني.', 'جرّب تاني', function () {
+                    recoveries = 0;
+                    hideNotice();
+                    recover();
+                });
+                return;
+            }
+            var delay = RETRY_DELAYS[recoveries];
+            recoveries += 1;
+            var at = lastTime || savedAt || 0;
+            var shouldPlay = wantPlay;
+            retryPending = true;
+            clearTimeout(recoverTimer);
+            recoverTimer = setTimeout(function () {
+                var onReady = function () {
+                    video.removeEventListener('loadedmetadata', onReady);
+                    retryPending = false;
+                    try {
+                        if (at > 0) video.currentTime = at;
+                    } catch (err) {}
+                    timeNow.textContent = clock(at);
+                    lastTime = at;
+                };
+                video.addEventListener('loadedmetadata', onReady);
+                attachSource(true);
+                /* preload is none, so the file is only fetched once something asks
+                   for it: play() here, then the position is restored on metadata */
+                try {
+                    video.load();
+                } catch (err) {}
+                if (shouldPlay) {
+                    var pr = video.play();
+                    if (pr && pr.catch) pr.catch(function () {});
+                } else {
+                    retryPending = false;
+                }
+            }, delay);
+        }
+
+        video.addEventListener('error', function () {
+            if (!video.error) return;
+            retryPending = false;
+            /* any media error is worth another try: a deploy, a dropped connection
+               and a dead request all look the same from here */
+            recover();
+        });
+
+        watchdogs.push(setInterval(function () {
+            if (video.paused) {
+                progressAt = Date.now();
+                return;
+            }
+            if (!retryPending && video.readyState < 3 && Date.now() - progressAt > 15000) {
+                progressAt = Date.now();
+                recover();
+            }
+        }, 5000));
+
+        activeSavers.push(function () {
+            if (video.currentTime) writePos(video.currentTime);
+        });
+
+        if (savedAt) offerResume();
+
+        function attachSource(force) {
+            if (force || !video.src) video.src = chapter.src;
+        }
+
+        function setPlaying(next) {
+            playing = next;
+            toggle.innerHTML = '';
+            toggle.appendChild(icon(playing ? 'pause' : 'play'));
+            toggle.setAttribute('aria-label', playing ? 'إيقاف مؤقت' : 'تشغيل');
+            bigPlay.style.display = playing ? 'none' : 'flex';
+        }
+
+        function setSpeed(next) {
+            speed = clampSpeed(next);
+            try {
+                video.defaultPlaybackRate = speed;
+                video.playbackRate = speed;
+            } catch (err) {}
+            speedVal.textContent = speedText(speed);
+            slower.disabled = speed <= SPEED_MIN + 0.001;
+            faster.disabled = speed >= SPEED_MAX - 0.001;
+            saveSpeed(speed);
+        }
+
+        function quarterUp(value) {
+            var steps = Math.floor((value - SPEED_MIN) / SPEED_UI_STEP + 0.0001) + 1;
+            return clampSpeed(SPEED_MIN + steps * SPEED_UI_STEP);
+        }
+
+        function quarterDown(value) {
+            var steps = Math.ceil((value - SPEED_MIN) / SPEED_UI_STEP - 0.0001) - 1;
+            return clampSpeed(SPEED_MIN + steps * SPEED_UI_STEP);
+        }
+
+        var idleTimer = null;
+        var IDLE_MS = 2400;
+
+        function hideNow() {
+            controls.classList.add('idle');
+        }
+
+        function scheduleHide() {
+            clearTimeout(idleTimer);
+            if (video.paused) return;
+            idleTimer = setTimeout(function () {
+                if (!video.paused) hideNow();
+            }, IDLE_MS);
+        }
+
+        var revealedAt = 0;
+
+        function showControls() {
+            if (controls.classList.contains('idle')) revealedAt = Date.now();
+            controls.classList.remove('idle');
+            scheduleHide();
+        }
+
+        function isIdle() {
+            return controls.classList.contains('idle');
+        }
+
+        function togglePlay() {
+            if (video.paused) {
+                wantPlay = true;
+                attachSource();
+                started = true;
+                var started_ = video.play();
+                if (started_ && started_.catch) started_.catch(function () {
+                    if (video.error) recover();
+                });
+            } else {
+                wantPlay = false;
+                video.pause();
+            }
+        }
+
+        function jump(seconds) {
+            attachSource();
+            var target = Math.min(Math.max(0, (video.currentTime || 0) + seconds), video.duration || Infinity);
+            lastTime = target;
+            try {
+                video.currentTime = target;
+            } catch (err) {}
+            timeNow.textContent = clock(target);
+        }
+
+        function isFull() {
+            return document.fullscreenElement === player || document.webkitFullscreenElement === player;
+        }
+
+        function toggleFull() {
+            if (isFull()) {
+                if (document.exitFullscreen) document.exitFullscreen();
+                else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+                return;
+            }
+            if (player.requestFullscreen) {
+                var result = player.requestFullscreen();
+                if (result && result.catch) result.catch(function () {});
+            } else if (player.webkitRequestFullscreen) {
+                player.webkitRequestFullscreen();
+            }
+        }
+
+        document.addEventListener('fullscreenchange', function () {
+            full.innerHTML = '';
+            full.appendChild(icon(isFull() ? 'shrink' : 'expand'));
+        });
+
+        player.addEventListener('pointermove', showControls);
+        player.addEventListener('pointerdown', showControls);
+        player.addEventListener('pointerleave', function () {
+            if (!video.paused) hideNow();
+        });
+
+        bigPlay.addEventListener('click', togglePlay);
+        video.addEventListener('click', function () {
+            if (isIdle()) {
+                showControls();
+                return;
+            }
+            if (Date.now() - revealedAt < 500) return;
+            togglePlay();
+        });
+        toggle.addEventListener('click', togglePlay);
+        back.addEventListener('click', function () {
+            jump(-STEP);
+        });
+        forward.addEventListener('click', function () {
+            jump(STEP);
+        });
+        full.addEventListener('click', toggleFull);
+
+        slower.addEventListener('click', function () {
+            setSpeed(quarterDown(speed));
+        });
+        faster.addEventListener('click', function () {
+            setSpeed(quarterUp(speed));
+        });
+
+        seek.addEventListener('input', function () {
+            attachSource();
+            lastTime = Number(seek.value);
+            try {
+                video.currentTime = Number(seek.value);
+            } catch (err) {}
+            timeNow.textContent = clock(Number(seek.value));
+        });
+
+        video.addEventListener('playing', function () {
+            recoveries = 0;
+            retryPending = false;
+            progressAt = Date.now();
+        });
+        video.addEventListener('play', function () {
+            setPlaying(true);
+            scheduleHide();
+        });
+        video.addEventListener('pause', function () {
+            setPlaying(false);
+            clearTimeout(idleTimer);
+            controls.classList.remove('idle');
+            if (video.currentTime) writePos(video.currentTime);
+        });
+        video.addEventListener('ended', function () {
+            setPlaying(false);
+            clearTimeout(idleTimer);
+            controls.classList.remove('idle');
+            clearPos();
+            hideNotice();
+            wantPlay = false;
+        });
+        video.addEventListener('timeupdate', function () {
+            timeNow.textContent = clock(video.currentTime);
+            seek.value = String(video.currentTime);
+            noteTime();
+        });
+        video.addEventListener('loadedmetadata', function () {
+            seek.max = String(Math.max(video.duration || chapter.dur, 0.1));
+            seek.disabled = false;
+            try {
+                video.playbackRate = speed;
+            } catch (err) {}
+            if (!resumeDone) {
+                resumeDone = true;
+                applyResume();
+            }
+        });
+
+        function keyHandler(event) {
+            var target = event.target;
+            if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return;
+            showControls();
+            if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                jump(-STEP);
+            } else if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                jump(STEP);
+            } else if (event.key === ' ' || event.key === 'Spacebar') {
+                event.preventDefault();
+                togglePlay();
+            } else if (event.key === 'f' || event.key === 'F') {
+                event.preventDefault();
+                toggleFull();
+            } else if (event.key === 'd' || event.key === 'D') {
+                event.preventDefault();
+                setSpeed(speed + SPEED_KEY_STEP);
+            } else if (event.key === 's' || event.key === 'S') {
+                event.preventDefault();
+                setSpeed(speed - SPEED_KEY_STEP);
+            }
+        }
+
+        document.onkeydown = keyHandler;
+
+        function claimKeys() {
+            document.onkeydown = keyHandler;
+        }
+
+        player.addEventListener('pointerdown', claimKeys);
+        video.addEventListener('play', claimKeys);
+        bigPlay.addEventListener('click', claimKeys);
+
+        setPlaying(false);
+        setSpeed(speed);
+
+        document.dispatchEvent(new CustomEvent('riwaq:chapter', {
+            detail: { chapter: chapter, stage: stage, controls: controls, player: player, saveRow: saveRow }
+        }));
+    }
+
+    window.addEventListener('resize', sizeFrame);
+
+    /* current was already set from riwaq-lecture at boot, so the tab he was on is the one
+       that paints: no flash of tab 1 and then a jump */
+    renderTabs();
+    renderPanel();
+})();
+
+</script>
 </body>
 </html>

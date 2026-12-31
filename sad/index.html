@@ -1482,7 +1482,7 @@ window.PAGE = {
     /* offline: the worker lives next to this page and caches the decks under it */
     if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
         try {
-            navigator.serviceWorker.register('lectures/sw.js?v=' + DECK_STAMP, { scope: './lectures/' })
+            navigator.serviceWorker.register('sw.js?v=' + DECK_STAMP, { scope: './' })
                 .catch(function () {});
         } catch (err) {}
     }

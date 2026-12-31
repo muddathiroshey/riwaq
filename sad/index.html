@@ -1483,6 +1483,14 @@ window.PAGE = {
     if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
         try {
             navigator.serviceWorker.register('sw.js?v=' + DECK_STAMP, { scope: './' })
+            /* the worker used to live at lectures/sw.js and it still controls every chapter
+               page from there, which keeps its old cache alive and shadows this one. The
+               player is the one page that sees every registration, so it retires the old
+               scope as soon as it runs. */
+            navigator.serviceWorker.getRegistrations().then(function (rs) {
+              var old = new URL('lectures/', location.href).href
+              rs.forEach(function (r) { if (r.scope === old) r.unregister() })
+            })
                 .catch(function () {});
         } catch (err) {}
     }

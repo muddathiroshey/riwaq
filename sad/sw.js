@@ -7,7 +7,20 @@ var CURRENT = PREFIX + VERSION;
    offline fallback. Fonts and css follow the same rule. */
 var MEDIA = /\.(mp3|m4a|mp4|webm|ogg|wav)$/i;
 
-self.addEventListener('install', function () { self.skipWaiting(); });
+/* the shell and the six chapter pages are small and they are what he opens first, so they
+   are cached at install: offline, the page he lands on has to come up before anything else */
+var PRECACHE = ['./',
+  'lectures/sa1ch1/index.html', 'lectures/sa1ch2/index.html', 'lectures/sa1ch3/index.html',
+  'lectures/sa1ch4/index.html', 'lectures/sa1ch5/index.html', 'lectures/sa1ch6/index.html',
+  'fonts.css'];
+
+self.addEventListener('install', function (e) {
+  e.waitUntil(caches.open(CURRENT).then(function (c) {
+    return Promise.all(PRECACHE.map(function (u) {
+      return c.add(new Request(u, { cache: 'reload' })).catch(function () {});
+    }));
+  }).then(function () { self.skipWaiting(); }));
+});
 
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {

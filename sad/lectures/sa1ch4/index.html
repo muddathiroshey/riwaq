@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="fonts.css">
 <style>
 :root {
+    --slide-ar: 1.3333;
     --paper: #f4efe7;
     --card: #fffdf8;
     --ink: #1c1917;
@@ -80,7 +81,7 @@ body { min-height: 100vh; padding: 12px 0 32px; }
 #hl { pointer-events: none; display: none; }
 #hl.on { display: block; }
 #hl .box { position: absolute;
-    box-shadow: 0 0 0 4000px rgba(250, 252, 255, .28); transition: left .16s ease, top .16s ease, width .16s ease, height .16s ease; }
+    box-shadow: none; transition: left .16s ease, top .16s ease, width .16s ease, height .16s ease; }
 #hl .box.noveil { box-shadow: none; }
 #dbg { display: none; pointer-events: none; }
 .bigplay { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
@@ -194,7 +195,7 @@ body.debug .crop { outline: 1px dashed rgba(0, 150, 255, .7); }
     .head h1 { font-size: 20px; }
     .head .sub { font-size: 13px; }
     .panel { padding: 6px; border-radius: 14px; }
-    .stagewrap { height: calc((100vw - 26px) / var(--slide-ar, 1.2938)); }
+    .stagewrap { height: calc((100vw - 26px) / var(--slide-ar, 1.3333)); }
     .dock { padding: 34px 8px 5px; }
     .dock .row { gap: 6px; }
     .cbtn { width: 36px; height: 36px; border-radius: 10px; }
@@ -261,13 +262,13 @@ html.embedded .caption { display: block; }
     /* on a phone the slide keeps its own aspect instead of stretching to fill */
     html.embedded .panel { flex: 0 0 auto; display: block; }
     html.embedded .player { display: block; }
-    html.embedded .stagewrap { height: calc((100vw - 24px) / var(--slide-ar, 1.2938)); }
+    html.embedded .stagewrap { height: calc((100vw - 24px) / var(--slide-ar, 1.3333)); }
     html.embedded .caption { display: block; }
 }
 @media (max-width: 760px) {
     .player, html.embedded .player { display: flex; flex-direction: column; }
     .stagewrap, html.embedded .stagewrap { flex: 0 0 auto; min-height: 0;
-        height: calc((100vw - 24px) / var(--slide-ar, 1.2938)); }
+        height: calc((100vw - 24px) / var(--slide-ar, 1.3333)); }
     /* one dock everywhere: the same translucent overlay, only the sizing changes */
     .dock { padding: 30px 8px 6px; }
     .dock .row { gap: 7px; }
@@ -337,13 +338,14 @@ html.fs .panel > :not(.player) { display: none }
 html { scrollbar-gutter: stable; }
 @media (min-width: 761px) and (min-height: 520px) {
   html:not(.embedded):not(.fs) .stagewrap {
-    width: min(100%, calc((100vh - 292px) * var(--slide-ar, 1.2938))) !important;
+    width: min(100%, calc((100vh - 168px) * var(--slide-ar, 1.3333))) !important;
     height: auto !important;
-    aspect-ratio: var(--slide-ar, 1.2938);
+    aspect-ratio: var(--slide-ar, 1.3333);
     margin-inline: auto;
   }
 }
 </style>
+<link rel="preload" as="image" href="slides/plate-001.webp">
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
 <body>
@@ -398,7 +400,7 @@ html { scrollbar-gutter: stable; }
     <p class="foot" id="foot">شرح Instinct · آخر تحديث ٢٦/١٢/٢٠٢٦</p>
 </div>
 <audio id="aud" preload="auto"></audio>
-<script src="manifest.js?v=b641cc68"></script>
+<script src="manifest.js?v=97bebaa0"></script>
 <script src="player.js?v=9405416f"></script>
 </body>
 </html>

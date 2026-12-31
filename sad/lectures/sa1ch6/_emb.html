@@ -8,7 +8,6 @@
 <link rel="stylesheet" href="fonts.css">
 <style>
 :root {
-    --slide-ar: 1.3333;
     --paper: #f4efe7;
     --card: #fffdf8;
     --ink: #1c1917;
@@ -195,7 +194,7 @@ body.debug .crop { outline: 1px dashed rgba(0, 150, 255, .7); }
     .head h1 { font-size: 20px; }
     .head .sub { font-size: 13px; }
     .panel { padding: 6px; border-radius: 14px; }
-    .stagewrap { height: calc((100vw - 26px) / var(--slide-ar, 1.3333)); }
+    .stagewrap { height: calc((100vw - 26px) / var(--slide-ar, 1.2938)); }
     .dock { padding: 34px 8px 5px; }
     .dock .row { gap: 6px; }
     .cbtn { width: 36px; height: 36px; border-radius: 10px; }
@@ -262,13 +261,13 @@ html.embedded .caption { display: block; }
     /* on a phone the slide keeps its own aspect instead of stretching to fill */
     html.embedded .panel { flex: 0 0 auto; display: block; }
     html.embedded .player { display: block; }
-    html.embedded .stagewrap { height: calc((100vw - 24px) / var(--slide-ar, 1.3333)); }
+    html.embedded .stagewrap { height: calc((100vw - 24px) / var(--slide-ar, 1.2938)); }
     html.embedded .caption { display: block; }
 }
 @media (max-width: 760px) {
     .player, html.embedded .player { display: flex; flex-direction: column; }
     .stagewrap, html.embedded .stagewrap { flex: 0 0 auto; min-height: 0;
-        height: calc((100vw - 24px) / var(--slide-ar, 1.3333)); }
+        height: calc((100vw - 24px) / var(--slide-ar, 1.2938)); }
     /* one dock everywhere: the same translucent overlay, only the sizing changes */
     .dock { padding: 30px 8px 6px; }
     .dock .row { gap: 7px; }
@@ -338,7 +337,7 @@ html.fs .panel > :not(.player) { display: none }
 html.embedded, html.embedded body { height: 100%; overflow: hidden; }
 html.embedded .wrap { height: 100%; display: flex; flex-direction: column; }
 html.embedded .panel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
-html.embedded .player { flex: 1 1 auto; min-height: 0; aspect-ratio: var(--slide-ar, 1.3333);
+html.embedded .player { flex: 1 1 auto; min-height: 0; aspect-ratio: var(--slide-ar, 1.3333333);
     width: auto; max-width: 100%; margin-inline: auto; }
 html.embedded .stagewrap { width: 100% !important; height: 100% !important; aspect-ratio: auto !important; }
 html.embedded .caption, html.embedded .head, html.embedded .foot { display: none !important; }
@@ -380,7 +379,7 @@ html { scrollbar-gutter: stable; }
     }
     html:not(.embedded):not(.fs) .panel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
     html:not(.embedded):not(.fs) .player { flex: 1 1 auto; min-height: 0; display: block;
-        aspect-ratio: var(--slide-ar, 1.3333); height: 100%; max-width: 100%; margin-inline: auto; }
+        aspect-ratio: var(--slide-ar, 1.3333333); height: 100%; max-width: 100%; margin-inline: auto; }
     html:not(.embedded):not(.fs) .stagewrap {
         width: 100% !important; height: 100% !important; aspect-ratio: auto;
     }
@@ -409,7 +408,7 @@ html.embedded .player { display: flex !important; flex-direction: column !import
     width: 100% !important; height: auto !important; min-height: 0 !important;
     aspect-ratio: auto !important; margin: 0 !important; }
 html.embedded .stagewrap { width: 100% !important; height: auto !important; margin: 0 !important;
-    min-height: 0 !important; aspect-ratio: var(--slide-ar, 1.3333) !important; }
+    min-height: 0 !important; aspect-ratio: var(--slide-ar, 1.3333333) !important; }
 html.embedded .caption, html.embedded .head, html.embedded .foot { display: none !important; }
 html.embedded { scrollbar-gutter: auto !important; }
 </style>

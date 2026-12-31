@@ -338,7 +338,7 @@ html.fs .panel > :not(.player) { display: none }
 html { scrollbar-gutter: stable; }
 @media (min-width: 761px) and (min-height: 520px) {
   html:not(.embedded):not(.fs) .stagewrap {
-    width: 100% !important;
+    width: min(100%, calc((100vh - 168px) * var(--slide-ar, 1.2938))) !important;
     height: auto !important;
     aspect-ratio: var(--slide-ar, 1.2938);
     margin-inline: auto;

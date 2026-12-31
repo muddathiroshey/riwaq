@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<link rel="stylesheet" href="fonts.css?v=f30587b8">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="fonts.css?v=f30587b8">
 <title>شرح Systems Analysis &amp; Design</title>
-<meta name="description" content="Systems Analysis &amp; Design · 6 محاضرات">
+<meta name="description" content="Systems Analysis &amp; Design · المحاضرات">
 <style>
 /* one scrollbar for the whole page: themed, thin, no white gutter, and it does not
    shift the layout when it appears */
@@ -134,6 +134,16 @@ h1 {
 .body-dc .tabs,
 .body-dm .tabs {
     grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+}
+
+/* six chapters: one row on a laptop, wrapping below 900px rather than squeezing */
+@media (min-width: 900px) {
+    .body-dm .tabs {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 5px;
+        padding: 0 12px 6px;
+    }
+    .body-dm .tab { font-size: 12px; }
 }
 
 /* Resume / retry bar under the player */
@@ -1334,24 +1344,23 @@ body.body-home {
 @media (min-width: 780px) {
     .wrap { background: transparent; border-radius: 0; box-shadow: none; }
 }
+
+.crumb{display:inline-flex;align-items:center;gap:6px;min-height:32px;margin-bottom:10px;font-size:13px;
+       color:var(--ink-2);text-decoration:none}
+.crumb:hover{color:var(--accent)}
+.pagelogo svg.qalogo,.pagelogo svg.seclogo{height:30px;width:auto}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="رواق">
 <meta property="og:locale" content="ar_EG">
-<meta property="og:title" content="شرح Systems Analysis &amp; Design">
-<meta property="og:description" content="Systems Analysis &amp; Design · 6 محاضرات">
-<meta property="og:url" content="https://muddathiroshey.github.io/riwaq/sad/">
-<meta property="og:image" content="https://muddathiroshey.github.io/riwaq/og/sad.png?v=4">
-<meta property="og:image:secure_url" content="https://muddathiroshey.github.io/riwaq/og/sad.png?v=4">
+<meta property="og:title" content="شرح Software Quality Assurance">
+<meta property="og:description" content="Software Quality Assurance · المحاضرات">
+<meta property="og:url" content="https://muddathiroshey.github.io/riwaq/bd/">
+<meta property="og:image:secure_url" content="https://muddathiroshey.github.io/riwaq/og/bd.png?v=5">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Systems Analysis &amp; Design">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="شرح Systems Analysis &amp; Design">
-<meta name="twitter:description" content="Systems Analysis &amp; Design · 6 محاضرات">
-<meta name="twitter:image" content="https://muddathiroshey.github.io/riwaq/og/sad.png?v=4">
-<link rel="image_src" href="https://muddathiroshey.github.io/riwaq/og/sad.png?v=4">
+<meta name="twitter:title" content="شرح Software Quality Assurance">
+<meta name="twitter:description" content="Software Quality Assurance · المحاضرات">
+
 </head>
 <body class="body-dm">
 <div class="wrap">
@@ -1384,7 +1393,7 @@ body.body-home {
 <script src="../../offline.js?v=9103c080"></script>
 <script>
 /* bumped on every publish: the deck URL changes with it */
-var DECK_STAMP = '85fc4f41';
+var DECK_STAMP = '94431d38';
 
 window.PAGE = {
     source: "Systems Analysis & Design",
@@ -1470,12 +1479,6 @@ window.PAGE = {
         var hit = page.chapters.some(function (c) { return c.n === last; });
         if (hit) current = last;
     })();
-    if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
-        try {
-            navigator.serviceWorker.register('sw.js?v=' + DECK_STAMP, { scope: './' })
-                .catch(function () {});
-        } catch (err) {}
-    }
     var tabWord = page.tabWord || 'الفصل';
     function tabName(n) {
         return tabWord + ' ' + n;
@@ -1573,8 +1576,10 @@ window.PAGE = {
         frameSizer.reported = true;
         /* a 1px difference is exactly the one that draws a scrollbar inside the frame,
            so never ignore it, and keep a pixel of slack so rounding cannot bite */
-        /* the frame is laid out by the page, so the deck's report must not resize it */
-        if (h > 200) frameSizer.reported = true;
+        if (h > 200 && Math.abs((h + 1) - frameSizer.el.clientHeight) >= 1) {
+            frameSizer.el.style.height = (h + 1) + 'px';
+            frameResize(frameSizer.el);
+        }
     });
 
     function sizeFrame() {
@@ -1586,8 +1591,13 @@ window.PAGE = {
            much taller, the frame grows, and the two feed each other. The Data Mining hub has
            sent this from the start; this hub was copied before it did. */
         try {
-            frame.contentWindow.postMessage({ dm: 'avail', h: Math.max(240, Math.round(frame.clientHeight || window.innerHeight || 0)), w: frame.clientWidth }, '*');
-            frame.contentWindow.postMessage({ dm: 'height-query' }, '*');
+            /* the room the deck gets is the window under the tabs, minus whatever the hub
+               paints below the frame - the deck's own frame height is never the answer */
+            var rect = frame.getBoundingClientRect();
+            var below = document.documentElement.scrollHeight - rect.bottom;
+            if (!(below > 0) || below > 200) below = 0;
+            var room = window.innerHeight - rect.top - 6 - below;
+            frame.contentWindow.postMessage({ dm: 'avail', h: Math.max(320, Math.round(room)) }, '*');
         } catch (err) {}
         var wrap = null;
         try {
@@ -1711,6 +1721,7 @@ window.PAGE = {
         if (chapter.id) frame.setAttribute('data-id', chapter.id);
         frame.setAttribute('allow', 'autoplay; fullscreen');
         entry = { el: frame, holder: holder, ar: chapter.ar, since: Date.now(), reported: false, audio: null };
+        if (chapter.ar) frame.style.setProperty('--ar', String(chapter.ar));
         holder.appendChild(frame);
         stackEl.appendChild(holder);
         if (chapter.ar) {
@@ -1785,7 +1796,7 @@ window.PAGE = {
         var box = el('div', 'review-note');
         box.setAttribute('role', 'status');
         box.appendChild(el('span', 'rn-badge', 'قيد المراجعة'));
-        box.appendChild(el('p', 'rn-lead', 'شرح المحاضرة ده بيتظبط دلوقتي، والفيديو هينزل هنا أول ما يخلص.'));
+        box.appendChild(el('p', 'rn-lead', 'شرح المحاضرة ده بيتظبط دلوقتي، وهينزل هنا أول ما يخلص.'));
         return box;
     }
 

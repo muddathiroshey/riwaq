@@ -81,7 +81,7 @@ body { min-height: 100vh; padding: 12px 0 32px; }
 #hl { pointer-events: none; display: none; }
 #hl.on { display: block; }
 #hl .box { position: absolute;
-    box-shadow: 0 0 0 4000px rgba(250, 252, 255, .28); transition: left .16s ease, top .16s ease, width .16s ease, height .16s ease; }
+    box-shadow: none; transition: left .16s ease, top .16s ease, width .16s ease, height .16s ease; }
 #hl .box.noveil { box-shadow: none; }
 #dbg { display: none; pointer-events: none; }
 .bigplay { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
@@ -338,13 +338,14 @@ html.fs .panel > :not(.player) { display: none }
 html { scrollbar-gutter: stable; }
 @media (min-width: 761px) and (min-height: 520px) {
   html:not(.embedded):not(.fs) .stagewrap {
-    width: min(100%, calc((100vh - 292px) * var(--slide-ar, 1.2938))) !important;
+    width: 100% !important;
     height: auto !important;
     aspect-ratio: var(--slide-ar, 1.2938);
     margin-inline: auto;
   }
 }
 </style>
+<link rel="preload" as="image" href="slides/plate-001.webp">
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
 <body>

@@ -1479,6 +1479,13 @@ window.PAGE = {
         var hit = page.chapters.some(function (c) { return c.n === last; });
         if (hit) current = last;
     })();
+    /* offline: the worker lives next to this page and caches the decks under it */
+    if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+        try {
+            navigator.serviceWorker.register('sw.js?v=' + DECK_STAMP, { scope: './' })
+                .catch(function () {});
+        } catch (err) {}
+    }
     var tabWord = page.tabWord || 'الفصل';
     function tabName(n) {
         return tabWord + ' ' + n;

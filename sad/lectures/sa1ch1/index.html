@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Systems Analysis and Design (7th Ed) - Chapter 1</title>
 <meta name="description" content="Systems Analysis and Design (7th Ed) - Chapter 1">
-<link rel="stylesheet" href="fonts.css?v=f30587b8">
+<link rel="stylesheet" href="fonts.css">
 <style>
 :root {
     --paper: #f4efe7;
@@ -23,7 +23,7 @@
 * { box-sizing: border-box; }
 html, body {
     margin: 0; padding: 0; background: var(--paper); color: var(--ink);
-    font-family: "Cairo", -apple-system, BlinkMacSystemFont, "SF Arabic", "Segoe UI", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Arabic", "Segoe UI", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
     -webkit-text-size-adjust: 100%;
 }
 body { min-height: 100vh; padding: 12px 0 32px; }
@@ -329,105 +329,20 @@ html.fs .panel > :not(.player) { display: none }
   body.inbranch #hl { z-index: 6; }
   .celllayer { z-index: 30; }
   .celltext { z-index: 30; }
-
-/* embedded in a hub: the frame is the slide. The deck fills it edge to edge so the slide's
-   own edges are the player's edges and the hub's cream page is what surrounds it - no dark
-   plate at the sides. The hub header already names the lecture, so the caption line stays
-   out of the frame. */
-html.embedded, html.embedded body { height: 100%; overflow: hidden; }
-html.embedded .wrap { height: 100%; display: flex; flex-direction: column; }
-html.embedded .panel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
-html.embedded .player { flex: 1 1 auto; min-height: 0; aspect-ratio: var(--slide-ar, 1.3333333);
-    width: auto; max-width: 100%; margin-inline: auto; }
-html.embedded .stagewrap { width: 100% !important; height: 100% !important; aspect-ratio: auto !important; }
-html.embedded .caption, html.embedded .head, html.embedded .foot { display: none !important; }
-.caption{display:block!important}.caption .cap{display:none!important}
 </style>
-
 <style>
-/* IR: the stage is the page's own 4:3 (1600x1200) and the player hugs it, so the page fills
-   the frame edge to edge - no letterbox bars, no black surround */
-.stagewrap, html.embedded .stagewrap {
-    aspect-ratio: 1600 / 1200 !important;
-    height: auto !important;
-    min-height: 0 !important;
-}
-html.fs .stagewrap, html.fs.embedded .stagewrap { aspect-ratio: auto !important; }
-/* inside a hub the deck must fit the window it was given, not the width of its frame:
-   an aspect-ratio stage sized by width alone made a 900px stage in a 657px window,
-   so the hub page grew past the viewport and the scrollbar appeared after load */
-html.embedded body, html.embedded .player { background: var(--card); }
-html.embedded .stagewrap {
-    /* inside a hub the deck takes the largest 4:3 box that fits the frame it was given:
-       the frame's height minus the caption line and the panel padding, never more */
-    height: max(140px, min(calc(var(--avail, 100vh) - 62px), calc((100vw - 24px) * 3 / 4))) !important;
-    width: auto !important;
-    margin-inline: auto;
-}
-/* and nothing may shift sideways when a scrollbar would have appeared */
+/* no scrollbar on load: the stage is capped by the window height as well as the width, so the
+   page never exceeds the viewport before the player script runs; the gutter keeps any bar that
+   does appear from shifting the page sideways */
 html { scrollbar-gutter: stable; }
-/* standalone on a laptop: the page keeps its 4:3 and shrinks by width so the dock and the
-   caption line stay on screen - the aspect is never broken, the column just narrows */
 @media (min-width: 761px) and (min-height: 520px) {
-    /* the page is exactly one window tall: the header, the dock and the caption take what they
-       need and the stage takes the rest, so nothing can overflow before the player script runs
-       and no scrollbar ever paints on load */
-    html:not(.embedded):not(.fs) .wrap {
-        width: min(1080px, calc(100% - 24px));
-        height: calc(100vh - 44px);
-        display: flex; flex-direction: column;
-    }
-    html:not(.embedded):not(.fs) .panel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
-    html:not(.embedded):not(.fs) .player { flex: 1 1 auto; min-height: 0; display: block;
-        aspect-ratio: var(--slide-ar, 1.3333333); height: 100%; max-width: 100%; margin-inline: auto; }
-    html:not(.embedded):not(.fs) .stagewrap {
-        width: 100% !important; height: 100% !important; aspect-ratio: auto;
-    }
-    html:not(.embedded):not(.fs) .head, html:not(.embedded):not(.fs) .caption,
-    html:not(.embedded):not(.fs) .dock, html:not(.embedded):not(.fs) .foot { flex: 0 0 auto; }
+  html:not(.embedded):not(.fs) .stagewrap {
+    width: min(100%, calc((100vh - 292px) * var(--slide-ar, 1.2938))) !important;
+    height: auto !important;
+    aspect-ratio: var(--slide-ar, 1.2938);
+    margin-inline: auto;
+  }
 }
-@media (orientation: landscape) and (max-height: 480px) {
-    .stagewrap, html.embedded .stagewrap {
-        width: min(100%, calc((100vh - 40px) * 4 / 3)) !important;
-        margin-inline: auto !important;
-    }
-}
-</style>
-<style>/* final override: in a hub the deck is laid out by its own width, exactly like the Data
-   Mining tab - the stage is the slide's aspect at the frame's width, and the hub sizes its
-   frame to the height this document reports. Nothing here fills the frame's height, so the
-   number the hub gets back cannot depend on the frame it came from. The hub header already
-   names the lecture, so the deck's own head and caption line stay out of the frame. */
-html.embedded, html.embedded body { height: auto !important; min-height: 0 !important; overflow: visible !important; }
-html.embedded body { padding: 0 !important; }
-html.embedded .wrap { width: 100% !important; height: auto !important; display: block !important;
-    overflow: visible !important; padding: 0 !important; }
-html.embedded .panel { display: block !important; height: auto !important; min-height: 0 !important;
-    padding: 6px !important; }
-html.embedded .player { display: flex !important; flex-direction: column !important;
-    width: 100% !important; height: auto !important; min-height: 0 !important;
-    aspect-ratio: auto !important; margin: 0 !important; }
-html.embedded .stagewrap { width: 100% !important; height: auto !important; margin: 0 !important;
-    min-height: 0 !important; aspect-ratio: var(--slide-ar, 1.3333333) !important; }
-html.embedded .caption, html.embedded .head, html.embedded .foot { display: none !important; }
-html.embedded { scrollbar-gutter: auto !important; }
-</style>
-<style>
-.recapnote{margin:18px auto 0;max-width:820px;padding:0 18px;color:var(--ink)}
-.recapnote h2{font-size:15px;font-weight:700;margin:14px 0 6px;color:var(--accent)}
-.recapnote ol{margin:0;padding-inline-start:20px;font-size:13.5px;line-height:1.9;color:var(--ink)}
-.recapnote ol li{margin-bottom:4px}
-</style>
-<style>
-/* mobile fullscreen: the player must fill the screen whatever the course CSS says about
-   the stage, and it must not depend on html/body heights (an embedded deck inside a
-   fullscreen frame collapsed its stage to 0 and the player vanished). Sizes are taken
-   from the viewport, so the fullscreen layout holds on every page. */
-html.fs body { height: auto !important; padding: 0 !important; overflow: hidden !important; }
-html.fs .wrap, html.fs.embedded .wrap { height: 100vh !important; min-height: 100vh !important; width: 100% !important; display: flex !important; flex-direction: column !important; }
-html.fs .panel, html.fs.embedded .panel { height: auto !important; flex: 1 1 auto !important; min-height: 0 !important; display: flex !important; flex-direction: column !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; }
-html.fs .player, html.fs.embedded .player { height: auto !important; flex: 1 1 auto !important; min-height: 0 !important; aspect-ratio: auto !important; width: 100% !important; max-width: none !important; margin: 0 !important; display: flex !important; flex-direction: column !important; }
-html.fs .stagewrap, html.fs.embedded .stagewrap { height: auto !important; min-height: 0 !important; flex: 1 1 0 !important; aspect-ratio: auto !important; display: flex !important; align-items: center !important; justify-content: center !important; }
 </style>
 </head>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
@@ -435,7 +350,7 @@ html.fs .stagewrap, html.fs.embedded .stagewrap { height: auto !important; min-h
 <div class="wrap">
     <header class="head">
         <a class="crumb" href="../../index.html">→ كل الشروح</a>
-        <h1>شرح Systems Analysis &amp; Design</h1>
+        <h1>شرح Systems Analysis & Design</h1>
         <p class="sub" id="sub">Systems Analysis and Design (7th Ed) - Chapter 1</p>
     </header>
     <main class="panel" id="panel">
@@ -480,10 +395,10 @@ html.fs .stagewrap, html.fs.embedded .stagewrap { height: auto !important; min-h
             <p class="meta" id="capMeta"></p>
         </div>
     </main>
+    <p class="foot" id="foot">شرح Instinct · آخر تحديث ٢٦/١٢/٢٠٢٦</p>
 </div>
-<p class="foot" id="foot">شرح Instinct · آخر تحديث ٣١/١٢/٢٠٢٦</p>
 <audio id="aud" preload="auto"></audio>
-<script src="manifest.js?v=e14e69b7"></script>
-<script src="player.js?v=db8d1ca7"></script>
+<script src="manifest.js?v=69b8951d"></script>
+<script src="player.js?v=7e647d1c"></script>
 </body>
 </html>

@@ -23,6 +23,18 @@
   recount();
 
   var si = 0, gi = 0, playing = false, crops = {}, debug = false, BR = null;
+
+  /* Main 07:19: the plate is a cover, so it is only ever on screen while the narration is
+     running. Stopped, paused, seeking, scrubbed or at the end of a slide, the page shows
+     the whole slide. Playing again brings the plate back at the segment you are on, because
+     the crops for the segments up to here are still in place. */
+  function syncPlate() {
+    var s = null;
+    try { s = slide(); } catch (e) {}
+    if (!plate || !s) return;
+    var want = playing ? (s.plate || s.image) : s.image;
+    if (plate.getAttribute('src') !== want) plate.setAttribute('src', want);
+  }
   var SPEED_MIN = 0.75, SPEED_MAX = 3, KEY_STEP = 0.1, UI_STEP = 0.25;
 
   /* a clip can cover several slides: while it runs, dispSi is the slide on screen */
@@ -461,33 +473,12 @@
     });
   }
 
-  /* the page's own frame is furniture, not a block: painted above the veil so it is whole and at
-     full strength from the page's first segment, and only its strokes are painted, so the inside
-     still builds block by block */
-  var furnLayer = null;
-  function renderFurniture() {
-    var fu = (slide() && slide().furniture) || [];
-    if (!fu.length) { if (furnLayer) { furnLayer.remove(); furnLayer = null; } return; }
-    if (!furnLayer) {
-      furnLayer = document.createElement('div');
-      furnLayer.className = 'furnlayer';
-      furnLayer.style.cssText = 'position:absolute;inset:0;pointer-events:none';
-      var hlEl = $('hl');
-      hlEl.parentNode.insertBefore(furnLayer, hlEl.nextSibling);
-    }
-    furnLayer.innerHTML = '';
-    fu.forEach(function (r) {
-      var el = makeCrop({ rect: r });
-      el.classList.add('in');
-      furnLayer.appendChild(el);
-    });
-  }
   function applyState() {
     var segs = slide().segments;
     var i0 = 0;
     for (var i = i0; i < segs.length; i++) {
       var g = segs[i];
-      var rr = g.rbox ? [g.rbox] : (g.rects || (g.rect ? [g.rect] : []));
+      var rr = g.rects || (g.rect ? [g.rect] : []);
       if (!rr.length) continue;
       if (i <= gi) {
         if (!crops[i]) {
@@ -511,7 +502,6 @@
       requestAnimationFrame(function () { te.classList.add('in'); });
       crops.title = [te];
     }
-    renderFurniture();
     var cur = seg();
     if (cur.overlay) showOverlay(cur.overlay);
     else clearOverlay();
@@ -536,6 +526,7 @@
     }
     /* one small arrow over the value in use, one over the slot it lands in;
        rebuilt every beat, so the previous pair clears on its own */
+    syncPlate();
     var tn = $('tint'), tins = cur.tint || [];
     if (tn) {
       while (tn.children.length < tins.length) tn.appendChild(document.createElement('i'));
@@ -604,6 +595,7 @@
     btnPlay.textContent = v ? '❚❚' : '▶';
     btnPlay.classList.toggle('on', v);
     if (playerEl) playerEl.classList.toggle('playing', v);
+    syncPlate();
     wake();
   }
   /* an authored slide carries no deck number: it shows its own label instead */
@@ -774,7 +766,7 @@
       var num = document.createElement('span');
       num.className = 'num';
       num.textContent = s.rail || String(s.page);
-      if (s.rail && isNaN(Number(s.rail))) num.classList.add('tag');
+      if (s.rail) num.classList.add('tag');
       b.appendChild(img); b.appendChild(num);
       b.addEventListener('click', function () { loadSlide(i, 0); closeSide(); });
       items[s.page] = b;
@@ -947,7 +939,7 @@
      the frame doubles on every pass. So the height is COMPUTED from the design and the
      width - the slide's aspect at the frame's width, plus the caption band - and posted as
      a number. Nothing here reads the frame's height. */
-  var SLIDE_AR = 1.3333333;              /* 1600 x 1200 stage */
+  var SLIDE_AR = 1.2938;              /* 1920 x 1484 stage */
   var CAPTION_BAND = 48;              /* caption line plus its margins */
   var CHROME = 14;                    /* panel padding and body margin */
   /* The tab owns the space this lecture may use. It publishes it as { dm: 'avail', h: px };
@@ -964,32 +956,21 @@
     var avail = availH;
     /* exactly the geometry lectures 1 and 7 use: min(64vh, 76vw), and on a phone the
        slide's own aspect at the width. avail is the hub's window space, never our layout. */
-    /* the slide is the frame's width at its own aspect - the Data Mining tab's rule. The
-       height of the window never enters, so this number cannot depend on the frame the hub
-       sizes from it, and the frame can follow it up and down without a loop. */
-    var ar = 0;
-    try { ar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--slide-ar')) || 0; } catch (err) {}
-    if (!(ar > 0.5 && ar < 4)) ar = SLIDE_AR;
-    return Math.round(Math.max(120, w / ar));
+    var stage;
+    if (w < 760) {
+      stage = (w - 26) / 1.3333;
+    } else {
+      var byHeight = avail ? avail * 0.64 : (window.innerHeight || 0) * 0.64;
+      stage = Math.min(byHeight, w * 0.76);
+    }
+    return Math.round(Math.max(120, stage));
   }
   function reportedHeight() {
-    /* The height of the CONTENT, never of the frame it is drawn in. body carries
-       min-height:100vh, so documentElement.scrollHeight equals the viewport whenever the
-       content is shorter than the frame - and feeding that back to the hub made the frame
-       and the report chase each other: the recap note appears under the player (only from
-       R1 on), the document becomes taller than the frame, the hub grows the frame, the
-       document now fits it, the report drops back to the player box, the hub shrinks it
-       again, and on. Zeroing the two min-heights for the measurement leaves a number that
-       depends on the content alone, so the hub can follow it once and stop. */
-    var body = document.body, de = document.documentElement;
-    if (!body) return 0;
-    var bm = body.style.minHeight, hm = de.style.minHeight;
-    body.style.minHeight = '0px';
-    de.style.minHeight = '0px';
-    var h = Math.ceil(body.getBoundingClientRect().height);
-    body.style.minHeight = bm;
-    de.style.minHeight = hm;
-    return h > 120 ? h : 0;
+    var capEl = document.querySelector('.caption');
+    var cap = (capEl && capEl.offsetHeight) ? capEl.offsetHeight : CAPTION_BAND;
+    var st = stageHeight();
+    if (!st) return 0;
+    return st + cap + CHROME;
   }
   function applyAvail(h) {
     var n = Math.round(Number(h));
@@ -999,20 +980,11 @@
     postHeight();
     requestAnimationFrame(fit);
   }
-  var lastSent = 0;
   function postHeight() {
-    if (!embedded) return;
-    var h = reportedHeight();
-    if (!h || Math.abs(h - lastSent) <= 1) return;
-    lastSent = h;
-    /* the hub listens for the Data Mining tab's message shape; dm stays for older shells */
-    parent.postMessage({ type: 'dm-height', dm: 'height', h: h, w: Math.round(window.innerWidth || 0) }, '*');
+    if (!embedded || !availH) return;
+    parent.postMessage({ dm: 'height', h: reportedHeight(), w: Math.round(window.innerWidth || 0) }, '*');
   }
-  window.addEventListener('load', postHeight);
   window.addEventListener('resize', postHeight);
-  if (window.ResizeObserver) {
-    try { new ResizeObserver(postHeight).observe(document.body); } catch (err) {}
-  }
 
   window.addEventListener('message', function (e) {
     var d = e.data || {};
